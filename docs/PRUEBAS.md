@@ -1,36 +1,29 @@
-# Cómo probar StradaOS sin el carro
+# How to Test Without a Car Head Unit
 
-Hay tres niveles de prueba, del más rápido al más real.
+There are three testing tiers, from fastest to most realistic.
 
-## 1. Pruebas automáticas en emuladores (en cada cambio)
+## 1. Automated Emulator Tests (on each change)
 
-Cada push a `main` que toca `app/` corre el workflow **«Pruebas en emuladores»** (`.github/workflows/pruebas.yml`):
+Every push to `main` touching `app/` triggers the emulator test workflow (`.github/workflows/pruebas.yml`):
 
-- Instala la versión de prueba en emuladores de **Android 4.1 (API 16), 4.4 (19), 5.0 (21), 7.0 (24), 9 (28), 11 (30) y 14 (34)**, con pantalla de carro de **1024x600**.
-- Abre cada pantalla (asistente, inicio, menú de un botón, lista de apps, Ajustes → Accesos, Música, Mapa, Acerca de, lista de música, todas las apps, barra cambiada) y toma una captura.
-- **Falla si StradaOS se cierra o se traba** en cualquiera de esas versiones (`CIERRES.txt`).
-- Las capturas, el logcat y el registro de fallos quedan en la rama **[`pruebas`](https://github.com/lordnordic-debug/StradaOS/tree/pruebas)**, una carpeta por versión de Android, con un resumen en su `README.md`.
+- Installs the debug build on **Android 4.1 (API 16), 4.4 (19), 5.0 (21), 7.0 (24), 9 (28), 11 (30), and 14 (34)** emulators at **1024×600** head-unit resolution.
+- Opens each screen (wizard, home, dock menu, app list, Settings → Shortcuts, Music, Map, About, music list, all apps, updated dock) and captures screenshots.
+- **Fails if the app crashes or freezes** on any of those Android versions (`CIERRES.txt`).
+- Screenshots, logcat, and crash logs are pushed to the `pruebas` branch with one folder per Android version.
 
-El script es `.github/scripts/smoke.sh`. La versión de prueba acepta `--es prueba VALOR` para abrir cada pantalla sin tocar coordenadas (ver `testHook` en `Main.java`; solo funciona en el paquete `.debug`).
+The test script is `.github/scripts/smoke.sh`. Debug builds accept `--es prueba VALUE` to jump directly to specific screens or demos (e.g., `nav-demo`; see `testHook` in `Main.java`, `.debug` builds only).
 
-## 2. Versión de prueba en el celular (minutos)
+## 2. Debug Build on a Phone (minutes)
 
-Cada push a `main` publica **«StradaOS Prueba»** en el Release [`prueba`](https://github.com/lordnordic-debug/StradaOS/releases/tag/prueba):
+Each push to `main` builds a debug APK (`com.stradaos.launcher.debug`), which installs alongside the release build without replacing or overwriting it:
 
-- Enlace fijo: https://github.com/lordnordic-debug/StradaOS/releases/download/prueba/StradaOS-prueba.apk
-- Se instala **junto a la normal** (paquete `com.stradaos.launcher.debug`), con el nombre «StradaOS Prueba». No reemplaza ni toca la versión instalada.
-- Está firmada con la misma llave, así que cada prueba nueva **se instala encima** de la anterior sin desinstalar.
-- No avisa actualizaciones: para la siguiente prueba se vuelve a abrir el enlace.
-- No es una versión oficial: no aparece como «última versión» ni en la página ni en el aviso de la app.
+- On your phone: download and install the APK (enable *Install unknown apps* for your browser), open the debug app, and **rotate the phone to landscape** (enable auto-rotate). If Android asks which launcher to use on Home, keep your normal launcher as default and launch the test build from its app icon.
+- Useful for testing dock customization, preferred apps, settings, onboarding wizard, map/navigation/traffic, and weather. Not suitable for testing factory car radio, reverse camera, head-unit Bluetooth hardware, or USB Android Auto host mode.
 
-**En el celular:** descargar el APK, instalar (permitir «Instalar apps desconocidas» para el navegador), abrir «StradaOS Prueba» y **girar el celular en horizontal** (activar la rotación automática). Si Android pregunta qué launcher usar al tocar Inicio, elegir el de siempre con «Siempre»: StradaOS Prueba se abre desde su ícono.
+## 3. On the Car Head Unit (hardware-dependent features)
 
-Sirve para todo lo que no depende del carro: barra inferior, apps preferidas (Spotify, Waze, Maps del celular), ajustes, asistente, mapa y clima. No sirve para radio, cámara de reversa, Bluetooth de la pantalla ni Android Auto por USB.
+Anything involving factory radio, reverse camera, OEM Bluetooth services, or USB Android Auto should be tested directly on the head unit.
 
-## 3. En la pantalla del carro (lo que depende del equipo)
+## Publishing a Release
 
-Lo que toca radio, cámara, Bluetooth de fábrica o Android Auto se prueba en la pantalla. Se puede instalar «StradaOS Prueba» también ahí (convive con la normal) o esperar la versión oficial.
-
-## Publicar una versión oficial
-
-Cuando la prueba quede bien: subir `versionCode`/`versionName`, agregar los changelogs y hacer push (ver la skill de StradaOS). `release.yml` publica el Release `vX.Y.Z` firmado y la app avisa la actualización.
+When testing passes: increment `versionCode`/`versionName` in `app/build.gradle`, add changelog notes, and push a tag or commit. `release.yml` builds/signs the release APK, creates the GitHub Release, and updates `update.json`.

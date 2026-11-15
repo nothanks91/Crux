@@ -1,14 +1,19 @@
-<p><b>StradaOS</b> gives your car's Android head unit a new life: it replaces the generic factory menu with a modern home screen, without flashing anything or touching the system.</p>
-<p>It is designed for head units that claim "Android 6+" but actually run Android 4.x, where the Play Store no longer works and most apps won't install. It also works on modern units.</p>
-<p><b>Features</b></p>
+<p><b>Strada-Reloaded</b> is based on <b>StradaOS</b> — a free, ad-free, open-source launcher for Android car head units (Android 4.1+, under 1 MB) that replaces generic factory menus without flashing or modifying the system.</p>
+<p><b>New features added on top of StradaOS</b></p>
 <ul>
-<li>Live and offline map: download your country's map from the app and use it without internet.</li>
-<li>Android Auto and CarPlay buttons: opens your unit's projection app or Open Headunit.</li>
-<li>Your music on the home screen: title, artist and time of what plays over Bluetooth; with Android Auto, the album art too.</li>
-<li>GPS speedometer, weather, clock, oil change reminder and a photo of your vehicle with its background removed.</li>
-<li>Design your home screen: player on the left or right, normal, compact or side button bar, and foldable Android Auto and CarPlay buttons.</li>
-<li>A bottom bar your way and hideable apps. The reverse camera keeps working.</li>
-<li>Dark, light, scheduled or system theme, 10 colors and 9 languages.</li>
-<li>Update notices with a QR code.</li>
+<li>Built-in live turn-by-turn navigation directly on the home map with a maneuver HUD, route polyline, destination pin, automatic rerouting, and direction-of-travel / north-up toggle.</li>
+<li>Spoken voice guidance using Android's built-in Text-to-Speech (TTS) with quick mute controls.</li>
+<li>Online and offline destination search (Photon, Nominatim, GPS coordinates, and local .map POI/street search), category shortcuts (Fuel, Health, Parking, Food), Recents, Home, Work, and Favorites.</li>
+<li>Offline corridor A* routing inside downloaded .map files plus persistent active routes and cached offline routes.</li>
+<li>Live traffic tile overlay and traffic-aware routing (via free TomTom API key or custom tile URL), automatic OSRM/offline fallback, and GPS speed-adjusted ETA.</li>
+<li>Improved TLS 1.3 and HTTP fallback compatibility for routing on Android 4.1–9 head units.</li>
+</ul>
+<p><b>Core features from StradaOS</b></p>
+<ul>
+<li>Live and offline OpenStreetMap maps: download your country's map right in the app and use it without internet.</li>
+<li>Android Auto and CarPlay buttons: launches your unit's projection app or Open Headunit.</li>
+<li>Now-playing media card: title, artist, and progress over Bluetooth; with Android Auto, album art too.</li>
+<li>Digital, analog, or mixed GPS speedometer, weather forecast, clock, oil/maintenance reminders, and vehicle photo.</li>
+<li>Customizable layouts (left/right player, normal/compact/side/hidden bar, portrait mode), light/dark/scheduled/system themes, icon packs, USB settings backup, and 9 languages.</li>
 </ul>
 <p>Works on Android 4.1+. Under 1 MB. Free, no ads, open source (GPL-3.0).</p>

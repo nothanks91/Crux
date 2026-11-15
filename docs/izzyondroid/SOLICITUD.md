@@ -1,21 +1,21 @@
-# Solicitud de inclusión en IzzyOnDroid
+# IzzyOnDroid Submission Reference (Upstream StradaOS)
 
-Dónde: https://codeberg.org/IzzyOnDroid/repodata/issues → **New issue** → plantilla de solicitud de app («App request»).
-Requisito: una cuenta de Codeberg (gratis).
+> Note: This document is preserved from upstream [StradaOS](https://github.com/lordnordic-debug/StradaOS) as a reference for IzzyOnDroid submission details.
 
-Llena los campos de la plantilla con lo de abajo. Están en inglés porque así trabaja el equipo de IzzyOnDroid.
+Where: https://codeberg.org/IzzyOnDroid/repodata/issues → **New issue** → App request template.
+Requirement: a free Codeberg account.
 
 ---
 
-**Title:** `[AppRequest] StradaOS`
+**Title:** `[AppRequest] Strada-Reloaded`
 
-**Repository URL:** https://github.com/lordnordic-debug/StradaOS
+**Repository URL:** https://github.com/nothanks91/Strada-Reloaded
 
 **License:** GPL-3.0-only
 
 **Package name:** `com.stradaos.launcher`
 
-**Checklist (marcar todo):**
+**Checklist:**
 - [x] The app complies with the App Inclusion Policy.
 - [x] The app is not already listed in the repo or issue tracker.
 - [x] The Fastlane folder is available in the app's repo.
@@ -24,45 +24,37 @@ Llena los campos de la plantilla con lo de abajo. Están en inglés porque así 
 **Description / additional info:**
 
 ```
-StradaOS is a free, open-source home screen (launcher) for Android car head units.
-It targets the cheap Chinese units that claim "Android 6+" but actually run Android 4.x
+Strada-Reloaded is a free, open-source home screen (launcher) for Android car head units,
+based on StradaOS (https://github.com/lordnordic-debug/StradaOS).
+It targets affordable head units that claim "Android 6+" but actually run Android 4.x
 (minSdk 16), where Play Store no longer works, and it also runs on modern units.
-Features: live OpenStreetMap map, speedometer (GPS), weather (Open-Meteo), now-playing
-card with cover art for Bluetooth and Android Auto (Open Headunit), Android Auto /
-CarPlay launch buttons, light/dark themes, factory shortcuts (radio, reverse camera…).
+Features: live & offline OpenStreetMap maps, built-in turn-by-turn navigation (Photon,
+Nominatim, OSRM, offline .map search & A* routing, TextToSpeech voice guidance), optional
+live traffic overlay & traffic-aware routing (TomTom API key or custom tile URL),
+speedometer (GPS), weather (Open-Meteo), now-playing card with cover art for Bluetooth
+and Android Auto (Open Headunit), Android Auto / CarPlay buttons, light/dark themes,
+and factory shortcuts (radio, reverse camera…).
 
-- Plain Java, no third-party libraries, no trackers, no ads. APK ~0.5 MB.
-- Release APKs are attached to GitHub releases (tags vX.Y.Z, file StradaOS-X.Y.Z.apk),
-  signed with my own key (v1 + v2). The Dependency Info block is disabled.
-- Fastlane metadata (es-ES, en-US) is in fastlane/metadata/android.
-
-Self-updater: the app can check GitHub releases. When it detects it was installed by an
-F-Droid style client (installer package contains fdroid/droidify/neostore/foxydroid), the
-GitHub update check is OFF by default (opt-in), and before enabling it the app explains
-that those downloads come from GitHub and skip the repo's screening.
+- Plain Java, no third-party SDKs, no trackers, no ads. APK under 1 MB.
+- Fastlane metadata (en-US, es-ES) is in fastlane/metadata/android.
 
 Permissions:
-- INTERNET, ACCESS_NETWORK_STATE: map tiles, weather, optional update check.
-- ACCESS_FINE/COARSE_LOCATION: map position, speedometer, local weather. Only used on-device.
+- INTERNET, ACCESS_NETWORK_STATE: map tiles, search, routing, optional traffic tiles, weather, optional update check.
+- ACCESS_FINE/COARSE_LOCATION: map position, turn-by-turn navigation, speedometer, local weather.
 - READ_EXTERNAL_STORAGE / WRITE_EXTERNAL_STORAGE (maxSdk 28) / READ_MEDIA_IMAGES:
-  pick the user's car photo; export a diagnostics folder the user can attach to bug reports.
-- BLUETOOTH: show the Bluetooth music state on the home screen.
-- KILL_BACKGROUND_PROCESSES: optional — stops the factory "EasyConnection" mirroring app that
-  grabs the USB port, only if the user chose another connection app (e.g. Open Headunit).
-- GET_TASKS / REORDER_TASKS: on Android 4.x head units, know which factory source (radio,
-  Bluetooth audio) is in front and return to the previous app after switching audio source.
-- REQUEST_INSTALL_PACKAGES: install Open Headunit from a USB stick on units without a store,
-  and the opt-in GitHub updater described above.
-- AccessibilityService (opt-in, user enables it): reads the Open Headunit notification to
-  show Android Auto cover art on Android 4.x, where NotificationListener does not exist.
-- NotificationListenerService (opt-in, Android 5+): now-playing info from any music app.
+  vehicle photo selection, settings backup/restore, offline .map files, diagnostics export.
+- BLUETOOTH: show Bluetooth music state on the home screen.
+- KILL_BACKGROUND_PROCESSES: optional — stops factory mirroring apps (e.g. EasyConnection)
+  that lock the USB port when another connection app (e.g. Open Headunit) is selected.
+- GET_TASKS / REORDER_TASKS: on Android 4.x head units, detect active factory audio source
+  and return to the previous app after switching audio source.
+- REQUEST_INSTALL_PACKAGES: install Open Headunit from USB on units without a store,
+  and opt-in GitHub updater.
+- AccessibilityService (opt-in): reads Open Headunit notification for Android Auto cover art
+  on Android 4.x where NotificationListenerService does not exist.
+- NotificationListenerService (opt-in, Android 5+): now-playing info from music apps.
 
-Network services: OpenStreetMap tile servers (and Esri as fallback), Open-Meteo, Android
-Geocoder with BigDataCloud as fallback for the city name, GitHub (opt-in updates).
+Network services: OpenStreetMap / OpenTopoMap / Esri (fallback), Photon, Nominatim, OSRM,
+optional TomTom (routing & traffic tiles), Open-Meteo, BigDataCloud (city fallback),
+download.mapsforge.org (offline maps), and GitHub (opt-in updates).
 ```
-
----
-
-Después de enviarla:
-- Izzy revisa la app con su escáner y puede hacer preguntas en el mismo issue. Respóndelas o pásamelas.
-- Cuando la acepte, agrega la insignia de IzzyOnDroid al README; la URL te la da él.

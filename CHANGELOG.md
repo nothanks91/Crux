@@ -1,47 +1,75 @@
-# Historial de cambios
+# Changelog
 
-Las notas detalladas de cada versión están en [`changelogs/`](changelogs) y en [Releases](../../releases).
+## Strada-Reloaded (on top of StradaOS 2.21.1)
+- **Built-in Live Turn-by-Turn Navigation:** Integrated map search ("Go to…"), maneuver HUD with vector turn icons, live distance/ETA, route polyline & destination pin on the map, automatic off-route recalculation, direction-of-travel vs. north-up toggle, and "Open in another app" fallback.
+- **Spoken Voice Guidance:** Built-in `TextToSpeech` turn prompts with mute/unmute toggle.
+- **Online & Offline Search + Saved Places:** Online geocoding (Photon & Nominatim), direct coordinate parsing, offline POI/place/street search inside downloaded `.map` files, category shortcuts (Fuel, Health, Parking, Food), Recent destinations, Home, Work, and Favorites.
+- **Offline `.map` Routing & Route Persistence:** Corridor A* routing directly over local mapsforge `.map` files with turn-by-turn steps and TTS, active route persistence across restarts, and cached destination routes with dashed off-route return guidance.
+- **Live Traffic Overlay & Traffic-Aware Routing:** Optional live traffic tile layer (TomTom free API key or custom `{z}/{x}/{y}` URL), TomTom traffic-aware routing with delay tracking in ETA, OSRM & offline `.map` fallback, and smoothed live GPS speed ETA adjustment.
+- **Android 4.1–9 Route Compatibility:** TLS 1.3 handling improvements on Android 5–9 and HTTP OSRM fallback when SSL fails on older head units.
 
-## 2.9.4 — Lista para tiendas F-Droid
-- Instalada desde F-Droid/IzzyOnDroid: se actualiza por la tienda; los avisos de GitHub son opcionales y explicados.
+---
 
-## 2.9.3 — El inicio vuelve a ser lo primero que ves
-- «Audio Bluetooth» ya no se abre solo al arrancar.
-- Cambio automático a Bluetooth: en prueba y apagado por defecto; ▶ en el inicio pasa el sonido a Bluetooth.
-- Revisar qué app abre cada botón (asistente y Accesos y apps).
+# Upstream StradaOS History
 
-## 2.9.2 — Actualizaciones confiables y compatibilidad
-- Consulta todas las fuentes de actualización y usa la más nueva; muestra el resultado de cada una.
-- Audio Bluetooth automático también al venir de la radio.
-- Tabla de compatibilidad por versión de Android y marca (Ajustes → Sistema).
+Detailed release notes for earlier StradaOS versions are in [`changelogs/`](changelogs) and `fastlane/metadata/android/en-US/changelogs/`.
 
-## 2.9.1 — Arreglo del audio Bluetooth
-- Play después de pausar funciona de nuevo con el audio automático.
-- Si el sonido no es Bluetooth cuando el celular empieza a sonar, abre «Audio Bluetooth» un instante y vuelve a donde estabas.
+## 2.21.1 — True Fullscreen & Speedometer Correction
+- Optional system navigation bar hiding (Android 4.4+) and speedometer GPS offset correction (`km/h`, `mph`, or percentage).
 
-## 2.9.0 — Audio Bluetooth sin abrir la app de fábrica
-- La música del celular suena al darle play, sin abrir la app «Audio Bluetooth» (automático en Clinkway/Autochips).
-- Otras marcas: opción para abrir la app de música Bluetooth un momento al conectar el celular.
-- El botón ▶ del inicio activa el audio Bluetooth. Diagnóstico Bluetooth.
+## 2.21.0 — Portrait Layout, Backups & French
+- Vertical layout for portrait Tesla-style screens, local/USB settings backup & restore, launch an app on startup, rounded custom dialogs, translated diagnostics, and French (9 languages total).
 
-## 2.8.0 — Primera versión pública
-- Proyecto abierto en GitHub (GPL-3.0).
-- Avisos de actualización desde GitHub, con descarga directa o código QR.
-- *Acerca de*: buscar actualizaciones, estrella en GitHub, donar y reportar problemas.
+## 2.20.0 – 2.20.1 — Speedometer Gauges & Custom Maintenance
+- Analog and mixed speedometer gauges, optional map gauge overlay, and custom km/time maintenance reminders with icons.
+
+## 2.19.0 — Customizable Dock & Icon Packs
+- Configurable dock count (4–10), icon sizing, real app icons on the dock, icon pack support, hidden dock mode, and font scaling.
+
+## 2.18.0 — Flexible Home Cards & Detailed Weather
+- Configurable Android Auto / CarPlay buttons, expandable weather details (12-hour & 5-day), optional vehicle card / media player hiding, and configurable navigation button size/side.
+
+## 2.17.0 — Scheduled/System Theme, Wi-Fi/BT Icons & Arabic
+- Light/dark/scheduled/system theme switching, top status bar Wi-Fi & Bluetooth toggles, compact dock improvements, side rail placement, Arabic and Malay support.
+
+## 2.16.0 — In-App Offline Map Downloads
+- Built-in mapsforge country/region `.map` downloader and offline vector map tile renderer.
+
+## 2.15.0 — Home Layout Customization
+- Swap player left/right, hide vehicle card (moving speed/oil to top bar), collapsible Android Auto / CarPlay buttons, and compact/side button bar.
+
+## 2.14.0 — Smarter Playback, Offline Cache & Exit Launcher
+- Media player follows the actively playing app, swipeable track controls, offline map tile caching fixes, drawer uninstall option, and "Exit StradaOS" options.
+
+## 2.10.0 – 2.13.0 — Oil Reminder, Wide Layouts & App Hiding
+- GPS odometer & oil change reminder, heading-up map rotation, wide-screen support, `km/h`/`mph` toggle, hidden apps in drawer, and Italian/German languages.
+
+## 2.9.4 — F-Droid Readiness
+- F-Droid / IzzyOnDroid support with opt-in GitHub update notices.
+
+## 2.9.3 — Home Screen First
+- "Bluetooth Audio" no longer opens automatically on boot; experimental auto-switch to Bluetooth off by default; home ▶ switches audio to Bluetooth.
+
+## 2.9.2 — Reliable Updates & Compatibility
+- Multi-source update checks, automatic Bluetooth audio from radio, and in-app compatibility table (*Settings → System*).
+
+## 2.9.1 — Bluetooth Audio Fix
+- Fixed play after pause with automatic Bluetooth audio switching.
+
+## 2.9.0 — Bluetooth Audio Without Opening Factory App
+- Direct playback controls for Clinkway/Autochips head units and Bluetooth diagnostics.
+
+## 2.8.0 — First Public Release
+- Open-sourced on GitHub (GPL-3.0) with GitHub release update notices and QR download links.
 
 ## 2.7
-- Ajustes rediseñados con barra lateral y categorías.
-- Modo oscuro / claro / automático.
-- Clima (°C/°F) y brillo del mapa.
+- Redesigned sidebar Settings with categories, dark/light/auto themes, weather (`°C`/`°F`), and map brightness.
 
 ## 2.1 – 2.6 · StradaOS
-- Nuevo nombre e ícono, y compatibilidad con Android moderno (permisos e instalación en Android 7+, música en Android 5+).
-- Mapa en vivo con varias fuentes compatibles con Android 4.x, y diagnóstico.
-- Botones de Android Auto y CarPlay, y elección del método de conexión del celular.
-- Protección contra apps de espejo (EasyConnection) que bloquean el USB.
+- StradaOS branding & icon, Android 5+ media session & Android 7+ compatibility, multi-source live map with diagnostics, Android Auto / CarPlay buttons, and EasyConnection USB conflict protection.
 
 ## 2.0
-- Versión universal: asistente inicial, foto del vehículo con quitado de fondo y color de acento.
+- Universal release: onboarding wizard, vehicle photo background removal, and accent colors.
 
-## 1.0 – 1.9 · Picanto Launcher (prototipo)
-- Pantalla de inicio, reproductor con carátula, lectura de la pista por Bluetooth (Autochips) y Android Auto, y compatibilidad con Android 4.1.
+## 1.0 – 1.9 · Picanto Launcher (Prototype)
+- Initial home screen, media card with album art, Bluetooth (Autochips) and Android Auto track detection, and Android 4.1 compatibility.

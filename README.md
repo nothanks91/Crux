@@ -1,114 +1,129 @@
 <div align="center">
-<img src="fastlane/metadata/android/es-ES/images/featureGraphic.png" alt="StradaOS">
-<h1>StradaOS</h1>
-<b>Una nueva vida para la pantalla Android de tu carro</b>
+<img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="Strada-Reloaded">
+<h1>Strada-Reloaded</h1>
+<b>Android car head unit launcher based on <a href="https://github.com/lordnordic-debug/StradaOS">StradaOS</a>, with built-in turn-by-turn navigation, offline routing, and live traffic</b>
 <br><br>
-<a href="https://github.com/lordnordic-debug/StradaOS/releases"><img src="https://img.shields.io/github/v/release/lordnordic-debug/StradaOS?color=FE3211&label=versi%C3%B3n"></a>
-<a href="https://github.com/lordnordic-debug/StradaOS/releases"><img src="https://img.shields.io/github/downloads/lordnordic-debug/StradaOS/total?color=FE3211&label=descargas"></a>
+<a href="https://github.com/nothanks91/Strada-Reloaded/releases"><img src="https://img.shields.io/github/v/release/nothanks91/Strada-Reloaded?color=FE3211&label=version"></a>
+<a href="https://github.com/nothanks91/Strada-Reloaded/releases"><img src="https://img.shields.io/github/downloads/nothanks91/Strada-Reloaded/total?color=FE3211&label=downloads"></a>
 <img src="https://img.shields.io/badge/Android-4.1%2B-3DDC84?logo=android&logoColor=white">
-<a href="LICENSE"><img src="https://img.shields.io/github/license/lordnordic-debug/StradaOS?label=licencia"></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/nothanks91/Strada-Reloaded?label=license"></a>
 <br><br>
-<a href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" width="200" alt="Descargar en GitHub"></a>
-<br>
-<b>🌐 <a href="https://lordnordic-debug.github.io/StradaOS/">lordnordic-debug.github.io/StradaOS</a></b> · <a href="#english">English</a> · <a href="#português">Português</a>
+<a href="https://github.com/nothanks91/Strada-Reloaded/releases/latest"><img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" width="200" alt="Get it on GitHub"></a>
 </div>
 
 ---
 
-**StradaOS** es un launcher (pantalla de inicio) **gratis, sin anuncios y de código abierto** para las pantallas Android de los carros. Se instala como una app más, **sin flashear ni tocar el sistema**, y si no te gusta la quitas y todo queda como estaba. Nació para revivir las radios que dicen *«Android 6»* pero por dentro corren Android 4.x, y también funciona en pantallas modernas.
+**Strada-Reloaded** is a fork based on [**StradaOS**](https://github.com/lordnordic-debug/StradaOS) by `lordnordic-debug` — a **free, ad-free, open-source** launcher (home screen) for Android car head units. It installs like a regular app, **without flashing or modifying the system**, and if you remove it everything returns to how it was. It was originally built to revive head units that claim *"Android 6"* while actually running Android 4.x underneath, and also works on modern units.
+
+## 🚀 What's New on Top of StradaOS
+
+Built on top of **StradaOS (v2.21.1)**, **Strada-Reloaded** adds integrated navigation, offline search & routing, and live traffic directly on the home screen:
+
+- 🧭 **Built-in Live Turn-by-Turn Navigation (`Nav`)**
+  - **Go to…** destination search button and live navigation HUD directly on the home map, showing a vector maneuver icon, distance to next turn, street/instruction text, remaining distance, and live ETA.
+  - Draws the active route polyline and destination pin directly on the map, with **direction-of-travel** or **north-up** map toggle, **automatic off-route rerouting**, and an **Open in another app** fallback (Waze, Google Maps, OsmAnd, etc.).
+- 🔊 **Spoken Voice Guidance (TTS)**
+  - Uses Android's built-in `TextToSpeech` engine to announce upcoming maneuvers in advance and at turns, with one-tap **mute / unmute** controls.
+- 🔍 **Online & Offline Search + Saved Places**
+  - Search addresses and places online via **Photon** and **Nominatim**, enter **GPS coordinates** directly, or search POIs, neighborhoods, and streets **offline** inside downloaded `.map` files.
+  - Includes quick category shortcuts (**Fuel**, **Health**, **Parking**, **Food**), **Recent** destinations, **Home**, **Work**, and **Favorites**.
+- 🗺️ **Offline `.map` Routing & Route Persistence**
+  - Built-in corridor **A\* offline routing** directly over downloaded mapsforge `.map` files — generating turn-by-turn steps and spoken directions with no internet connection.
+  - Automatically restores your active route after restarts and caches destination routes locally with dashed off-route return guidance when offline.
+- 🚦 **Live Traffic Overlay, Traffic-Aware Routing & Speed-Based ETA**
+  - Optional **live traffic flow overlay** on the map (supports light/dark themes, refreshed every 4 minutes) using a free **TomTom** API key or a custom `{z}/{x}/{y}` transparent traffic tile URL.
+  - **Traffic-aware routing** via the TomTom Routing API (displaying traffic delay in ETA) with automatic fallback to **OSRM** and **offline `.map` routing**.
+  - **GPS speed-adjusted ETA** dynamically adapts remaining trip time based on smoothed live driving speed in slow traffic.
+- 🔐 **Android 4.1–9 Routing Compatibility**
+  - Improved TLS socket handling for TLS 1.3 endpoints on Android 5–9 (`API 21+`) and automatic HTTP OSRM fallback on Android 4.1–9 head units when SSL handshakes fail.
 
 <p align="center">
-<img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/1.png" width="49%">
-<img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/2.png" width="49%">
-<img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/3.png" width="49%">
-<img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/5.png" width="49%">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="49%">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="49%">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="49%">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="49%">
 </p>
 
-## ✨ Qué trae
+## ✨ Core Features (from StradaOS)
 
-**En el inicio**
-- 🗺️ **Mapa en vivo y sin conexión:** descarga el mapa de tu país desde la app (gratis, de OpenStreetMap) y úsalo sin internet. La flecha se mueve suave con el GPS.
-- 📲 **Android Auto y CarPlay** con un toque: abre la app de tu pantalla o [Open Headunit](https://github.com/andreknieriem/headunit-revived) por USB.
-- 🎵 **Tu música:** título, artista y tiempo de lo que suena por Bluetooth, con controles grandes. Con Android Auto, también la carátula.
-- ⏱️ **Velocímetro**, clima, reloj y **recordatorio de cambio de aceite**.
-- 🚗 **Foto de tu vehículo**, a la que StradaOS le quita el fondo.
+**On the Home Screen**
+- 🗺️ **Live and Offline Maps:** Download your country or region map right inside the app (free, from OpenStreetMap / mapsforge) and use it without internet. Smooth GPS marker movement.
+- 📲 **Android Auto & CarPlay** with one tap: launches your unit's projection app or [Open Headunit](https://github.com/andreknieriem/headunit-revived) over USB.
+- 🎵 **Media Card:** Track title, artist, and progress for Bluetooth playback with large touch controls (and album art with Android Auto or local music apps).
+- ⏱️ **Speedometer, Weather & Maintenance:** Digital, analog, or mixed speedometer (plus optional map gauge and dashboard offset calibration), weather forecast, clock, and oil change + custom maintenance reminders.
+- 🚗 **Vehicle Photo:** Display a photo of your car on the home card (with optional background removal).
 
-**Diseña tu inicio**
-- Reproductor a la izquierda o a la derecha, tarjeta del vehículo visible u oculta, Android Auto y CarPlay plegables.
-- Barra de botones **normal, compacta o lateral** (con reproductor vertical para pantallas anchas como 1280×480).
-- Modo **claro, oscuro o automático** y 10 colores.
+**Design Your Layout**
+- Swap player left or right, show or hide the vehicle card, and fold/unfold Android Auto & CarPlay buttons.
+- **Normal, compact, side-rail, or hidden** button bar (plus portrait mode for vertical Tesla-style screens and wide layouts like `1280×480`).
+- **Light, dark, scheduled, or system** theme with 10 accent colors and icon pack support.
 
-**A tu medida**
-- Cada botón de la barra abre la app o la función que quieras. Oculta las apps que no usas.
-- 9 idiomas (español, inglés, portugués, francés, italiano, alemán, malayo, árabe y turco), km/h o mph.
-- Avisos de actualización con código QR. Pesa **menos de 1 MB**.
+**Tailored to Your Unit**
+- Customize each bar button to launch any app or head unit function, and hide unused apps from the drawer.
+- 9 languages (English, Spanish, Portuguese, French, Italian, German, Malay, Arabic, and Turkish), `km/h` or `mph`.
+- Settings backup & restore to local storage or USB drive. Lightweight (**under 1 MB**).
 
-👉 Novedades de cada versión en [Releases](https://github.com/lordnordic-debug/StradaOS/releases).
+## 📥 Installation
 
-## 📥 Instalación
+1. Download the APK from [Releases](https://github.com/nothanks91/Strada-Reloaded/releases/latest) and copy it to your head unit (if using a USB drive, copy it to internal storage first).
+2. Enable **Settings → Security → Unknown sources** and install the APK.
+3. Press **Home** and select **StradaOS → Always**. An onboarding wizard guides you through the rest.
 
-1. Descarga **`StradaOS-x.y.z.apk`** desde [Releases](https://github.com/lordnordic-debug/StradaOS/releases/latest) y cópialo a la pantalla (si usas USB, pásalo primero a la memoria interna).
-2. Activa **Ajustes → Seguridad → Orígenes desconocidos** e instálalo.
-3. Presiona **Inicio** y elige **StradaOS → Siempre**. Un asistente te guía el resto.
+**Android Auto on head units without built-in support:** Install [Open Headunit](https://github.com/andreknieriem/headunit-revived/releases), connect your phone over USB, and tap **Android Auto**. Enable Android Auto cover art in *Settings → Music*.
 
-**Android Auto en pantallas que no lo traen:** instala [Open Headunit](https://github.com/andreknieriem/headunit-revived/releases), conecta el celular por USB y toca **Android Auto**. En *Ajustes → Música* activa la carátula de Android Auto.
+**Optional Live Traffic & Traffic-Aware Routing:** Sign up for a free API key at [developer.tomtom.com](https://developer.tomtom.com/) and paste it in *Settings → Map & weather → Live traffic* (or provide your own `{z}/{x}/{y}` traffic tile URL).
 
-## 📋 Compatibilidad
+## 📋 Compatibility
 
-| Mínimo | Probado |
+| Minimum | Tested on (Upstream StradaOS) |
 |---|---|
-| Android 4.1 (API 16), cualquier pantalla horizontal | Android 4.2 (Autochips AC8227, 1024×600), Android 10 y Android 17 |
+| Android 4.1 (API 16), any landscape or portrait screen | Android 4.2 (Autochips AC8227, 1024×600), Android 10, and Android 17 |
 
-¿La probaste en otra pantalla? Cuéntalo en un [issue](https://github.com/lordnordic-debug/StradaOS/issues).
+Tried it on another head unit? Let us know in an [issue](https://github.com/nothanks91/Strada-Reloaded/issues).
 
-## ❓ Preguntas frecuentes
+## ❓ Frequently Asked Questions
 
-<details><summary><b>¿Por qué se llama StradaOS si no es un sistema operativo?</b></summary>
-Porque el «OS» es de <b>Open Source</b>: código abierto. StradaOS es un launcher: no reemplaza Android ni toca el sistema, solo cambia lo que ves en la pantalla del carro. Y «Strada» significa «camino» en italiano. Un launcher libre para el camino.
+<details><summary><b>Why is it based on StradaOS and why does StradaOS have "OS" in the name?</b></summary>
+<b>Strada-Reloaded</b> builds on top of <a href="https://github.com/lordnordic-debug/StradaOS">StradaOS</a> by adding built-in turn-by-turn navigation, offline search/routing, and live traffic. In StradaOS, "OS" stands for <b>Open Source</b> (it is a launcher, not an operating system — it does not replace Android or touch system files), and "Strada" means "road" in Italian.
 </details>
 
-<details><summary><b>Al encender sale el menú de fábrica, no StradaOS</b></summary>
-Fija StradaOS como inicio: <b>Ajustes → Sistema → Pantalla de inicio</b>. Si tu pantalla siempre vuelve a su menú al encender, activa ahí <b>«Abrir StradaOS al encender»</b>.
+<details><summary><b>At startup the factory menu opens instead of Strada</b></summary>
+Set Strada as your default home app: <b>Settings → System → Home screen</b>. If your head unit resets to its factory launcher after every boot, enable <b>"Open StradaOS at startup"</b> in <b>Settings → System</b>.
 </details>
 
-<details><summary><b>¿Por qué no sale la carátula con música por Bluetooth?</b></summary>
-El Bluetooth entre el celular y la radio solo envía el título, el artista y el tiempo, no la imagen. La carátula sí sale con Android Auto y con las apps de música instaladas en la pantalla.
+<details><summary><b>Why doesn't album art show for Bluetooth music?</b></summary>
+Standard Bluetooth audio (AVRCP) between a phone and a head unit normally sends only track title, artist, and duration — not cover art. Album art is shown with Android Auto and music apps installed directly on the head unit.
 </details>
 
-<details><summary><b>La música Bluetooth se corta o no suena</b></summary>
-Sal de la app Bluetooth con <b>Inicio</b>, no con Atrás. Revisa <b>Ajustes → Música → Audio Bluetooth</b>; ahí también está la ayuda «¿La música Bluetooth se corta o no aparece?».
+<details><summary><b>Bluetooth music cuts out or has no sound</b></summary>
+Leave the factory Bluetooth app using <b>Home</b>, not Back. Check <b>Settings → Music → Bluetooth audio</b> for options and troubleshooting help.
 </details>
 
-<details><summary><b>El mapa no carga o no aparece mi ubicación</b></summary>
-El mapa en vivo necesita internet; con el mapa sin conexión no. Si dice «Sin señal GPS», revisa que la antena GPS de la radio esté conectada. Deja presionado el mapa para ver el diagnóstico.
+<details><summary><b>The map won't load, my location is missing, or routing needs internet</b></summary>
+The online live map requires internet; an offline downloaded <code>.map</code> file does not. Offline search and A* routing also work directly from a downloaded <code>.map</code> file (long-distance routes without a local map require internet). If it says "No GPS signal", check that the head unit's GPS antenna is connected. Long-press the map to view diagnostics.
 </details>
 
-<details><summary><b>¿Cómo dejo de usar StradaOS?</b></summary>
-En <b>Ajustes → Sistema</b> puedes volver al menú de fábrica o desinstalarlo. Si la pantalla quedara en negro, reiníciala (botón <b>RES</b> o apaga y enciende el carro).
+<details><summary><b>How do I stop using it / switch back?</b></summary>
+In <b>Settings → System</b> you can switch back to the factory launcher, disable it, or uninstall it. If a screen ever goes black on certain OEM units, reboot the head unit (<b>RES</b> pinhole button or cycle vehicle ignition).
 </details>
 
-## 🔒 Privacidad
+## 🔒 Privacy
 
-Sin cuentas, anuncios ni analíticas. Tu ubicación se usa solo en el equipo. Detalles en [PRIVACY.md](PRIVACY.md).
+No accounts, no ads, and no analytics or tracking. Your GPS location is processed on-device and sent only to the map, weather, search, or routing services you choose to use (or stays 100% on-device with offline `.map` files). See [PRIVACY.md](PRIVACY.md) for full details.
 
-## ☕ Apoya el proyecto
+## 🤝 Contributing
 
-StradaOS es y seguirá siendo gratis. Si te sirvió, dale una ⭐ a este repositorio o invítame un café en **[ko-fi.com/stradaos](https://ko-fi.com/stradaos)**. Reportes, ideas y traducciones son bienvenidos: lee [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, feature ideas, pull requests, and translations are welcome — please read [CONTRIBUTING.md](CONTRIBUTING.md). If you found the underlying launcher useful, consider starring the upstream [StradaOS repository](https://github.com/lordnordic-debug/StradaOS) as well!
 
-<a href="https://github.com/lordnordic-debug/StradaOS/graphs/contributors"><img src="https://contrib.rocks/image?repo=lordnordic-debug/StradaOS"></a>
+## 📄 License & Credits
 
-## 📄 Licencia y créditos
+[GNU GPL v3.0](LICENSE).
 
-[GNU GPL v3.0](LICENSE). Mapas © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), OpenTopoMap y Esri; mapa sin conexión con un lector adaptado de [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL-3.0) y mapas de [download.mapsforge.org](https://download.mapsforge.org/). Clima: [Open-Meteo](https://open-meteo.com). Android Auto con [Open Headunit](https://github.com/andreknieriem/headunit-revived) (GPL-3.0). QR de [Project Nayuki](https://github.com/nayuki/QR-Code-generator) (MIT). Íconos [Material Symbols](https://fonts.google.com/icons) (Apache 2.0).
+- Upstream base project: [**StradaOS**](https://github.com/lordnordic-debug/StradaOS) by `lordnordic-debug` (GPL-3.0).
+- Maps & geocoding: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), OpenTopoMap, Esri, [Photon](https://photon.komoot.io/), and Nominatim; offline map reader & routing adapted from [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL-3.0) with map files from [download.mapsforge.org](https://download.mapsforge.org/).
+- Routing & live traffic: [OSRM](https://project-osrm.org/) and optional [TomTom](https://developer.tomtom.com/) traffic/routing APIs.
+- Weather: [Open-Meteo](https://open-meteo.com).
+- Android Auto integration: [Open Headunit](https://github.com/andreknieriem/headunit-revived) (GPL-3.0).
+- QR codes by [Project Nayuki](https://github.com/nayuki/QR-Code-generator) (MIT). Icons by [Material Symbols](https://fonts.google.com/icons) (Apache 2.0).
 
-StradaOS es un proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante. *Android Auto* es marca de Google LLC y *CarPlay* de Apple Inc. No lo manipules mientras conduces.
-
----
-
-### English
-
-**StradaOS** is a free, ad-free, open-source launcher for Android car head units (Android 4.1+, under 1 MB). It installs like any app, without flashing. Live and **offline maps** (download your country from the app), Android Auto and CarPlay buttons, a media card for Bluetooth and Android Auto, speedometer, weather, oil change reminder, a customizable layout (player left or right, compact or side bar), light/dark themes, portrait layout, settings backup to USB and 9 languages. *Why “OS”? It stands for **Open Source**: StradaOS is a launcher, not an operating system, and “Strada” means “road” in Italian.* [Website](https://lordnordic-debug.github.io/StradaOS/?lang=en) · [Download](https://github.com/lordnordic-debug/StradaOS/releases/latest)
-
-### Português
-
-O **StradaOS** é um launcher grátis, sem anúncios e de código aberto para centrais Android de carro (Android 4.1+). Mapa ao vivo e **offline**, Android Auto e CarPlay, música, velocímetro, clima e um início que você personaliza. *Por que «OS»? Vem de **Open Source**: o StradaOS é um launcher, não um sistema operacional.* [Site](https://lordnordic-debug.github.io/StradaOS/?lang=pt) · [Baixar](https://github.com/lordnordic-debug/StradaOS/releases/latest)
+Strada-Reloaded is an independent open-source project, not affiliated with Google, Apple, TomTom, or any vehicle/head unit manufacturer. *Android Auto* is a trademark of Google LLC and *CarPlay* is a trademark of Apple Inc. Do not interact with the screen while driving.
