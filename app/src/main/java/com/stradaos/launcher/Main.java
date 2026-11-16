@@ -156,6 +156,12 @@ public class Main extends Activity {
     private Nav.ManeuverView navTurnIc, topNavIc;
     private Nav.LaneStripView navLaneView;
     private TextView navDistTv, navStepTv, navEtaTv, speedSignTv, camBadgeTv, topNavDistTv;
+    private TextView topPrayerTv, afnonPrayerTv, afnonCountdownTv, afnonHijriTv, afnonBadgeTv, afnonQiblaTv, afnonSpeedTv;
+    private Prayer.MihrabView afnonMihrab;
+    private Prayer.QiblaCompassView afnonQiblaView;
+    private int prayerAlertTick;
+    private boolean autoDuaSafarDone;
+    private float curHeadingDeg = Float.NaN;
     private final List<Nav.Place> pendingStops = new ArrayList<Nav.Place>();
     private LiveMapView liveMap;
     private MediaWatcher mediaWatcher;
@@ -281,6 +287,9 @@ public class Main extends Activity {
             bf.addAction("android.bluetooth.a2dp-sink.profile.action.CONNECTION_STATE_CHANGED");
             registerReceiver(btConnReceiver, bf);
         } catch (Throwable ignored) { }
+        QuranRadio.setListener(new QuranRadio.Listener() {
+            public void onStateChanged() { renderTrack(); }
+        });
     }
 
     // ───────────────────────── audio Bluetooth ─────────────────────────
@@ -435,6 +444,8 @@ public class Main extends Activity {
         if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
         flushTripPrefs();
         saveParkedLocationNow();
+        QuranRadio.setListener(null);
+        QuranRadio.stop();
         Nav.shutdownTts();
         Guard.stopWatchdog();
         super.onDestroy();
@@ -885,6 +896,8 @@ public class Main extends Activity {
             if (bt != null && bt.isConnected() && (++btPoll % 3 == 0 || curTitle == null)) bt.refresh();
             updatePlayIcon();
             updateStatusIcons();
+            updatePrayerUi();
+            if (++prayerAlertTick % 15 == 0) checkPrayerAlerts();
             if (++themeTick % 30 == 0) {
                 boolean was = LIGHT;
                 applyTheme();
@@ -1169,6 +1182,20 @@ public class Main extends Activity {
         pill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openNavMenu(); } });
         topNavPill = pill;
         row.addView(pill, plp);
+
+        topPrayerTv = null;
+        if (Prayer.showInTop(prefs)) {
+            topPrayerTv = tv("", 13, RED, true);
+            topPrayerTv.setBackground(round(RED_DARK, 12));
+            topPrayerTv.setPadding((int) (10 * s), (int) (4 * s), (int) (10 * s), (int) (4 * s));
+            topPrayerTv.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { showAfnonDialog(); }
+            });
+            LinearLayout.LayoutParams prlp = new LinearLayout.LayoutParams(-2, -2);
+            prlp.leftMargin = (int) (10 * s);
+            prlp.gravity = Gravity.CENTER_VERTICAL;
+            row.addView(topPrayerTv, prlp);
+        }
         placeWrap(board, row, ox + 24, 10);
 
         LinearLayout right = new LinearLayout(this);
@@ -1366,6 +1393,18 @@ public class Main extends Activity {
     }
 
     private void buildCarCard() {
+        afnonMihrab = null;
+        afnonQiblaView = null;
+        afnonPrayerTv = null;
+        afnonCountdownTv = null;
+        afnonHijriTv = null;
+        afnonBadgeTv = null;
+        afnonQiblaTv = null;
+        afnonSpeedTv = null;
+        if (Prayer.showInCard(prefs)) {
+            buildAfnonCard();
+            return;
+        }
         final FrameLayout card = card(carX, rowY, 300, cardH, CARD);
         carCard = card;
         // barra de abajo compacta: la foto crece y la velocidad baja; sin velocidad (carros sin GPS) la foto llena el resto
@@ -3009,6 +3048,14 @@ public class Main extends Activity {
         if (l != null) {
             wLat = l.getLatitude(); wLon = l.getLongitude();
             saveSunCoord(wLat, wLon);
+            float kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0f;
+            boolean hasBr = l.hasBearing() && kmh > 3f;
+            if (hasBr) curHeadingDeg = l.getBearing();
+            Prayer.saveCoord(prefs, wLat, wLon, curHeadingDeg, hasBr);
+            if (!autoDuaSafarDone && Prayer.isEnabled(prefs) && prefs.getBoolean("auto_dua_safar", false) && kmh >= 15f) {
+                autoDuaSafarDone = true;
+                triggerAutoDuaSafar();
+            }
             if (Nav.active != null) {
                 Nav.onLocation(this, l, useMph(), new Runnable() {
                     public void run() {
@@ -3369,6 +3416,8 @@ public class Main extends Activity {
         {"music", "Música", "music_note"}, {"nav", "Navegación", "map"}, {"aa", "Android Auto", "navigation"},
         {"carplay", "CarPlay", "phone_iphone"}, {"web", "Navegador web", "public"}, {"files", "Archivos", "folder"},
         {"nav_home", "Ir a Casa", "location_on"}, {"nav_work", "Ir a Trabajo", "directions_car"},
+        {"prayer", "Horarios y Qibla", "nights_stay"}, {"quran", "Radio Corán", "music_note"},
+        {"dua_safar", "Oración de viaje", "navigation"}, {"masjid", "Mezquita cercana", "location_on"},
         {"vol", "Volumen", "tune"}, {"settings", "Ajustes", "settings"}, {"apps", "Apps", "apps"},
     };
 
@@ -3565,6 +3614,10 @@ public class Main extends Activity {
         else if ("carplay".equals(id)) openCarPlay();
         else if ("nav_home".equals(id)) navigateSavedSlot("nav_home", "Casa");
         else if ("nav_work".equals(id)) navigateSavedSlot("nav_work", "Trabajo");
+        else if ("prayer".equals(id)) showAfnonDialog();
+        else if ("quran".equals(id)) showQuranRadioDialog();
+        else if ("dua_safar".equals(id)) openDuaSafarDialog();
+        else if ("masjid".equals(id)) findNearestMasjid();
         else if ("vol".equals(id)) showVolumeDialog();
         else openDrawer();
     }
@@ -3811,6 +3864,7 @@ public class Main extends Activity {
 
     /** Toca el reproductor: la app de música elegida; si no hay, la de la fuente que suena. */
     private void openMusicApp() {
+        if (QuranRadio.isActive()) { showQuranRadioDialog(); return; }
         if (launchSaved("music_app")) return;
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }
@@ -3997,15 +4051,14 @@ public class Main extends Activity {
             });
         }
 
-        if (LiveMapView.fileMap != null) {
+        if (LiveMapView.fileMap != null || Prayer.isEnabled(prefs)) {
             LinearLayout catRow = new LinearLayout(this);
             catRow.setOrientation(LinearLayout.HORIZONTAL);
-            String[][] cats = {
-                {"fuel", "Gasolina"},
-                {"health", "Salud"},
-                {"parking", "Parqueo"},
-                {"food", "Comida"}
-            };
+            String[][] cats = LiveMapView.fileMap != null
+                ? (Prayer.isEnabled(prefs)
+                    ? new String[][]{{"fuel", "Gasolina"}, {"health", "Salud"}, {"parking", "Parqueo"}, {"food", "Comida"}, {"masjid", "Mezquita"}}
+                    : new String[][]{{"fuel", "Gasolina"}, {"health", "Salud"}, {"parking", "Parqueo"}, {"food", "Comida"}})
+                : new String[][]{{"masjid", "Mezquita cercana"}};
             for (int i = 0; i < cats.length; i++) {
                 final String cKey = cats[i][0];
                 final String cLbl = cats[i][1];
@@ -4241,7 +4294,7 @@ public class Main extends Activity {
     private void searchNavCategory(String cat, final String label, final boolean insertActive, final boolean asStop) {
         if (Double.isNaN(wLat) || Double.isNaN(wLon)) seedLastLocation();
         toast("Buscando…");
-        Nav.searchCategory(cat, wLat, wLon, useMph(), new Nav.SearchCb() {
+        Nav.searchCategory(this, cat, wLat, wLon, useMph(), new Nav.SearchCb() {
             public void onResult(List<Nav.Place> places, String error) {
                 if (isFinishing()) return;
                 if (places == null || places.isEmpty()) {
@@ -4644,7 +4697,14 @@ public class Main extends Activity {
         boolean h24 = "24".equals(fmt) || ("auto".equals(fmt) && android.text.format.DateFormat.is24HourFormat(this));
         timeTv.setText(I18n.sdf(h24 ? "HH:mm" : "h:mm a").format(now));
         String d = I18n.sdf(vertical ? "EEE d MMM" : I18n.datePattern()).format(now);
-        dateTv.setText(d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1));
+        String gStr = d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1);
+        if (Prayer.isEnabled(prefs) && prefs.getBoolean("hijri_on", true)) {
+            Prayer.HijriDate hd = Prayer.hijriDate(Calendar.getInstance(), prefs.getInt("hijri_adj", 0));
+            dateTv.setText(gStr + "  ·  " + hd.formatShort());
+        } else {
+            dateTv.setText(gStr);
+        }
+        updatePrayerUi();
         int hr = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String saludo = I18n.t(hr >= 5 && hr < 12 ? "Buenos días" : (hr >= 12 && hr < 19 ? "Buenas tardes" : "Buenas noches"));
         String nombre = prefs.getString("user_name", "").trim();
@@ -4688,22 +4748,29 @@ public class Main extends Activity {
     }
 
     private void setGps(boolean ok, float kmh) {
-        if (speedTv == null) return;
         if (!ok) lastFix = 0;
         float v = speedFix(useMph() ? kmh * 0.621371f : kmh);
-        speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
+        String spdStr = ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--";
+        if (speedTv != null) speedTv.setText(spdStr);
+        if (afnonSpeedTv != null) afnonSpeedTv.setText(spdStr + " " + (useMph() ? "mph" : "km/h"));
         if (carGauge != null) carGauge.setSpeed(kmh < 2 ? 0 : v, ok);
         if (mapGauge != null) mapGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-        if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
+        if (topSpeedTv != null) topSpeedTv.setText(spdStr + " " + (useMph() ? "mph" : "km/h"));
         int gs = ok ? 0 : gpsState();
-        gpsTv.setText(ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : "Buscando GPS"));
-        gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
+        if (gpsTv != null) gpsTv.setText(ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : "Buscando GPS"));
+        if (gpsDot != null) gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
         updateMapTag();
     }
 
     private View.OnClickListener mediaClick(final int code) {
         return new View.OnClickListener() {
             public void onClick(View v) {
+                if (QuranRadio.isActive()) {
+                    if (code == KeyEvent.KEYCODE_MEDIA_NEXT) QuranRadio.next(Main.this);
+                    else if (code == KeyEvent.KEYCODE_MEDIA_PREVIOUS) QuranRadio.prev(Main.this);
+                    else QuranRadio.toggle(Main.this);
+                    return;
+                }
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
                 boolean done = false;
 
@@ -4784,6 +4851,11 @@ public class Main extends Activity {
 
     private void updatePlayIcon() {
         if (playIc == null) return;
+        if (QuranRadio.isActive()) {
+            boolean qOn = QuranRadio.isPlaying() || QuranRadio.isBuffering();
+            playIc.setImageBitmap(asset(qOn ? "ic/pause.png" : "ic/play_arrow.png"));
+            return;
+        }
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
         boolean on = playingState != null ? playingState : am.isMusicActive();
         playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
@@ -5019,6 +5091,19 @@ public class Main extends Activity {
 
     private void renderTrack() {
         if (trackTv == null) return;
+        if (QuranRadio.isActive()) {
+            QuranRadio.Station st = QuranRadio.currentStation(this);
+            trackTv.setText(st.name);
+            artistTv.setText(QuranRadio.isBuffering() ? I18n.t("Conectando…")
+                    : QuranRadio.lastError() != null ? QuranRadio.lastError()
+                    : st.subtitle);
+            sourceTv.setText(I18n.t("RADIO CORÁN").toUpperCase(I18n.loc));
+            timePosTv.setText(QuranRadio.isPlaying() ? I18n.t("EN VIVO") : QuranRadio.isBuffering() ? "…" : I18n.t("Pausado"));
+            playerArt.setArt(null);
+            playerArt.setProgress(-1);
+            if (playIc != null) playIc.setImageBitmap(asset(QuranRadio.isPlaying() || QuranRadio.isBuffering() ? "ic/pause.png" : "ic/play_arrow.png"));
+            return;
+        }
         if (curTitle == null && curArtist == null) {
             trackTv.setText(I18n.t("Nada sonando"));
             artistTv.setText(I18n.t("Radio, Bluetooth o USB"));
@@ -5179,8 +5264,8 @@ public class Main extends Activity {
 
     // ───────────────────────── universal: asistente, color, foto, CarPlay ─────────────────────────
 
-    static final String[] ACCENT_NAMES = {"StradaOS", "Rojo", "Naranja", "Amarillo", "Verde", "Turquesa", "Azul", "Morado", "Rosa", "Plata"};
-    static final int[] ACCENT_COLORS = {0xFFFE3211, 0xFFE3262F, 0xFFFF7A1A, 0xFFF5B800, 0xFF2DBE6C, 0xFF14B8B0, 0xFF2F7CF6, 0xFF8E5CF7, 0xFFE8457C, 0xFF9AA3AF};
+    static final String[] ACCENT_NAMES = {"StradaOS", "Rojo", "Naranja", "Amarillo", "Afnon Oro", "Esmeralda", "Verde", "Turquesa", "Azul", "Morado", "Rosa", "Plata"};
+    static final int[] ACCENT_COLORS = {0xFFFE3211, 0xFFE3262F, 0xFFFF7A1A, 0xFFF5B800, 0xFFD4AF37, 0xFF10B981, 0xFF2DBE6C, 0xFF14B8B0, 0xFF2F7CF6, 0xFF8E5CF7, 0xFFE8457C, 0xFF9AA3AF};
     static final String[] CARPLAY_PKGS = {"com.zjinnova.zlink", "com.zjinnova.zlink5", "com.autokit", "cn.manstep.phonemirrorBox",
             "cn.manstep.phonemirrorBox.nomap", "com.suding.speedplay", "com.tlink.carplay", "com.syu.carlink", "com.carlinkit.autokit"};
 
@@ -5651,6 +5736,12 @@ public class Main extends Activity {
 
     private void applyTheme() {
         String mode = prefs.getString("theme", "dark");
+        if ("afnon".equals(mode)) {
+            LIGHT = false;
+            BG = 0xFF0B1612; CARD = 0xFF11221B; INNER = 0xFF172E25; BTN = 0xFF1E3A2F; DOCK = 0xFF07100D;
+            TEXT = 0xFFF3F6F4; MUTED = 0xFF8FA89C; SOFT = 0xFFC5D5CD; CIRCLE = 0xFF162B23; ICON = 0xFFFFFFFF;
+            return;
+        }
         LIGHT = "light".equals(mode)
                 || ("auto".equals(mode) && !darkHours())
                 || ("sun".equals(mode) && !sunNight())
@@ -5919,9 +6010,9 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de"};
-    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info"};
-    static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10;
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Afnon (Islámico)"};
+    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "nights_stay"};
+    static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10, C_ISLAMIC = 11;
 
     private android.widget.ScrollView settingsScroll;
     private int settingsScrollCat = -1;
@@ -6048,6 +6139,7 @@ public class Main extends Activity {
             case C_MUSIC: catMusic(body); break;
             case C_SYS: catSystem(body); break;
             case C_ABOUT: catAbout(body); break;
+            case C_ISLAMIC: catIslamic(body); break;
         }
     }
 
@@ -6310,11 +6402,14 @@ public class Main extends Activity {
     private void catLook(LinearLayout body) {
         LinearLayout c = section(body, "Tema");
         String t = prefs.getString("theme", "dark");
-        final String[] themes = {"dark", "light", "auto", "sun", "system"};
-        segmented(c, "Modo", "Auto: horario fijo. Sol: amanecer/atardecer según GPS. Sistema: sigue luces o tema de la pantalla",
-            new String[]{"Oscuro", "Claro", "Auto", "Sol", "Sistema"},
+        final String[] themes = {"dark", "light", "auto", "sun", "system", "afnon"};
+        choice(c, "Modo", "Afnon: noche esmeralda. Auto: horario fijo. Sol: amanecer/atardecer según GPS. Sistema: luces o pantalla",
+            new String[]{"Oscuro", "Claro", "Auto", "Sol", "Sistema", "Afnon (Esmeralda)"},
             Math.max(0, java.util.Arrays.asList(themes).indexOf(t)), new IntCb() { public void on(int i) {
                 prefs.edit().putString("theme", themes[i]).apply();
+                if ("afnon".equals(themes[i]) && prefs.getInt("accent", 0xFFFE3211) == 0xFFFE3211) {
+                    prefs.edit().putInt("accent", 0xFFD4AF37).apply();
+                }
                 applyTheme(); applyAccent(); rebuild(); showSettings(settingsCat);
             }});
         if ("auto".equals(t)) {
@@ -6473,6 +6568,16 @@ public class Main extends Activity {
                     noImmersive = false; stormCount = 0;
                     immersive(); rebuild(); showSettings(settingsCat);
                 }});
+        }
+        LinearLayout isl = section(body, "Afnon (Islámico)");
+        toggle(isl, "Panel islámico (Afnon)", "Oraciones, fecha Hijri, Qibla, oración de viaje y Radio Corán",
+            Prayer.isEnabled(prefs), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("islamic_on", i == 1).apply();
+                rebuild(); showSettings(settingsCat);
+            }});
+        if (Prayer.isEnabled(prefs)) {
+            row(isl, "Configuración de Afnon", "Cuenta regresiva en barra o tarjeta, cálculo, Qibla y Radio Corán", null,
+                new Runnable() { public void run() { showSettings(C_ISLAMIC); } });
         }
     }
 
@@ -7364,6 +7469,498 @@ public class Main extends Activity {
             .setNeutralButton("Borrar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 Guard.clear(Main.this); toast("Registro borrado"); if (settingsView != null) showSettings(settingsCat); } })
             .show();
+    }
+
+    // ───────────────────────── Afnon (Panel Islámico) ─────────────────────────
+
+    private double[] prayerCoord() {
+        if (!Double.isNaN(wLat) && !Double.isNaN(wLon)) return new double[]{wLat, wLon};
+        return Prayer.savedCoord(prefs);
+    }
+
+    private void buildAfnonCard() {
+        final FrameLayout card = card(carX, rowY, 300, cardH, CARD);
+        carCard = card;
+        carTv = null;
+        chipTv = null;
+        carGauge = null;
+        oilValTv = null;
+        oilBar = null;
+        oilBarBg = null;
+        oilLblTv = null;
+        oilIc = null;
+
+        float archH = Math.max(150f, cardH - 122f);
+        afnonMihrab = new Prayer.MihrabView(this);
+        afnonMihrab.setColors(RED, INNER);
+        place(card, afnonMihrab, 10, 10, 280, archH);
+
+        LinearLayout archBox = new LinearLayout(this);
+        archBox.setOrientation(LinearLayout.VERTICAL);
+        archBox.setGravity(Gravity.CENTER);
+        archBox.setPadding((int) (18 * s), (int) (16 * s), (int) (18 * s), (int) (10 * s));
+
+        afnonBadgeTv = tv("", 10, Color.WHITE, true);
+        afnonBadgeTv.setBackground(round(RED, 8));
+        afnonBadgeTv.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
+        archBox.addView(afnonBadgeTv, new LinearLayout.LayoutParams(-2, -2));
+
+        afnonPrayerTv = tv("", 17, SOFT, true);
+        afnonPrayerTv.setGravity(Gravity.CENTER);
+        afnonPrayerTv.setPadding(0, (int) (6 * s), 0, 0);
+        archBox.addView(afnonPrayerTv);
+
+        afnonCountdownTv = tv("--:--:--", 34, TEXT, true);
+        afnonCountdownTv.setGravity(Gravity.CENTER);
+        afnonCountdownTv.setPadding(0, (int) (2 * s), 0, (int) (2 * s));
+        archBox.addView(afnonCountdownTv);
+
+        afnonHijriTv = tv("", 12, MUTED, false);
+        afnonHijriTv.setGravity(Gravity.CENTER);
+        archBox.addView(afnonHijriTv);
+
+        place(card, archBox, 10, 10, 280, archH);
+        archBox.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { showAfnonDialog(); }
+        });
+        archBox.setOnLongClickListener(new View.OnLongClickListener() {
+            public boolean onLongClick(View v) { showSettings(C_ISLAMIC); return true; }
+        });
+
+        // Strip: Qibla compass (left) + GPS Speed (right)
+        float stripY = 10 + archH + 8;
+        LinearLayout qBox = new LinearLayout(this);
+        qBox.setGravity(Gravity.CENTER_VERTICAL);
+        qBox.setBackground(round(INNER, 12));
+        qBox.setPadding((int) (8 * s), (int) (4 * s), (int) (8 * s), (int) (4 * s));
+        afnonQiblaView = new Prayer.QiblaCompassView(this);
+        qBox.addView(afnonQiblaView, new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s)));
+        afnonQiblaTv = tv("", 11, TEXT, true);
+        afnonQiblaTv.setSingleLine(false);
+        afnonQiblaTv.setMaxLines(2);
+        afnonQiblaTv.setPadding((int) (6 * s), 0, 0, 0);
+        qBox.addView(afnonQiblaTv, new LinearLayout.LayoutParams(0, -2, 1));
+        qBox.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { showAfnonDialog(); }
+        });
+        place(card, qBox, 10, stripY, carSpeed ? 168 : 280, 52);
+
+        speedTv = null;
+        if (carSpeed) {
+            LinearLayout spBox = new LinearLayout(this);
+            spBox.setOrientation(LinearLayout.VERTICAL);
+            spBox.setGravity(Gravity.CENTER);
+            spBox.setBackground(round(INNER, 12));
+            spBox.setPadding((int) (6 * s), (int) (4 * s), (int) (6 * s), (int) (4 * s));
+            afnonSpeedTv = tv("-- " + (useMph() ? "mph" : "km/h"), 13, TEXT, true);
+            afnonSpeedTv.setGravity(Gravity.CENTER);
+            spBox.addView(afnonSpeedTv);
+            LinearLayout gRow = new LinearLayout(this);
+            gRow.setGravity(Gravity.CENTER);
+            gpsDot = new View(this);
+            gpsDot.setBackground(round(MUTED, 4));
+            gRow.addView(gpsDot, new LinearLayout.LayoutParams((int) (6 * s), (int) (6 * s)));
+            gpsTv = tv("GPS", 10, MUTED, false);
+            gpsTv.setPadding((int) (4 * s), 0, 0, 0);
+            gRow.addView(gpsTv);
+            spBox.addView(gRow);
+            spBox.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { showTripDialog(); }
+            });
+            place(card, spBox, 184, stripY, 106, 52);
+        } else {
+            gpsTv = null;
+            gpsDot = null;
+        }
+
+        // Bottom 3 quick actions: Du'a al-Safar, Masjid, Quran Radio
+        float btnY = stripY + 60;
+        String[][] acts = {
+            {"Safar", "dua"},
+            {"Mezquita", "masjid"},
+            {"Corán", "quran"}
+        };
+        for (int i = 0; i < acts.length; i++) {
+            final String act = acts[i][1];
+            TextView b = tv(acts[i][0], 11, TEXT, true);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(round(BTN, 10));
+            b.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if ("dua".equals(act)) openDuaSafarDialog();
+                    else if ("masjid".equals(act)) findNearestMasjid();
+                    else showQuranRadioDialog();
+                }
+            });
+            place(card, b, 10 + i * 95, btnY, 90, 36);
+        }
+
+        if (!showCar) board.removeView(card);
+        updatePrayerUi();
+        setGps(lastFix > 0, 0);
+    }
+
+    private void updatePrayerUi() {
+        if (prefs == null || !Prayer.isEnabled(prefs)) return;
+        Calendar now = Calendar.getInstance();
+        Prayer.HijriDate hd = Prayer.hijriDate(now, prefs.getInt("hijri_adj", 0));
+        double[] coord = prayerCoord();
+        boolean showOcc = prefs.getBoolean("islamic_occasions", true);
+        String occ = showOcc ? Prayer.occasionLabel(now, hd) : null;
+
+        if (coord == null) {
+            if (topPrayerTv != null) topPrayerTv.setText(I18n.t("Oración · GPS…"));
+            if (afnonPrayerTv != null) afnonPrayerTv.setText(I18n.t("Esperando señal GPS"));
+            if (afnonCountdownTv != null) afnonCountdownTv.setText("--:--:--");
+            if (afnonHijriTv != null) afnonHijriTv.setText(hd.formatShort());
+            if (afnonBadgeTv != null) afnonBadgeTv.setText(occ != null ? occ : "Afnon");
+            if (afnonQiblaTv != null) afnonQiblaTv.setText(I18n.t("Qibla · GPS"));
+            return;
+        }
+
+        Prayer.DayTimes dt = Prayer.today(prefs, coord[0], coord[1]);
+        Prayer.NextInfo ni = Prayer.nextPrayer(dt, now, hd);
+        boolean safar = Prayer.isSafar(this, prefs, coord[0], coord[1]);
+
+        String baseName = ni != null ? I18n.t(Prayer.PRAYER_KEYS[ni.idx]) : "";
+        String fullName = baseName;
+        if (ni != null && showOcc) {
+            if (ni.isIftar) fullName = I18n.t("Iftar") + " · " + baseName;
+            else if (ni.isSuhoor) fullName = I18n.t("Suhoor") + " · " + baseName;
+        }
+        String cd = ni != null ? Prayer.formatCountdown(ni.remSec) : "--:--:--";
+
+        if (topPrayerTv != null) {
+            String shortLbl = (ni != null && ni.isIftar && showOcc) ? I18n.t("Iftar") : baseName;
+            topPrayerTv.setText(shortLbl + " · " + cd);
+        }
+        if (afnonPrayerTv != null) afnonPrayerTv.setText(fullName);
+        if (afnonCountdownTv != null) afnonCountdownTv.setText(cd);
+        if (afnonHijriTv != null) afnonHijriTv.setText(hd.formatShort());
+        if (afnonBadgeTv != null) {
+            String badge = safar ? (occ != null ? occ + " · " + I18n.t("Qasr") : I18n.t("Viaje (Qasr)"))
+                    : (occ != null ? occ : "Afnon");
+            afnonBadgeTv.setText(badge);
+        }
+
+        double qDeg = Prayer.qiblaBearingDeg(coord[0], coord[1]);
+        double qDistKm = Prayer.qiblaDistKm(coord[0], coord[1]);
+        float heading = !Float.isNaN(curHeadingDeg) ? curHeadingDeg : prefs.getFloat("last_heading_deg", -1f);
+        float relDeg = Prayer.carRelativeAngle(qDeg, heading);
+        if (afnonQiblaView != null) afnonQiblaView.setState(relDeg, RED, MUTED, CIRCLE);
+        if (afnonQiblaTv != null) {
+            double dispDist = useMph() ? qDistKm * 0.621371 : qDistKm;
+            String du = useMph() ? "mi" : "km";
+            afnonQiblaTv.setText(I18n.t("Qibla") + " " + Math.round(qDeg) + "° " + Prayer.compassText(qDeg)
+                    + "\n" + I18n.integer(Math.round(dispDist)) + " " + du);
+        }
+    }
+
+    private void checkPrayerAlerts() {
+        if (prefs == null || !Prayer.isEnabled(prefs)) return;
+        int alertMode = prefs.getInt("prayer_alert", 1);
+        int preMin = prefs.getInt("prayer_pre_min", 0);
+        if (alertMode <= 0) return;
+        double[] coord = prayerCoord();
+        if (coord == null) return;
+        Calendar now = Calendar.getInstance();
+        Prayer.DayTimes dt = Prayer.today(prefs, coord[0], coord[1]);
+        if (!dt.valid) return;
+        int nowMin = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
+        String dayKey = now.get(Calendar.YEAR) + "-" + now.get(Calendar.DAY_OF_YEAR);
+        int[] order = {0, 2, 3, 4, 5};
+        for (int idx : order) {
+            int pMin = dt.mins[idx];
+            String kind = null;
+            String msg = null;
+            if (nowMin == pMin) {
+                kind = "now";
+                msg = I18n.t("Hora de oración") + ": " + I18n.t(Prayer.PRAYER_KEYS[idx]);
+            } else if (preMin > 0 && pMin - nowMin == preMin) {
+                kind = "pre" + preMin;
+                msg = I18n.t(Prayer.PRAYER_KEYS[idx]) + " " + I18n.f("en %d min", preMin);
+            }
+            if (kind != null) {
+                String token = dayKey + "-" + idx + "-" + kind;
+                if (!token.equals(prefs.getString("prayer_alerted_key", ""))) {
+                    prefs.edit().putString("prayer_alerted_key", token).apply();
+                    toast(msg);
+                    Prayer.playPrayerAlert(this, alertMode, msg);
+                }
+                return;
+            }
+        }
+    }
+
+    private void triggerAutoDuaSafar() {
+        toast(I18n.t("Oración de viaje (Du'a al-Safar)"));
+        if (prefs.getInt("prayer_alert", 1) == 2 || prefs.getBoolean("auto_dua_safar_tts", true)) {
+            Nav.speakRaw(this, Prayer.DUA_SAFAR_TRANSLIT);
+        }
+    }
+
+    private void showAfnonDialog() {
+        Calendar now = Calendar.getInstance();
+        Prayer.HijriDate hd = Prayer.hijriDate(now, prefs.getInt("hijri_adj", 0));
+        double[] coord = prayerCoord();
+        boolean isFriday = now.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY;
+
+        LinearLayout lay = new LinearLayout(this);
+        lay.setOrientation(LinearLayout.VERTICAL);
+        lay.setPadding((int) (20 * s), (int) (8 * s), (int) (20 * s), (int) (6 * s));
+
+        String occ = Prayer.occasionLabel(now, hd);
+        boolean safar = coord != null && Prayer.isSafar(this, prefs, coord[0], coord[1]);
+        TextView hdr = tv(hd.formatShort() + (occ != null ? "  ·  " + occ : "")
+                + (safar ? "  ·  " + I18n.t("Modo Viaje (Qasr/Jam')") : ""), 13, RED, true);
+        hdr.setPadding(0, 0, 0, (int) (10 * s));
+        lay.addView(hdr);
+
+        if (coord == null) {
+            TextView noGps = tv("Esperando señal GPS para calcular los horarios y la Qibla.", 14, MUTED, false);
+            noGps.setSingleLine(false);
+            lay.addView(noGps);
+        } else {
+            double qDeg = Prayer.qiblaBearingDeg(coord[0], coord[1]);
+            double qDist = Prayer.qiblaDistKm(coord[0], coord[1]);
+            float heading = !Float.isNaN(curHeadingDeg) ? curHeadingDeg : prefs.getFloat("last_heading_deg", -1f);
+            float relDeg = Prayer.carRelativeAngle(qDeg, heading);
+
+            LinearLayout qCard = new LinearLayout(this);
+            qCard.setGravity(Gravity.CENTER_VERTICAL);
+            qCard.setBackground(round(INNER, 14));
+            qCard.setPadding((int) (12 * s), (int) (10 * s), (int) (12 * s), (int) (10 * s));
+            Prayer.QiblaCompassView qv = new Prayer.QiblaCompassView(this);
+            qv.setState(relDeg, RED, MUTED, CIRCLE);
+            qCard.addView(qv, new LinearLayout.LayoutParams((int) (58 * s), (int) (58 * s)));
+            LinearLayout qCol = new LinearLayout(this);
+            qCol.setOrientation(LinearLayout.VERTICAL);
+            qCol.setPadding((int) (12 * s), 0, 0, 0);
+            double dispDist = useMph() ? qDist * 0.621371 : qDist;
+            qCol.addView(tv(I18n.t("Dirección de la Qibla") + ": " + Math.round(qDeg) + "° " + Prayer.compassText(qDeg), 14, TEXT, true));
+            qCol.addView(tv(I18n.t("Distancia a la Kaaba") + ": " + I18n.integer(Math.round(dispDist)) + " " + (useMph() ? "mi" : "km"), 12, MUTED, false));
+            qCol.addView(tv(heading >= 0 ? I18n.t("La flecha apunta respecto al frente del carro") : I18n.t("La flecha apunta respecto al Norte (conduce para calibrar frente)"), 11, SOFT, false));
+            qCard.addView(qCol, new LinearLayout.LayoutParams(0, -2, 1));
+            LinearLayout.LayoutParams qlp = new LinearLayout.LayoutParams(-1, -2);
+            qlp.bottomMargin = (int) (10 * s);
+            lay.addView(qCard, qlp);
+
+            Prayer.DayTimes dt = Prayer.today(prefs, coord[0], coord[1]);
+            Prayer.NextInfo ni = Prayer.nextPrayer(dt, now, hd);
+            for (int i = 0; i < Prayer.PRAYER_KEYS.length; i++) {
+                boolean isNext = ni != null && !ni.tomorrow && ni.idx == i;
+                LinearLayout row = new LinearLayout(this);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                if (isNext) row.setBackground(round(RED_DARK, 10));
+                row.setPadding((int) (12 * s), (int) (7 * s), (int) (12 * s), (int) (7 * s));
+                String pName = I18n.t(Prayer.PRAYER_KEYS[i]);
+                if (hd.isRamadan() && i == 4) pName += " (" + I18n.t("Iftar") + ")";
+                if (hd.isRamadan() && i == 0) pName += " (" + I18n.t("Suhoor") + ")";
+                TextView k = tv(pName, 14, isNext ? RED : TEXT, isNext);
+                row.addView(k, new LinearLayout.LayoutParams(0, -2, 1));
+                String note = Prayer.prayerNote(i, safar, isFriday);
+                if (note.length() > 0) {
+                    TextView nTv = tv(note, 11, MUTED, false);
+                    nTv.setPadding(0, 0, (int) (10 * s), 0);
+                    row.addView(nTv);
+                }
+                TextView v = tv(Prayer.formatTime(this, prefs, dt.mins[i]), 14, isNext ? RED : TEXT, true);
+                row.addView(v);
+                lay.addView(row);
+            }
+            if (safar) {
+                TextView jam = tv("Safar activo (>80 km): Dhuhr + Asr y Maghrib + Isha pueden combinarse (Jam').", 11, MUTED, false);
+                jam.setSingleLine(false);
+                jam.setPadding((int) (4 * s), (int) (8 * s), (int) (4 * s), 0);
+                lay.addView(jam);
+            }
+        }
+
+        LinearLayout actRow = new LinearLayout(this);
+        actRow.setOrientation(LinearLayout.HORIZONTAL);
+        actRow.setPadding(0, (int) (12 * s), 0, 0);
+        final AlertDialog[] dref = new AlertDialog[1];
+        String[][] btns = {{"Oración de viaje", "dua"}, {"Mezquita cercana", "masjid"}, {"Radio Corán", "quran"}};
+        for (int i = 0; i < btns.length; i++) {
+            final String bId = btns[i][1];
+            TextView b = tv(btns[i][0], 12, TEXT, true);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(round(BTN, 10));
+            b.setPadding((int) (6 * s), (int) (9 * s), (int) (6 * s), (int) (9 * s));
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(0, -2, 1);
+            if (i + 1 < btns.length) blp.rightMargin = (int) (6 * s);
+            actRow.addView(b, blp);
+            b.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (dref[0] != null) try { dref[0].dismiss(); } catch (Throwable ignored) { }
+                    if ("dua".equals(bId)) openDuaSafarDialog();
+                    else if ("masjid".equals(bId)) findNearestMasjid();
+                    else showQuranRadioDialog();
+                }
+            });
+        }
+        lay.addView(actRow);
+
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(lay);
+        dref[0] = new TB(this, dlg()).wide()
+            .setTitle("Afnon · Horarios y Qibla")
+            .setView(sv)
+            .setPositiveButton("Cerrar", null)
+            .setNeutralButton("Ajustes", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) { showSettings(C_ISLAMIC); }
+            })
+            .show();
+    }
+
+    private void openDuaSafarDialog() {
+        LinearLayout lay = new LinearLayout(this);
+        lay.setOrientation(LinearLayout.VERTICAL);
+        lay.setPadding((int) (20 * s), (int) (10 * s), (int) (20 * s), (int) (10 * s));
+
+        TextView ar = tv(Prayer.DUA_SAFAR_AR, 17, TEXT, true);
+        ar.setSingleLine(false);
+        ar.setGravity(Gravity.CENTER_HORIZONTAL);
+        ar.setPadding(0, 0, 0, (int) (12 * s));
+        lay.addView(ar);
+
+        TextView tr = tv(Prayer.DUA_SAFAR_TRANSLIT, 13, RED, false);
+        tr.setSingleLine(false);
+        tr.setPadding(0, 0, 0, (int) (10 * s));
+        lay.addView(tr);
+
+        TextView en = tv(Prayer.DUA_SAFAR_EN, 13, SOFT, false);
+        en.setSingleLine(false);
+        lay.addView(en);
+
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(lay);
+        new TB(this, dlg()).wide()
+            .setTitle("Oración de viaje (Du'a al-Safar)")
+            .setView(sv)
+            .setPositiveButton("Escuchar (Voz)", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    Nav.speakRaw(Main.this, Prayer.DUA_SAFAR_TRANSLIT);
+                }
+            })
+            .setNegativeButton("Cerrar", null)
+            .show();
+    }
+
+    private void showQuranRadioDialog() {
+        int cur = QuranRadio.currentIndex(this);
+        String[] items = new String[QuranRadio.STATIONS.length];
+        for (int i = 0; i < QuranRadio.STATIONS.length; i++) {
+            QuranRadio.Station st = QuranRadio.STATIONS[i];
+            String prefix = (QuranRadio.isActive() && cur == i) ? "▶  " : "";
+            items[i] = prefix + st.name + "  ·  " + st.subtitle;
+        }
+        TB b = new TB(this, dlg()).raw()
+            .setTitle(I18n.t("Radio Corán"))
+            .setItems(items, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    QuranRadio.play(Main.this, w);
+                    toast(QuranRadio.STATIONS[w].name);
+                }
+            })
+            .setNegativeButton("Cerrar", null);
+        if (QuranRadio.isActive()) {
+            b.setNeutralButton(I18n.t("Detener"), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) { QuranRadio.stop(); }
+            });
+        }
+        b.show();
+    }
+
+    private void findNearestMasjid() {
+        searchNavCategory("masjid", "Mezquita cercana", Nav.active != null, false);
+    }
+
+    private void catIslamic(LinearLayout body) {
+        LinearLayout gen = section(body, "Afnon (Panel Islámico)");
+        toggle(gen, "Activar panel islámico", "Oraciones, fecha Hijri, Qibla, oración de viaje y Radio Corán",
+            Prayer.isEnabled(prefs), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("islamic_on", i == 1).apply();
+                rebuild(); showSettings(settingsCat);
+            }});
+        final String[] cdKeys = {"both", "top", "card", "off"};
+        choice(gen, "Cuenta regresiva de oración", "Elige mostrarla arriba, en la tarjeta Mihrab o en ambos",
+            new String[]{"Barra superior y tarjeta Mihrab", "Solo barra superior", "Solo tarjeta Mihrab", "Oculta"},
+            Math.max(0, java.util.Arrays.asList(cdKeys).indexOf(prefs.getString("islamic_countdown", "both"))),
+            new IntCb() { public void on(int i) {
+                prefs.edit().putString("islamic_countdown", cdKeys[i]).apply();
+                rebuild(); showSettings(settingsCat);
+            }});
+        toggle(gen, "Fecha Hijri en barra superior", "Muestra el calendario islámico junto a la fecha",
+            prefs.getBoolean("hijri_on", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("hijri_on", i == 1).apply();
+                updateClock(); showSettings(settingsCat);
+            }});
+        final int[] adjVals = {-2, -1, 0, 1, 2};
+        String[] adjLbls = {"-2 días", "-1 día", "0 (Estándar)", "+1 día", "+2 días"};
+        int curAdj = prefs.getInt("hijri_adj", 0);
+        int adjIdx = 2;
+        for (int i = 0; i < adjVals.length; i++) if (adjVals[i] == curAdj) adjIdx = i;
+        choice(gen, "Ajuste de fecha Hijri", "Para coincidir con el avistamiento lunar local", adjLbls, adjIdx,
+            new IntCb() { public void on(int i) {
+                prefs.edit().putInt("hijri_adj", adjVals[i]).apply();
+                updateClock(); showSettings(settingsCat);
+            }});
+        toggle(gen, "Avisos de Ramadán y Yumu'ah", "Muestra Iftar/Suhoor en Ramadán y recordatorio los viernes",
+            prefs.getBoolean("islamic_occasions", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("islamic_occasions", i == 1).apply();
+                updatePrayerUi(); showSettings(settingsCat);
+            }});
+
+        LinearLayout calc = section(body, "Horarios y alertas");
+        choice(calc, "Método de cálculo", "Cálculo astronómico 100% sin conexión", Prayer.METHOD_NAMES,
+            Math.max(0, Math.min(Prayer.METHOD_NAMES.length - 1, prefs.getInt("prayer_method", 0))),
+            new IntCb() { public void on(int i) {
+                prefs.edit().putInt("prayer_method", i).apply();
+                updatePrayerUi(); showSettings(settingsCat);
+            }});
+        segmented(calc, "Escuela de Asr", null, new String[]{"Estándar", "Hanafi"},
+            prefs.getBoolean("prayer_hanafi", false) ? 1 : 0, new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("prayer_hanafi", i == 1).apply();
+                updatePrayerUi(); showSettings(settingsCat);
+            }});
+        segmented(calc, "Aviso a la hora de oración", "Atenúa la música brevemente al avisar",
+            new String[]{"Apagado", "Tono", "Voz"}, prefs.getInt("prayer_alert", 1),
+            new IntCb() { public void on(int i) {
+                prefs.edit().putInt("prayer_alert", i).apply();
+                showSettings(settingsCat);
+            }});
+        final int[] preVals = {0, 10, 15};
+        int curPre = prefs.getInt("prayer_pre_min", 0);
+        segmented(calc, "Recordatorio previo", "Minutos antes de cada oración",
+            new String[]{"Apagado", "10 min", "15 min"}, curPre == 10 ? 1 : curPre == 15 ? 2 : 0,
+            new IntCb() { public void on(int i) {
+                prefs.edit().putInt("prayer_pre_min", preVals[i]).apply();
+                showSettings(settingsCat);
+            }});
+
+        LinearLayout trv = section(body, "Viaje (Safar) y herramientas");
+        final String[] sfKeys = {"auto", "on", "off"};
+        segmented(trv, "Modo viajero (Qasr > 80 km)", "Detecta rutas largas o distancia desde Casa",
+            new String[]{"Auto", "Activo", "Apagado"},
+            Math.max(0, java.util.Arrays.asList(sfKeys).indexOf(prefs.getString("safar_mode", "auto"))),
+            new IntCb() { public void on(int i) {
+                prefs.edit().putString("safar_mode", sfKeys[i]).apply();
+                updatePrayerUi(); showSettings(settingsCat);
+            }});
+        toggle(trv, "Du'a al-Safar al arrancar", "Avisa la oración de viaje al superar 15 km/h por primera vez",
+            prefs.getBoolean("auto_dua_safar", false), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("auto_dua_safar", i == 1).apply();
+                showSettings(settingsCat);
+            }});
+        rowIc(trv, "nights_stay", "Horarios de oración y Qibla", "Ver tabla diaria y brújula hacia la Kaaba", null,
+            new Runnable() { public void run() { showAfnonDialog(); } });
+        rowIc(trv, "navigation", "Oración de viaje (Du'a al-Safar)", "Texto en árabe, fonética, traducción y voz", null,
+            new Runnable() { public void run() { openDuaSafarDialog(); } });
+        rowIc(trv, "music_note", "Estaciones de Radio Corán", "16 emisoras y recitadores en vivo", null,
+            new Runnable() { public void run() { showQuranRadioDialog(); } });
+        rowIc(trv, "location_on", "Buscar mezquita cercana", "Sin conexión (.map) o en línea", null,
+            new Runnable() { public void run() { findNearestMasjid(); } });
     }
 
     private void catAbout(LinearLayout body) {

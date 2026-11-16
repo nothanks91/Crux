@@ -1098,3 +1098,97 @@ Tráfico detenido	Stopped traffic
 Incidente en la vía	Road incident
 Radar de velocidad adelante	Speed camera ahead
 
+# Afnon (Islamic Dashboard)
+Afnon (Islámico)	Afnon (Islamic)
+Afnon (Panel Islámico)	Afnon (Islamic Dashboard)
+Afnon: noche esmeralda. Auto: horario fijo. Sol: amanecer/atardecer según GPS. Sistema: luces o pantalla	Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display
+Afnon (Esmeralda)	Afnon (Emerald)
+Afnon Oro	Afnon Gold
+Esmeralda	Emerald
+Panel islámico (Afnon)	Islamic Dashboard (Afnon)
+Oraciones, fecha Hijri, Qibla, oración de viaje y Radio Corán	Prayer times, Hijri date, Qibla, travel prayer, and Quran Radio
+Configuración de Afnon	Afnon settings
+Cuenta regresiva en barra o tarjeta, cálculo, Qibla y Radio Corán	Countdown in top bar or card, calculation, Qibla, and Quran Radio
+Activar panel islámico	Enable Islamic dashboard
+Cuenta regresiva de oración	Prayer countdown
+Elige mostrarla arriba, en la tarjeta Mihrab o en ambos	Show in top bar, Mihrab card, or both
+Barra superior y tarjeta Mihrab	Top bar and Mihrab card
+Solo barra superior	Top bar only
+Solo tarjeta Mihrab	Mihrab card only
+Fecha Hijri en barra superior	Hijri date in top bar
+Muestra el calendario islámico junto a la fecha	Show the Islamic calendar alongside the date
+Ajuste de fecha Hijri	Hijri date adjustment
+Para coincidir con el avistamiento lunar local	To match local moon sighting
+-2 días	-2 days
+-1 día	-1 day
+0 (Estándar)	0 (Standard)
++1 día	+1 day
++2 días	+2 days
+Avisos de Ramadán y Yumu'ah	Ramadan & Jumu'ah badges
+Muestra Iftar/Suhoor en Ramadán y recordatorio los viernes	Show Iftar/Suhoor in Ramadan and Friday reminders
+Horarios y alertas	Prayer times & alerts
+Método de cálculo	Calculation method
+Cálculo astronómico 100% sin conexión	100% offline astronomical calculation
+Liga Islámica Mundial (MWL)	Muslim World League (MWL)
+ISNA (Norteamérica)	ISNA (North America)
+Autoridad Egipcia	Egyptian General Authority
+Umm al-Qura (La Meca)	Umm al-Qura (Makkah)
+Karachi (Univ. Islámica)	Karachi (Univ. of Islamic Sciences)
+Golfo / EAU / Catar	Gulf / UAE / Qatar
+Teherán	Tehran
+Escuela de Asr	Asr juristic school
+Estándar	Standard
+Hanafi	Hanafi
+Aviso a la hora de oración	Prayer time alert
+Atenúa la música brevemente al avisar	Briefly ducks music when alerting
+Tono	Tone
+Voz	Voice
+Recordatorio previo	Pre-prayer reminder
+Minutos antes de cada oración	Minutes before each prayer
+Viaje (Safar) y herramientas	Travel (Safar) & tools
+Modo viajero (Qasr > 80 km)	Traveler mode (Qasr > 80 km)
+Detecta rutas largas o distancia desde Casa	Detects long routes or distance from Home
+Activo	On
+Du'a al-Safar al arrancar	Du'a al-Safar on drive start
+Avisa la oración de viaje al superar 15 km/h por primera vez	Announces travel prayer once speed exceeds 15 km/h
+Horarios de oración y Qibla	Prayer times & Qibla
+Horarios y Qibla	Prayers & Qibla
+Ver tabla diaria y brújula hacia la Kaaba	View daily timetable and compass toward the Kaaba
+Oración de viaje (Du'a al-Safar)	Travel prayer (Du'a al-Safar)
+Oración de viaje	Travel prayer
+Texto en árabe, fonética, traducción y voz	Arabic text, transliteration, translation, and voice
+Estaciones de Radio Corán	Quran Radio stations
+16 emisoras y recitadores en vivo	16 live stations and reciters
+Buscar mezquita cercana	Find nearest Masjid
+Mezquita cercana	Nearest Masjid
+Mezquita	Masjid
+Sin conexión (.map) o en línea	Offline (.map) or online
+Salida del sol	Sunrise
+Ramadán	Ramadan
+Yumu'ah	Jumu'ah
+Día de Arafah	Day of Arafah
+Días Blancos	White Days
+Viaje (Qasr)	Travel (Qasr)
+Modo Viaje (Qasr/Jam')	Travel Mode (Qasr/Jam')
+Safar activo (>80 km): Dhuhr + Asr y Maghrib + Isha pueden combinarse (Jam').	Safar active (>80 km): Dhuhr + Asr and Maghrib + Isha may be combined (Jam').
+Oración · GPS…	Prayer · GPS…
+Esperando señal GPS	Waiting for GPS signal
+Qibla · GPS	Qibla · GPS
+Esperando señal GPS para calcular los horarios y la Qibla.	Waiting for GPS signal to calculate prayer times and Qibla.
+Dirección de la Qibla	Qibla direction
+Distancia a la Kaaba	Distance to Kaaba
+La flecha apunta respecto al frente del carro	Arrow points relative to the front of your car
+La flecha apunta respecto al Norte (conduce para calibrar frente)	Arrow points relative to North (drive briefly to align heading)
+Hora de oración	Prayer time
+en %d min	in %d min
+Afnon · Horarios y Qibla	Afnon · Prayer Times & Qibla
+Escuchar (Voz)	Listen (Voice)
+Radio Corán	Quran Radio
+RADIO CORÁN	QURAN RADIO
+Corán	Quran
+Conectando…	Connecting…
+EN VIVO	LIVE
+Pausado	Paused
+SO	SW
+O	W
+NO	NW
