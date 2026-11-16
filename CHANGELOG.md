@@ -1,12 +1,12 @@
 # Changelog
 
 ## Strada-Reloaded (on top of StradaOS 2.21.1)
-- **Built-in Live Turn-by-Turn Navigation:** Integrated map search ("Go to…"), maneuver HUD with vector turn icons, live distance/ETA, route polyline & destination pin on the map, automatic off-route recalculation, direction-of-travel vs. north-up toggle, and "Open in another app" fallback.
-- **Spoken Voice Guidance:** Built-in `TextToSpeech` turn prompts with mute/unmute toggle.
-- **Online & Offline Search + Saved Places:** Online geocoding (Photon & Nominatim), direct coordinate parsing, offline POI/place/street search inside downloaded `.map` files, category shortcuts (Fuel, Health, Parking, Food), Recent destinations, Home, Work, and Favorites.
+- **Built-in Live Turn-by-Turn Navigation:** Integrated map search ("Go to…"), maneuver HUD with vector turn icons & lane guidance, live distance/ETA (remaining time or arrival clock time), route polyline & destination pin, automatic off-route rerouting, intermediate stops (waypoints), alternative routes, avoid tolls/highways options, and "Open in another app" fallback.
+- **Spoken Voice Guidance with Audio Ducking:** Built-in `TextToSpeech` turn prompts that automatically duck music volume (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`), with mute/unmute toggle.
+- **Online & Offline Search + Saved Places:** Online geocoding (Photon & Nominatim), direct coordinate parsing, offline POI/place/street search inside downloaded `.map` files, category shortcuts (Fuel, Health, Parking, Food), Recent destinations, Home, Work, Favorites, and Parked car location.
 - **Offline `.map` Routing & Route Persistence:** Corridor A* routing directly over local mapsforge `.map` files with turn-by-turn steps and TTS, active route persistence across restarts, and cached destination routes with dashed off-route return guidance.
-- **Live Traffic Overlay & Traffic-Aware Routing:** Optional live traffic tile layer (TomTom free API key or custom `{z}/{x}/{y}` URL), TomTom traffic-aware routing with delay tracking in ETA, OSRM & offline `.map` fallback, and smoothed live GPS speed ETA adjustment.
-- **Android 4.1–9 Route Compatibility:** TLS 1.3 handling improvements on Android 5–9 and HTTP OSRM fallback when SSL fails on older head units.
+- **Live Traffic Overlay, Incidents & Traffic-Aware Routing:** Optional live traffic tile layer (TomTom free API key or custom `{z}/{x}/{y}` URL), TomTom traffic-aware routing with delay tracking in ETA, one-time TomTom route incident warnings, OSRM (or custom OSRM URL) & offline `.map` fallback, and smoothed live GPS speed ETA adjustment.
+- **Driving Helpers & UI Controls:** Speed limit sign & configurable overspeed alert, offline `.map` speed camera alerts, GPS trip computer (distance, driving time, average/top speed), automatic parked car location on power disconnect, sunrise/sunset ("Sun") theme mode, hide map card with top-bar turn pill, Navigate Home/Work dock actions, in-app media volume control, and opt-in TLS compatibility for older Android 4.1–9 head units.
 
 ---
 

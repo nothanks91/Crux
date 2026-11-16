@@ -1,12 +1,13 @@
 <p><b>Strada-Reloaded</b> is based on <b>StradaOS</b> — a free, ad-free, open-source launcher for Android car head units (Android 4.1+, under 1 MB) that replaces generic factory menus without flashing or modifying the system.</p>
 <p><b>New features added on top of StradaOS</b></p>
 <ul>
-<li>Built-in live turn-by-turn navigation directly on the home map with a maneuver HUD, route polyline, destination pin, automatic rerouting, and direction-of-travel / north-up toggle.</li>
-<li>Spoken voice guidance using Android's built-in Text-to-Speech (TTS) with quick mute controls.</li>
-<li>Online and offline destination search (Photon, Nominatim, GPS coordinates, and local .map POI/street search), category shortcuts (Fuel, Health, Parking, Food), Recents, Home, Work, and Favorites.</li>
+<li>Built-in live turn-by-turn navigation directly on the home map with a maneuver HUD, lane guidance, route polyline, destination pin, alternative routes, intermediate stops, avoid tolls/highways, arrival time toggle, and automatic rerouting.</li>
+<li>Spoken voice guidance using Android's built-in Text-to-Speech (TTS) with automatic music audio ducking and quick mute controls.</li>
+<li>Online and offline destination search (Photon, Nominatim, GPS coordinates, and local .map POI/street search), category shortcuts (Fuel, Health, Parking, Food), Recents, Home, Work, Favorites, and Parked car location.</li>
 <li>Offline corridor A* routing inside downloaded .map files plus persistent active routes and cached offline routes.</li>
-<li>Live traffic tile overlay and traffic-aware routing (via free TomTom API key or custom tile URL), automatic OSRM/offline fallback, and GPS speed-adjusted ETA.</li>
-<li>Improved TLS 1.3 and HTTP fallback compatibility for routing on Android 4.1–9 head units.</li>
+<li>Live traffic tile overlay, traffic-aware routing, and one-time route incident alerts (via free TomTom API key or custom tile URL), automatic OSRM/offline fallback, custom OSRM server option, and GPS speed-adjusted ETA.</li>
+<li>Driving helpers: speed limit sign &amp; overspeed alert, offline .map speed camera alerts, GPS trip computer, automatic parked car saving, sunrise/sunset dark mode, top-bar turn pill when hiding the map card, Home/Work shortcuts, and in-app volume control.</li>
+<li>Opt-in TLS compatibility for routing/search on older Android 4.1–9 head units.</li>
 </ul>
 <p><b>Core features from StradaOS</b></p>
 <ul>

@@ -17,25 +17,33 @@
 
 ## 🚀 What's New on Top of StradaOS
 
-Built on top of **StradaOS (v2.21.1)**, **Strada-Reloaded** adds integrated navigation, offline search & routing, and live traffic directly on the home screen:
+Built on top of **StradaOS (v2.21.1)**, **Strada-Reloaded** adds full turn-by-turn navigation, offline search & routing, live traffic, and driving helpers directly on the home screen:
 
 - 🧭 **Built-in Live Turn-by-Turn Navigation (`Nav`)**
-  - **Go to…** destination search button and live navigation HUD directly on the home map, showing a vector maneuver icon, distance to next turn, street/instruction text, remaining distance, and live ETA.
-  - Draws the active route polyline and destination pin directly on the map, with **direction-of-travel** or **north-up** map toggle, **automatic off-route rerouting**, and an **Open in another app** fallback (Waze, Google Maps, OsmAnd, etc.).
-- 🔊 **Spoken Voice Guidance (TTS)**
-  - Uses Android's built-in `TextToSpeech` engine to announce upcoming maneuvers in advance and at turns, with one-tap **mute / unmute** controls.
+  - **Go to…** destination search button and live navigation HUD directly on the home map, showing a vector maneuver icon, lane guidance strip, distance to next turn, street/instruction text, and remaining distance / ETA (with an **arrival clock time** or **remaining duration** toggle).
+  - Draws the active route polyline and destination pin directly on the map, with **direction-of-travel** or **north-up** toggle, **automatic off-route rerouting**, **intermediate stops (waypoints)**, **alternative routes** (2–3 options before starting), **avoid tolls / avoid highways** preferences, and an **Open in another app** fallback (Waze, Google Maps, OsmAnd, etc.).
+- 🔊 **Spoken Voice Guidance (TTS) with Audio Ducking**
+  - Uses Android's built-in `TextToSpeech` engine to announce upcoming maneuvers in advance and at turns, automatically ducking music volume (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`) during prompts, with one-tap **mute / unmute** controls.
 - 🔍 **Online & Offline Search + Saved Places**
   - Search addresses and places online via **Photon** and **Nominatim**, enter **GPS coordinates** directly, or search POIs, neighborhoods, and streets **offline** inside downloaded `.map` files.
-  - Includes quick category shortcuts (**Fuel**, **Health**, **Parking**, **Food**), **Recent** destinations, **Home**, **Work**, and **Favorites**.
+  - Includes quick category shortcuts (**Fuel**, **Health**, **Parking**, **Food**), **Recent** destinations, **Home**, **Work**, **Favorites**, and **Parked car** location.
 - 🗺️ **Offline `.map` Routing & Route Persistence**
-  - Built-in corridor **A\* offline routing** directly over downloaded mapsforge `.map` files — generating turn-by-turn steps and spoken directions with no internet connection.
+  - Built-in corridor **A\* offline routing** directly over downloaded mapsforge `.map` files — generating approximate turn-by-turn steps and spoken directions with no internet connection.
   - Automatically restores your active route after restarts and caches destination routes locally with dashed off-route return guidance when offline.
-- 🚦 **Live Traffic Overlay, Traffic-Aware Routing & Speed-Based ETA**
+- 🚦 **Live Traffic Overlay, Traffic-Aware Routing, Incidents & Speed-Based ETA**
   - Optional **live traffic flow overlay** on the map (supports light/dark themes, refreshed every 4 minutes) using a free **TomTom** API key or a custom `{z}/{x}/{y}` transparent traffic tile URL.
-  - **Traffic-aware routing** via the TomTom Routing API (displaying traffic delay in ETA) with automatic fallback to **OSRM** and **offline `.map` routing**.
+  - **Traffic-aware routing** via the TomTom Routing API (displaying traffic delay in ETA) and optional one-time **route incident warnings** (closures, accidents, roadworks) when calculating a route, with automatic fallback to **OSRM** (or a custom OSRM server URL) and **offline `.map` routing**.
   - **GPS speed-adjusted ETA** dynamically adapts remaining trip time based on smoothed live driving speed in slow traffic.
-- 🔐 **Android 4.1–9 Routing Compatibility**
-  - Improved TLS socket handling for TLS 1.3 endpoints on Android 5–9 (`API 21+`) and automatic HTTP OSRM fallback on Android 4.1–9 head units when SSL handshakes fail.
+- 🚗 **Driving & Safety Helpers**
+  - **Speed limit sign & overspeed alert:** Displays road speed limits (from `.map` `maxspeed` tags offline or OSRM/TomTom online) with configurable overspeed threshold and alert sound.
+  - **Offline speed camera alerts:** Warns when approaching `highway=speed_camera` locations from your local `.map` file along the route.
+  - **Trip computer:** Tracks current trip & total distance, driving time, average speed, and top speed from GPS.
+  - **Remember parked car:** Automatically saves your last GPS position on power disconnect / screen off for one-tap navigation back to your car.
+  - **Sunrise / sunset ("Sun") theme mode:** Calculates local sunrise/sunset times from GPS coordinates once per day for automatic day/night switching.
+- 🎛️ **Additional UI & Head Unit Controls**
+  - **Hide map card option:** Expands other home cards and moves the next-turn maneuver pill into the top bar.
+  - **One-tap Navigate Home / Work** dock actions and an **in-app media volume control** dialog.
+  - **Opt-in TLS compatibility toggle** for routing/search on older Android 4.1–9 head units.
 
 <p align="center">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="49%">
