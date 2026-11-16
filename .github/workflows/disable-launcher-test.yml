@@ -1,0 +1,37 @@
+name: Disable Crux Test
+
+# Manual (issue #9). Installs Crux Beta, sets it as the Home launcher, triggers "Disable Crux",
+# and verifies Android restores the stock launcher and Crux can no longer be launched.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disable-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 30, arch: x86_64 }   # Android 11
+          - { api: 19, arch: x86 }      # Android 4.4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Crux Beta
+        run: curl -fsSL --retry 5 -o beta.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/beta/Crux-beta.apk"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android Emulator API ${{ matrix.api }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          target: default
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
+          emulator-boot-timeout: 900
+          script: bash .github/scripts/salida.sh

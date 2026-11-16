@@ -1,897 +1,1294 @@
-# StradaOS · traducción pt. Formato: español<TAB>traducción. Ver I18n.java.
+# Crux · pt translation. Format: english<TAB>translation. See I18n.java.
 Radio	Rádio
-Cámara	Câmera
-Archivos	Arquivos
-Ajustes	Ajustes
-Música	Música
-Navegación	Navegação
-Navegador	Navegador
-Navegador web	Navegador web
-Equipo	Aparelho
-Elige primero la app de música Bluetooth	Escolha primeiro o app de música Bluetooth
-Música Bluetooth	Música Bluetooth
-No se pudo abrir la app	Não foi possível abrir o app
-Mi app	Meu app
-Mi vehículo	Meu veículo
-Toca para poner la foto de tu vehículo	Toque para colocar a foto do seu veículo
-Velocidad	Velocidade
-Diagnóstico del mapa	Diagnóstico do mapa
-Buscando GPS…	Procurando GPS…
-Buscando GPS	Procurando GPS
-En vivo · sin internet	Ao vivo · sem internet
-Última posición · sin internet	Última posição · sem internet
-Mapa en vivo	Mapa ao vivo
-Última posición conocida	Última posição conhecida
-Nada sonando	Nada tocando
-Radio, Bluetooth o USB	Rádio, Bluetooth ou USB
-Internet desde la pantalla	Internet na tela
-No se pudo abrir «{}». Déjalo presionado para elegir otra app.	Não foi possível abrir “{}”. Mantenha pressionado para escolher outro app.
-Botón {} · {}	Botão {} · {}
-Cambiar app o función	Trocar app ou função
-Cambiar el nombre	Mudar o nome
-Restablecer ({})	Restaurar ({})
-Botón restablecido	Botão restaurado
-Cerrar	Fechar
-Cerrar  ✕	Fechar  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  Funções do StradaOS (Música, Navegação, Android Auto…)
-¿Qué abre el botón {}?	O que o botão {} abre?
-Función del botón {}	Função do botão {}
-Nombre del botón {} (vacío = el de la app)	Nome do botão {} (vazio = o do app)
-Guardar	Salvar
-Cancelar	Cancelar
-Guardado: {}	Salvo: {}
-Elige tu app de música	Escolha seu app de música
-Elige tu app de navegación	Escolha seu app de navegação
-Automático · {}	Automático · {}
+Camera	Câmera
+Files	Arquivos
+Settings	Configurações
+Music	Música
+Navigation	Navegação
+Browser	Navegador
+Web browser	Navegador web
+Head unit	Aparelho
+First choose the Bluetooth music app	Escolha primeiro o app de música Bluetooth
+Bluetooth music	Música Bluetooth
+Couldn't open the app	Não foi possível abrir o app
+My app	Meu app
+My vehicle	Meu veículo
+Tap to add a photo of your vehicle	Toque para colocar a foto do seu veículo
+Speed	Velocidade
+Map diagnostics	Diagnóstico do mapa
+Searching for GPS…	Procurando GPS…
+Searching GPS	Procurando GPS
+Live · offline	Ao vivo · sem internet
+Last position · offline	Última posição · sem internet
+Live map	Mapa ao vivo
+Last known position	Última posição conhecida
+Nothing playing	Nada tocando
+Radio, Bluetooth or USB	Rádio, Bluetooth ou USB
+Internet on the screen	Internet na tela
+Couldn't open “{}”. Long-press it to choose another app.	Não foi possível abrir “{}”. Mantenha pressionado para escolher outro app.
+Button {} · {}	Botão {} · {}
+Change app or function	Trocar app ou função
+Rename	Mudar o nome
+Reset ({})	Restaurar ({})
+Button reset	Botão restaurado
+Close	Fechar
+Close  ✕	Fechar  ✕
+★  Crux functions (Music, Navigation, Android Auto…)	★  Funções do Crux (Música, Navegação, Android Auto…)
+What does button {} open?	O que o botão {} abre?
+Button {} function	Função do botão {}
+Button {} name (empty = the app's name)	Nome do botão {} (vazio = o do app)
+Save	Salvar
+Cancel	Cancelar
+Saved: {}	Salvo: {}
+Choose your music app	Escolha seu app de música
+Choose your navigation app	Escolha seu app de navegação
+Automatic · {}	Automático · {}
 {}\n    → {}	{}\n    → {}
-Buenos días	Bom dia
-Buenas tardes	Boa tarde
-Buenas noches	Boa noite
-Diagnóstico del reproductor	Diagnóstico do player
-Accesibilidad	Acessibilidade
-Activa «Carátula de Android Auto» (StradaOS)	Ative “Capa do Android Auto” (StradaOS)
-No se pudo abrir Accesibilidad	Não foi possível abrir Acessibilidade
-Activa «Pista actual de AA» en Open Headunit	Ative “Faixa atual do AA” no Open Headunit
-«Ninguna aplic. funciona con este accesorio USB»	“Nenhum app funciona com este acessório USB”
-Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	Esse aviso é causado por um app de espelhamento de fábrica (EasyConnection/CarbitLink) que pega o USB antes do app que você escolheu.\n\n1. Desconecte o celular.\n2. Ajustes → Aplicativos → EasyConnection → “Limpar dados”.\n3. Desligue e ligue o carro.\n4. No Open Headunit → USB, se o seu celular aparecer como “Ignorado”, toque nele para permitir.
-Abrir EasyConnection	Abrir EasyConnection
-No hay apps de espejo instaladas	Nenhum app de espelhamento instalado
-Exportando… puede tardar un minuto	Exportando… pode levar um minuto
-Diagnóstico listo	Diagnóstico pronto
-Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de StradaOS en GitHub.	Salvo em:\n{}\n\nCopie a pasta StradaDiag para um pendrive e anexe-a em uma “issue” do repositório do StradaOS no GitHub.
-12 horas	12 horas
-24 horas	24 horas
-Automático	Automático
-Automática	Automática
+Good morning	Bom dia
+Good afternoon	Boa tarde
+Good evening	Boa noite
+Player diagnostics	Diagnóstico do player
+Accessibility	Acessibilidade
+Turn on “Android Auto album art” (Crux)	Ative “Capa do Android Auto” (Crux)
+Couldn't open Accessibility	Não foi possível abrir Acessibilidade
+Turn on “AA current track” in Open Headunit	Ative “Faixa atual do AA” no Open Headunit
+“No installed apps work with this USB accessory”	“Nenhum app funciona com este acessório USB”
+That message is caused by a factory mirroring app (EasyConnection/CarbitLink) that grabs the USB before the app you chose.\n\n1. Unplug the phone.\n2. Settings → Apps → EasyConnection → “Clear data”.\n3. Turn the car off and on.\n4. In Open Headunit → USB, if your phone shows as “Ignored”, tap it to allow it.	Esse aviso é causado por um app de espelhamento de fábrica (EasyConnection/CarbitLink) que pega o USB antes do app que você escolheu.\n\n1. Desconecte o celular.\n2. Ajustes → Aplicativos → EasyConnection → “Limpar dados”.\n3. Desligue e ligue o carro.\n4. No Open Headunit → USB, se o seu celular aparecer como “Ignorado”, toque nele para permitir.
+Open EasyConnection	Abrir EasyConnection
+No mirroring apps installed	Nenhum app de espelhamento instalado
+Exporting… this can take a minute	Exportando… pode levar um minuto
+Diagnostics ready	Diagnóstico pronto
+Saved to:\n{}\n\nCopy the CruxDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	Salvo em:\n{}\n\nCopie a pasta CruxDiag para um pendrive e anexe-a em uma “issue” do repositório do Crux no GitHub.
+12 hours	12 horas
+24 hours	24 horas
+Automatic	Automática
 Auto	Auto
-12 horas (a.m./p.m.)	12 horas (a.m./p.m.)
-Formato de hora	Formato de hora
-Se aplicará al reiniciar StradaOS	Será aplicado ao reiniciar o StradaOS
-Rojo	Vermelho
-Naranja	Laranja
-Amarillo	Amarelo
-Verde	Verde
-Turquesa	Turquesa
-Azul	Azul
-Morado	Roxo
-Rosa	Rosa
-Plata	Prata
-Bienvenido a StradaOS	Bem-vindo ao StradaOS
-Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Vamos deixar o launcher do seu jeito: seu nome, seu veículo, a cor e a foto. Leva menos de um minuto e você pode mudar depois na engrenagem ⚙.
-Empezar	Começar
-¿Cómo te llamas?	Qual é o seu nome?
-Nombre del vehículo (ej.: Mazda 2, Spark GT)	Nome do veículo (ex.: Mazda 2, Onix)
-Etiqueta corta (versión o placa). Déjalo vacío si no quieres	Etiqueta curta (versão ou placa). Deixe vazio se não quiser
-Después	Depois
-No encontrada	Não encontrado
-¿Qué app abre cada botón?	Qual app cada botão abre?
-Están bien	Está certo
-Siguiente	Próximo
-Color de acento	Cor de destaque
-Elegir otra foto	Escolher outra foto
-Quitar la foto	Remover a foto
-Elegir foto	Escolher foto
-Foto del vehículo	Foto do veículo
-¿De dónde sacamos la foto?	De onde pegamos a foto?
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Dica: use uma foto do carro de lado ou de frente com fundo liso (branco, cinza ou céu). O fundo é removido sozinho.
-Memoria / USB	Memória / USB
-Galería	Galeria
-Elige la foto	Escolha a foto
-Buscando fotos…	Procurando fotos…
-No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	Não encontrei fotos (.jpg/.png). Copie-as para o pendrive ou para Download.
-Quitando el fondo…	Removendo o fundo…
-No se pudo abrir la imagen	Não foi possível abrir a imagem
-No se pudo abrir la imagen: {}	Não foi possível abrir a imagem: {}
-La foto ya trae fondo transparente	A foto já tem fundo transparente
-No se detectó un fondo liso (se usará tal cual)	Não foi detectado um fundo liso (será usada como está)
-Vista previa · nivel {} de 4	Prévia · nível {} de 4
-Vista previa · nivel {} de 4 (también quita el reflejo del piso)	Prévia · nível {} de 4 (também remove o reflexo do chão)
-Usar esta	Usar esta
-Foto guardada	Foto salva
-No se pudo guardar la foto	Não foi possível salvar a foto
-Quitar más fondo	Remover mais fundo
-Quitando más fondo…	Removendo mais fundo…
-No es una imagen válida	Não é uma imagem válida
-App elegida	App escolhido
-CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	O CarPlay precisa de um chip de autenticação da Apple dentro do aparelho, então não dá para ativar só com um app.\n\n• Se a sua tela tem CarPlay integrado, mantenha este botão pressionado e escolha o app dele (ZLink, CarLink, TLink…).\n• Se não, você pode usar um adaptador CarPlay USB para telas Android (tipo Carlinkit/AutoKit): instale o app dele e este botão vai abri-lo.
-Entendido	Entendi
-Elegir app	Escolher app
-Volver al inicio	Voltar ao início
-Tu vehículo	Seu veículo
-Apariencia	Aparência
-Conexión	Conexão
-Accesos y apps	Atalhos e apps
-Mapa y clima	Mapa e clima
-Sistema	Sistema
-Acerca de	Sobre
-Datos	Dados
-Tu nombre	Seu nome
-Aparece en el saludo de la pantalla de inicio	Aparece na saudação da tela inicial
-Nombre del vehículo	Nome do veículo
-Etiqueta	Etiqueta
-Versión o placa. Déjala vacía para ocultarla	Versão ou placa. Deixe vazia para ocultar
-Etiqueta (vacío para ocultarla)	Etiqueta (vazia para ocultar)
-Foto	Foto
-Se recorta y se le quita el fondo automáticamente	É recortada e o fundo é removido automaticamente
-Configurada	Configurada
-Sin foto	Sem foto
-Idioma	Idioma
-Automático: el del sistema	Automático: o do sistema
-Tema	Tema
-Modo	Modo
-Automático: claro de 6 a.m. a 6 p.m.	Automático: claro das 6h às 18h
-Oscuro	Escuro
-Claro	Claro
+12 hours (a.m./p.m.)	12 horas (a.m./p.m.)
+Time format	Formato de hora
+Applies when Crux restarts	Será aplicado ao reiniciar o Crux
+Red	Vermelho
+Orange	Laranja
+Yellow	Amarelo
+Green	Verde
+Teal	Turquesa
+Blue	Azul
+Purple	Roxo
+Pink	Rosa
+Silver	Prata
+Welcome to Crux	Bem-vindo ao Crux
+Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.	Vamos deixar o launcher do seu jeito: seu nome, seu veículo, a cor e a foto. Leva menos de um minuto e você pode mudar depois na engrenagem ⚙.
+Start	Começar
+What's your name?	Qual é o seu nome?
+Vehicle name (e.g. Mazda 2, Spark GT)	Nome do veículo (ex.: Mazda 2, Onix)
+Short tag (trim or plate). Leave it empty if you don't want one	Etiqueta curta (versão ou placa). Deixe vazio se não quiser
+Later	Mais tarde
+Not found	Não encontrado
+Which app does each button open?	Qual app cada botão abre?
+Looks good	Está certo
+Next	Próximo
+Accent color	Cor de destaque
+Choose another photo	Escolher outra foto
+Remove the photo	Remover a foto
+Choose photo	Escolher foto
+Vehicle photo	Foto do veículo
+Where should we get the photo from?	De onde pegamos a foto?
+Tip: use a side or front photo of the car on a plain background (white, gray or sky). The background is removed automatically.	Dica: use uma foto do carro de lado ou de frente com fundo liso (branco, cinza ou céu). O fundo é removido sozinho.
+Storage / USB	Memória / USB
+Gallery	Galeria
+Choose the photo	Escolha a foto
+Looking for photos…	Procurando fotos…
+No photos found (.jpg/.png). Copy them to the USB drive or to Download.	Não encontrei fotos (.jpg/.png). Copie-as para o pendrive ou para Download.
+Removing the background…	Removendo o fundo…
+Couldn't open the image	Não foi possível abrir a imagem
+Couldn't open the image: {}	Não foi possível abrir a imagem: {}
+The photo already has a transparent background	A foto já tem fundo transparente
+No plain background detected (it will be used as is)	Não foi detectado um fundo liso (será usada como está)
+Preview · level {} of 4	Prévia · nível {} de 4
+Preview · level {} of 4 (also removes the floor reflection)	Prévia · nível {} de 4 (também remove o reflexo do chão)
+Use this one	Usar esta
+Photo saved	Foto salva
+Couldn't save the photo	Não foi possível salvar a foto
+Remove more background	Remover mais fundo
+Removing more background…	Removendo mais fundo…
+Not a valid image	Não é uma imagem válida
+Chosen app	App escolhido
+CarPlay needs an Apple authentication chip inside the head unit, so it can't be enabled with an app alone.\n\n• If your screen has built-in CarPlay, long-press this button and choose its app (ZLink, CarLink, TLink…).\n• If not, you can use a USB CarPlay adapter for Android screens (Carlinkit/AutoKit style): install its app and this button will open it.	O CarPlay precisa de um chip de autenticação da Apple dentro do aparelho, então não dá para ativar só com um app.\n\n• Se a sua tela tem CarPlay integrado, mantenha este botão pressionado e escolha o app dele (ZLink, CarLink, TLink…).\n• Se não, você pode usar um adaptador CarPlay USB para telas Android (tipo Carlinkit/AutoKit): instale o app dele e este botão vai abri-lo.
+Got it	Entendi
+Choose app	Escolher app
+Back to home	Voltar ao início
+Your vehicle	Seu veículo
+Appearance	Aparência
+Connection	Conexão
+Shortcuts & apps	Atalhos e apps
+Map & weather	Mapa e clima
+System	Sistema
+About	Sobre
+Details	Dados
+Your name	Seu nome
+Shown in the home screen greeting	Aparece na saudação da tela inicial
+Vehicle name	Nome do veículo
+Tag	Etiqueta
+Trim or plate. Leave it empty to hide it	Versão ou placa. Deixe vazia para ocultar
+Tag (empty to hide it)	Etiqueta (vazia para ocultar)
+Photo	Foto
+It's cropped and its background removed automatically	É recortada e o fundo é removido automaticamente
+Set	Configurados
+No photo	Sem foto
+Language	Idioma
+Automatic: the system's language	Automático: o do sistema
+Theme	Tema
+Mode	Modo
+Automatic: light from 6 a.m. to 6 p.m.	Automático: claro das 6h às 18h
+Dark	Escuro
+Light	Claro
 Color	Cor
-Botones, anillo del reproductor, ruta y etiquetas	Botões, anel do player, rota e etiquetas
-Reloj	Relógio
-Celular	Celular
-Cómo conectar el celular	Como conectar o celular
-La app que se abre al conectar por USB	O app que abre ao conectar por USB
-Preguntar	Perguntar
-App de Android Auto	App do Android Auto
-Botón naranja de la tarjeta central	Botão laranja do cartão central
-App de CarPlay	App do CarPlay
-Requiere pantalla con CarPlay o un adaptador	Requer tela com CarPlay ou um adaptador
-Ninguna	Nenhum
-Ninguno	Nenhum
-Ayuda	Ajuda
-El celular dice «Ninguna aplic. funciona…»	O celular diz “Nenhum app funciona…”
-Cómo evitar que EasyConnection tome el USB	Como evitar que o EasyConnection pegue o USB
-Barra inferior (déjalos presionados en el inicio para cambiarlos)	Barra inferior (mantenha pressionado na tela inicial para mudar)
+Buttons, player ring, route and tags	Botões, anel do player, rota e etiquetas
+Clock	Relógio
+Phone	Celular
+How to connect the phone	Como conectar o celular
+The app that opens when connecting via USB	O app que abre ao conectar por USB
+Ask	Perguntar
+Android Auto app	App do Android Auto
+Orange button on the center card	Botão laranja do cartão central
+CarPlay app	App do CarPlay
+Needs a screen with CarPlay or an adapter	Requer tela com CarPlay ou um adaptador
+None	Nenhum
+Help	Ajuda
+The phone says “No installed apps work…”	O celular diz “Nenhum app funciona…”
+How to stop EasyConnection from grabbing the USB	Como evitar que o EasyConnection pegue o USB
+Bottom bar (long-press them on the home screen to change them)	Barra inferior (mantenha pressionado na tela inicial para mudar)
 App: {}	App: {}
-Función: {}	Função: {}
-Apps preferidas	Apps preferidos
-Se abre al tocar el reproductor	Abre ao tocar no player
-Toca para elegir	Toque para escolher
-Se abre con el botón del mapa	Abre com o botão do mapa
-Apps de cada función	App de cada função
-La app que hace sonar el Bluetooth (se usa para pasar el sonido)	O app que toca o Bluetooth (usado para passar o som)
-Revisar todos los botones	Revisar todos os botões
-Lista rápida de qué abre cada uno, como en el asistente	Lista rápida do que cada um abre, como no assistente
-Restablecer	Restaurar
-Restablecer accesos	Restaurar atalhos
-La barra vuelve a lo de siempre y se buscan las apps de fábrica	A barra volta ao padrão e os apps de fábrica são procurados de novo
-Accesos restablecidos	Atalhos restaurados
-Clima	Clima
-Mostrar el clima	Mostrar o clima
-Arriba, junto al saludo (necesita internet)	No topo, junto à saudação (precisa de internet)
-Unidad	Unidade
-Ciudad	Cidade
-Vacío = automática por GPS	Vazio = automática pelo GPS
+Function: {}	Função: {}
+Preferred apps	Apps preferidos
+Opens when you tap the player	Abre ao tocar no player
+Tap to choose	Toque para escolher
+Opens with the map button	Abre com o botão do mapa
+App for each function	App de cada função
+The app that plays Bluetooth audio (used to switch the sound)	O app que toca o Bluetooth (usado para passar o som)
+Review all buttons	Revisar todos os botões
+Quick list of what each one opens, like in the setup wizard	Lista rápida do que cada um abre, como no assistente
+Reset	Restaurado
+Reset shortcuts	Restaurar atalhos
+The bar goes back to default and factory apps are searched again	A barra volta ao padrão e os apps de fábrica são procurados de novo
+Shortcuts reset	Atalhos restaurados
+Weather	Clima
+Show the weather	Mostrar o clima
+At the top, next to the greeting (needs internet)	No topo, junto à saudação (precisa de internet)
+Unit	Unidade
+City	Cidade
+Empty = automatic via GPS	Vazio = automática pelo GPS
 {} (GPS)	{} (GPS)
-Ciudad (vacío = automática por GPS)	Cidade (vazio = automática pelo GPS)
-App de navegación preferida	App de navegação preferido
-Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	Abre com o botão do mapa (Waze, Maps, OsmAnd…)
-Mapa	Mapa
-Brillo del mapa	Brilho do mapa
-Solo en modo oscuro	Só no modo escuro
-Bajo	Baixo
-Medio	Médio
-Alto	Alto
-Fuentes probadas y errores	Fontes testadas e erros
-Mapa no disponible	Mapa indisponível
-Fuente del mapa (avanzado)	Fonte do mapa (avançado)
-URL propia con {z}/{x}/{y}	URL própria com {z}/{x}/{y}
-Personalizada	Personalizada
-URL de teselas {z}/{x}/{y} (vacío = automático)	URL dos blocos {z}/{x}/{y} (vazio = automático)
-© colaboradores de OpenStreetMap	© colaboradores do OpenStreetMap
-App de música	App de música
-App de música preferida	App de música preferido
-Se abre al tocar el reproductor del inicio	Abre ao tocar no player da tela inicial
-Pista en reproducción	Tocando agora
-Carátula de Android Auto	Capa do Android Auto
-Lee la notificación de Open Headunit (accesibilidad)	Lê a notificação do Open Headunit (acessibilidade)
-Activada	Ativada
-Desactivada	Desativada
-Activado	Ativado
-Desactivado	Desativado
-Música de cualquier app	Música de qualquer app
-Android 5+: acceso a notificaciones	Android 5+: acesso a notificações
-No se pudo abrir el ajuste	Não foi possível abrir o ajuste
-Fuente activa, lector de notificaciones y Bluetooth	Fonte ativa, leitor de notificações e Bluetooth
-Audio Bluetooth	Áudio Bluetooth
-Volver al Bluetooth al desconectar Android Auto	Voltar ao Bluetooth ao desconectar o Android Auto
-Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	Ao tirar o cabo, abre por um instante o app de música Bluetooth para o som continuar pelo Bluetooth
-Escuchar el Bluetooth	Ouvir o Bluetooth
-En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	Nesta tela, toque ▶ no início: o StradaOS passa o som para o Bluetooth (por exemplo, se você estava no rádio)
-Pasar a Bluetooth al dar play en el celular (en prueba)	Passar para o Bluetooth ao dar play no celular (em teste)
-Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	Abre por um instante o “Áudio Bluetooth” e volta. Em algumas telas não detecta o play do celular
-Probar ahora	Testar agora
-Abre «Audio Bluetooth» un instante y vuelve al inicio	Abre o “Áudio Bluetooth” por um instante e volta ao início
-Abrir la app de música Bluetooth al conectar el celular	Abrir o app de música Bluetooth ao conectar o celular
-Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	Para telas que só tocam o Bluetooth com o app aberto: abre por um momento e volta ao início
-App de música Bluetooth	App de música Bluetooth
-La que hace sonar el Bluetooth en esta pantalla	O que toca o Bluetooth nesta tela
-Tiempo antes de volver al inicio	Tempo antes de voltar ao início
-Súbelo si el audio se corta al volver	Aumente se o áudio cortar ao voltar
-Abre la app de música Bluetooth y vuelve al inicio	Abre o app de música Bluetooth e volta ao início
-Avanzado	Avançado
-Avisos extra de música	Avisos extras de música
-Nombres de avisos (broadcast) de otros equipos	Nomes de avisos (broadcast) de outros aparelhos
-Configurados	Configurados
-Acciones de aviso extra (separadas por coma)	Ações de aviso extras (separadas por vírgula)
-Ajustes del equipo	Ajustes do aparelho
-Los ajustes de la pantalla (los de la marca si los tiene)	Os ajustes da tela (os da marca, se houver)
-Asistente de configuración inicial	Assistente de configuração inicial
-Nombre, vehículo, color y foto	Nome, veículo, cor e foto
-Compatibilidad	Compatibilidade
-Qué funciona en esta pantalla	O que funciona nesta tela
-Cada función, desde qué Android sirve y su estado aquí	Cada função, a partir de qual Android funciona e seu estado aqui
-Soporte	Suporte
-Exportar diagnóstico	Exportar diagnóstico
-Guarda información de las apps de audio en la memoria interna	Salva informações dos apps de áudio na memória interna
-Esta pantalla:	Esta tela:
-Ojo: la pantalla dice Android {}, pero por dentro es {}.	Atenção: a tela diz Android {}, mas por dentro é {}.
-Requiere:	Requer:
-Aquí:	Aqui:
-Inicio, mapa, clima, velocímetro	Início, mapa, clima, velocímetro
-Pista y carátula por Bluetooth	Faixa e capa pelo Bluetooth
-app Bluetooth de fábrica detectada	app Bluetooth de fábrica detectado
-depende de la marca	depende da marca
-Botón ▶ del inicio pasa el sonido a Bluetooth	Botão ▶ do início passa o som para o Bluetooth
-Pantallas Clinkway / Autochips	Telas Clinkway / Autochips
-funciona aunque vengas de la radio	funciona mesmo vindo do rádio
-en otras marcas: «Abrir la app de música Bluetooth al conectar»	em outras marcas: “Abrir o app de música Bluetooth ao conectar”
-activado	ativado
-activada	ativada
-desactivado; en algunas pantallas no detecta el play del celular	desativado; em algumas telas não detecta o play do celular
-Carátula de Android Auto (Open Headunit)	Capa do Android Auto (Open Headunit)
-Android 4.1+ · accesibilidad	Android 4.1+ · acessibilidade
-falta activar la accesibilidad	falta ativar a acessibilidade
-Música de cualquier app (Spotify, YouTube…)	Música de qualquer app (Spotify, YouTube…)
-falta dar acceso a notificaciones	falta dar acesso às notificações
-no disponible en {}	indisponível no {}
-Android Auto con Open Headunit	Android Auto com Open Headunit
-Android 4.1+ · cable USB	Android 4.1+ · cabo USB
-Open Headunit instalado	Open Headunit instalado
-falta instalar Open Headunit	falta instalar o Open Headunit
-Android Auto / CarPlay de la pantalla	Android Auto / CarPlay da tela
-Si la pantalla lo trae	Se a tela tiver
-no detectado	não detectado
-Pantalla con CarPlay o adaptador USB	Tela com CarPlay ou adaptador USB
-Mapa con internet seguro (TLS 1.2)	Mapa com internet segura (TLS 1.2)
-Android 4.1+ (StradaOS lo activa)	Android 4.1+ (o StradaOS ativa)
-en Android 4.x solo algunos servidores de mapas responden	no Android 4.x só alguns servidores de mapas respondem
-Instalar actualizaciones desde la app	Instalar atualizações pelo app
-pide permiso «Instalar apps desconocidas»	pede a permissão “Instalar apps desconhecidos”
-No hay fallos registrados	Nenhuma falha registrada
-Registro de fallos	Registro de falhas
-Borrar	Apagar
-Registro borrado	Registro apagado
-Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	Grátis e de código aberto. Uma nova vida para as telas Android do carro.
-Versión	Versão
-Android de la pantalla	Android da tela
-Real: {} · ver qué funciona aquí	Real: {} · ver o que funciona aqui
-Cierres inesperados o bloqueos de StradaOS en esta pantalla	Fechamentos inesperados ou travamentos do StradaOS nesta tela
-Sin fallos	Sem falhas
-Ver	Ver
-Actualizaciones	Atualizações
-Instalado desde {}	Instalado pela {}
-Las actualizaciones llegan por esa app	As atualizações chegam por esse app
-Avisar también de versiones en GitHub	Avisar também das versões no GitHub
-Comprobar actualizaciones automáticamente	Verificar atualizações automaticamente
-Opcional: las descargas de GitHub no pasan por la revisión de la tienda	Opcional: os downloads do GitHub não passam pela revisão da loja
-Al abrir StradaOS con internet, una vez al día	Ao abrir o StradaOS com internet, uma vez por dia
-Actualizaciones desde GitHub	Atualizações pelo GitHub
-Instalaste StradaOS desde {}. Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	Você instalou o StradaOS pela {}. Se ativar isto, o StradaOS vai verificar uma vez por dia as versões publicadas em github.com/{} e oferecer baixá-las de lá.\n\nEsses downloads não passam pela revisão da loja. O GitHub pode ter uma versão um pouco antes da loja.
-Activar	Ativar
-Canal de actualizaciones	Canal de atualizações
-Buscar actualizaciones	Procurar atualizações
-Aún no se ha comprobado	Ainda não verificado
-Última comprobación: {}	Última verificação: {}
-Comunidad	Comunidade
-Dar una estrella en GitHub	Dar uma estrela no GitHub
-Ayuda a que más personas encuentren StradaOS	Ajuda mais pessoas a encontrar o StradaOS
-Dar una estrella ⭐	Dar uma estrela ⭐
-Abre el repositorio y toca «Star». ¡Gracias!	Abra o repositório e toque em “Star”. Obrigado!
-Donar	Doar
-Si StradaOS revivió tu pantalla, invítame un café	Se o StradaOS reviveu sua tela, me pague um café
-Apoya el proyecto ☕	Apoie o projeto ☕
-StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	O StradaOS é grátis. As doações ajudam a mantê-lo e a testá-lo em mais telas.
-Reportar un problema o sugerir algo	Relatar um problema ou sugerir algo
-Crea un «issue» en GitHub (adjunta el diagnóstico)	Crie uma “issue” no GitHub (anexe o diagnóstico)
-Reportar un problema	Relatar um problema
-Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).	Informe o modelo da sua tela e a versão do Android. Você pode anexar a pasta StradaDiag (Sistema → Exportar diagnóstico).
-Código fuente	Código-fonte
-Licencia GPL-3.0	Licença GPL-3.0
-Créditos y licencias	Créditos e licenças
-Licencia	Licença
-Mapas	Mapas
-© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© colaboradores do OpenStreetMap, OpenTopoMap, Esri
-Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit (GPL-3.0) · Android Auto é marca do Google
-Códigos QR	Códigos QR
-Íconos	Ícones
-Certificados raíz	Certificados raiz
-Buscando actualizaciones…	Procurando atualizações…
-No se pudo comprobar	Não foi possível verificar
-Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	Esta tela não conseguiu se conectar ao GitHub ({}). Você pode ver as versões pelo celular:
-Tienes la última versión ({})	Você tem a versão mais recente ({})
-Fuentes consultadas:\n{}	Fontes consultadas:\n{}
-cifrado no compatible	criptografia incompatível
-sin internet	sem internet
-sin internet / DNS	sem internet / DNS
-tiempo agotado	tempo esgotado
-error de red	erro de rede
-tu tienda de apps	sua loja de apps
-Tienes la {} · nueva: {}	Você tem a {} · nova: {}
-Mejoras y correcciones.	Melhorias e correções.
-Nueva versión de StradaOS	Nova versão do StradaOS
-Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	Você tem a {} · no GitHub: {}\nAtualize pela {} quando chegar. Baixar do GitHub pula a revisão da loja.
-Ver en GitHub	Ver no GitHub
-Descarga desde GitHub:	Baixe pelo GitHub:
-Descargar e instalar	Baixar e instalar
-Descarga la nueva versión desde:	Baixe a nova versão em:
-Omitir esta versión	Pular esta versão
-Más tarde	Mais tarde
-Descargando StradaOS {}…	Baixando StradaOS {}…
-Descárgala desde tu celular	Baixe pelo celular
-Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	Esta tela não conseguiu baixar o arquivo. Escaneie o código, baixe o APK e passe por USB.
-¿Disfrutando StradaOS?	Curtindo o StradaOS?
-Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	Se você gosta do StradaOS, dê uma estrela no GitHub. E se ele reviveu sua tela, considere me pagar um café ☕
-Dar una estrella	Dar uma estrela
-StradaOS es gratis. Las donaciones ayudan a mantenerlo.	O StradaOS é grátis. As doações ajudam a mantê-lo.
-Escanéalo con la cámara de tu celular o entra a:	Escaneie com a câmera do celular ou acesse:
-Abrir aquí	Abrir aqui
-No hay navegador disponible	Nenhum navegador disponível
+City (empty = automatic via GPS)	Cidade (vazio = automática pelo GPS)
+Preferred navigation app	App de navegação preferido
+Opens with the map button (Waze, Maps, OsmAnd…)	Abre com o botão do mapa (Waze, Maps, OsmAnd…)
+Map	Mapa
+Map brightness	Brilho do mapa
+Dark mode only	Só no modo escuro
+Low	Baixo
+Medium	Médio
+High	Alto
+Sources tried and errors	Fontes testadas e erros
+Map unavailable	Mapa indisponível
+Map source (advanced)	Fonte do mapa (avançado)
+Custom URL with {z}/{x}/{y}	URL própria com {z}/{x}/{y}
+Custom	Personalizada
+Tile URL {z}/{x}/{y} (empty = automatic)	URL dos blocos {z}/{x}/{y} (vazio = automático)
+© OpenStreetMap contributors	© colaboradores do OpenStreetMap
+Music app	App de música
+Preferred music app	App de música preferido
+Opens when you tap the player on the home screen	Abre ao tocar no player da tela inicial
+Now playing	Tocando agora
+Android Auto album art	Capa do Android Auto
+Reads the Open Headunit notification (accessibility)	Lê a notificação do Open Headunit (acessibilidade)
+On	Ativado
+Off	Desativado
+Music from any app	Música de qualquer app
+Android 5+: notification access	Android 5+: acesso a notificações
+Couldn't open the setting	Não foi possível abrir o ajuste
+Active source, notification reader and Bluetooth	Fonte ativa, leitor de notificações e Bluetooth
+Bluetooth audio	Áudio Bluetooth
+Back to Bluetooth when Android Auto disconnects	Voltar ao Bluetooth ao desconectar o Android Auto
+When the cable is unplugged, briefly opens the Bluetooth music app so the sound keeps playing over Bluetooth	Ao tirar o cabo, abre por um instante o app de música Bluetooth para o som continuar pelo Bluetooth
+Listen to Bluetooth	Ouvir o Bluetooth
+On this screen, tap ▶ on the home screen: Crux switches the sound to Bluetooth (for example, coming from the radio)	Nesta tela, toque ▶ no início: o Crux passa o som para o Bluetooth (por exemplo, se você estava no rádio)
+Switch to Bluetooth when you press play on the phone (beta)	Passar para o Bluetooth ao dar play no celular (em teste)
+Briefly opens “Bluetooth audio” and comes back. Some screens don't detect play from the phone	Abre por um instante o “Áudio Bluetooth” e volta. Em algumas telas não detecta o play do celular
+Try now	Testar agora
+Briefly opens “Bluetooth audio” and returns home	Abre o “Áudio Bluetooth” por um instante e volta ao início
+Open the Bluetooth music app when the phone connects	Abrir o app de música Bluetooth ao conectar o celular
+For screens that only play Bluetooth with their app open: opens it for a moment and returns home	Para telas que só tocam o Bluetooth com o app aberto: abre por um momento e volta ao início
+Bluetooth music app	App de música Bluetooth
+The one that plays Bluetooth on this screen	O que toca o Bluetooth nesta tela
+Time before returning home	Tempo antes de voltar ao início
+Raise it if the audio cuts out when returning	Aumente se o áudio cortar ao voltar
+Opens the Bluetooth music app and returns home	Abre o app de música Bluetooth e volta ao início
+Advanced	Avançado
+Extra music broadcasts	Avisos extras de música
+Broadcast names from other head units	Nomes de avisos (broadcast) de outros aparelhos
+Extra broadcast actions (comma separated)	Ações de aviso extras (separadas por vírgula)
+Head unit settings	Ajustes do aparelho
+The screen's settings (the brand's own, if any)	Os ajustes da tela (os da marca, se houver)
+Setup wizard	Assistente de configuração inicial
+Name, vehicle, color and photo	Nome, veículo, cor e foto
+Compatibility	Compatibilidade
+What works on this screen	O que funciona nesta tela
+Each feature, the Android version it needs and its status here	Cada função, a partir de qual Android funciona e seu estado aqui
+Support	Suporte
+Export diagnostics	Exportar diagnóstico
+Saves information about the audio apps to internal storage	Salva informações dos apps de áudio na memória interna
+This screen:	Esta tela:
+Note: the screen says Android {}, but inside it's {}.	Atenção: a tela diz Android {}, mas por dentro é {}.
+Requires:	Requer:
+Here:	Aqui:
+Home, map, weather, speedometer	Início, mapa, clima, velocímetro
+Track and album art over Bluetooth	Faixa e capa pelo Bluetooth
+factory Bluetooth app detected	app Bluetooth de fábrica detectado
+depends on the brand	depende da marca
+Home ▶ button switches the sound to Bluetooth	Botão ▶ do início passa o som para o Bluetooth
+Clinkway / Autochips screens	Telas Clinkway / Autochips
+works even coming from the radio	funciona mesmo vindo do rádio
+on other brands: “Open the Bluetooth music app when the phone connects”	em outras marcas: “Abrir o app de música Bluetooth ao conectar”
+on	ligada
+off; some screens don't detect play from the phone	desativado; em algumas telas não detecta o play do celular
+Android Auto album art (Open Headunit)	Capa do Android Auto (Open Headunit)
+Android 4.1+ · accessibility	Android 4.1+ · acessibilidade
+accessibility not turned on yet	falta ativar a acessibilidade
+Music from any app (Spotify, YouTube…)	Música de qualquer app (Spotify, YouTube…)
+notification access not granted yet	falta dar acesso às notificações
+not available on {}	indisponível no {}
+Android Auto with Open Headunit	Android Auto com Open Headunit
+Android 4.1+ · USB cable	Android 4.1+ · cabo USB
+Open Headunit installed	Open Headunit instalado
+Open Headunit not installed yet	falta instalar o Open Headunit
+Screen's own Android Auto / CarPlay	Android Auto / CarPlay da tela
+If the screen has it	Se a tela tiver
+not detected	não detectado
+Screen with CarPlay or USB adapter	Tela com CarPlay ou adaptador USB
+Map with secure internet (TLS 1.2)	Mapa com internet segura (TLS 1.2)
+Android 4.1+ (Crux enables it)	Android 4.1+ (o Crux ativa)
+on Android 4.x only some map servers respond	no Android 4.x só alguns servidores de mapas respondem
+Install updates from the app	Instalar atualizações pelo app
+asks for “Install unknown apps” permission	pede a permissão “Instalar apps desconhecidos”
+No crashes logged	Nenhuma falha registrada
+Crash log	Registro de falhas
+Clear	Céu limpo
+Log cleared	Registro apagado
+Free and open source. A new life for Android car screens.	Grátis e de código aberto. Uma nova vida para as telas Android do carro.
+Version	Versão
+Screen's Android	Android da tela
+Actual: {} · see what works here	Real: {} · ver o que funciona aqui
+Unexpected crashes or freezes of Crux on this screen	Falhas ou travamentos inesperados do Crux nesta tela
+No crashes	Sem falhas
+View	Ver
+Updates	Atualizações
+Installed from {}	Instalado pela {}
+Updates arrive through that app	As atualizações chegam por esse aplicativo
+Also notify about versions on GitHub	Avisar também das versões no GitHub
+Check for updates automatically	Verificar atualizações automaticamente
+Optional: GitHub downloads don't go through the store's review	Opcional: os downloads do GitHub não passam pela revisão da loja
+When Crux opens with internet, once a day	Ao abrir o Crux com internet, uma vez por dia
+Updates from GitHub	Atualizações pelo GitHub
+You installed Crux from {}. If you turn this on, Crux will check the versions published at github.com/{} once a day and offer to download them from there.\n\nThose downloads don't go through the store's review. GitHub may have a version a little before the store.	Você instalou o Crux pela {}. Se ativar isto, o Crux vai verificar uma vez por dia as versões publicadas em github.com/{} e oferecer baixá-las de lá.\n\nEsses downloads não passam pela revisão da loja. O GitHub pode ter uma versão um pouco antes da loja.
+Turn on	Ativar
+Update channel	Canal de atualizações
+Check for updates	Procurar atualizações
+Not checked yet	Ainda não verificado
+Last checked: {}	Última verificação: {}
+Community	Comunidade
+Star it on GitHub	Dar uma estrela no GitHub
+Helps more people find Crux	Ajuda mais pessoas a encontrar o Crux
+Give it a star ⭐	Dar uma estrela ⭐
+Open the repository and tap “Star”. Thanks!	Abra o repositório e toque em “Star”. Obrigado!
+Donate	Doar
+If Crux brought your screen back to life, buy me a coffee	Se o Crux reviveu sua tela, me pague um café
+Support the project ☕	Apoie o projeto ☕
+Crux is free. Donations help maintain it and test it on more screens.	O Crux é grátis. As doações ajudam a mantê-lo e a testá-lo em mais telas.
+Report a problem or suggest something	Relatar um problema ou sugerir algo
+Create an issue on GitHub (attach the diagnostics)	Crie uma “issue” no GitHub (anexe o diagnóstico)
+Report a problem	Relatar um problema
+Tell us your screen model and its Android version. You can attach the CruxDiag folder (System → Export diagnostics).	Informe o modelo da sua tela e a versão do Android. Você pode anexar a pasta CruxDiag (Sistema → Exportar diagnóstico).
+Source code	Código-fonte
+GPL-3.0 license	Licença GPL-3.0
+Credits & licenses	Créditos e licenças
+License	Licença
+Maps	Mapas
+© OpenStreetMap contributors, OpenTopoMap, Esri	© colaboradores do OpenStreetMap, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto is a Google trademark	Open Headunit (GPL-3.0) · Android Auto é marca do Google
+QR codes	Códigos QR
+Icons	Ícones
+Root certificates	Certificados raiz
+Checking for updates…	Procurando atualizações…
+Couldn't check	Não foi possível verificar
+This screen couldn't connect to GitHub ({}). You can check the versions from your phone:	Esta tela não conseguiu se conectar ao GitHub ({}). Você pode ver as versões pelo celular:
+You have the latest version ({})	Você tem a versão mais recente ({})
+Sources checked:\n{}	Fontes consultadas:\n{}
+incompatible encryption	criptografia incompatível
+no internet	sem internet
+no internet / DNS	sem internet / DNS
+timed out	tempo esgotado
+network error	erro de rede
+your app store	sua loja de apps
+You have {} · new: {}	Você tem a {} · nova: {}
+Improvements and fixes.	Melhorias e correções.
+New Crux version	Nova versão do Crux
+You have {} · on GitHub: {}\nUpdate from {} when it arrives. Downloading from GitHub skips the store's review.	Você tem a {} · no GitHub: {}\nAtualize pela {} quando chegar. Baixar do GitHub pula a revisão da loja.
+View on GitHub	Ver no GitHub
+Download from GitHub:	Baixe pelo GitHub:
+Download and install	Baixar e instalar
+Download the new version from:	Baixe a nova versão em:
+Skip this version	Pular esta versão
+Downloading Crux {}…	Baixando Crux {}…
+Download it from your phone	Baixe pelo celular
+This screen couldn't download the file. Scan the code, download the APK and copy it via USB.	Esta tela não conseguiu baixar o arquivo. Escaneie o código, baixe o APK e passe por USB.
+Enjoying Crux?	Curtindo o Crux?
+If you like using Crux, give it a star on GitHub. And if it brought your screen back to life, consider buying me a coffee ☕	Se você gosta do Crux, dê uma estrela no GitHub. E se ele reviveu sua tela, considere me pagar um café ☕
+Give a star	Dar uma estrela
+Crux is free. Donations help maintain it.	O Crux é grátis. As doações ajudam a mantê-lo.
+Scan it with your phone's camera or go to:	Escaneie com a câmera do celular ou acesse:
+Open here	Abrir aqui
+No browser available	Nenhum navegador disponível
 Open Headunit · USB	Open Headunit · USB
-Toca para instalar	Toque para instalar
-Pantalla o adaptador	Tela ou adaptador
-Elige la app de ajustes de tu pantalla	Escolha o app de ajustes da sua tela
-No se pudieron abrir los ajustes	Não foi possível abrir os ajustes
-No encontré la app de {}. Elígela de la lista.	Não encontrei o app de {}. Escolha na lista.
-↺  Automático (por defecto)	↺  Automático (padrão)
-¿Qué app abre «{}»?	Qual app abre “{}”?
-Restablecido	Restaurado
-Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	Esta tela não tem Android Auto integrado.\n\nInstale o app gratuito “Open Headunit” (github.com/andreknieriem/headunit-revived): copie o APK para o pendrive ou para Download e toque no botão de novo. Depois conecte o celular por cabo USB.
-Android Auto por cable USB (necesita la app Android Auto en el celular)	Android Auto por cabo USB (precisa do app Android Auto no celular)
-Espejo de pantalla (necesita la app CarbitLink en el celular)	Espelhamento de tela (precisa do app CarbitLink no celular)
-Android Auto / CarPlay integrados en la pantalla	Android Auto / CarPlay integrados na tela
-Otra app…	Outro app…
-¿Cómo quieres conectar tu celular?	Como você quer conectar seu celular?
-Conexión: {}. Cámbiala dejando presionado el botón.	Conexão: {}. Mude mantendo o botão pressionado.
-el navegador	o navegador
-«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	“{}” precisa de um Android mais novo que o desta tela. Abrindo o navegador de fábrica.
-No encontré un navegador. Déjalo presionado para elegir uno.	Não encontrei um navegador. Mantenha pressionado para escolher um.
-Permite «Instalar apps desconocidas» para StradaOS y vuelve a tocar.	Permita “Instalar apps desconhecidos” para o StradaOS e toque de novo.
-Activa «Orígenes desconocidos» y vuelve a tocar.	Ative “Fontes desconhecidas” e toque de novo.
-No se pudo preparar {}	Não foi possível preparar {}
-No se pudo abrir el instalador para {}	Não foi possível abrir o instalador para {}
-Aplicaciones  ·  Android {} (API {})	Aplicativos  ·  Android {} (API {})
-Despejado	Céu limpo
-Parcialmente nublado	Parcialmente nublado
-Nublado	Nublado
-Niebla	Neblina
-Llovizna	Garoa
-Lluvia	Chuva
-Nieve	Neve
-Tormenta	Tempestade
-Mapa en vivo apagado	Mapa ao vivo desligado
-Rendimiento	Desempenho
-Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Desligue se a tela estiver lenta: fica um mapa decorativo e o velocímetro continua funcionando
-StradaOS aún no es tu pantalla de inicio	O StradaOS ainda não é sua tela inicial
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Por isso o menu de fábrica aparece ao ligar o carro ou ao tocar em Início.\n\nToque em “Definir agora”, escolha o StradaOS e depois “Sempre”.
-Fijar ahora	Definir agora
-Ahora no	Agora não
-No volver a preguntar	Não perguntar de novo
-Elige StradaOS y toca «Siempre»	Escolha o StradaOS e toque em “Sempre”
-Listo: StradaOS es tu pantalla de inicio	Pronto: o StradaOS é sua tela inicial
-Fijar StradaOS a mano	Definir o StradaOS manualmente
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Algumas telas não mostram a lista para escolher. Tente assim:\n\n1. Toque no botão Início (a casinha) da tela. Se perguntar qual app usar, escolha StradaOS → Sempre.\n2. Se não perguntar: nos ajustes da tela procure Aplicativos → Apps padrão → Tela inicial (ou “App de início”) e escolha o StradaOS.\n3. No Android 10 ou mais novo, não escolha pelo modo fábrica da tela (“Launcher”, “Interface” ou “UI”): em algumas marcas isso deixa os outros apps sem abrir. No Android 4 a 9 você pode usar essa opção.\n\nSe a sua tela sempre volta ao menu de fábrica ao ligar, ative “Abrir o StradaOS ao ligar” em Ajustes → Sistema.
-Pantalla de inicio	Tela inicial
-La que aparece al encender y al tocar Inicio	A que aparece ao ligar e ao tocar em Início
-StradaOS ✓	StradaOS ✓
-Otra · toca para cambiar	Outra · toque para mudar
-Abrir StradaOS al encender	Abrir o StradaOS ao ligar
-Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Para telas que sempre iniciam no menu de fábrica (Android 4 a 9)
-¿La música Bluetooth se corta o no aparece?	A música Bluetooth corta ou não aparece?
-Qué hacer en cada caso	O que fazer em cada caso
-• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a StradaOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• Corta ao sair do app Bluetooth: saia com o botão Início (a casinha), não com Voltar. Voltar fecha o app de fábrica e a música junto.\n\n• Não toca até abrir o app Bluetooth: ative “Abrir o app de música Bluetooth ao conectar o celular” (aqui mesmo). Ele abre o app por um instante e volta ao início.\n\n• A música não aparece no início (Android 5 ou mais novo): ative “Música de qualquer app” acima e dê acesso às notificações ao StradaOS.\n\n• Confira em Ajustes → Atalhos e apps se “Música Bluetooth” é o app Bluetooth da sua tela.
-Sin permiso	Sem permissão
-GPS apagado	GPS desligado
-Unidades	Unidades
-Automático: mph en EE. UU. y Reino Unido	Automático: mph nos EUA e no Reino Unido
-Permisos → Ubicación → Permitir	Permissões → Localização → Permitir
-Activa la ubicación para StradaOS en los ajustes de la pantalla	Ative a localização para o StradaOS nos ajustes da tela
-Activa la ubicación (GPS)	Ative a localização (GPS)
-Activa la ubicación (GPS) en los ajustes de la pantalla	Ative a localização (GPS) nos ajustes da tela
-Sin permiso de ubicación · toca aquí	Sem permissão de localização · toque aqui
-Ubicación apagada · toca aquí	Localização desligada · toque aqui
-Sin señal GPS · toca aquí	Sem sinal GPS · toque aqui
-Versión de prueba	Versão de teste
-Simular pantalla	Simular tela
-Para probar otros tamaños en una tablet o celular	Para testar outros tamanhos em um tablet ou celular
+Tap to install	Toque para instalar
+Screen or adapter	Tela ou adaptador
+Choose your screen's settings app	Escolha o app de ajustes da sua tela
+Couldn't open settings	Não foi possível abrir os ajustes
+Couldn't find the {} app. Choose it from the list.	Não encontrei o app de {}. Escolha na lista.
+↺  Automatic (default)	↺  Automático (padrão)
+Which app opens “{}”?	Qual app abre “{}”?
+This screen doesn't have built-in Android Auto.\n\nInstall the free app “Open Headunit” (github.com/andreknieriem/headunit-revived): copy its APK to the USB drive or to Download and tap the button again. Then connect the phone with a USB cable.	Esta tela não tem Android Auto integrado.\n\nInstale o app gratuito “Open Headunit” (github.com/andreknieriem/headunit-revived): copie o APK para o pendrive ou para Download e toque no botão de novo. Depois conecte o celular por cabo USB.
+Android Auto via USB cable (needs the Android Auto app on the phone)	Android Auto por cabo USB (precisa do app Android Auto no celular)
+Screen mirroring (needs the CarbitLink app on the phone)	Espelhamento de tela (precisa do app CarbitLink no celular)
+Android Auto / CarPlay built into the screen	Android Auto / CarPlay integrados na tela
+Another app…	Outro app…
+How do you want to connect your phone?	Como você quer conectar seu celular?
+Connection: {}. Change it by long-pressing the button.	Conexão: {}. Mude mantendo o botão pressionado.
+the browser	o navegador
+“{}” needs a newer Android than this screen has. Opening the factory browser.	“{}” precisa de um Android mais novo que o desta tela. Abrindo o navegador de fábrica.
+No browser found. Long-press it to choose one.	Não encontrei um navegador. Mantenha pressionado para escolher um.
+Allow “Install unknown apps” for Crux and tap again.	Permita “Instalar apps desconhecidos” para o Crux e toque de novo.
+Turn on “Unknown sources” and tap again.	Ative “Fontes desconhecidas” e toque de novo.
+Couldn't prepare {}	Não foi possível preparar {}
+Couldn't open the installer for {}	Não foi possível abrir o instalador para {}
+Apps  ·  Android {} (API {})	Aplicativos  ·  Android {} (API {})
+Partly cloudy	Parcialmente nublado
+Cloudy	Nublado
+Fog	Neblina
+Drizzle	Garoa
+Rain	Chuva
+Snow	Neve
+Storm	Tempestade
+Live map off	Mapa ao vivo desligado
+Performance	Desempenho
+Turn it off if the screen is slow: a decorative map stays and the speedometer keeps working	Desligue se a tela estiver lenta: fica um mapa decorativo e o velocímetro continua funcionando
+Crux isn't your home screen yet	O Crux ainda não é sua tela inicial
+That's why the factory menu shows up when you start the car or tap Home.\n\nTap “Set now”, choose Crux and then “Always”.	Por isso o menu de fábrica aparece ao ligar o carro ou ao tocar em Início.\n\nToque em “Definir agora”, escolha o Crux e depois “Sempre”.
+Set now	Definir agora
+Not now	Agora não
+Don't ask again	Não perguntar de novo
+Choose Crux and tap “Always”	Escolha o Crux e toque em “Sempre”
+Done: Crux is your home screen	Pronto: o Crux é sua tela inicial
+Set Crux manually	Definir o Crux manualmente
+Some screens don't show the list to choose from. Try this:\n\n1. Tap the screen's Home button (the house). If it asks which app to use, choose Crux → Always.\n2. If it doesn't ask: in the screen's settings look for Apps → Default apps → Home app and choose Crux.\n3. On Android 10 or newer, don't choose it from the screen's factory mode (“Launcher”, “Interface” or “UI”): on some brands that leaves other apps unable to open. On Android 4 to 9 you can use that option.\n\nIf your screen always goes back to its factory menu when it starts, turn on “Open Crux at startup” in Settings → System.	Algumas telas não mostram a lista para escolher. Tente assim:\n\n1. Toque no botão Início (a casinha) da tela. Se perguntar qual app usar, escolha Crux → Sempre.\n2. Se não perguntar: nos ajustes da tela procure Aplicativos → Apps padrão → Tela inicial (ou “App de início”) e escolha o Crux.\n3. No Android 10 ou mais novo, não escolha pelo modo fábrica da tela (“Launcher”, “Interface” ou “UI”): em algumas marcas isso deixa os outros apps sem abrir. No Android 4 a 9 você pode usar essa opção.\n\nSe a sua tela sempre volta ao menu de fábrica ao ligar, ative “Abrir o Crux ao ligar” em Ajustes → Sistema.
+Home screen	Tela inicial
+The one that shows at startup and when you tap Home	A que aparece ao ligar e ao tocar em Início
+Crux ✓	Crux ✓
+Another · tap to change	Outra · toque para mudar
+Open Crux at startup	Abrir o Crux ao ligar
+For screens that always start on their factory menu (Android 4 to 9)	Para telas que sempre iniciam no menu de fábrica (Android 4 a 9)
+Bluetooth music cuts out or doesn't show?	A música Bluetooth corta ou não aparece?
+What to do in each case	O que fazer em cada caso
+• It cuts out when you leave the Bluetooth app: leave with the Home button (the house), not Back. Back closes the factory app, and the music with it.\n\n• It doesn't play until you open the Bluetooth app: turn on “Open the Bluetooth music app when the phone connects” (right here). It opens the app for a moment and returns home.\n\n• The song doesn't show on the home screen (Android 5 or newer): turn on “Music from any app” above and give Crux notification access.\n\n• Check in Settings → Shortcuts & apps that “Bluetooth music” is your screen's Bluetooth app.	• Corta ao sair do app Bluetooth: saia com o botão Início (a casinha), não com Voltar. Voltar fecha o app de fábrica e a música junto.\n\n• Não toca até abrir o app Bluetooth: ative “Abrir o app de música Bluetooth ao conectar o celular” (aqui mesmo). Ele abre o app por um instante e volta ao início.\n\n• A música não aparece no início (Android 5 ou mais novo): ative “Música de qualquer app” acima e dê acesso às notificações ao Crux.\n\n• Confira em Ajustes → Atalhos e apps se “Música Bluetooth” é o app Bluetooth da sua tela.
+No permission	Sem permissão
+GPS off	GPS desligado
+Units	Unidades
+Automatic: mph in the US and UK	Automático: mph nos EUA e no Reino Unido
+Permissions → Location → Allow	Permissões → Localização → Permitir
+Turn on location for Crux in the screen's settings	Ative a localização para o Crux nos ajustes da tela
+Turn on location (GPS)	Ative a localização (GPS)
+Turn on location (GPS) in the screen's settings	Ative a localização (GPS) nos ajustes da tela
+No location permission · tap here	Sem permissão de localização · toque aqui
+Location off · tap here	Localização desligada · toque aqui
+No GPS signal · tap here	Sem sinal GPS · toque aqui
+Test version	Versão de teste
+Simulate screen	Simular tela
+To try other sizes on a tablet or phone	Para testar outros tamanhos em um tablet ou celular
 Real	Real
-Aceite	Óleo
-Configurar	Configurar
-¡Cambiar!	Trocar!
-Kilometraje estimado	Quilometragem estimada
-Próximo cambio	Próxima troca
-Faltan {}	Faltam {}
-¡Ya toca!	Já está na hora!
-Cambio de aceite	Troca de óleo
-Ya hice el cambio de aceite	Já fiz a troca de óleo
-Corregir el kilometraje actual	Corrigir a quilometragem atual
-Cambiar cada cuánto se hace	Mudar a frequência da troca
-Desactivar el recordatorio	Desativar o lembrete
-Recordatorio de cambio de aceite	Lembrete de troca de óleo
-StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	O StradaOS não consegue ler a quilometragem do painel do carro. Digite-a uma vez e o StradaOS vai somando o que você rodar com o GPS, para avisar quando chegar a hora da troca.\n\nDe vez em quando você pode corrigi-la com o valor real do painel.
-¿A cuántos {} fue el último cambio de aceite?	Com quantos {} foi a última troca de óleo?
-Kilometraje actual del tablero	Quilometragem atual do painel
-¿Cada cuántos {} cambias el aceite?	A cada quantos {} você troca o óleo?
-Escribe un número válido	Digite um número válido
-Kilometraje del tablero al hacer el cambio	Quilometragem do painel na troca
-Es hora del cambio de aceite	Hora de trocar o óleo
-El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	A quilometragem estimada é ≈ {} e já está na hora da troca de óleo (a cada {}).
-¿Ya lo hiciste?	Você já fez?
-Ya lo hice	Já fiz
-Aún no	Ainda não
-Se muestra al lado de la velocidad y avisa cuando toca	Aparece ao lado da velocidade e avisa quando chegar a hora
-Kilometraje actual	Quilometragem atual
-Estimado con el GPS. Corrígelo con el del tablero cuando quieras	Estimada pelo GPS. Corrija com a do painel quando quiser
-Cada cuánto	Frequência
-Orientación del mapa	Orientação do mapa
-El mapa apunta	O mapa aponta
-Según tu dirección: gira con el carro mientras te mueves	Conforme sua direção: gira com o carro enquanto você se move
-Norte arriba	Norte para cima
-Según tu dirección	Sua direção
-# 2.13: aceite (último cambio, unidad) y apps ocultas del cajón
-Último cambio	Última troca
-Corregir el último cambio	Corrigir a última troca
-¿Tu tablero marca kilómetros o millas?	Seu painel marca quilômetros ou milhas?
-Kilómetros (km)	Quilômetros (km)
-Millas (mi)	Milhas (mi)
-Revisa el último cambio	Confira a última troca
-El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	A última troca ({}) ficou acima da quilometragem atual ({}). Você digitou em outra unidade?
-Corregir	Corrigir
-Guardar igual	Salvar mesmo assim
-Kilometraje del tablero cuando se hizo	Quilometragem do painel quando foi feita
-Ocultas: {}	Ocultos: {}
-Ocultar del cajón	Ocultar da gaveta
-Información de la app	Informações do app
-Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	Oculto. Para ver de novo: Ajustes → Atalhos e apps → Apps ocultos
-Cajón de apps	Gaveta de apps
-Apps ocultas	Apps ocultos
-No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	Não aparecem na gaveta, mas continuam instalados e podem ir nos botões
-Buscar app	Buscar app
-Apps ocultas en el cajón	Apps ocultos na gaveta
-Se muestran todas las apps	Todos os apps são mostrados
-Apps ocultas: {}	Apps ocultos: {}
-# 2.14: desinstalar desde el cajón
-Desinstalar	Desinstalar
-# 2.14: salir de StradaOS (issue #9)
-Salir de StradaOS	Sair do StradaOS
-Abrir el launcher de fábrica	Abrir o launcher de fábrica
-Sale de StradaOS sin desinstalarlo	Sai do StradaOS sem desinstalar
-Desactivar StradaOS	Desativar o StradaOS
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Se a tela ficou presa no StradaOS: ele se desliga sozinho, sem janelas do Android
-Desinstalar StradaOS	Desinstalar o StradaOS
-Android pide confirmar	O Android pede confirmação
-No encontré otra pantalla de inicio en este equipo	Não encontrei outra tela inicial neste aparelho
-¿Cuál es el launcher de fábrica?	Qual é o launcher de fábrica?
-No se pudo abrir	Não foi possível abrir
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Não encontrei outra tela inicial: o StradaOS não pode ser desativado neste aparelho
-¿Desactivar StradaOS?	Desativar o StradaOS?
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	O StradaOS deixa de ser a tela inicial, não abre mais ao ligar e o launcher de fábrica volta. Não pede confirmações do Android, então funciona mesmo se a tela ficou presa.\n\nPara usar de novo depois: desinstale pelos ajustes da tela e instale outra vez.
-Desactivar	Desativar
-# 2.15: diseño del inicio
-Diseño del inicio	Layout do início
-Reproductor de música	Player de música
-Ponlo del lado del conductor para tenerlo a la mano	Coloque do lado do motorista para ter à mão
-Derecha	Direita
-Izquierda	Esquerda
-Tarjeta del vehículo	Cartão do veículo
-Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	Se você ocultar, a velocidade vai para cima e o mapa e o player ganham espaço
-Barra de botones	Barra de botões
-Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	Lateral: os botões vão para o lado e tudo fica maior em telas baixas como 1280×480
+Oil	Óleo
+Set up	Configurar
+Change it!	Trocar!
+Estimated odometer	Quilometragem estimada
+Next change	Próxima troca
+{} to go	Faltam {}
+It's due!	Já está na hora!
+Oil change	Troca de óleo
+I've done the oil change	Já fiz a troca de óleo
+Correct the current odometer	Corrigir a quilometragem atual
+Change how often it's done	Mudar a frequência da troca
+Turn off the reminder	Desativar o lembrete
+Oil change reminder	Lembrete de troca de óleo
+Crux can't read the car's dashboard odometer. Enter it once and Crux will add the distance you drive using GPS, to remind you when the change is due.\n\nNow and then you can correct it with the real dashboard reading.	O Crux não consegue ler a quilometragem do painel do carro. Digite-a uma vez e o Crux vai somando o que você rodar com o GPS, para avisar quando chegar a hora da troca.\n\nDe vez em quando você pode corrigi-la com o valor real do painel.
+Odometer at the last oil change ({})	Com quantos {} foi a última troca de óleo?
+Current dashboard odometer	Quilometragem atual do painel
+How many {} between oil changes?	A cada quantos {} você troca o óleo?
+Enter a valid number	Digite um número válido
+Dashboard odometer at the change	Quilometragem do painel na troca
+Time for an oil change	Hora de trocar o óleo
+The estimated odometer is ≈ {} and the oil change is due (every {}).	A quilometragem estimada é ≈ {} e já está na hora da troca de óleo (a cada {}).
+Have you done it?	Você já fez?
+Done	Já fiz
+Not yet	Ainda não
+Shown next to the speed; alerts you when it's due	Aparece ao lado da velocidade e avisa quando chegar a hora
+Current odometer	Quilometragem atual
+Estimated with GPS. Correct it with the dashboard reading anytime	Estimada pelo GPS. Corrija com a do painel quando quiser
+How often	Frequência
+Map orientation	Orientação do mapa
+Map points	O mapa aponta
+Direction of travel: turns with the car while you drive	Conforme sua direção: gira com o carro enquanto você se move
+North up	Norte para cima
+Direction of travel	Sua direção
+Last change	Última troca
+Correct the last change	Corrigir a última troca
+Does your dashboard show kilometers or miles?	Seu painel marca quilômetros ou milhas?
+Kilometers (km)	Quilômetros (km)
+Miles (mi)	Milhas (mi)
+Check the last change	Confira a última troca
+The last change ({}) is higher than the current odometer ({}). Did you type it in a different unit?	A última troca ({}) ficou acima da quilometragem atual ({}). Você digitou em outra unidade?
+Correct	Corrigir
+Save anyway	Salvar mesmo assim
+Dashboard odometer when it was done	Quilometragem do painel quando foi feita
+Hidden: {}	Ocultos: {}
+Hide from the drawer	Ocultar da gaveta
+App info	Informações do app
+Hidden. To show it again: Settings → Shortcuts & apps → Hidden apps	Oculto. Para ver de novo: Ajustes → Atalhos e apps → Apps ocultos
+App drawer	Gaveta de apps
+Hidden apps	Apps ocultos
+Not shown in the drawer, but still installed and available for the buttons	Não aparecem na gaveta, mas continuam instalados e podem ir nos botões
+Search apps	Buscar app
+Apps hidden from the drawer	Apps ocultos na gaveta
+All apps are shown	Todos os apps são mostrados
+Hidden apps: {}	Apps ocultos: {}
+Uninstall	Desinstalar
+Leave Crux	Sair do Crux
+Open the factory launcher	Abrir o launcher de fábrica
+Leaves Crux without uninstalling it	Sai do Crux sem desinstalar
+Disable Crux	Desativar o Crux
+If the screen got stuck on Crux: it turns itself off, with no Android pop-ups	Se a tela ficou presa no Crux: ele se desliga sozinho, sem janelas do Android
+Uninstall Crux	Desinstalar o Crux
+Android asks for confirmation	O Android pede confirmação
+I couldn't find another home screen on this device	Não encontrei outra tela inicial neste aparelho
+Which one is the factory launcher?	Qual é o launcher de fábrica?
+Couldn't open it	Não foi possível abrir
+I couldn't find another home screen: Crux can't be disabled on this device	Não encontrei outra tela inicial: o Crux não pode ser desativado neste aparelho
+Disable Crux?	Desativar o Crux?
+Crux stops being the home screen, no longer opens at startup and the factory launcher comes back. It doesn't need Android confirmations, so it works even if the screen got stuck.\n\nTo use it again later: uninstall it from the screen's settings and install it again.	O Crux deixa de ser a tela inicial, não abre mais ao ligar e o launcher de fábrica volta. Não pede confirmações do Android, então funciona mesmo se a tela ficou presa.\n\nPara usar de novo depois: desinstale pelos ajustes da tela e instale outra vez.
+Disable	Desativar
+Home layout	Layout do início
+Music player	Player de música
+Put it on the driver's side to keep it within reach	Coloque do lado do motorista para ter à mão
+Right	Direita
+Left	Esquerda
+Vehicle card	Cartão do veículo
+If you hide it, the speed moves to the top and the map and player get more room	Se você ocultar, a velocidade vai para cima e o mapa e o player ganham espaço
+Button bar	Barra de botões
+Side: the buttons go to the side and everything looks bigger on short screens like 1280×480	Lateral: os botões vão para o lado e tudo fica maior em telas baixas como 1280×480
 Normal	Normal
-Compacta	Compacta
-Lateral	Lateral
-Aceite: configurar	Óleo: configurar
-¡Cambiar aceite!	Trocar o óleo!
-Aceite: {}	Óleo: {}
-Mapa sin conexión	Mapa offline
-Archivo del mapa	Arquivo do mapa
-Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	Um arquivo .map (ex.: colombia.map) na memória da tela ou num pendrive: o mapa funciona sem internet
+Compact	Compacta
+Side	Lateral
+Oil: set up	Óleo: configurar
+Change the oil!	Trocar o óleo!
+Oil: {}	Óleo: {}
+Offline map	Mapa offline
+Map file	Arquivo do mapa
+A .map file (e.g. colombia.map) in the screen's storage or on a USB drive: the map works without internet	Um arquivo .map (ex.: colombia.map) na memória da tela ou num pendrive: o mapa funciona sem internet
 Error	Erro
-No se pudo abrir: {}	Não foi possível abrir: {}
-Toca para dejar de usarlo	Toque para deixar de usar
-Mapa sin conexión quitado	Mapa offline removido
-¿Dónde consigo el mapa?	Onde consigo o mapa?
-Mapas gratis de OpenStreetMap por país	Mapas gratuitos do OpenStreetMap por país
-Buscando mapas…	Procurando mapas…
-No se encontró ningún mapa	Nenhum mapa encontrado
-No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	Não há arquivos .map na memória da tela nem nos pendrives conectados. Toque em «Como conseguir» para ver onde baixar.
-Cómo conseguirlo	Como conseguir
-Elige el mapa	Escolha o mapa
-No se pudo usar este archivo	Não foi possível usar este arquivo
-Debe ser un mapa de mapsforge (.map) copiado completo.	Deve ser um mapa do mapsforge (.map) copiado por completo.
-Mapa sin conexión listo: {}	Mapa offline pronto: {}
-Sin permiso de almacenamiento no se pueden buscar mapas	Sem permissão de armazenamento não é possível procurar mapas
-Última posición · mapa sin conexión	Última posição · mapa offline
-no se encuentra el archivo	arquivo não encontrado
-sin permiso para leer el archivo	sem permissão para ler o arquivo
-no es un mapa de mapsforge (.map)	não é um mapa do mapsforge (.map)
-el archivo está incompleto (¿se copió entero?)	o arquivo está incompleto (foi copiado inteiro?)
-1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. Num computador ou celular, baixe o mapa do seu país (formato mapsforge, grátis):\ndownload.mapsforge.org/maps/v5\n\nColômbia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copie-o para um pendrive ou para a pasta Download da tela.\n\n3. Em Ajustes → Mapa e clima → Mapa offline, toque em «Arquivo do mapa» e escolha-o.\n\nO mapa é usado na tela inicial mesmo com internet. Para atualizá-lo, baixe um novo e substitua o arquivo.
-Toca para dejar de usarlo o borrarlo	Toque para deixar de usar ou apagar
-Descargar un mapa	Baixar um mapa
-Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	Escolha seu país: é baixado grátis do OpenStreetMap (mapsforge) e funciona sem internet
-Cargando la lista de mapas…	Carregando a lista de mapas…
-No se pudo cargar la lista de mapas	Não foi possível carregar a lista de mapas
-Revisa la conexión a internet e inténtalo de nuevo.	Verifique a conexão com a internet e tente de novo.
-por regiones	por regiões
-Elige el continente	Escolha o continente
-Tamaño	Tamanho
-Se guarda en	Salvo em
-Espacio libre	Espaço livre
-memoria	memória
-Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	Usa dados: melhor com WiFi ou um plano amplo. Você pode continuar usando a tela; se o sinal cair ou você desligá-la, o download continua depois.
-No hay espacio suficiente en la memoria.	Não há espaço suficiente na memória.
-Descargar	Baixar
-Descargando el mapa… puedes seguir usando la pantalla	Baixando o mapa… você pode continuar usando a tela
-Descarga en curso	Download em andamento
-Descarga en pausa	Download pausado
-Pausar	Pausar
-Continuar	Continuar
-Cancelar descarga	Cancelar download
-Descarga cancelada	Download cancelado
-Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	Este mapa foi baixado pelo StradaOS. Você pode deixar de usá-lo ou apagá-lo para liberar espaço.
-Puedes dejar de usar este mapa (el archivo no se borra).	Você pode deixar de usar este mapa (o arquivo não é apagado).
-Dejar de usarlo	Deixar de usar
-Borrar el archivo	Apagar o arquivo
-Mapa borrado	Mapa apagado
-Mapa descargado y listo: {}	Mapa baixado e pronto: {}
-Descargando	Baixando
-África	África
-Australia y Oceanía	Austrália e Oceania
-Centroamérica y el Caribe	América Central e Caribe
-Europa	Europa
-Norteamérica	América do Norte
-Rusia	Rússia
-Sudamérica	América do Sul
-sin conexión, reintentando…	sem conexão, tentando de novo…
-el archivo quedó incompleto	o arquivo ficou incompleto
-no se pudo guardar el archivo	não foi possível salvar o arquivo
-no hay espacio suficiente	não há espaço suficiente
-se cortó la descarga	o download foi interrompido
-Sin señal GPS · mapa sin conexión	Sem sinal de GPS · mapa offline
-Sin señal GPS ni internet	Sem sinal de GPS nem internet
-Sin señal GPS · última posición	Sem sinal de GPS · última posição
-# 2.17: tema por horario o del sistema, íconos de Wi-Fi y Bluetooth, barra, diagnóstico del mapa
-Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	Auto: por horário. Sistema: segue o modo escuro da tela (algumas mudam ao acender os faróis)
-Oscuro desde	Escuro a partir de
-Claro desde	Claro a partir de
-Íconos de Wi-Fi y Bluetooth	Ícones de Wi-Fi e Bluetooth
-Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	No topo, ao lado do clima. Toque para ligar ou desligar; mantenha pressionado para abrir os ajustes
-¿Apagar el Wi-Fi?	Desligar o Wi-Fi?
-La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	A tela fica sem internet (mapa ao vivo, clima e atualizações).
-Apagar	Desligar
-Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	Esta tela não deixa outro app mudar o Wi-Fi: abrindo os ajustes
-Encendiendo el Wi-Fi…	Ligando o Wi-Fi…
-Wi-Fi apagado	Wi-Fi desligado
-¿Apagar el Bluetooth?	Desligar o Bluetooth?
-Se desconecta el celular (música y llamadas).	O celular será desconectado (música e chamadas).
-Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	Esta tela não deixa outro app mudar o Bluetooth: abrindo os ajustes
-Encendiendo el Bluetooth…	Ligando o Bluetooth…
-Bluetooth apagado	Bluetooth desligado
-Lado de la barra lateral	Lado da barra lateral
-Automático: del lado del reproductor	Automático: do lado do player
-Nombres de los botones	Nomes dos botões
-Debajo de cada ícono de la barra	Embaixo de cada ícone da barra
-Permiso de ubicación: {}	Permissão de localização: {}
-NO (toca el letrero del mapa)	NÃO (toque no aviso do mapa)
-sí	sim
-GPS del equipo: {} · ubicación por red: {}	GPS do aparelho: {} · localização por rede: {}
-no encontrado	não encontrado
-encendido	ligado
-apagado	desligado
-encendida	ligada
-apagada	desligada
-Última señal: {}	Último sinal: {}
-ninguna desde que abrió StradaOS	nenhum desde que o StradaOS abriu
-hace {} s	há {} s
-hace {} min	há {} min
-Buscando desde hace {} min	Procurando há {} min
-Posición: {}	Posição: {}
-sin GPS	sem GPS
+Couldn't open: {}	Não foi possível abrir: {}
+Tap to stop using it	Toque para deixar de usar
+Offline map removed	Mapa offline removido
+Where do I get the map?	Onde consigo o mapa?
+Free OpenStreetMap maps by country	Mapas gratuitos do OpenStreetMap por país
+Looking for maps…	Procurando mapas…
+No map found	Nenhum mapa encontrado
+There are no .map files in the screen's storage or on connected USB drives. Tap “How to get it” to see where to download one.	Não há arquivos .map na memória da tela nem nos pendrives conectados. Toque em «Como conseguir» para ver onde baixar.
+How to get it	Como conseguir
+Choose the map	Escolha o mapa
+This file can't be used	Não foi possível usar este arquivo
+It must be a mapsforge map (.map), copied completely.	Deve ser um mapa do mapsforge (.map) copiado por completo.
+Offline map ready: {}	Mapa offline pronto: {}
+Without storage permission, maps can't be searched	Sem permissão de armazenamento não é possível procurar mapas
+Last position · offline map	Última posição · mapa offline
+file not found	arquivo não encontrado
+no permission to read the file	sem permissão para ler o arquivo
+not a mapsforge map (.map)	não é um mapa do mapsforge (.map)
+the file is incomplete (was it copied completely?)	o arquivo está incompleto (foi copiado inteiro?)
+1. On a computer or phone, download your country's map (mapsforge format, free):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copy it to a USB drive or to the screen's Download folder.\n\n3. In Settings → Map & weather → Offline map, tap “Map file” and choose it.\n\nThe map is used on the home screen even with internet. To update it, download a new one and replace the file.	1. Num computador ou celular, baixe o mapa do seu país (formato mapsforge, grátis):\ndownload.mapsforge.org/maps/v5\n\nColômbia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copie-o para um pendrive ou para a pasta Download da tela.\n\n3. Em Ajustes → Mapa e clima → Mapa offline, toque em «Arquivo do mapa» e escolha-o.\n\nO mapa é usado na tela inicial mesmo com internet. Para atualizá-lo, baixe um novo e substitua o arquivo.
+Tap to stop using or delete it	Toque para deixar de usar ou apagar
+Download a map	Baixar um mapa
+Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet	Escolha seu país: é baixado grátis do OpenStreetMap (mapsforge) e funciona sem internet
+Loading the list of maps…	Carregando a lista de mapas…
+Couldn't load the list of maps	Não foi possível carregar a lista de mapas
+Check your internet connection and try again.	Verifique a conexão com a internet e tente de novo.
+by region	por regiões
+Choose the continent	Escolha o continente
+Size	Tamanho
+Saved to	Salvo em
+Free space	Espaço livre
+storage	memória
+Uses data: best on WiFi or a generous plan. You can keep using the screen; if the signal drops or you turn it off, the download resumes later.	Usa dados: melhor com WiFi ou um plano amplo. Você pode continuar usando a tela; se o sinal cair ou você desligá-la, o download continua depois.
+There isn't enough free storage.	Não há espaço suficiente na memória.
+Download	Baixar
+Downloading the map… you can keep using the screen	Baixando o mapa… você pode continuar usando a tela
+Download in progress	Download em andamento
+Download paused	Download pausado
+Pause	Pausar
+Resume	Continuar
+Cancel download	Cancelar download
+Download canceled	Download cancelado
+Crux downloaded this map. You can stop using it or delete it to free up space.	Este mapa foi baixado pelo Crux. Você pode deixar de usá-lo ou apagá-lo para liberar espaço.
+You can stop using this map (the file isn't deleted).	Você pode deixar de usar este mapa (o arquivo não é apagado).
+Stop using it	Deixar de usar
+Delete the file	Apagar o arquivo
+Map deleted	Mapa apagado
+Map downloaded and ready: {}	Mapa baixado e pronto: {}
+Downloading	Baixando
+Africa	África
+Australia & Oceania	Austrália e Oceania
+Central America & Caribbean	América Central e Caribe
+Europe	Europa
+North America	América do Norte
+Russia	Rússia
+South America	América do Sul
+no connection, retrying…	sem conexão, tentando de novo…
+the file is incomplete	o arquivo ficou incompleto
+couldn't save the file	não foi possível salvar o arquivo
+not enough space	não há espaço suficiente
+the download was interrupted	o download foi interrompido
+No GPS signal · offline map	Sem sinal de GPS · mapa offline
+No GPS signal or internet	Sem sinal de GPS nem internet
+No GPS signal · last position	Sem sinal de GPS · última posição
+Auto: by schedule. System: follows the screen's dark mode (some switch it when you turn on the headlights)	Auto: por horário. Sistema: segue o modo escuro da tela (algumas mudam ao acender os faróis)
+Dark from	Escuro a partir de
+Light from	Claro a partir de
+Wi-Fi and Bluetooth icons	Ícones de Wi-Fi e Bluetooth
+At the top, next to the weather. Tap to turn on or off; press and hold to open its settings	No topo, ao lado do clima. Toque para ligar ou desligar; mantenha pressionado para abrir os ajustes
+Turn off Wi-Fi?	Desligar o Wi-Fi?
+The screen will lose internet (live map, weather and updates).	A tela fica sem internet (mapa ao vivo, clima e atualizações).
+Turn off	Desligar
+This screen doesn't let other apps change Wi-Fi: opening its settings	Esta tela não deixa outro app mudar o Wi-Fi: abrindo os ajustes
+Turning on Wi-Fi…	Ligando o Wi-Fi…
+Wi-Fi off	Wi-Fi desligado
+Turn off Bluetooth?	Desligar o Bluetooth?
+Your phone will disconnect (music and calls).	O celular será desconectado (música e chamadas).
+This screen doesn't let other apps change Bluetooth: opening its settings	Esta tela não deixa outro app mudar o Bluetooth: abrindo os ajustes
+Turning on Bluetooth…	Ligando o Bluetooth…
+Bluetooth off	Bluetooth desligado
+Side bar position	Lado da barra lateral
+Automatic: on the player's side	Automático: do lado do player
+Button names	Nomes dos botões
+Under each icon in the bar	Embaixo de cada ícone da barra
+Location permission: {}	Permissão de localização: {}
+NO (tap the map label)	NÃO (toque no aviso do mapa)
+yes	sim
+Head unit GPS: {} · network location: {}	GPS do aparelho: {} · localização por rede: {}
+not found	não encontrado
+off	desativado
+Last signal: {}	Último sinal: {}
+none since Crux opened	nenhum desde que o Crux abriu
+{} s ago	há {} s
+{} min ago	há {} min
+Searching for {} min	Procurando há {} min
+Position: {}	Posição: {}
+no GPS	sem GPS
 Zoom: {}	Zoom: {}
-Mapa sin conexión: {}	Mapa offline: {}
-ninguno	nenhum
+Offline map: {}	Mapa offline: {}
+none	nenhuma
 error: {}	erro: {}
-{} · en uso	{} · em uso
-{} · fuera del área del archivo	{} · fora da área do arquivo
-Teselas dibujadas desde el archivo: {} · {} ms cada una	Blocos desenhados do arquivo: {} · {} ms cada
-Proveedor: {}	Provedor: {}
-{} · ninguna fuente respondió ({} vueltas)	{} · nenhuma fonte respondeu ({} voltas)
-Teselas descargadas: {} · en caché: {}	Blocos baixados: {} · em cache: {}
-Errores seguidos: {}	Erros seguidos: {}
-Último error: {}	Último erro: {}
-Fuentes probadas:	Fontes testadas:
+{} · in use	{} · em uso
+{} · outside the file's area	{} · fora da área do arquivo
+Tiles drawn from the file: {} · {} ms each	Blocos desenhados do arquivo: {} · {} ms cada
+Provider: {}	Provedor: {}
+{} · no source answered ({} rounds)	{} · nenhuma fonte respondeu ({} voltas)
+Tiles downloaded: {} · cached: {}	Blocos baixados: {} · em cache: {}
+Errors in a row: {}	Erros seguidos: {}
+Last error: {}	Último erro: {}
+Sources tried:	Fontes testadas:
 • {}: {}	• {}: {}
-sin probar	não testada
-certificado	certificado
-OSM Alemania	OSM Alemanha
-OSM Francia	OSM França
-OSM Humanitario	OSM Humanitário
-Esri gris oscuro	Esri cinza escuro
-sin iniciar	não iniciado
-TLS listo ({}), {} raíces	TLS pronto ({}), {} raízes
-TLS listo ({}), {} raíces, {} omitidas	TLS pronto ({}), {} raízes, {} omitidas
-TLS no disponible: {}	TLS indisponível: {}
-Íconos de Wi-Fi y Bluetooth arriba	Ícones de Wi-Fi e Bluetooth no topo
-Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	Bluetooth: estado do celular pelo app de fábrica; toque para abri-lo
-Tema según el modo oscuro del sistema	Tema conforme o modo escuro do sistema
-Pantallas que lo cambian (p. ej. con las luces)	Telas que o mudam (ex.: com os faróis)
-el sistema está en modo oscuro	o sistema está no modo escuro
-el sistema está en modo claro	o sistema está no modo claro
-# 2.18: botones de conexión, clima detallado, ocultar velocidad/aceite/reproductor, botón del navegador, foto tal cual
-Cargando…	Carregando…
-Esperando la ubicación…	Aguardando a localização…
-Máx {} · Mín {}	Máx {} · Mín {}
-Sensación {}	Sensação {}
-Humedad {}	Umidade {}
-Viento {}	Vento {}
-PRÓXIMAS HORAS	PRÓXIMAS HORAS
-PRÓXIMOS DÍAS	PRÓXIMOS DIAS
-Ahora	Agora
-Hoy	Hoje
-El clima está apagado en Ajustes → Mapa y clima	O clima está desligado em Ajustes → Mapa e clima
-Esperando la ubicación para el clima…	Aguardando a localização para o clima…
-Cargando el clima…	Carregando o clima…
-Velocidad y servicio	Velocidade e manutenção
-En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	No cartão do veículo (ou no topo se você ocultá-lo). Desligue se o carro ou a tela não tiver GPS: a foto ocupa esse espaço
-Aceite en el inicio	Óleo na tela inicial
-Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	Ao lado da velocidade. Mesmo oculto, o aviso de troca de óleo continua aparecendo
-Tarjeta del reproductor	Cartão do player
-Si la ocultas, el mapa gana espacio	Se você ocultar, o mapa ganha espaço
-Botones de conexión	Botões de conexão
-Con uno o ninguno, el clima ocupa el espacio libre del mapa	Com um ou nenhum, o clima ocupa o espaço livre do mapa
-Android Auto y CarPlay	Android Auto e CarPlay
-Solo Android Auto	Só Android Auto
-Solo CarPlay	Só CarPlay
-Botón del navegador	Botão do navegador
-El botón redondo del mapa que abre tu app de navegación	O botão redondo do mapa que abre seu app de navegação
-Grande	Grande
-Muy grande	Muito grande
-Oculto	Oculto
-Lado del botón del navegador	Lado do botão do navegador
-Automático: del lado del reproductor (el del conductor)	Automático: do lado do player (o do motorista)
-Usar la foto original, sin recortar ni quitar el fondo	Usar a foto original, sem cortar nem remover o fundo
-Se le quita el fondo automáticamente, o la puedes usar tal cual	O fundo é removido automaticamente, ou você pode usá-la como está
-Lluvia {}	Chuva {}
-Abriendo la foto…	Abrindo a foto…
-Vista previa	Pré-visualização
-Sin fondo · nivel {} de 4	Sem fundo · nível {} de 4
-Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	Sem fundo · nível {} de 4 (também remove o reflexo do chão)
-Usar la foto original, con fondo	Usar a foto original, com fundo
-Quitar el fondo	Remover o fundo
-No se detectó un fondo liso: se usa la foto tal cual	Não foi detectado um fundo liso: a foto é usada como está
-Se usa tal cual; si quieres, le puedes quitar el fondo	Usada como está; se quiser, pode remover o fundo
-# 2.19: cantidad y tamaño de los botones, íconos de apps, packs de íconos, barra oculta, tamaño de la letra
-Cantidad de botones	Quantidade de botões
-«Apps» siempre queda al final	«Apps» sempre fica no final
-Tamaño de los íconos	Tamanho dos ícones
-Pequeño	Pequeno
-Pequeña	Pequena
-Íconos de la barra	Ícones da barra
-Apps: el ícono de la app que abre cada botón (radio, cámara…)	Apps: o ícone do app que cada botão abre (rádio, câmera…)
-Pack de íconos	Pacote de ícones
-Instala uno (los de Nova o ADW sirven) y elígelo aquí	Instale um (os do Nova ou ADW servem) e escolha aqui
-Cambia los íconos de la barra y del cajón de apps	Muda os ícones da barra e da gaveta de apps
-Ninguno (íconos de siempre)	Nenhum (ícones de sempre)
-No hay packs de íconos instalados	Não há pacotes de ícones instalados
-Ese pack no trae la lista de íconos (appfilter)	Esse pacote não traz a lista de ícones (appfilter)
-Pack listo: {} íconos	Pacote pronto: {} ícones
-Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	Lateral: os botões vão para o lado e tudo fica maior em telas baixas como 1280×480. Oculta: o botão Apps vai para o topo
-Oculta	Oculta
-Tamaño de la letra	Tamanho da letra
-Para leer mejor de lejos o que quepa más	Para ler melhor de longe ou caber mais
-# 2.20: velocímetro analógico, velocímetro sobre el mapa, mantenimientos a medida
-Velocímetro	Velocímetro
-En la tarjeta del vehículo. Toma el color de acento	No cartão do veículo. Usa a cor de destaque
+not tried	não testada
+certificate	certificado
+OSM Germany	OSM Alemanha
+OSM France	OSM França
+OSM Humanitarian	OSM Humanitário
+Esri dark gray	Esri cinza escuro
+not started	não iniciado
+TLS ready ({}), {} roots	TLS pronto ({}), {} raízes
+TLS ready ({}), {} roots, {} skipped	TLS pronto ({}), {} raízes, {} omitidas
+TLS not available: {}	TLS indisponível: {}
+Wi-Fi and Bluetooth icons at the top	Ícones de Wi-Fi e Bluetooth no topo
+Bluetooth: phone status from the factory app; tap to open it	Bluetooth: estado do celular pelo app de fábrica; toque para abri-lo
+Theme that follows the system dark mode	Tema conforme o modo escuro do sistema
+Screens that switch it (e.g. with the headlights)	Telas que o mudam (ex.: com os faróis)
+the system is in dark mode	o sistema está no modo escuro
+the system is in light mode	o sistema está no modo claro
+Loading…	Carregando…
+Waiting for location…	Aguardando a localização…
+High {} · Low {}	Máx {} · Mín {}
+Feels like {}	Sensação {}
+Humidity {}	Umidade {}
+Wind {}	Vento {}
+NEXT HOURS	PRÓXIMAS HORAS
+NEXT DAYS	PRÓXIMOS DIAS
+Now	Agora
+Today	Hoje
+Weather is off in Settings → Map & weather	O clima está desligado em Ajustes → Mapa e clima
+Waiting for location to get the weather…	Aguardando a localização para o clima…
+Loading the weather…	Carregando o clima…
+Speed and service	Velocidade e manutenção
+On the vehicle card (or at the top if you hide it). Turn it off if your car or screen has no GPS: the photo takes that space	No cartão do veículo (ou no topo se você ocultá-lo). Desligue se o carro ou a tela não tiver GPS: a foto ocupa esse espaço
+Oil on the home screen	Óleo na tela inicial
+Next to the speed. Even if you hide it, the oil change alert still shows up	Ao lado da velocidade. Mesmo oculto, o aviso de troca de óleo continua aparecendo
+Player card	Cartão do player
+If you hide it, the map gets more space	Se você ocultar, o mapa ganha espaço
+Connection buttons	Botões de conexão
+With one or none, the weather fills the free space on the map	Com um ou nenhum, o clima ocupa o espaço livre do mapa
+Android Auto and CarPlay	Android Auto e CarPlay
+Android Auto only	Só Android Auto
+CarPlay only	Só CarPlay
+Navigation button	Botão do navegador
+The round map button that opens your navigation app	O botão redondo do mapa que abre seu app de navegação
+Large	Grande
+Extra large	Muito grande
+Hidden	Oculta
+Navigation button side	Lado do botão do navegador
+Automatic: on the player's side (the driver's side)	Automático: do lado do player (o do motorista)
+Use the original photo, without cropping or removing the background	Usar a foto original, sem cortar nem remover o fundo
+The background is removed automatically, or you can use it as is	O fundo é removido automaticamente, ou você pode usá-la como está
+Rain {}	Chuva {}
+Opening the photo…	Abrindo a foto…
+Preview	Pré-visualização
+Background removed · level {} of 4	Sem fundo · nível {} de 4
+Background removed · level {} of 4 (also removes the floor reflection)	Sem fundo · nível {} de 4 (também remove o reflexo do chão)
+Use the original photo, with background	Usar a foto original, com fundo
+Remove background	Remover o fundo
+No plain background found: the photo is used as is	Não foi detectado um fundo liso: a foto é usada como está
+Used as is; you can remove the background if you want	Usada como está; se quiser, pode remover o fundo
+Number of buttons	Quantidade de botões
+"Apps" always stays last	«Apps» sempre fica no final
+Icon size	Tamanho dos ícones
+Small	Pequena
+Bar icons	Ícones da barra
+Apps: the icon of the app each button opens (radio, camera…)	Apps: o ícone do app que cada botão abre (rádio, câmera…)
+Icon pack	Pacote de ícones
+Install one (Nova or ADW packs work) and pick it here	Instale um (os do Nova ou ADW servem) e escolha aqui
+Changes the icons of the bar and the app drawer	Muda os ícones da barra e da gaveta de apps
+None (default icons)	Nenhum (ícones de sempre)
+No icon packs installed	Não há pacotes de ícones instalados
+That pack has no icon list (appfilter)	Esse pacote não traz a lista de ícones (appfilter)
+Pack ready: {} icons	Pacote pronto: {} ícones
+Side: buttons go on the side and everything looks bigger on short screens like 1280×480. Hidden: the Apps button goes at the top	Lateral: os botões vão para o lado e tudo fica maior em telas baixas como 1280×480. Oculta: o botão Apps vai para o topo
+Text size	Tamanho da letra
+To read better from afar or fit more	Para ler melhor de longe ou caber mais
+Speedometer	Velocímetro
+On the vehicle card. Uses the accent color	No cartão do veículo. Usa a cor de destaque
 Digital	Digital
-Analógico	Analógico
-Mixto	Misto
-Velocímetro sobre el mapa	Velocímetro sobre o mapa
-Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	Redondo, num canto do mapa (em vez da velocidade no topo)
-Mantenimiento	Manutenção
-Otros mantenimientos	Outras manutenções
-Agregar mantenimiento	Adicionar manutenção
-Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	Filtros, velas, freios, correia, seguro… Avisa por quilômetros, por tempo ou o que vier primeiro
-Filtro de aire	Filtro de ar
-Bujías	Velas de ignição
-Pastillas de freno	Pastilhas de freio
-Líquido de frenos	Fluido de freio
-Refrigerante	Líquido de arrefecimento
-Correa de distribución	Correia dentada
-Rotación de llantas	Rodízio de pneus
-Alineación y balanceo	Alinhamento e balanceamento
-Revisión de la batería	Revisão da bateria
-Seguro obligatorio (SOAT)	Seguro obrigatório
-Revisión técnico-mecánica	Inspeção veicular
-Otro (escribe el nombre)	Outro (digite o nome)
-Nombre del mantenimiento	Nome da manutenção
-Por kilómetros	Por quilômetros
-Por tiempo	Por tempo
-Lo que llegue primero	O que vier primeiro
-¿Cada cuántos meses?	A cada quantos meses?
-¿Cada cuántos {}?	A cada quantos {}?
-¿A cuántos {} fue la última vez?	Com quantos {} foi a última vez?
-¿Cuándo fue la última vez?	Quando foi a última vez?
-Kilometraje del tablero	Quilometragem do painel
-StradaOS no puede leer el kilometraje del carro. Escríbelo una vez y StradaOS le suma lo que recorras con el GPS.	O StradaOS não consegue ler a quilometragem do carro. Digite uma vez e o StradaOS soma o que você rodar pelo GPS.
-Escribirlo	Digitar
-Última vez	Última vez
-Cambiar cada cuánto	Mudar a frequência
-Corregir la última vez	Corrigir a última vez
-¿Borrar «{}»?	Apagar «{}»?
-Kilometraje del tablero al hacerlo	Quilometragem do painel ao fazer
-Es hora de: {}	Hora de: {}
-¡Toca: {}!	Hora de: {}!
-Cada {}	A cada {}
-cada {} mes	a cada {} mês
-cada {} meses	a cada {} meses
-¿Cada cuánto tiempo?	De quanto em quanto tempo?
-Días	Dias
-Semanas	Semanas
-Meses	Meses
-cada día	todo dia
-cada semana	toda semana
-cada mes	todo mês
-cada {} días	a cada {} dias
-cada {} semanas	a cada {} semanas
-(lo primero)	(o que vier primeiro)
-{} meses	{} meses
-{} día	{} dia
-{} días	{} dias
-# 2.20: Ajustes reordenados, sección Mantenimientos, íconos, velocímetro del mapa
-Mantenimientos	Manutenção
-Barra de apps	Barra de apps
-Tarjetas	Cartões
-Barra de arriba	Barra superior
-Diseño de la barra	Layout da barra
-Botones (déjalos presionados en el inicio para cambiarlos)	Botões (mantenha pressionado na tela inicial para mudar)
-Texto	Texto
-Kilometraje	Quilometragem
-Escríbelo una vez y StradaOS le suma lo que recorras con el GPS	Digite uma vez e o StradaOS soma o que você rodar pelo GPS
-Avisa cuando toca el cambio	Avisa quando for hora da troca
-En el inicio	Na tela inicial
-Mantenimiento en el inicio	Manutenção na tela inicial
-Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	Ao lado da velocidade aparece o mais próximo (óleo ou outro). Os avisos continuam mesmo se ocultar
-Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	Aparece ao lado da velocidade: ative «Velocidade e manutenção» em Tela inicial
-Aceite, filtros, SOAT y más	Óleo, filtros, seguro e mais
-Ahora están en su propia sección	Agora têm sua própria seção
-Al encender	Ao ligar
-Launcher predeterminado	Launcher padrão
-Esquina del velocímetro	Canto do velocímetro
-Automático: arriba, en el lado contrario al botón del navegador	Automático: no topo, do lado oposto ao botão do navegador
-Arriba a la izquierda	Superior esquerdo
-Arriba a la derecha	Superior direito
-Abajo a la izquierda	Inferior esquerdo
-Abajo a la derecha	Inferior direito
-Tamaño del velocímetro	Tamanho do velocímetro
-En pantallas bajas se limita para no tapar el mapa	Em telas baixas é limitado para não cobrir o mapa
-Elige un ícono	Escolha um ícone
-Cambiar el ícono	Mudar o ícone
-Filtro de combustible	Filtro de combustível
-Aire acondicionado	Ar-condicionado
-Lavado	Lavagem
-# 2.21: ventanas propias, diagnósticos traducidos, copia de seguridad, app al encender, diseño vertical
-Fuente: {}	Fonte: {}
-Pista: {}	Faixa: {}
-Carátula: {}	Capa: {}
-Lector de notificaciones (accesibilidad): {}	Leitor de notificações (acessibilidade): {}
-ACTIVO	ATIVO
-Última notificación de Open Headunit: {}	Última notificação do Open Headunit: {}
-ninguna	nenhuma
-{} s, carátula {}, textos {}	{} s, capa {}, textos {}
-Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit em execução: {} · celular por USB em modo Android Auto: {}
-no se sabe	não se sabe
-Android Auto conectado (para StradaOS): {}	Android Auto conectado (para o StradaOS): {}
-App Bluetooth conectada: {}	App Bluetooth conectado: {}
-Audio Bluetooth automático: {}	Áudio Bluetooth automático: {}
-desactivado	desativado
-no aplica (otra marca)	não se aplica (outra marca)
-App de música Bluetooth: {} · abrir al conectar: {}	App de música Bluetooth: {} · abrir ao conectar: {}
-no encontrada	não encontrado
-Sonido en Bluetooth (estimado): {} · app al frente: {}	Som no Bluetooth (estimado): {} · app em primeiro plano: {}
-Activaciones: {}	Ativações: {}
-Eventos Bluetooth:	Eventos Bluetooth:
-(sin eventos)	(sem eventos)
+Analog	Analógico
+Mixed	Misto
+Speedometer on the map	Velocímetro sobre o mapa
+Round, in a corner of the map (instead of the speed at the top)	Redondo, num canto do mapa (em vez da velocidade no topo)
+Maintenance	Manutenção
+Other maintenance	Outras manutenções
+Add maintenance	Adicionar manutenção
+Filters, spark plugs, brakes, belt, insurance… Reminds you by distance, by time or whichever comes first	Filtros, velas, freios, correia, seguro… Avisa por quilômetros, por tempo ou o que vier primeiro
+Air filter	Filtro de ar
+Spark plugs	Velas de ignição
+Brake pads	Pastilhas de freio
+Brake fluid	Fluido de freio
+Coolant	Líquido de arrefecimento
+Timing belt	Correia dentada
+Tire rotation	Rodízio de pneus
+Alignment and balancing	Alinhamento e balanceamento
+Battery check	Revisão da bateria
+Mandatory insurance	Seguro obrigatório
+Vehicle inspection	Inspeção veicular
+Other (type the name)	Outro (digite o nome)
+Maintenance name	Nome da manutenção
+By distance	Por quilômetros
+By time	Por tempo
+Whichever comes first	O que vier primeiro
+Every how many months?	A cada quantos meses?
+Every how many {}?	A cada quantos {}?
+At how many {} was the last time?	Com quantos {} foi a última vez?
+When was the last time?	Quando foi a última vez?
+Dashboard odometer	Quilometragem do painel
+Crux can't read the car's odometer. Type it once and Crux adds what you drive using GPS.	O Crux não consegue ler a quilometragem do carro. Digite uma vez e o Crux soma o que você rodar pelo GPS.
+Type it	Digitar
+Last time	Última vez
+Change how often	Mudar a frequência
+Fix the last time	Corrigir a última vez
+Delete "{}"?	Apagar «{}»?
+Dashboard odometer when done	Quilometragem do painel ao fazer
+Time for: {}	Hora de: {}
+Due: {}!	Hora de: {}!
+Every {}	A cada {}
+every {} month	a cada {} mês
+every {} months	a cada {} meses
+How often?	De quanto em quanto tempo?
+Days	Dias
+Weeks	Semanas
+Months	Meses
+every day	todo dia
+every week	toda semana
+every month	todo mês
+every {} days	a cada {} dias
+every {} weeks	a cada {} semanas
+(whichever first)	(o que vier primeiro)
+{} months	{} meses
+{} day	{} dia
+{} days	{} dias
+App bar	Barra de apps
+Cards	Cartões
+Top bar	Barra superior
+Bar layout	Layout da barra
+Buttons (press and hold them on the home screen to change them)	Botões (mantenha pressionado na tela inicial para mudar)
+Text	Texto
+Odometer	Quilometragem
+Type it once and Crux adds what you drive using GPS	Digite uma vez e o Crux soma o que você rodar pelo GPS
+Reminds you when the change is due	Avisa quando for hora da troca
+On the home screen	Na tela inicial
+Maintenance on the home screen	Manutenção na tela inicial
+Next to the speed you see the closest one (oil or another). Alerts still show up even if you hide it	Ao lado da velocidade aparece o mais próximo (óleo ou outro). Os avisos continuam mesmo se ocultar
+Shown next to the speed: turn on "Speed and service" in Home screen	Aparece ao lado da velocidade: ative «Velocidade e manutenção» em Tela inicial
+Oil, filters, insurance and more	Óleo, filtros, seguro e mais
+They now have their own section	Agora têm sua própria seção
+At startup	Ao ligar
+Default launcher	Launcher padrão
+Speedometer corner	Canto do velocímetro
+Automatic: top, opposite the navigation button	Automático: no topo, do lado oposto ao botão do navegador
+Top left	Superior esquerdo
+Top right	Superior direito
+Bottom left	Inferior esquerdo
+Bottom right	Inferior direito
+Speedometer size	Tamanho do velocímetro
+On short screens it's limited so it doesn't cover the map	Em telas baixas é limitado para não cobrir o mapa
+Choose an icon	Escolha um ícone
+Change the icon	Mudar o ícone
+Fuel filter	Filtro de combustível
+Air conditioning	Ar-condicionado
+Car wash	Lavagem
+Source: {}	Fonte: {}
+Track: {}	Faixa: {}
+Album art: {}	Capa: {}
+Notification reader (accessibility): {}	Leitor de notificações (acessibilidade): {}
+ACTIVE	ATIVO
+Last Open Headunit notification: {}	Última notificação do Open Headunit: {}
+{} s, album art {}, texts {}	{} s, capa {}, textos {}
+Open Headunit running: {} · phone on USB in Android Auto mode: {}	Open Headunit em execução: {} · celular por USB em modo Android Auto: {}
+unknown	não se sabe
+Android Auto connected (for Crux): {}	Android Auto conectado (para o Crux): {}
+Bluetooth app connected: {}	App Bluetooth conectado: {}
+Automatic Bluetooth audio: {}	Áudio Bluetooth automático: {}
+not applicable (other brand)	não se aplica (outra marca)
+Bluetooth music app: {} · open on connect: {}	App de música Bluetooth: {} · abrir ao conectar: {}
+Sound on Bluetooth (estimated): {} · app in front: {}	Som no Bluetooth (estimado): {} · app em primeiro plano: {}
+Activations: {}	Ativações: {}
+Bluetooth events:	Eventos Bluetooth:
+(no events)	(sem eventos)
 no	não
-conectado a la app Bluetooth	conectado ao app Bluetooth
-la app Bluetooth se cerró	o app Bluetooth foi fechado
-se reinicia muy seguido: pausa de 15 min	reinicia com muita frequência: pausa de 15 min
-activar audio: el celular no está conectado por Bluetooth	ativar áudio: o celular não está conectado por Bluetooth
-activar audio: el celular está en pausa	ativar áudio: o celular está em pausa
-modo de audio Bluetooth solicitado	modo de áudio Bluetooth solicitado
-activar audio falló: {}	falha ao ativar o áudio: {}
-el celular empezó a sonar	o celular começou a tocar
-revisión falló: {}	falha na verificação: {}
-otra fuente al frente: {}	outra fonte em primeiro plano: {}
-no se cambió: StradaOS acaba de arrancar	não mudou: o StradaOS acabou de iniciar
-no se cambió: llamada en curso	não mudou: chamada em andamento
-no se cambió: Android Auto tiene el sonido	não mudou: o Android Auto está com o som
-el sonido ya es Bluetooth	o som já está no Bluetooth
-celular conectado por Bluetooth	celular conectado por Bluetooth
-no se abrió la app BT: cámara de reversa al frente	app BT não foi aberto: câmera de ré em primeiro plano
-no se abrió la app BT: no sé qué app está al frente	app BT não foi aberto: não sei qual app está em primeiro plano
-no se abrió la app BT: ajustes abiertos	app BT não foi aberto: ajustes abertos
-abierta {} para tomar el sonido (luego vuelve a {})	{} aberto para assumir o som (depois volta para {})
-abierta {} para tomar el sonido	{} aberto para assumir o som
-no se volvió: el usuario abrió {}	não voltou: o usuário abriu {}
-Android Auto se desconectó	O Android Auto desconectou
-Registro técnico para enviar al desarrollador (se guarda en español).	Registro técnico para enviar ao desenvolvedor (fica guardado em espanhol).
-Preparando {}…	Preparando {}…
-Copia de seguridad	Backup
-Guardar una copia	Salvar um backup
-Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	Ajustes, manutenções, quilometragem e a foto do veículo em um arquivo, na tela ou em um pendrive. Nada é enviado para a internet
-Restaurar una copia	Restaurar um backup
-Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	Recupere tudo depois de restaurar a tela, ou passe para outra tela
-Copia automática	Backup automático
-Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	Sempre que você muda algo, um backup é atualizado na tela e no pendrive que estiver conectado
-Memoria de la pantalla	Memória da tela
-Memoria USB	Pendrive USB
-Elegir otra carpeta…	Escolher outra pasta…
-¿Dónde guardar la copia?	Onde salvar o backup?
-No se pudo abrir el selector de archivos	Não foi possível abrir o seletor de arquivos
-No se pudo guardar la copia	Não foi possível salvar o backup
-Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	Essa memória não deixou gravar o arquivo. Tente outra memória ou «Escolher outra pasta…».
-Copia guardada	Backup salvo
-Se guardó en:	Salvo em:
-Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	Ao restaurar a tela de fábrica, a memória dela também pode ser apagada: guarde outro backup em um pendrive por segurança.
-No se pudo leer el archivo	Não foi possível ler o arquivo
-Buscando copias…	Procurando backups…
-No se encontró ninguna copia	Nenhum backup encontrado
-No hay copias de StradaOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «StradaOS-backup» y termina en .json.	Não há backups do StradaOS na memória da tela nem nos pendrives conectados. O arquivo se chama «StradaOS-backup» e termina em .json.
-automática	automático
-Buscar el archivo…	Procurar o arquivo…
-Elige la copia	Escolha o backup
-No se pudo restaurar	Não foi possível restaurar
-Este archivo no es una copia de seguridad de StradaOS	Este arquivo não é um backup do StradaOS
-Copia del	Backup de
-Pantalla:	Tela:
-Ajustes guardados:	Ajustes salvos:
-con la foto del vehículo	com a foto do veículo
-Se reemplaza toda la configuración actual de StradaOS por la de la copia.	Toda a configuração atual do StradaOS é substituída pela do backup.
-¿Restaurar esta copia?	Restaurar este backup?
-Restaurar	Restaurar
-Copia restaurada	Backup restaurado
-Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo	Este backup foi feito com uma versão mais nova do StradaOS. Atualize o StradaOS e tente de novo
-No se pudo guardar la configuración	Não foi possível salvar a configuração
-La copia está dañada o incompleta	O backup está danificado ou incompleto
-Abrir una app al encender	Abrir um app ao ligar
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	O StradaOS abre o app por um momento ao iniciar (por exemplo o rádio, para começar a tocar) e volta ao início
-Copia de seguridad en un archivo (pantalla o USB)	Backup em um arquivo (tela ou USB)
-en Android 10+ la carpeta se elige con el selector de archivos	no Android 10+ a pasta é escolhida com o seletor de arquivos
-Diseño vertical	Layout vertical
-Pantallas en vertical (tipo Tesla)	Telas na vertical (tipo Tesla)
-en uso	em uso
-esta pantalla es horizontal	esta tela é horizontal
-# 2.21.1: PR #26 (wsx79)
-Pantalla completa	Tela cheia
-Ocultar la barra del sistema	Ocultar a barra do sistema
-Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	Esconde também a barra de navegação da sua tela (embaixo ou na lateral). Deslize da borda para vê-la por um momento
-Corrección del velocímetro	Correção do velocímetro
-Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	Soma ou subtrai da velocidade do GPS para coincidir com o painel do seu carro
+connected to the Bluetooth app	conectado ao app Bluetooth
+the Bluetooth app closed	o app Bluetooth foi fechado
+it restarts too often: pausing for 15 min	reinicia com muita frequência: pausa de 15 min
+enable audio: the phone isn't connected over Bluetooth	ativar áudio: o celular não está conectado por Bluetooth
+enable audio: the phone is paused	ativar áudio: o celular está em pausa
+Bluetooth audio mode requested	modo de áudio Bluetooth solicitado
+enabling audio failed: {}	falha ao ativar o áudio: {}
+the phone started playing	o celular começou a tocar
+check failed: {}	falha na verificação: {}
+another source in front: {}	outra fonte em primeiro plano: {}
+not switched: Crux has just started	não mudou: o Crux acabou de iniciar
+not switched: call in progress	não mudou: chamada em andamento
+not switched: Android Auto has the sound	não mudou: o Android Auto está com o som
+the sound is already on Bluetooth	o som já está no Bluetooth
+phone connected over Bluetooth	celular conectado por Bluetooth
+BT app not opened: reverse camera in front	app BT não foi aberto: câmera de ré em primeiro plano
+BT app not opened: can't tell which app is in front	app BT não foi aberto: não sei qual app está em primeiro plano
+BT app not opened: settings are open	app BT não foi aberto: ajustes abertos
+opened {} to take the sound (then back to {})	{} aberto para assumir o som (depois volta para {})
+opened {} to take the sound	{} aberto para assumir o som
+didn't return: the user opened {}	não voltou: o usuário abriu {}
+Android Auto disconnected	O Android Auto desconectou
+Preparing {}…	Preparando {}…
+Backup	Backup
+Save a backup	Salvar um backup
+Settings, maintenance, odometer and the vehicle photo in one file, on the screen or on a USB drive. Nothing is uploaded to the internet	Ajustes, manutenções, quilometragem e a foto do veículo em um arquivo, na tela ou em um pendrive. Nada é enviado para a internet
+Restore a backup	Restaurar um backup
+Get everything back after resetting the screen, or move it to another screen	Recupere tudo depois de restaurar a tela, ou passe para outra tela
+Automatic backup	Backup automático
+Every time you change something, a backup is updated on the screen and on the connected USB drive	Sempre que você muda algo, um backup é atualizado na tela e no pendrive que estiver conectado
+Screen storage	Memória da tela
+USB drive	Pendrive USB
+Choose another folder…	Escolher outra pasta…
+Where should the backup be saved?	Onde salvar o backup?
+Couldn't open the file picker	Não foi possível abrir o seletor de arquivos
+Couldn't save the backup	Não foi possível salvar o backup
+That storage didn't allow writing the file. Try another one or “Choose another folder…”.	Essa memória não deixou gravar o arquivo. Tente outra memória ou «Escolher outra pasta…».
+Backup saved	Backup salvo
+Saved to:	Salvo em:
+A factory reset of the screen can also erase its storage: keep another backup on a USB drive to be safe.	Ao restaurar a tela de fábrica, a memória dela também pode ser apagada: guarde outro backup em um pendrive por segurança.
+Couldn't read the file	Não foi possível ler o arquivo
+Looking for backups…	Procurando backups…
+No backup found	Nenhum backup encontrado
+There are no Crux backups in the screen's storage or on connected USB drives. The file is called “Crux-backup” and ends in .json.	Não há backups do Crux na memória da tela nem nos pendrives conectados. O arquivo se chama «Crux-backup» e termina em .json.
+automatic	automático
+Browse for the file…	Procurar o arquivo…
+Choose the backup	Escolha o backup
+Couldn't restore	Não foi possível restaurar
+This file is not a Crux backup	Este arquivo não é um backup do Crux
+Backup from	Backup de
+Screen:	Tela:
+Settings saved:	Ajustes salvos:
+with the vehicle photo	com a foto do veículo
+All current Crux settings are replaced with the ones in the backup.	Toda a configuração atual do Crux é substituída pela do backup.
+Restore this backup?	Restaurar este backup?
+Restore	Restaurar
+Backup restored	Backup restaurado
+This backup was made with a newer version of Crux. Update Crux and try again	Este backup foi feito com uma versão mais nova do Crux. Atualize o Crux e tente de novo
+Couldn't save the settings	Não foi possível salvar a configuração
+The backup is damaged or incomplete	O backup está danificado ou incompleto
+Open an app at startup	Abrir um app ao ligar
+Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home	O Crux abre o app por um momento ao iniciar (por exemplo o rádio, para começar a tocar) e volta ao início
+Backup to a file (screen or USB)	Backup em um arquivo (tela ou USB)
+on Android 10+ you choose the folder with the file picker	no Android 10+ a pasta é escolhida com o seletor de arquivos
+Portrait layout	Layout vertical
+Portrait screens (Tesla style)	Telas na vertical (tipo Tesla)
+in use	em uso
+this screen is landscape	esta tela é horizontal
+Full screen	Tela cheia
+Hide the system bar	Ocultar a barra do sistema
+Also hides your screen's navigation bar (bottom or side). Swipe from the edge to see it for a moment	Esconde também a barra de navegação da sua tela (embaixo ou na lateral). Deslize da borda para vê-la por um momento
+Speedometer correction	Correção do velocímetro
+Adds or subtracts from the GPS speed so it matches your car's dashboard	Soma ou subtrai da velocidade do GPS para coincidir com o painel do seu carro
+Go to…	Ir para…
+Rerouting…	Recalculando rota…
+You have arrived at your destination	Você chegou ao seu destino
+Turn on Live map in Settings → Map & weather	Ative o Mapa ao vivo em Configurações → Mapa e clima
+Type an address or place	Digite um endereço ou local
+RECENTS	RECENTES
+Where to?	Para onde?
+Search	Buscar
+Searching…	Buscando…
+Couldn't search	Não foi possível buscar
+No results found	Nenhum resultado encontrado
+Results	Resultados
+Waiting for GPS signal to calculate the route	Aguardando sinal GPS para calcular a rota
+Calculating route…	Calculando rota…
+Couldn't calculate route	Não foi possível calcular a rota
+Change destination	Alterar destino
+Mute voice guidance	Silenciar voz de navegação
+Turn on voice guidance	Ativar voz de navegação
+North up view	Norte para cima
+Direction of travel view	Sentido de deslocamento
+Open in another app	Abrir em outro app
+Stop navigation	Parar navegação
+Map navigation	Navegação no mapa
+Voice on	Voz ligada
+Voice muted	Voz silenciada
+On Crux map	No mapa do Crux
+Opens with the map button (Waze, Maps, OsmAnd… or built-in on map)	Abre com o botão de mapa (Waze, Maps, OsmAnd… ou integrado)
+Navigation voice	Voz da navegação
+Spoken turn-by-turn directions during the trip	Instruções faladas curva a curva durante o trajeto
+★  On Crux map (built-in)	★  No mapa do Crux (integrado)
+Coordinates	Coordenadas
+No route found	Nenhuma rota encontrada
+Route recalculated	Rota recalculada
+Start on {}	Comece em {}
+Start driving	Comece a dirigir
+At the roundabout, take exit {} onto {}	Na rotatória, pegue a saída {} para {}
+At the roundabout, take exit {}	Na rotatória, pegue a saída {}
+At the roundabout, continue onto {}	Na rotatória, siga em direção a {}
+At the roundabout, take the exit	Na rotatória, pegue a saída
+Make a U-turn onto {}	Faça o retorno em {}
+Make a U-turn	Faça o retorno
+Turn slight right onto {}	Vire levemente à direita em {}
+Turn slight right	Vire levemente à direita
+Turn right onto {}	Vire à direita em {}
+Turn right	Vire à direita
+Turn sharp right onto {}	Vire acentuadamente à direita em {}
+Turn sharp right	Vire acentuadamente à direita
+Turn slight left onto {}	Vire levemente à esquerda em {}
+Turn slight left	Vire levemente à esquerda
+Turn left onto {}	Vire à esquerda em {}
+Turn left	Vire à esquerda
+Turn sharp left onto {}	Vire acentuadamente à esquerda em {}
+Turn sharp left	Vire acentuadamente à esquerda
+Merge onto {}	Entre em {}
+Take the ramp	Pegue a alça
+Continue on {}	Continue em {}
+Go straight	Siga em frente
+In 500 meters	Em 500 metros
+In 150 meters	Em 150 metros
+In 500 feet	Em 500 pés
+In a quarter mile	Em um quarto de milha
+In {}	Em {}
+Offline · return to route	Offline · retorne à rota
+Home	Casa
+Work	Trabalho
+Tap to save current GPS	Toque para salvar o GPS atual
+Go now	Ir agora
+Update with current GPS	Atualizar com GPS atual
+Removed	Removido
+Waiting for GPS signal to save location	Aguardando sinal GPS para salvar o local
+Saved as Home	Salvo como Casa
+Saved as Work	Salvo como Trabalho
+Fuel	Combustível
+Health	Saúde
+Parking	Estacionamento
+Food	Comida
+FAVORITES	FAVORITOS
+Remove from favorites	Remover dos favoritos
+Add to favorites	Adicionar aos favoritos
+Save as Home	Salvar como Casa
+Save as Work	Salvar como Trabalho
+Added to favorites	Adicionado aos favoritos
+Approximate route (local offline map)	Rota aproximada (mapa offline local)
+Saved route (offline)	Rota salva (offline)
+Recalculate route	Recalcular rota
+saved route	rota salva
+offline · approximate	offline · aproximado
+approximate	aproximado
+Internet is required for long routes or without a local map	Internet necessária para rotas longas ou sem mapa local
+Local map	Mapa local
+Town	Cidade
+Neighborhood	Bairro
+Street	Rua
+Gas station	Posto de combustível
+Clinic	Clínica
+Pharmacy	Farmácia
+Restaurant	Restaurante
+Cafe	Café
+Supermarket	Supermercado
+Airport	Aeroporto
+Station	Estação
+Place	Local
+with traffic	com trânsito
+Live traffic enabled	Trânsito ao vivo ativado
+Live traffic	Trânsito ao vivo
+Shows road congestion on the map and avoids jams (uses free TomTom key)	Mostra o trânsito no mapa e evita congestionamentos (chave TomTom gratuita)
+Free TomTom key	Chave TomTom gratuita
+For live traffic layers and traffic-aware routes (free sign-up at developer.tomtom.com)	Para camadas de trânsito e rotas (cadastro gratuito em developer.tomtom.com)
+Free TomTom API key	Chave API TomTom gratuita
+Custom traffic layer (advanced)	Camada de trânsito personalizada (avançado)
+Transparent traffic tile URL with {z}/{x}/{y}	URL de blocos de trânsito transparente com {z}/{x}/{y}
+Traffic layer URL {z}/{x}/{y} (empty = automatic)	URL camada de trânsito {z}/{x}/{y} (vazio = automático)
+OSRM routing server (advanced)	Servidor de rotas OSRM (avançado)
+Custom OSRM-compatible URL (empty = automatic)	URL compatível com OSRM (vazio = automático)
+OSRM server URL (empty = automatic)	URL do servidor OSRM (vazio = automático)
+TLS compatibility for routing	Compatibilidade TLS para rotas
+For older head units where HTTPS routing or search fails	Para multimídias antigas onde a busca ou rota HTTPS falha
+Showing arrival time	Mostrando horário de chegada
+Showing remaining time	Mostrando tempo restante
+Speed camera	Radar de velocidade
+Navigate Home	Navegar para Casa
+Navigate Work	Navegar para Trabalho
+Volume	Volume
+Set up “{}” first in Navigation	Configure “{}” primeiro em Navegação
+Audio unavailable	Áudio indisponível
+Media volume	Volume de mídia
+Muted	Silenciado
+Unmute	Ativar som
+Mute	Silenciar
+Trip distance	Distância da viagem
+Driving time	Tempo de condução
+Average speed	Velocidade média
+Top speed	Velocidade máxima
+Total distance	Distância total
+Trip computer	Computador de bordo
+GPS trip distance, driving time, and speeds	Distância GPS, tempo de condução e velocidades
+Trip	Viagem
+Reset trip	Zerar viagem
+Trip reset	Viagem zerada
+STOPS	PARADAS
++ Add stop along route	+ Adicionar parada na rota
+Stop mode active: pick a stop	Modo parada ativo: escolha uma parada
+Search stop along route	Buscar parada na rota
+Add stop along route	Adicionar parada na rota
+Choose final destination	Escolha o destino final
+Parked car	Carro estacionado
+Saved at	Salvo em
+Add as stop	Adicionar como parada
+Stop added	Parada adicionada
+Pick a stop	Escolha uma parada
+Choose route	Escolha a rota
+Route	Rota
+Fastest	Mais rápida
+incident	incidente
+incidents	incidentes
+incident on route	incidente na rota
+incidents on route	incidentes na rota
+Route incidents	Incidentes na rota
+Sun	Sol
+Auto: fixed schedule. Sun: sunrise/sunset from GPS. System: follows headlights or display theme	Auto: horário fixo. Sol: nascer/pôr do sol via GPS. Sistema: faróis ou tema
+Sunrise	Nascer do sol
+Sunset	Pôr do sol
+No GPS fix yet (using fixed hours until signal)	Sem sinal GPS ainda (usando horários fixos)
+Today's solar schedule	Horário solar de hoje
+Map card	Cartão do mapa
+When hidden, next turn appears in top bar and other cards expand	Se oculto, a próxima curva aparece no topo e os outros cartões expandem
+Navigation & alerts	Navegação e alertas
+Avoid tolls	Evitar pedágios
+Try to avoid toll roads when routing	Tenta evitar rodovias com pedágio
+Avoid highways	Evitar rodovias
+Try to avoid motorways or freeways	Tenta evitar vias expressas ou rodovias
+Alternative routes	Rotas alternativas
+Show 2 or 3 route options before starting	Mostra 2 ou 3 opções de rota antes de iniciar
+Show estimated arrival clock time instead of remaining duration	Mostra o horário estimado de chegada em vez do tempo restante
+Check closures or accidents once when routing (TomTom)	Verifica interdições ou acidentes ao traçar rota (TomTom)
+Speed limit & alert	Limite de velocidade e alerta
+Show speed limit sign on the map and alert when exceeding it	Mostra placa de limite no mapa e alerta se ultrapassar
+Overspeed threshold	Margem de tolerância
+Margin above speed limit before triggering alert	Margem acima do limite antes de alertar
+Speeding alert sound	Som de alerta de velocidade
+Play a beep when exceeding the threshold	Toca um bipe ao ultrapassar a margem
+Offline speed camera alerts	Alertas de radar offline
+Alert when approaching speed cameras in the local .map file	Alerta ao se aproximar de radares do arquivo .map local
+Road closed	Via interditada
+Lane closed	Faixa interditada
+Accident	Acidente
+Roadworks	Obras na pista
+Stopped traffic	Trânsito parado
+Road incident	Incidente na via
+Speed camera ahead	Radar à frente
+Afnon (Islamic)	Afnon (Islâmico)
+Afnon (Islamic Dashboard)	Afnon (Painel islâmico)
+Afnon (Emerald)	Afnon (Esmeralda)
+Afnon Gold	Ouro Afnon
+Emerald	Esmeralda
+Countdown in top bar or card, calculation, Qibla, and Quran Radio	Contagem na barra ou cartão, cálculo, Qibla e Rádio Alcorão
+Top bar only	Apenas barra superior
+Hijri date in top bar	Data Hijri na barra superior
+Hijri date adjustment	Ajuste da data Hijri
+-2 days	-2 dias
+-1 day	-1 dia
+0 (Standard)	0 (Padrão)
++1 day	+1 dia
++2 days	+2 dias
+Ramadan & Jumu'ah badges	Selos de Ramadã e Jumu'ah
+Calculation method	Método de cálculo
+100% offline astronomical calculation	Cálculo astronômico 100% offline
+Muslim World League (MWL)	Liga Islâmica Mundial (MWL)
+ISNA (North America)	ISNA (América do Norte)
+Egyptian General Authority	Autoridade Geral Egípcia
+Umm al-Qura (Makkah)	Umm al-Qura (Meca)
+Karachi (Univ. of Islamic Sciences)	Karachi (Univ. de Ciências Islâmicas)
+Gulf / UAE / Qatar	Golfo / EAU / Catar
+Tehran	Teerã
+Standard	Padrão
+Tone	Toque
+Voice	Voz
+Minutes before each prayer	Minutos antes de cada oração
+Traveler mode (Qasr > 80 km)	Modo viajante (Qasr > 80 km)
+Travel prayer (Du'a al-Safar)	Oração de viagem (Du'a al-Safar)
+Prayer · GPS…	Oração · GPS…
+Waiting for GPS signal	Aguardando sinal GPS
+N	N
+NE	NE
+E	L
+SE	SE
+S	S
+SW	SO
+W	O
+NW	NO
+Companion	Companheiro
+Faith Companion	Companheiro de fé
+Schedule & Compass	Horários e bússola
+Schedule & compass	Horários e bússola
+Devotional Radio	Rádio Devocional
+Nearest Worship	Local de culto próximo
+Nearest Place of Worship	Local de culto mais próximo
+Worship	Culto
+Crux · Auto Head Unit UI	Crux · Interface para multimídia
+Free and open source. A new life for Android car head units.	Gratuito e de código aberto. Uma nova vida para multimídias Android.
+Based on StradaOS	Baseado no StradaOS
+Upstream project by lordnordic-debug (GPL-3.0)	Projeto original de lordnordic-debug (GPL-3.0)
+StradaOS by lordnordic-debug (GPL-3.0)	StradaOS por lordnordic-debug (GPL-3.0)
+Crux builds on StradaOS by lordnordic-debug, licensed under GNU GPL-3.0.	O Crux é baseado no StradaOS de lordnordic-debug, sob licença GNU GPL-3.0.
+Upstream	Projeto base
+Head unit Android version	Versão Android da multimídia
+Technical log to send to the developer (saved in English).	Registro técnico para enviar ao desenvolvedor (salvo em inglês).
+Exit Crux	Sair do Crux
+Also notify about GitHub releases	Notificar também lançamentos no GitHub
+Optional: GitHub downloads do not go through store review	Opcional: downloads do GitHub não passam pela revisão da loja
+You installed Crux from {}. If you turn this on, Crux will check releases at github.com/{} once a day and offer to download them directly.\n\nThose downloads bypass store review and may be available earlier than the store.	Você instalou o Crux pela {}. Se ativar, o Crux verificará lançamentos em github.com/{} uma vez ao dia e oferecerá download direto.\n\nEsses downloads ignoram a revisão da loja e podem sair antes.
+Enable	Ativar
+Star on GitHub	Dar estrela no GitHub
+Help more drivers discover Crux	Ajude mais motoristas a descobrirem o Crux
+Star on GitHub ⭐	Estrela no GitHub ⭐
+Open the repository and tap Star. Thank you!	Abra o repositório e toque em Star. Obrigado!
+Report a bug or suggest a feature	Reportar erro ou sugerir recurso
+Open a GitHub issue (attach diagnostics)	Abra uma issue no GitHub (anexe o diagnóstico)
+Report an issue	Reportar problema
+Share your head unit model and Android version. You can attach the CruxDiag folder (System → Export diagnostics).	Informe o modelo da multimídia e a versão Android. Você pode anexar a pasta CruxDiag (Sistema → Exportar diagnóstico).
+Asia	Ásia
+empty index	índice vazio
+offline, retrying…	sem rede, tentando de novo…
+file is incomplete	arquivo incompleto
+could not save file	não foi possível salvar o arquivo
+not enough storage space	espaço de armazenamento insuficiente
+download interrupted	download interrompido
+Prayer/devotion schedules, sacred calendars, direction compass, travel prayer, and live radio	Horários de oração/devoção, calendários sagrados, bússola, oração de viagem e rádio ao vivo
+Companion settings	Configurações do companheiro
+Countdown placement, calculation options, compass, and radio	Posição da contagem regressiva, cálculo, bússola e rádio
+Active tradition	Tradição ativa
+Schedule countdown	Contagem regressiva
+Show in the top bar, on the home card, or both	Mostrar na barra superior, no cartão inicial ou em ambos
+Top bar and home card	Barra superior e cartão inicial
+Home card only	Apenas cartão inicial
+Travel prayer on departure	Oração de viagem ao partir
+Announces the travel prayer when driving faster than 15 km/h	Anuncia a oração de viagem ao passar de 15 km/h
+Displays the Islamic calendar beside the date	Exibe o calendário islâmico ao lado da data
+Match your local lunar sighting	Ajustar conforme a observação lunar local
+Shows Iftar/Suhoor during Ramadan and Friday reminder	Mostra Iftar/Suhoor no Ramadã e lembrete de sexta
+Prayer calculation & alerts	Cálculo das orações e alertas
+Asr juristic school	Escola jurídica de Asr
+Alert at prayer time	Alerta na hora da oração
+Briefly ducks music for the chime or voice	Reduz brevemente a música para o toque ou voz
+Advance reminder	Lembrete antecipado
+Travel (Safar)	Viagem (Safar)
+Detects long routes or distance from Home	Detecta rotas longas ou distância de Casa
+Active	Ativo
+Tools	Ferramentas
+Daily schedule	Agenda diária
+View times and direction to {}	Ver horários e direção para {}
+View daily schedule and sacred calendar	Ver agenda diária e calendário sagrado
+Sacred text, translation, and voice playback	Texto sagrado, tradução e leitura por voz
+{} live devotional stations	{} estações devocionais ao vivo
+Offline (.map) or online search	Busca offline (.map) ou online
+Islam	Islã
+Christianity	Cristianismo
+Judaism	Judaísmo
+Hinduism	Hinduísmo
+Sikhism	Siquismo
+Christian Radio	Rádio Cristã
+Jewish Radio	Rádio Judaica
+Gurbani Radio	Rádio Gurbani
+Prayer	Oração
+Tap for details	Toque para detalhes
+Waiting for GPS signal to calculate local times.	Aguardando sinal GPS para calcular os horários locais.
+Arrow points relative to the vehicle heading	A seta aponta em relação à frente do veículo
+Arrow points relative to North (drive to calibrate heading)	A seta aponta em relação ao Norte (dirija para calibrar a frente)
+Listen (Voice)	Ouvir (Voz)
+Kaaba	Caaba
+Church	Igreja
+Synagogue	Sinagoga
+Temple	Templo
+Gurdwara	Gurdwara
+Nearest Church	Igreja mais próxima
+Nearest Synagogue	Sinagoga mais próxima
+Nearest Temple	Templo mais próximo
+Nearest Gurdwara	Gurdwara mais próximo
+Nearest {}	{} mais próximo
+Sunday Worship	Culto de domingo
+Devotion · GPS…	Devoção · GPS…
+Morning Prayer	Oração da manhã
+Midday Prayer	Oração do meio-dia
+Evening Vespers	Vésperas
+Night Compline	Completas
+Traveler's Safe Driving Prayer	Oração do viajante ao volante
+Christmas Day	Natal
+Easter Sunday	Domingo de Páscoa
+Good Friday	Sexta-feira Santa
+Lent	Quaresma
+Advent	Advento
+Mizrach (Jerusalem)	Mizrach (Jerusalém)
+Jerusalem	Jerusalém
+Wayfarer's Prayer (Tefilat HaDerech)	Oração do viajante (Tefilat HaDerech)
+Zmanim · GPS…	Zmanim · GPS…
+Shabbat	Shabat
+Safe Journey Mantra (Shubh Yatra)	Mantra de boa viagem (Shubh Yatra)
+Panchang · GPS…	Panchang · GPS…
+Travel Prayer (Ardas Shabad)	Oração de viagem (Ardas Shabad)
+Nitnem · GPS…	Nitnem · GPS…
+Stop	Parar
+Safar	Safar
+Quran	Alcorão
+Masjid	Mesquita
+Nearest Masjid	Mesquita mais próxima
+Iftar	Iftar
+Suhoor	Suhoor
+Qasr	Qasr
+Travel (Qasr)	Viagem (Qasr)
+Prayer time	Hora da oração
+in %d min	em %d min
+Quran Radio	Rádio Alcorão
+Qibla	Qibla
+Qibla direction	Direção da Qibla
+Distance to Kaaba	Distância até a Caaba
+Connecting…	Conectando…
+LIVE	AO VIVO
+Paused	Pausado
+2 rak'ahs (Qasr)	2 rak'ahs (Qasr)
+3 rak'ahs	3 rak'ahs
+2 rak'ahs	2 rak'ahs
+Ramadan	Ramadã
+Jumu'ah	Jumu'ah
+Day of Arafah	Dia de Arafah
+White Days	Dias Brancos
+Eid al-Fitr	Eid al-Fitr
+Eid al-Adha	Eid al-Adha
+Ashura	Ashura
+Tefilah	Tefilah
+Yatra	Yatra
+Bhajans	Bhajans
+Ardas	Ardas
+Gurbani	Gurbani
+Panchang	Panchang
+Nitnem	Nitnem
+Safar active (>80 km): Dhuhr + Asr and Maghrib + Isha may be combined (Jam').	Safar ativo (>80 km): Dhuhr + Asr e Maghrib + Isha podem ser combinadas (Jam').
+Christmastide	Tempo do Natal
+Epiphany	Epifania
+Palm Sunday	Domingo de Ramos
+Eastertide	Tempo Pascal
+Pentecost	Pentecostes
+Ordinary Time	Tempo Comum
+Rosh Hashanah	Rosh Hashaná
+Yom Kippur	Yom Kipur
+Hanukkah	Chanucá
+Passover	Pessach
+Ekadashi	Ekadashi
+Purnima	Purnima
+Amavasya	Amavasya
+Rahu Kaal	Rahu Kaal
+Daily window	Janela diária
+Tithi	Tithi
+Shukla Paksha	Shukla Paksha
+Krishna Paksha	Krishna Paksha
+Vaisakhi	Vaisakhi
+Erev Shabbat	Véspera de Shabat
+Sukkot	Sucot
+Purim	Purim
+Alot HaShachar	Alot HaShachar (Alba)
+Netz HaHamah (Sunrise)	Netz HaHamah (Nascer do sol)
+Sof Zman Shema	Sof Zman Shemá
+Chatzot	Chatzot (Meio-dia)
+Mincha Gedolah	Minchá Guedolá
+Plag HaMincha	Plag HaMinchá
+Candle Lighting	Acendimento das velas
+Shkiah (Sunset)	Shkiá (Pôr do sol)
+Havdalah (Tzeit)	Havdalá (Tzeit)
+Tzeit HaKochavim	Tzeit HaKochavim
+Brahma Muhurta	Brahma Muhurta
+Suryodaya (Sunrise)	Suryodaya (Nascer do sol)
+Abhijit Muhurta	Abhijit Muhurta
+Sandhya (Sunset)	Sandhya (Pôr do sol)
+Amrit Vela	Amrit Vela
+Sunrise (Asa Di Var)	Nascer do sol (Asa Di Var)
+Rehras Sahib	Rehras Sahib
+Kirtan Sohila	Kirtan Sohila
+The Lord will watch over your coming and going both now and forevermore.	O Senhor guardará a tua entrada e a tua saída, desde agora e para sempre.
+Heavenly Father, grant me wisdom, alertness, and patience on the road. Watch over every passenger and fellow traveler, and bring us safely to our destination. Amen.	Pai celestial, concede-me sabedoria, atenção e paciência na estrada. Protege cada passageiro e viajante, e leva-nos em segurança ao nosso destino. Amém.
+Travel prayer	Oração de viagem
+Nearest	Mais próximo
+Saved: Map navigation	Salvo: Navegação no mapa
+Removed from favorites	Removido dos favoritos
+Show remaining time	Mostrar tempo restante
+Show arrival time	Mostrar horário de chegada
+Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display	Afnon: noite esmeralda. Auto: horário fixo. Sol: GPS. Sistema: faróis ou tela
+Hospital	Hospital
+Hotel	Hotel

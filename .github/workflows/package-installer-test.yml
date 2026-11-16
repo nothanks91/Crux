@@ -1,0 +1,51 @@
+name: Package Installer Test
+
+# Manual diagnostic: copies released APKs to /sdcard/Download and launches Android's system PackageInstaller
+# on API 23, logging dialog text and PackageInstaller output.
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: 'Versions to test (space-separated; "beta" = Crux Beta prerelease)'
+        default: 'beta'
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 23, arch: x86 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apks
+          for v in ${{ inputs.versions }}; do
+            if [ "$v" = beta ]; then
+              curl -fsSL -o apks/Crux-beta.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/beta/Crux-beta.apk"
+            else
+              curl -fsSL -o "apks/Crux-$v.apk" "https://github.com/${GITHUB_REPOSITORY}/releases/download/v$v/Crux-$v.apk"
+            fi
+          done
+          ls -l apks
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run Android Emulator API ${{ matrix.api }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          target: default
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
+          emulator-boot-timeout: 900
+          script: bash .github/scripts/instalador.sh

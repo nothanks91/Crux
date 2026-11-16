@@ -1,0 +1,65 @@
+# Offline Map Renderer (Desktop): downloads a mapsforge .map file and renders sample tiles using OfflineMap.java
+# and the Java2D stubs in .github/tools/mapa. Resulting PNGs are pushed to the "mapa-pruebas" branch.
+name: Offline Map Test (Desktop)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Cache Colombia map
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: colombia.map
+          key: mapsforge-colombia-${{ github.run_id }}
+          restore-keys: mapsforge-colombia-
+
+      - name: Download colombia.map
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          if [ ! -s colombia.map ]; then
+            curl -fL --retry 5 -o colombia.map https://download.mapsforge.org/maps/v5/south-america/colombia.map
+          fi
+          ls -l colombia.map
+
+      - name: Compile and render sample tiles
+        run: |
+          set -e
+          T=.github/tools/mapa
+          mkdir -p cls out
+          javac --release 8 -encoding UTF-8 -d cls $T/android/graphics/*.java $T/stub/com/crux/launcher/*.java app/src/main/java/com/crux/launcher/OfflineMap.java
+          render() { java -Djava.awt.headless=true -cp cls com.crux.launcher.Probar colombia.map "$@" | tee -a out/timings.txt; }
+          render
+          for z in 14 15 16 17; do
+            render out/medellin-z$z-dark.png 6.2442 -75.5680 $z 3 dark
+            render out/medellin-z$z-light.png 6.2442 -75.5680 $z 3 light
+          done
+          render out/bogota-z16-dark.png 4.6097 -74.0817 16 3 dark
+          render out/bogota-z15-light.png 4.6097 -74.0817 15 3 light
+          render out/cartagena-z14-dark.png 10.4236 -75.5478 14 3 dark
+          render out/cartagena-z15-light.png 10.4236 -75.5478 15 3 light
+          render out/medellin-z16-dark-2x.png 6.2442 -75.5680 16 2 dark 384
+
+      - name: Publish rendered tiles
+        run: |
+          cd out
+          git init -q -b mapa-pruebas
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Offline map test renders"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" mapa-pruebas

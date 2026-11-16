@@ -2,33 +2,33 @@ plugins {
     id 'com.android.application'
 }
 
-// Firma de release: se toma de variables de entorno (GitHub Actions). Sin ellas, el APK de release
-// queda sin firmar (así lo necesita F-Droid, que firma con su propia clave).
-def ksPath = System.getenv('STRADAOS_KEYSTORE')
+// Release signing: taken from environment variables (GitHub Actions). Without them, the release APK
+// stays unsigned (required for F-Droid, which signs with its own key).
+def ksPath = System.getenv('CRUX_KEYSTORE') ?: System.getenv('STRADAOS_KEYSTORE')
 
 android {
-    namespace 'com.stradaos.launcher'
+    namespace 'com.crux.launcher'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.stradaos.launcher'
-        // Android 4.1+: el objetivo del proyecto es revivir pantallas de carro antiguas.
+        applicationId 'com.crux.launcher'
+        // Android 4.1+: supports revivable legacy head units as well as modern screens.
         minSdk 16
-        // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas.
+        // 28 intentionally: preserves proven behavior across old and modern head units.
         targetSdk 28
-        versionCode 53
-        versionName '2.21.1'
-        manifestPlaceholders = [appLabel: 'StradaOS']
+        versionCode 54
+        versionName '3.0.0'
+        manifestPlaceholders = [appLabel: 'Crux']
     }
 
     signingConfigs {
         if (ksPath) {
             release {
                 storeFile file(ksPath)
-                storePassword System.getenv('STRADAOS_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('STRADAOS_KEY_ALIAS')
-                keyPassword System.getenv('STRADAOS_KEY_PASSWORD')
-                enableV1Signing true   // Android 4.x solo entiende la firma v1
+                storePassword(System.getenv('CRUX_KEYSTORE_PASSWORD') ?: System.getenv('STRADAOS_KEYSTORE_PASSWORD'))
+                keyAlias(System.getenv('CRUX_KEY_ALIAS') ?: System.getenv('STRADAOS_KEY_ALIAS'))
+                keyPassword(System.getenv('CRUX_KEY_PASSWORD') ?: System.getenv('STRADAOS_KEY_PASSWORD'))
+                enableV1Signing true   // Android 4.x only supports v1 signing
                 enableV2Signing true
             }
         }
@@ -39,12 +39,11 @@ android {
             minifyEnabled false
             if (ksPath) signingConfig signingConfigs.release
         }
-        // Versión de prueba: se instala junto a la normal (otro paquete y otro nombre). En GitHub Actions se firma
-        // con la misma llave que la normal para que cada prueba nueva se instale encima de la anterior.
+        // Beta/test build: installs side-by-side with a separate package and name.
         debug {
             applicationIdSuffix '.debug'
-            versionNameSuffix '-prueba'
-            manifestPlaceholders = [appLabel: 'StradaOS Prueba']
+            versionNameSuffix '-beta'
+            manifestPlaceholders = [appLabel: 'Crux Beta']
             if (ksPath) signingConfig signingConfigs.release
         }
     }
@@ -67,15 +66,14 @@ android {
 
     applicationVariants.configureEach { variant ->
         variant.outputs.configureEach {
-            outputFileName = "StradaOS-${variant.versionName}.apk"
+            outputFileName = "Crux-${variant.versionName}.apk"
         }
     }
 }
 
-// API oculta de Android 4.0–4.3 (IRemoteControlDisplay) para leer la pista en reproducción.
-// 1) El stub (src/hiddenapi) se compila solo como referencia: NO entra al APK; en el equipo se usa la clase real.
-// 2) RcDisplay (src/legacy), la única clase que la extiende, se compila contra ese stub y se empaqueta en un jar
-//    que sí entra al APK. El resto del código la carga por reflexión y nunca ve la API oculta.
+// Hidden Android 4.0-4.3 API (IRemoteControlDisplay) to read now-playing track.
+// 1) The stub (src/hiddenapi) is compile-only: NOT packaged in APK; at runtime the system class is used.
+// 2) RcDisplay (src/legacy), the only class extending it, compiles against the stub and is packaged into a jar.
 def androidJar = files({ android.bootClasspath })
 def stubsDir = layout.buildDirectory.dir('intermediates/hiddenapi/stubs')
 def legacyDir = layout.buildDirectory.dir('intermediates/hiddenapi/legacy')
@@ -90,7 +88,7 @@ def compileStubs = tasks.register('compileHiddenApiStubs', JavaCompile) {
 }
 def compileLegacy = tasks.register('compileLegacyRc', JavaCompile) {
     dependsOn compileStubs
-    source = files('src/legacy/java', 'src/main/java/com/stradaos/launcher/RcCallback.java')
+    source = files('src/legacy/java', 'src/main/java/com/crux/launcher/RcCallback.java')
     classpath = androidJar + files(stubsDir)
     destinationDirectory = legacyDir
     sourceCompatibility = '1.8'
@@ -98,13 +96,12 @@ def compileLegacy = tasks.register('compileLegacyRc', JavaCompile) {
     options.compilerArgs += ['-Xlint:-options']
 }
 def legacyJar = tasks.register('legacyRcJar', Jar) {
-    // solo las clases (antes también entraba previous-compilation-data.bin, el registro de compilación incremental de Gradle)
-    from(compileLegacy.flatMap { it.destinationDirectory }) { exclude 'com/stradaos/launcher/RcCallback*' }
-    archiveFileName = 'stradaos-legacy-rc.jar'
+    from(compileLegacy.flatMap { it.destinationDirectory }) { exclude 'com/crux/launcher/RcCallback*' }
+    archiveFileName = 'crux-legacy-rc.jar'
     destinationDirectory = layout.buildDirectory.dir('intermediates/hiddenapi')
 }
 tasks.named('preBuild') { dependsOn legacyJar }
 
 dependencies {
-    implementation files(layout.buildDirectory.file('intermediates/hiddenapi/stradaos-legacy-rc.jar')).builtBy(legacyJar)
+    implementation files(layout.buildDirectory.file('intermediates/hiddenapi/crux-legacy-rc.jar')).builtBy(legacyJar)
 }

@@ -1,0 +1,1287 @@
+# Crux · id translation. Format: english<TAB>translation. See I18n.java.
+Camera	Kamera
+Files	Berkas
+Settings	Pengaturan
+Music	Musik
+Navigation	Navigasi
+Browser	Peramban
+Web browser	Peramban web
+Head unit	Head unit
+First choose the Bluetooth music app	Pilih aplikasi musik Bluetooth dahulu
+Bluetooth music	Musik Bluetooth
+Couldn't open the app	Tidak dapat membuka aplikasi
+My app	Aplikasi saya
+My vehicle	Kendaraan saya
+Tap to add a photo of your vehicle	Ketuk untuk menambah foto kendaraan Anda
+Speed	Kecepatan
+Map diagnostics	Diagnostik peta
+Searching for GPS…	Mencari GPS…
+Searching GPS	Mencari GPS
+Live · offline	Langsung · luring
+Last position · offline	Posisi terakhir · luring
+Live map	Peta langsung
+Last known position	Posisi terakhir diketahui
+Nothing playing	Tidak ada yang diputar
+Radio, Bluetooth or USB	Radio, Bluetooth, atau USB
+Internet on the screen	Internet di layar
+Couldn't open “{}”. Long-press it to choose another app.	Tidak dapat membuka “{}”. Tekan lama untuk memilih aplikasi lain.
+Button {} · {}	Tombol {} · {}
+Change app or function	Ubah aplikasi atau fungsi
+Rename	Ubah nama
+Reset ({})	Atur ulang ({})
+Button reset	Tombol diatur ulang
+Close	Tutup
+Close  ✕	Tutup  ✕
+★  Crux functions (Music, Navigation, Android Auto…)	★  Fungsi Crux (Musik, Navigasi, Android Auto…)
+What does button {} open?	Tombol {} membuka apa?
+Button {} function	Fungsi tombol {}
+Button {} name (empty = the app's name)	Nama tombol {} (kosong = nama aplikasi)
+Save	Simpan
+Cancel	Batal
+Saved: {}	Tersimpan: {}
+Choose your music app	Pilih aplikasi musik Anda
+Choose your navigation app	Pilih aplikasi navigasi Anda
+Automatic · {}	Otomatis · {}
+Good morning	Selamat pagi
+Good afternoon	Selamat siang
+Good evening	Selamat malam
+Player diagnostics	Diagnostik pemutar
+Accessibility	Aksesibilitas
+Turn on “Android Auto album art” (Crux)	Aktifkan “Sampul album Android Auto” (Crux)
+Couldn't open Accessibility	Tidak dapat membuka Aksesibilitas
+Turn on “AA current track” in Open Headunit	Aktifkan “AA current track” di Open Headunit
+“No installed apps work with this USB accessory”	“Tidak ada aplikasi terpasang yang cocok dengan aksesori USB ini”
+That message is caused by a factory mirroring app (EasyConnection/CarbitLink) that grabs the USB before the app you chose.\n\n1. Unplug the phone.\n2. Settings → Apps → EasyConnection → “Clear data”.\n3. Turn the car off and on.\n4. In Open Headunit → USB, if your phone shows as “Ignored”, tap it to allow it.	Pesan itu disebabkan aplikasi cermin bawaan (EasyConnection/CarbitLink) yang mengambil USB sebelum aplikasi pilihan Anda.\n\n1. Cabut kabel ponsel.\n2. Pengaturan → Aplikasi → EasyConnection → “Hapus data”.\n3. Matikan lalu nyalakan mobil.\n4. Di Open Headunit → USB, jika ponsel tampil “Ignored”, ketuk untuk mengizinkan.
+Open EasyConnection	Buka EasyConnection
+No mirroring apps installed	Tidak ada aplikasi cermin terpasang
+Exporting… this can take a minute	Mengekspor… mungkin perlu semenit
+Diagnostics ready	Diagnostik siap
+Saved to:\n{}\n\nCopy the CruxDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	Tersimpan di:\n{}\n\nSalin folder CruxDiag ke drive USB dan lampirkan di issue repositori Crux di GitHub.
+12 hours	12 jam
+24 hours	24 jam
+Automatic	Otomatis
+12 hours (a.m./p.m.)	12 jam (AM/PM)
+Time format	Format waktu
+Applies when Crux restarts	Berlaku saat Crux dimulai ulang
+Red	Merah
+Orange	Oranye
+Yellow	Kuning
+Green	Hijau
+Teal	Hijau kebiruan
+Blue	Biru
+Purple	Ungu
+Pink	Merah muda
+Silver	Perak
+Welcome to Crux	Selamat datang di Crux
+Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.	Mari atur peluncur sesuai keinginan Anda: nama, kendaraan, warna, dan foto. Kurang dari semenit dan dapat diubah nanti lewat ikon ⚙.
+Start	Mulai
+What's your name?	Siapa nama Anda?
+Vehicle name (e.g. Mazda 2, Spark GT)	Nama kendaraan (mis. Avanza, Brio)
+Short tag (trim or plate). Leave it empty if you don't want one	Label singkat (tipe atau pelat). Kosongkan jika tidak perlu
+Later	Nanti
+Not found	Tidak ditemukan
+Which app does each button open?	Setiap tombol membuka aplikasi apa?
+Looks good	Terlihat bagus
+Next	Berikutnya
+Accent color	Warna aksen
+Choose another photo	Pilih foto lain
+Remove the photo	Hapus foto
+Choose photo	Pilih foto
+Vehicle photo	Foto kendaraan
+Where should we get the photo from?	Dari mana foto diambil?
+Tip: use a side or front photo of the car on a plain background (white, gray or sky). The background is removed automatically.	Tips: gunakan foto samping atau depan mobil dengan latar polos (putih, abu-abu, langit). Latar akan dihapus otomatis.
+Storage / USB	Penyimpanan / USB
+Gallery	Galeri
+Choose the photo	Pilih foto
+Looking for photos…	Mencari foto…
+No photos found (.jpg/.png). Copy them to the USB drive or to Download.	Tidak ada foto (.jpg/.png). Salin ke drive USB atau folder Download.
+Removing the background…	Menghapus latar belakang…
+Couldn't open the image	Tidak dapat membuka gambar
+Couldn't open the image: {}	Tidak dapat membuka gambar: {}
+The photo already has a transparent background	Foto sudah berlatar transparan
+No plain background detected (it will be used as is)	Tidak ada latar polos terdeteksi (dipakai apa adanya)
+Preview · level {} of 4	Pratinjau · tingkat {} dari 4
+Preview · level {} of 4 (also removes the floor reflection)	Pratinjau · tingkat {} dari 4 (juga menghapus pantulan lantai)
+Use this one	Gunakan ini
+Photo saved	Foto disimpan
+Couldn't save the photo	Gagal menyimpan foto
+Remove more background	Hapus lebih banyak latar
+Removing more background…	Menghapus lebih banyak latar…
+Not a valid image	Bukan gambar yang valid
+Chosen app	Aplikasi dipilih
+CarPlay needs an Apple authentication chip inside the head unit, so it can't be enabled with an app alone.\n\n• If your screen has built-in CarPlay, long-press this button and choose its app (ZLink, CarLink, TLink…).\n• If not, you can use a USB CarPlay adapter for Android screens (Carlinkit/AutoKit style): install its app and this button will open it.	CarPlay memerlukan cip otentikasi Apple di dalam head unit, jadi tidak bisa aktif hanya dengan aplikasi.\n\n• Jika layar punya CarPlay bawaan, tekan lama tombol ini lalu pilih aplikasinya (ZLink, CarLink, TLink…).\n• Jika tidak, gunakan adaptor USB CarPlay (seperti Carlinkit/AutoKit).
+Got it	Mengerti
+Choose app	Pilih aplikasi
+Back to home	Kembali ke beranda
+Your vehicle	Kendaraan Anda
+Appearance	Tampilan
+Connection	Koneksi
+Shortcuts & apps	Pintasan & aplikasi
+Map & weather	Peta & cuaca
+System	Sistem
+About	Tentang
+Details	Detail
+Your name	Nama Anda
+Shown in the home screen greeting	Tampil di sapaan layar beranda
+Vehicle name	Nama kendaraan
+Tag	Label
+Trim or plate. Leave it empty to hide it	Tipe atau pelat. Kosongkan untuk menyembunyikan
+Tag (empty to hide it)	Label (kosong untuk sembunyikan)
+Photo	Foto
+It's cropped and its background removed automatically	Dipotong dan latar dihapus otomatis
+Set	Terpasang
+No photo	Tidak ada foto
+Language	Bahasa
+Automatic: the system's language	Otomatis: bahasa sistem
+Theme	Tema
+Mode	Mode
+Automatic: light from 6 a.m. to 6 p.m.	Otomatis: terang pukul 06.00 hingga 18.00
+Dark	Gelap
+Light	Terang
+Buttons, player ring, route and tags	Tombol, cincin pemutar, rute, dan label
+Clock	Jam
+Phone	Ponsel
+How to connect the phone	Cara menghubungkan ponsel
+The app that opens when connecting via USB	Aplikasi yang dibuka saat terhubung USB
+Ask	Tanya
+Android Auto app	Aplikasi Android Auto
+Orange button on the center card	Tombol oranye di kartu tengah
+CarPlay app	Aplikasi CarPlay
+Needs a screen with CarPlay or an adapter	Perlu layar CarPlay atau adaptor
+None	Tidak ada
+Help	Bantuan
+The phone says “No installed apps work…”	Ponsel menampilkan “Tidak ada aplikasi terpasang…”
+How to stop EasyConnection from grabbing the USB	Cara menghentikan EasyConnection merebut USB
+Bottom bar (long-press them on the home screen to change them)	Bilah bawah (tekan lama di beranda untuk mengubah)
+Function: {}	Fungsi: {}
+Preferred apps	Aplikasi utama
+Opens when you tap the player	Terbuka saat mengetuk pemutar
+Tap to choose	Ketuk untuk memilih
+Opens with the map button	Terbuka dengan tombol peta
+App for each function	Aplikasi tiap fungsi
+The app that plays Bluetooth audio (used to switch the sound)	Aplikasi pemutar audio Bluetooth (untuk mengalihkan suara)
+Review all buttons	Tinjau semua tombol
+Quick list of what each one opens, like in the setup wizard	Daftar cepat fungsi tiap tombol
+Reset	Atur ulang
+Reset shortcuts	Atur ulang pintasan
+The bar goes back to default and factory apps are searched again	Bilah kembali ke bawaan dan aplikasi pabrik dicari lagi
+Shortcuts reset	Pintasan diatur ulang
+Weather	Cuaca
+Show the weather	Tampilkan cuaca
+At the top, next to the greeting (needs internet)	Di atas, sebelah sapaan (perlu internet)
+Unit	Satuan
+City	Kota
+Empty = automatic via GPS	Kosong = otomatis via GPS
+City (empty = automatic via GPS)	Kota (kosong = otomatis via GPS)
+Preferred navigation app	Aplikasi navigasi utama
+Opens with the map button (Waze, Maps, OsmAnd…)	Terbuka dengan tombol peta (Waze, Maps, OsmAnd…)
+Map	Peta
+Map brightness	Kecerahan peta
+Dark mode only	Hanya mode gelap
+Low	Rendah
+Medium	Sedang
+High	Tinggi
+Sources tried and errors	Sumber dicoba dan kesalahan
+Map unavailable	Peta tidak tersedia
+Map source (advanced)	Sumber peta (lanjutan)
+Custom URL with {z}/{x}/{y}	URL kustom dengan {z}/{x}/{y}
+Custom	Kustom
+Tile URL {z}/{x}/{y} (empty = automatic)	URL tile {z}/{x}/{y} (kosong = otomatis)
+© OpenStreetMap contributors	© Kontributor OpenStreetMap
+Music app	Aplikasi musik
+Preferred music app	Aplikasi musik utama
+Opens when you tap the player on the home screen	Terbuka saat mengetuk pemutar di beranda
+Now playing	Sedang diputar
+Android Auto album art	Sampul album Android Auto
+Reads the Open Headunit notification (accessibility)	Membaca notifikasi Open Headunit (aksesibilitas)
+On	Aktif
+Off	Nonaktif
+Music from any app	Musik dari aplikasi apa pun
+Android 5+: notification access	Android 5+: akses notifikasi
+Couldn't open the setting	Tidak dapat membuka pengaturan
+Active source, notification reader and Bluetooth	Sumber aktif, pembaca notifikasi, dan Bluetooth
+Bluetooth audio	Audio Bluetooth
+Back to Bluetooth when Android Auto disconnects	Kembali ke Bluetooth saat Android Auto terputus
+When the cable is unplugged, briefly opens the Bluetooth music app so the sound keeps playing over Bluetooth	Saat kabel dicabut, membuka sebentar aplikasi Bluetooth agar audio berlanjut
+Listen to Bluetooth	Dengarkan Bluetooth
+On this screen, tap ▶ on the home screen: Crux switches the sound to Bluetooth (for example, coming from the radio)	Di layar ini, ketuk ▶ di beranda: Crux mengalihkan suara ke Bluetooth
+Switch to Bluetooth when you press play on the phone (beta)	Alihkan ke Bluetooth saat tekan putar di ponsel (beta)
+Briefly opens “Bluetooth audio” and comes back. Some screens don't detect play from the phone	Membuka sebentar “Audio Bluetooth” lalu kembali. Sebagian layar tidak mendeteksi putar dari ponsel
+Try now	Coba sekarang
+Briefly opens “Bluetooth audio” and returns home	Membuka sebentar “Audio Bluetooth” lalu kembali ke beranda
+Open the Bluetooth music app when the phone connects	Buka aplikasi musik Bluetooth saat ponsel terhubung
+For screens that only play Bluetooth with their app open: opens it for a moment and returns home	Untuk layar yang hanya memutar Bluetooth saat aplikasinya terbuka
+Bluetooth music app	Aplikasi musik Bluetooth
+The one that plays Bluetooth on this screen	Yang memutar Bluetooth di layar ini
+Time before returning home	Jeda sebelum kembali ke beranda
+Raise it if the audio cuts out when returning	Naikkan jika audio terputus saat kembali
+Opens the Bluetooth music app and returns home	Membuka aplikasi musik Bluetooth lalu kembali ke beranda
+Advanced	Lanjutan
+Extra music broadcasts	Siaran musik tambahan
+Broadcast names from other head units	Nama siaran dari head unit lain
+Extra broadcast actions (comma separated)	Aksi siaran tambahan (pisah koma)
+Head unit settings	Pengaturan layar
+The screen's settings (the brand's own, if any)	Pengaturan bawaan layar (jika ada)
+Setup wizard	Panduan awal
+Name, vehicle, color and photo	Nama, kendaraan, warna, dan foto
+Compatibility	Kompatibilitas
+What works on this screen	Apa yang berfungsi di layar ini
+Each feature, the Android version it needs and its status here	Setiap fitur, versi Android yang dibutuhkan, dan statusnya
+Support	Dukungan
+Export diagnostics	Ekspor diagnostik
+Saves information about the audio apps to internal storage	Menyimpan info aplikasi audio ke penyimpanan internal
+This screen:	Layar ini:
+Note: the screen says Android {}, but inside it's {}.	Catatan: layar menyebut Android {}, tetapi intinya {}.
+Requires:	Membutuhkan:
+Here:	Di sini:
+Home, map, weather, speedometer	Beranda, peta, cuaca, spidometer
+Track and album art over Bluetooth	Lagu dan sampul album via Bluetooth
+factory Bluetooth app detected	aplikasi Bluetooth bawaan terdeteksi
+depends on the brand	tergantung merek
+Home ▶ button switches the sound to Bluetooth	Tombol ▶ beranda mengalihkan suara ke Bluetooth
+Clinkway / Autochips screens	Layar Clinkway / Autochips
+works even coming from the radio	tetap berfungsi walau dari radio
+on other brands: “Open the Bluetooth music app when the phone connects”	di merek lain: “Buka aplikasi musik Bluetooth saat ponsel terhubung”
+on	aktif
+off; some screens don't detect play from the phone	mati; sebagian layar tidak mendeteksi putar dari ponsel
+Android Auto album art (Open Headunit)	Sampul album Android Auto (Open Headunit)
+Android 4.1+ · accessibility	Android 4.1+ · aksesibilitas
+accessibility not turned on yet	aksesibilitas belum diaktifkan
+Music from any app (Spotify, YouTube…)	Musik dari aplikasi apa pun (Spotify, YouTube…)
+notification access not granted yet	akses notifikasi belum diberikan
+not available on {}	tidak tersedia di {}
+Android Auto with Open Headunit	Android Auto dengan Open Headunit
+Android 4.1+ · USB cable	Android 4.1+ · kabel USB
+Open Headunit installed	Open Headunit terpasang
+Open Headunit not installed yet	Open Headunit belum terpasang
+Screen's own Android Auto / CarPlay	Android Auto / CarPlay bawaan layar
+If the screen has it	Jika layar memilikinya
+not detected	tidak terdeteksi
+Screen with CarPlay or USB adapter	Layar dengan CarPlay atau adaptor USB
+Map with secure internet (TLS 1.2)	Peta dengan internet aman (TLS 1.2)
+Android 4.1+ (Crux enables it)	Android 4.1+ (diaktifkan Crux)
+on Android 4.x only some map servers respond	di Android 4.x hanya sebagian server peta merespons
+Install updates from the app	Pasang pembaruan dari aplikasi
+asks for “Install unknown apps” permission	meminta izin “Pasang aplikasi tak dikenal”
+No crashes logged	Tidak ada catatan crash
+Crash log	Catatan crash
+Clear	Bersihkan
+Log cleared	Catatan dibersihkan
+Free and open source. A new life for Android car screens.	Gratis dan sumber terbuka. Kehidupan baru bagi layar Android mobil.
+Version	Versi
+Screen's Android	Android layar
+Actual: {} · see what works here	Asli: {} · lihat apa yang berfungsi
+Unexpected crashes or freezes of Crux on this screen	Crash atau macet tak terduga dari Crux di layar ini
+No crashes	Tidak ada crash
+View	Lihat
+Updates	Pembaruan
+Installed from {}	Terpasang dari {}
+Updates arrive through that app	Pembaruan masuk melalui aplikasi tersebut
+Also notify about versions on GitHub	Beri tahu juga versi di GitHub
+Check for updates automatically	Periksa pembaruan otomatis
+Optional: GitHub downloads don't go through the store's review	Opsional: unduhan GitHub tidak melewati tinjauan toko
+When Crux opens with internet, once a day	Saat Crux dibuka dengan internet, sekali sehari
+Updates from GitHub	Pembaruan dari GitHub
+You installed Crux from {}. If you turn this on, Crux will check the versions published at github.com/{} once a day and offer to download them from there.\n\nThose downloads don't go through the store's review. GitHub may have a version a little before the store.	Anda menginstal Crux dari {}. Jika diaktifkan, Crux akan mengecek rilis di github.com/{} sekali sehari.\n\nUnduhan tersebut tidak melewati tinjauan toko.
+Turn on	Aktifkan
+Update channel	Saluran pembaruan
+Check for updates	Periksa pembaruan
+Not checked yet	Belum diperiksa
+Last checked: {}	Terakhir diperiksa: {}
+Community	Komunitas
+Star it on GitHub	Beri bintang di GitHub
+Helps more people find Crux	Membantu lebih banyak orang menemukan Crux
+Give it a star ⭐	Beri bintang ⭐
+Open the repository and tap “Star”. Thanks!	Buka repositori dan ketuk “Star”. Terima kasih!
+Donate	Donasi
+If Crux brought your screen back to life, buy me a coffee	Jika Crux menghidupkan kembali layar Anda, traktir kopi
+Support the project ☕	Dukung proyek ☕
+Crux is free. Donations help maintain it and test it on more screens.	Crux gratis. Donasi membantu pemeliharaan dan pengujian.
+Report a problem or suggest something	Laporkan masalah atau sarankan fitur
+Create an issue on GitHub (attach the diagnostics)	Buat issue di GitHub (lampirkan diagnostik)
+Report a problem	Laporkan masalah
+Tell us your screen model and its Android version. You can attach the CruxDiag folder (System → Export diagnostics).	Beri tahu model layar dan versi Android. Lampirkan folder CruxDiag (Sistem → Ekspor diagnostik).
+Source code	Kode sumber
+GPL-3.0 license	Lisensi GPL-3.0
+Credits & licenses	Kredit & lisensi
+License	Lisensi
+Maps	Peta
+© OpenStreetMap contributors, OpenTopoMap, Esri	© Kontributor OpenStreetMap, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto is a Google trademark	Open Headunit (GPL-3.0) · Android Auto adalah merek Google
+QR codes	Kode QR
+Icons	Ikon
+Root certificates	Sertifikat root
+Checking for updates…	Memeriksa pembaruan…
+Couldn't check	Tidak dapat memeriksa
+This screen couldn't connect to GitHub ({}). You can check the versions from your phone:	Layar ini tidak bisa terhubung ke GitHub ({}). Cek versi dari ponsel Anda:
+You have the latest version ({})	Anda memakai versi terbaru ({})
+Sources checked:\n{}	Sumber diperiksa:\n{}
+incompatible encryption	enkripsi tidak kompatibel
+no internet	tidak ada internet
+no internet / DNS	tidak ada internet / DNS
+timed out	waktu habis
+network error	kesalahan jaringan
+your app store	toko aplikasi Anda
+You have {} · new: {}	Versi Anda {} · baru: {}
+Improvements and fixes.	Peningkatan dan perbaikan.
+New Crux version	Versi baru Crux
+You have {} · on GitHub: {}\nUpdate from {} when it arrives. Downloading from GitHub skips the store's review.	Versi Anda {} · di GitHub: {}\nPerbarui dari {} saat tersedia. Unduhan GitHub melewati tinjauan toko.
+View on GitHub	Lihat di GitHub
+Download from GitHub:	Unduh dari GitHub:
+Download and install	Unduh dan pasang
+Download the new version from:	Unduh versi baru dari:
+Skip this version	Lewati versi ini
+Downloading Crux {}…	Mengunduh Crux {}…
+Download it from your phone	Unduh lewat ponsel Anda
+This screen couldn't download the file. Scan the code, download the APK and copy it via USB.	Layar gagal mengunduh. Pindai kode, unduh APK lalu salin lewat USB.
+Enjoying Crux?	Menikmati Crux?
+If you like using Crux, give it a star on GitHub. And if it brought your screen back to life, consider buying me a coffee ☕	Jika suka Crux, beri bintang di GitHub atau traktir kopi ☕
+Give a star	Beri bintang
+Crux is free. Donations help maintain it.	Crux gratis. Donasi membantu pemeliharaan.
+Scan it with your phone's camera or go to:	Pindai dengan kamera ponsel atau buka:
+Open here	Buka di sini
+No browser available	Tidak ada peramban
+Tap to install	Ketuk untuk memasang
+Screen or adapter	Layar atau adaptor
+Choose your screen's settings app	Pilih aplikasi pengaturan layar
+Couldn't open settings	Tidak dapat membuka pengaturan
+Couldn't find the {} app. Choose it from the list.	Aplikasi {} tidak ditemukan. Pilih dari daftar.
+↺  Automatic (default)	↺  Otomatis (bawaan)
+Which app opens “{}”?	Aplikasi mana yang membuka “{}”?
+This screen doesn't have built-in Android Auto.\n\nInstall the free app “Open Headunit” (github.com/andreknieriem/headunit-revived): copy its APK to the USB drive or to Download and tap the button again. Then connect the phone with a USB cable.	Layar ini tidak punya Android Auto bawaan.\n\nPasang “Open Headunit” (github.com/andreknieriem/headunit-revived): salin APK ke USB atau Download dan ketuk tombol ini lagi, lalu hubungkan kabel USB.
+Android Auto via USB cable (needs the Android Auto app on the phone)	Android Auto via kabel USB (perlu aplikasi Android Auto di ponsel)
+Screen mirroring (needs the CarbitLink app on the phone)	Cermin layar (perlu aplikasi CarbitLink di ponsel)
+Android Auto / CarPlay built into the screen	Android Auto / CarPlay bawaan layar
+Another app…	Aplikasi lain…
+How do you want to connect your phone?	Bagaimana cara menghubungkan ponsel?
+Connection: {}. Change it by long-pressing the button.	Koneksi: {}. Ubah dengan menekan lama tombol.
+the browser	peramban
+“{}” needs a newer Android than this screen has. Opening the factory browser.	“{}” butuh Android lebih baru. Membuka peramban bawaan.
+No browser found. Long-press it to choose one.	Peramban tidak ditemukan. Tekan lama untuk memilih.
+Allow “Install unknown apps” for Crux and tap again.	Izinkan “Pasang aplikasi tak dikenal” untuk Crux lalu ketuk lagi.
+Turn on “Unknown sources” and tap again.	Aktifkan “Sumber tak dikenal” lalu ketuk lagi.
+Couldn't prepare {}	Tidak dapat menyiapkan {}
+Couldn't open the installer for {}	Tidak dapat membuka pemasang untuk {}
+Apps  ·  Android {} (API {})	Aplikasi  ·  Android {} (API {})
+Partly cloudy	Berawan sebagian
+Cloudy	Berawan
+Fog	Kabut
+Drizzle	Gerimis
+Rain	Hujan
+Snow	Salju
+Storm	Badai
+Live map off	Peta langsung mati
+Performance	Performa
+Turn it off if the screen is slow: a decorative map stays and the speedometer keeps working	Matikan jika layar lambat: peta hiasan tampil dan spidometer tetap jalan
+Crux isn't your home screen yet	Crux belum menjadi layar beranda Anda
+That's why the factory menu shows up when you start the car or tap Home.\n\nTap “Set now”, choose Crux and then “Always”.	Itulah sebabnya menu bawaan muncul saat menyalakan mobil.\n\nKetuk “Atur sekarang”, pilih Crux lalu “Selalu”.
+Set now	Atur sekarang
+Not now	Nanti saja
+Don't ask again	Jangan tanya lagi
+Choose Crux and tap “Always”	Pilih Crux lalu ketuk “Selalu”
+Done: Crux is your home screen	Selesai: Crux kini layar beranda Anda
+Set Crux manually	Atur Crux secara manual
+Some screens don't show the list to choose from. Try this:\n\n1. Tap the screen's Home button (the house). If it asks which app to use, choose Crux → Always.\n2. If it doesn't ask: in the screen's settings look for Apps → Default apps → Home app and choose Crux.\n3. On Android 10 or newer, don't choose it from the screen's factory mode (“Launcher”, “Interface” or “UI”): on some brands that leaves other apps unable to open. On Android 4 to 9 you can use that option.\n\nIf your screen always goes back to its factory menu when it starts, turn on “Open Crux at startup” in Settings → System.	Beberapa layar tidak menampilkan pilihan.\n\n1. Tekan tombol Home, lalu pilih Crux → Selalu.\n2. Atau buka Pengaturan → Aplikasi → Aplikasi default → Layar beranda.\n3. Untuk layar yang kembali ke menu pabrik saat menyala, aktifkan “Buka Crux saat menyala” di Pengaturan → Sistem.
+Home screen	Layar beranda
+The one that shows at startup and when you tap Home	Yang tampil saat menyala dan saat menekan Home
+Another · tap to change	Lainnya · ketuk untuk ubah
+Open Crux at startup	Buka Crux saat menyala
+For screens that always start on their factory menu (Android 4 to 9)	Untuk layar yang selalu buka menu bawaan (Android 4–9)
+Bluetooth music cuts out or doesn't show?	Musik Bluetooth terputus atau tidak tampil?
+What to do in each case	Yang harus dilakukan
+• It cuts out when you leave the Bluetooth app: leave with the Home button (the house), not Back. Back closes the factory app, and the music with it.\n\n• It doesn't play until you open the Bluetooth app: turn on “Open the Bluetooth music app when the phone connects” (right here). It opens the app for a moment and returns home.\n\n• The song doesn't show on the home screen (Android 5 or newer): turn on “Music from any app” above and give Crux notification access.\n\n• Check in Settings → Shortcuts & apps that “Bluetooth music” is your screen's Bluetooth app.	• Terputus saat keluar aplikasi Bluetooth: keluar pakai tombol Home, bukan Kembali.\n• Tidak berbunyi sampai buka app Bluetooth: aktifkan “Buka app musik Bluetooth saat terhubung”.\n• Lagu tidak tampil (Android 5+): aktifkan “Musik dari aplikasi apa pun” dan beri izin notifikasi ke Crux.
+No permission	Tanpa izin
+GPS off	GPS mati
+Units	Satuan
+Automatic: mph in the US and UK	Otomatis: mph di AS dan Inggris
+Permissions → Location → Allow	Izin → Lokasi → Izinkan
+Turn on location for Crux in the screen's settings	Aktifkan lokasi untuk Crux di pengaturan layar
+Turn on location (GPS)	Aktifkan lokasi (GPS)
+Turn on location (GPS) in the screen's settings	Aktifkan lokasi (GPS) di pengaturan layar
+No location permission · tap here	Tidak ada izin lokasi · ketuk sini
+Location off · tap here	Lokasi mati · ketuk sini
+No GPS signal · tap here	Tidak ada sinyal GPS · ketuk sini
+Test version	Versi uji
+Simulate screen	Simulasi layar
+To try other sizes on a tablet or phone	Untuk mencoba ukuran lain di tablet atau ponsel
+Oil	Oli
+Set up	Atur
+Change it!	Ganti oli!
+Estimated odometer	Perkiraan odometer
+Next change	Ganti berikutnya
+{} to go	{} lagi
+It's due!	Waktunya tiba!
+Oil change	Ganti oli
+I've done the oil change	Saya sudah ganti oli
+Correct the current odometer	Perbaiki odometer sekarang
+Change how often it's done	Ubah interval ganti oli
+Turn off the reminder	Matikan pengingat
+Oil change reminder	Pengingat ganti oli
+Crux can't read the car's dashboard odometer. Enter it once and Crux will add the distance you drive using GPS, to remind you when the change is due.\n\nNow and then you can correct it with the real dashboard reading.	Crux tidak bisa membaca odometer dasbor. Masukkan sekali dan Crux akan menambahkan jarak lewat GPS untuk mengingatkan jadwal ganti oli.
+Odometer at the last oil change ({})	Odometer saat ganti oli terakhir ({})
+Current dashboard odometer	Odometer dasbor saat ini
+How many {} between oil changes?	Setiap berapa {} ganti oli?
+Enter a valid number	Masukkan angka yang valid
+Dashboard odometer at the change	Odometer dasbor saat penggantian
+Time for an oil change	Saatnya ganti oli
+The estimated odometer is ≈ {} and the oil change is due (every {}).	Perkiraan odometer ≈ {} dan sudah waktunya ganti oli (tiap {}).
+Have you done it?	Sudah diganti?
+Done	Sudah
+Not yet	Belum
+Shown next to the speed; alerts you when it's due	Tampil di sebelah kecepatan; mengingatkan saat waktunya tiba
+Current odometer	Odometer saat ini
+Estimated with GPS. Correct it with the dashboard reading anytime	Diperkirakan via GPS. Koreksi dengan angka dasbor kapan saja
+How often	Seberapa sering
+Map orientation	Orientasi peta
+Map points	Arah peta
+Direction of travel: turns with the car while you drive	Arah perjalanan: berputar mengikuti mobil
+North up	Utara di atas
+Direction of travel	Arah perjalanan
+Last change	Ganti terakhir
+Correct the last change	Perbaiki ganti terakhir
+Does your dashboard show kilometers or miles?	Apakah dasbor memakai kilometer atau mil?
+Kilometers (km)	Kilometer (km)
+Miles (mi)	Mil (mi)
+Check the last change	Periksa ganti terakhir
+The last change ({}) is higher than the current odometer ({}). Did you type it in a different unit?	Ganti terakhir ({}) lebih tinggi dari odometer sekarang ({}). Salah satuan?
+Correct	Perbaiki
+Save anyway	Tetap simpan
+Dashboard odometer when it was done	Odometer dasbor saat dilakukan
+Hidden: {}	Tersembunyi: {}
+Hide from the drawer	Sembunyikan dari laci aplikasi
+App info	Info aplikasi
+Hidden. To show it again: Settings → Shortcuts & apps → Hidden apps	Disembunyikan. Untuk tampilkan lagi: Pengaturan → Pintasan & aplikasi → Aplikasi tersembunyi
+App drawer	Laci aplikasi
+Hidden apps	Aplikasi tersembunyi
+Not shown in the drawer, but still installed and available for the buttons	Tidak tampil di laci, tapi tetap terpasang untuk tombol
+Search apps	Cari aplikasi
+Apps hidden from the drawer	Aplikasi yang disembunyikan dari laci
+All apps are shown	Semua aplikasi ditampilkan
+Hidden apps: {}	Aplikasi tersembunyi: {}
+Uninstall	Copot pemasangan
+Leave Crux	Tinggalkan Crux
+Open the factory launcher	Buka peluncur bawaan
+Leaves Crux without uninstalling it	Keluar dari Crux tanpa mencopotnya
+Disable Crux	Nonaktifkan Crux
+If the screen got stuck on Crux: it turns itself off, with no Android pop-ups	Jika layar terjebak di Crux: menonaktifkan diri tanpa dialog Android
+Uninstall Crux	Copot Crux
+Android asks for confirmation	Android meminta konfirmasi
+I couldn't find another home screen on this device	Tidak ditemukan layar beranda lain
+Which one is the factory launcher?	Mana peluncur bawaan pabrik?
+Couldn't open it	Tidak dapat membukanya
+I couldn't find another home screen: Crux can't be disabled on this device	Layar beranda lain tidak ada: Crux tidak bisa dinonaktifkan
+Disable Crux?	Nonaktifkan Crux?
+Crux stops being the home screen, no longer opens at startup and the factory launcher comes back. It doesn't need Android confirmations, so it works even if the screen got stuck.\n\nTo use it again later: uninstall it from the screen's settings and install it again.	Crux berhenti jadi beranda dan peluncur bawaan kembali. Untuk memakainya lagi nanti, copot lalu pasang ulang.
+Disable	Nonaktifkan
+Home layout	Tata letak beranda
+Music player	Pemutar musik
+Put it on the driver's side to keep it within reach	Letakkan di sisi pengemudi agar mudah dijangkau
+Right	Kanan
+Left	Kiri
+Vehicle card	Kartu kendaraan
+If you hide it, the speed moves to the top and the map and player get more room	Jika disembunyikan, kecepatan pindah ke atas agar peta lebih lega
+Button bar	Bilah tombol
+Side: the buttons go to the side and everything looks bigger on short screens like 1280×480	Samping: tombol ke samping dan tampilan lebih besar di layar pendek
+Compact	Ringkas
+Side	Samping
+Oil: set up	Oli: atur
+Change the oil!	Ganti oli!
+Oil: {}	Oli: {}
+Offline map	Peta luring
+Map file	Berkas peta
+A .map file (e.g. colombia.map) in the screen's storage or on a USB drive: the map works without internet	File .map di memori atau USB agar peta bekerja tanpa internet
+Couldn't open: {}	Gagal membuka: {}
+Tap to stop using it	Ketuk untuk berhenti memakai
+Offline map removed	Peta luring dilepas
+Where do I get the map?	Di mana mendapatkan peta?
+Free OpenStreetMap maps by country	Peta OpenStreetMap gratis per negara
+Looking for maps…	Mencari peta…
+No map found	Peta tidak ditemukan
+There are no .map files in the screen's storage or on connected USB drives. Tap “How to get it” to see where to download one.	Tidak ada berkas .map di penyimpanan atau USB. Ketuk “Cara mendapatkan” untuk melihat cara mengunduh.
+How to get it	Cara mendapatkan
+Choose the map	Pilih peta
+This file can't be used	Berkas ini tidak bisa dipakai
+It must be a mapsforge map (.map), copied completely.	Harus berupa peta mapsforge (.map) yang tersalin utuh.
+Offline map ready: {}	Peta luring siap: {}
+Without storage permission, maps can't be searched	Tanpa izin penyimpanan, peta tidak dapat dicari
+Last position · offline map	Posisi terakhir · peta luring
+file not found	berkas tidak ditemukan
+no permission to read the file	tidak ada izin baca
+not a mapsforge map (.map)	bukan peta mapsforge (.map)
+the file is incomplete (was it copied completely?)	berkas tidak lengkap (apakah tersalin sempurna?)
+1. On a computer or phone, download your country's map (mapsforge format, free):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copy it to a USB drive or to the screen's Download folder.\n\n3. In Settings → Map & weather → Offline map, tap “Map file” and choose it.\n\nThe map is used on the home screen even with internet. To update it, download a new one and replace the file.	1. Di PC atau ponsel, unduh peta mapsforge gratis:\ndownload.mapsforge.org/maps/v5\n\n2. Salin ke USB atau folder Download.\n\n3. Di Pengaturan → Peta & cuaca → Peta luring, pilih berkas tersebut.
+Tap to stop using or delete it	Ketuk untuk berhenti pakai atau hapus
+Download a map	Unduh peta
+Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet	Pilih negara: unduh gratis dari OpenStreetMap dan jalan tanpa internet
+Loading the list of maps…	Memuat daftar peta…
+Couldn't load the list of maps	Gagal memuat daftar peta
+Check your internet connection and try again.	Periksa koneksi internet lalu coba lagi.
+by region	per wilayah
+Choose the continent	Pilih benua
+Size	Ukuran
+Saved to	Disimpan ke
+Free space	Ruang kosong
+storage	penyimpanan
+Uses data: best on WiFi or a generous plan. You can keep using the screen; if the signal drops or you turn it off, the download resumes later.	Memakai kuota data: disarankan via WiFi. Unduhan lanjut otomatis jika terputus.
+There isn't enough free storage.	Ruang penyimpanan kosong tidak cukup.
+Download	Unduh
+Downloading the map… you can keep using the screen	Mengunduh peta… layar tetap bisa digunakan
+Download in progress	Unduhan berlangsung
+Download paused	Unduhan dijeda
+Pause	Jeda
+Resume	Lanjutkan
+Cancel download	Batalkan unduhan
+Download canceled	Unduhan dibatalkan
+Crux downloaded this map. You can stop using it or delete it to free up space.	Peta ini diunduh oleh Crux. Anda bisa melepas atau menghapusnya untuk mengosongkan ruang.
+You can stop using this map (the file isn't deleted).	Anda dapat berhenti menggunakan peta ini (berkas tidak dihapus).
+Stop using it	Berhenti menggunakan
+Delete the file	Hapus berkas
+Map deleted	Peta dihapus
+Map downloaded and ready: {}	Peta diunduh dan siap: {}
+Downloading	Mengunduh
+Africa	Afrika
+Australia & Oceania	Australia & Oseania
+Central America & Caribbean	Amerika Tengah & Karibia
+Europe	Eropa
+North America	Amerika Utara
+Russia	Rusia
+South America	Amerika Selatan
+no connection, retrying…	tidak ada koneksi, mencoba lagi…
+the file is incomplete	berkas tidak lengkap
+couldn't save the file	gagal menyimpan berkas
+not enough space	ruang tidak cukup
+the download was interrupted	unduhan terputus
+No GPS signal · offline map	Tanpa sinyal GPS · peta luring
+No GPS signal or internet	Tanpa sinyal GPS atau internet
+No GPS signal · last position	Tanpa sinyal GPS · posisi terakhir
+Auto: by schedule. System: follows the screen's dark mode (some switch it when you turn on the headlights)	Otomatis: sesuai jadwal. Sistem: ikut mode gelap layar
+Dark from	Gelap mulai
+Light from	Terang mulai
+Wi-Fi and Bluetooth icons	Ikon Wi-Fi dan Bluetooth
+At the top, next to the weather. Tap to turn on or off; press and hold to open its settings	Di atas, sebelah cuaca. Ketuk untuk nyala/mati; tahan untuk buka pengaturan
+Turn off Wi-Fi?	Matikan Wi-Fi?
+The screen will lose internet (live map, weather and updates).	Layar akan kehilangan internet (peta langsung, cuaca, pembaruan).
+Turn off	Matikan
+This screen doesn't let other apps change Wi-Fi: opening its settings	Layar ini tidak mengizinkan app lain mengubah Wi-Fi: membuka pengaturannya
+Turning on Wi-Fi…	Menghidupkan Wi-Fi…
+Wi-Fi off	Wi-Fi mati
+Turn off Bluetooth?	Matikan Bluetooth?
+Your phone will disconnect (music and calls).	Ponsel Anda akan terputus (musik dan panggilan).
+This screen doesn't let other apps change Bluetooth: opening its settings	Layar ini tidak mengizinkan app lain mengubah Bluetooth: membuka pengaturannya
+Turning on Bluetooth…	Menghidupkan Bluetooth…
+Bluetooth off	Bluetooth mati
+Side bar position	Posisi bilah samping
+Automatic: on the player's side	Otomatis: di sisi pemutar
+Button names	Nama tombol
+Under each icon in the bar	Di bawah tiap ikon di bilah
+Location permission: {}	Izin lokasi: {}
+NO (tap the map label)	TIDAK (ketuk label peta)
+yes	ya
+Head unit GPS: {} · network location: {}	GPS unit: {} · lokasi jaringan: {}
+not found	tidak ditemukan
+off	mati
+Last signal: {}	Sinyal terakhir: {}
+none since Crux opened	tidak ada sejak Crux dibuka
+{} s ago	{} dtk lalu
+{} min ago	{} mnt lalu
+Searching for {} min	Mencari selama {} mnt
+Position: {}	Posisi: {}
+no GPS	tanpa GPS
+Offline map: {}	Peta luring: {}
+none	tidak ada
+{} · in use	{} · digunakan
+{} · outside the file's area	{} · di luar area berkas
+Tiles drawn from the file: {} · {} ms each	Tile dari berkas: {} · {} md tiap satu
+Provider: {}	Penyedia: {}
+{} · no source answered ({} rounds)	{} · tidak ada sumber merespons ({} putaran)
+Tiles downloaded: {} · cached: {}	Tile diunduh: {} · cache: {}
+Errors in a row: {}	Kesalahan beruntun: {}
+Last error: {}	Kesalahan terakhir: {}
+Sources tried:	Sumber yang dicoba:
+not tried	belum dicoba
+certificate	sertifikat
+OSM Germany	OSM Jerman
+OSM France	OSM Prancis
+OSM Humanitarian	OSM Kemanusiaan
+Esri dark gray	Esri abu gelap
+not started	belum dimulai
+TLS ready ({}), {} roots	TLS siap ({}), {} root
+TLS ready ({}), {} roots, {} skipped	TLS siap ({}), {} root, {} dilewati
+TLS not available: {}	TLS tidak tersedia: {}
+Wi-Fi and Bluetooth icons at the top	Ikon Wi-Fi dan Bluetooth di atas
+Bluetooth: phone status from the factory app; tap to open it	Bluetooth: status ponsel dari app bawaan; ketuk untuk buka
+Theme that follows the system dark mode	Tema mengikuti mode gelap sistem
+Screens that switch it (e.g. with the headlights)	Layar yang menggantinya (mis. mengikuti lampu)
+the system is in dark mode	sistem dalam mode gelap
+the system is in light mode	sistem dalam mode terang
+Loading…	Memuat…
+Waiting for location…	Menunggu lokasi…
+High {} · Low {}	Maks {} · Min {}
+Feels like {}	Terasa {}
+Humidity {}	Kelembapan {}
+Wind {}	Angin {}
+NEXT HOURS	JAM BERIKUTNYA
+NEXT DAYS	HARI BERIKUTNYA
+Now	Sekarang
+Today	Hari ini
+Weather is off in Settings → Map & weather	Cuaca mati di Pengaturan → Peta & cuaca
+Waiting for location to get the weather…	Menunggu lokasi untuk info cuaca…
+Loading the weather…	Memuat cuaca…
+Speed and service	Kecepatan dan servis
+On the vehicle card (or at the top if you hide it). Turn it off if your car or screen has no GPS: the photo takes that space	Di kartu kendaraan (atau di atas jika disembunyikan). Matikan jika tanpa GPS
+Oil on the home screen	Oli di layar beranda
+Next to the speed. Even if you hide it, the oil change alert still shows up	Di sebelah kecepatan. Peringatan ganti oli tetap muncul walau disembunyikan
+Player card	Kartu pemutar
+If you hide it, the map gets more space	Jika disembunyikan, peta mendapat ruang lebih luas
+Connection buttons	Tombol koneksi
+With one or none, the weather fills the free space on the map	Dengan satu atau tanpa tombol, cuaca mengisi ruang kosong di peta
+Android Auto and CarPlay	Android Auto dan CarPlay
+Android Auto only	Hanya Android Auto
+CarPlay only	Hanya CarPlay
+Navigation button	Tombol navigasi
+The round map button that opens your navigation app	Tombol bulat peta yang membuka aplikasi navigasi
+Large	Besar
+Extra large	Sangat besar
+Hidden	Tersembunyi
+Navigation button side	Sisi tombol navigasi
+Automatic: on the player's side (the driver's side)	Otomatis: di sisi pemutar (sisi pengemudi)
+Use the original photo, without cropping or removing the background	Pakai foto asli tanpa memotong atau menghapus latar
+The background is removed automatically, or you can use it as is	Latar dihapus otomatis, atau pakai apa adanya
+Rain {}	Hujan {}
+Opening the photo…	Membuka foto…
+Preview	Pratinjau
+Background removed · level {} of 4	Latar dihapus · tingkat {} dari 4
+Background removed · level {} of 4 (also removes the floor reflection)	Latar dihapus · tingkat {} dari 4 (juga hapus pantulan lantai)
+Use the original photo, with background	Gunakan foto asli dengan latar
+Remove background	Hapus latar
+No plain background found: the photo is used as is	Latar polos tidak ditemukan: foto dipakai apa adanya
+Used as is; you can remove the background if you want	Dipakai apa adanya; Anda bisa menghapus latar bila mau
+Number of buttons	Jumlah tombol
+"Apps" always stays last	“Aplikasi” selalu paling akhir
+Icon size	Ukuran ikon
+Small	Kecil
+Bar icons	Ikon bilah
+Apps: the icon of the app each button opens (radio, camera…)	Aplikasi: ikon aplikasi yang dibuka tiap tombol (radio, kamera…)
+Icon pack	Paket ikon
+Install one (Nova or ADW packs work) and pick it here	Pasang satu (paket Nova atau ADW didukung) dan pilih di sini
+Changes the icons of the bar and the app drawer	Mengubah ikon di bilah dan laci aplikasi
+None (default icons)	Tidak ada (ikon bawaan)
+No icon packs installed	Tidak ada paket ikon terpasang
+That pack has no icon list (appfilter)	Paket ini tidak punya daftar ikon (appfilter)
+Pack ready: {} icons	Paket siap: {} ikon
+Side: buttons go on the side and everything looks bigger on short screens like 1280×480. Hidden: the Apps button goes at the top	Samping: tombol di samping dan tampilan lebih besar di layar pendek 1280×480
+Text size	Ukuran teks
+To read better from afar or fit more	Agar mudah dibaca dari jauh atau muat lebih banyak
+Speedometer	Spidometer
+On the vehicle card. Uses the accent color	Di kartu kendaraan. Memakai warna aksen
+Analog	Analog
+Mixed	Campuran
+Speedometer on the map	Spidometer di peta
+Round, in a corner of the map (instead of the speed at the top)	Bulat di sudut peta (menggantikan angka kecepatan di atas)
+Maintenance	Perawatan
+Other maintenance	Perawatan lainnya
+Add maintenance	Tambah perawatan
+Filters, spark plugs, brakes, belt, insurance… Reminds you by distance, by time or whichever comes first	Filter, busi, rem, sabuk, asuransi… Mengingatkan berdasar jarak atau waktu
+Air filter	Filter udara
+Spark plugs	Busi
+Brake pads	Kampas rem
+Brake fluid	Minyak rem
+Coolant	Air radiator
+Timing belt	Timing belt
+Tire rotation	Rotasi ban
+Alignment and balancing	Spooring & balancing
+Battery check	Cek aki
+Mandatory insurance	Asuransi wajib
+Vehicle inspection	Uji kelayakan kendaraan
+Other (type the name)	Lainnya (ketik nama)
+Maintenance name	Nama perawatan
+By distance	Berdasarkan jarak
+By time	Berdasarkan waktu
+Whichever comes first	Mana lebih dulu
+Every how many months?	Setiap berapa bulan?
+Every how many {}?	Setiap berapa {}?
+At how many {} was the last time?	Pada {} berapa terakhir kali?
+When was the last time?	Kapan terakhir kali?
+Dashboard odometer	Odometer dasbor
+Crux can't read the car's odometer. Type it once and Crux adds what you drive using GPS.	Crux tidak bisa membaca odometer mobil. Ketik sekali dan Crux menambahkan via GPS.
+Type it	Ketik
+Last time	Terakhir kali
+Change how often	Ubah interval
+Fix the last time	Perbaiki terakhir kali
+Delete "{}"?	Hapus “{}”?
+Dashboard odometer when done	Odometer dasbor saat selesai
+Time for: {}	Waktunya: {}
+Due: {}!	Jatuh tempo: {}!
+Every {}	Setiap {}
+every {} month	setiap {} bulan
+every {} months	setiap {} bulan
+How often?	Seberapa sering?
+Days	Hari
+Weeks	Minggu
+Months	Bulan
+every day	setiap hari
+every week	setiap minggu
+every month	setiap bulan
+every {} days	setiap {} hari
+every {} weeks	setiap {} minggu
+(whichever first)	(mana lebih dulu)
+{} months	{} bulan
+{} day	{} hari
+{} days	{} hari
+App bar	Bilah aplikasi
+Cards	Kartu
+Top bar	Bilah atas
+Bar layout	Tata letak bilah
+Buttons (press and hold them on the home screen to change them)	Tombol (tekan lama di beranda untuk mengubah)
+Text	Teks
+Odometer	Odometer
+Type it once and Crux adds what you drive using GPS	Ketik sekali dan Crux menambahkan jarak tempuh via GPS
+Reminds you when the change is due	Mengingatkan saat waktunya ganti
+On the home screen	Di layar beranda
+Maintenance on the home screen	Perawatan di layar beranda
+Next to the speed you see the closest one (oil or another). Alerts still show up even if you hide it	Di sebelah kecepatan tampil jadwal terdekat. Peringatan tetap muncul walau disembunyikan
+Shown next to the speed: turn on "Speed and service" in Home screen	Tampil di sebelah kecepatan: aktifkan “Kecepatan dan servis” di Layar beranda
+Oil, filters, insurance and more	Oli, filter, asuransi, dan lainnya
+They now have their own section	Kini memiliki bagian khusus
+At startup	Saat menyala
+Default launcher	Peluncur bawaan
+Speedometer corner	Sudut spidometer
+Automatic: top, opposite the navigation button	Otomatis: atas, berlawanan tombol navigasi
+Top left	Kiri atas
+Top right	Kanan atas
+Bottom left	Kiri bawah
+Bottom right	Kanan bawah
+Speedometer size	Ukuran spidometer
+On short screens it's limited so it doesn't cover the map	Di layar pendek ukurannya dibatasi agar tidak menutupi peta
+Choose an icon	Pilih ikon
+Change the icon	Ubah ikon
+Fuel filter	Filter bahan bakar
+Air conditioning	AC mobil
+Car wash	Cuci mobil
+Source: {}	Sumber: {}
+Track: {}	Lagu: {}
+Album art: {}	Sampul album: {}
+Notification reader (accessibility): {}	Pembaca notifikasi (aksesibilitas): {}
+ACTIVE	AKTIF
+Last Open Headunit notification: {}	Notifikasi Open Headunit terakhir: {}
+{} s, album art {}, texts {}	{} dtk, sampul {}, teks {}
+Open Headunit running: {} · phone on USB in Android Auto mode: {}	Open Headunit berjalan: {} · ponsel USB mode Android Auto: {}
+unknown	tidak diketahui
+Android Auto connected (for Crux): {}	Android Auto terhubung (untuk Crux): {}
+Bluetooth app connected: {}	Aplikasi Bluetooth terhubung: {}
+Automatic Bluetooth audio: {}	Audio Bluetooth otomatis: {}
+not applicable (other brand)	tidak berlaku (merek lain)
+Bluetooth music app: {} · open on connect: {}	Aplikasi musik Bluetooth: {} · buka saat terhubung: {}
+Sound on Bluetooth (estimated): {} · app in front: {}	Suara di Bluetooth (perkiraan): {} · app di depan: {}
+Activations: {}	Aktivasi: {}
+Bluetooth events:	Peristiwa Bluetooth:
+(no events)	(tidak ada peristiwa)
+connected to the Bluetooth app	terhubung ke aplikasi Bluetooth
+the Bluetooth app closed	aplikasi Bluetooth ditutup
+it restarts too often: pausing for 15 min	terlalu sering mulai ulang: jeda 15 menit
+enable audio: the phone isn't connected over Bluetooth	aktifkan audio: ponsel tidak terhubung Bluetooth
+enable audio: the phone is paused	aktifkan audio: ponsel dijeda
+Bluetooth audio mode requested	mode audio Bluetooth diminta
+enabling audio failed: {}	gagal mengaktifkan audio: {}
+the phone started playing	ponsel mulai memutar
+check failed: {}	pemeriksaan gagal: {}
+another source in front: {}	sumber lain di depan: {}
+not switched: Crux has just started	tidak dialihkan: Crux baru saja dibuka
+not switched: call in progress	tidak dialihkan: panggilan berlangsung
+not switched: Android Auto has the sound	tidak dialihkan: suara di Android Auto
+the sound is already on Bluetooth	suara sudah di Bluetooth
+phone connected over Bluetooth	ponsel terhubung lewat Bluetooth
+BT app not opened: reverse camera in front	Aplikasi BT tidak dibuka: kamera mundur di depan
+BT app not opened: can't tell which app is in front	Aplikasi BT tidak dibuka: tidak tahu aplikasi depan
+BT app not opened: settings are open	Aplikasi BT tidak dibuka: pengaturan terbuka
+opened {} to take the sound (then back to {})	membuka {} untuk mengambil suara (lalu kembali ke {})
+opened {} to take the sound	membuka {} untuk mengambil suara
+didn't return: the user opened {}	tidak kembali: pengguna membuka {}
+Android Auto disconnected	Android Auto terputus
+Preparing {}…	Menyiapkan {}…
+Backup	Cadangan
+Save a backup	Simpan cadangan
+Settings, maintenance, odometer and the vehicle photo in one file, on the screen or on a USB drive. Nothing is uploaded to the internet	Pengaturan, perawatan, odometer, dan foto dalam satu berkas. Tidak ada yang diunggah
+Restore a backup	Pulihkan cadangan
+Get everything back after resetting the screen, or move it to another screen	Kembalikan semua setelah reset layar, atau pindahkan ke layar lain
+Automatic backup	Cadangan otomatis
+Every time you change something, a backup is updated on the screen and on the connected USB drive	Setiap ada perubahan, cadangan diperbarui di layar dan USB terhubung
+Screen storage	Penyimpanan layar
+USB drive	Drive USB
+Choose another folder…	Pilih folder lain…
+Where should the backup be saved?	Di mana cadangan harus disimpan?
+Couldn't open the file picker	Tidak dapat membuka pemilih berkas
+Couldn't save the backup	Gagal menyimpan cadangan
+That storage didn't allow writing the file. Try another one or “Choose another folder…”.	Penyimpanan tidak mengizinkan penulisan berkas. Coba lokasi lain.
+Backup saved	Cadangan tersimpan
+Saved to:	Tersimpan di:
+A factory reset of the screen can also erase its storage: keep another backup on a USB drive to be safe.	Reset pabrik dapat menghapus memori internal: simpan juga cadangan di drive USB.
+Couldn't read the file	Gagal membaca berkas
+Looking for backups…	Mencari cadangan…
+No backup found	Cadangan tidak ditemukan
+There are no Crux backups in the screen's storage or on connected USB drives. The file is called “Crux-backup” and ends in .json.	Tidak ada cadangan Crux di penyimpanan atau USB. Berkas bernama “Crux-backup” berakhiran .json.
+automatic	otomatis
+Browse for the file…	Cari berkas…
+Choose the backup	Pilih cadangan
+Couldn't restore	Gagal memulihkan
+This file is not a Crux backup	Berkas ini bukan cadangan Crux
+Backup from	Cadangan dari
+Screen:	Layar:
+Settings saved:	Pengaturan tersimpan:
+with the vehicle photo	dengan foto kendaraan
+All current Crux settings are replaced with the ones in the backup.	Semua pengaturan Crux saat ini diganti dengan isi cadangan.
+Restore this backup?	Pulihkan cadangan ini?
+Restore	Pulihkan
+Backup restored	Cadangan dipulihkan
+This backup was made with a newer version of Crux. Update Crux and try again	Cadangan ini dibuat dengan versi Crux yang lebih baru. Perbarui Crux lalu coba lagi
+Couldn't save the settings	Gagal menyimpan pengaturan
+The backup is damaged or incomplete	Cadangan rusak atau tidak lengkap
+Open an app at startup	Buka aplikasi saat menyala
+Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home	Crux membukanya sejenak saat menyala (misalnya radio) lalu kembali ke beranda
+Backup to a file (screen or USB)	Cadangan ke berkas (layar atau USB)
+on Android 10+ you choose the folder with the file picker	di Android 10+ folder dipilih lewat pemilih berkas
+Portrait layout	Tata letak potret
+Portrait screens (Tesla style)	Layar potret (gaya Tesla)
+in use	sedang digunakan
+this screen is landscape	layar ini lanskap
+Full screen	Layar penuh
+Hide the system bar	Sembunyikan bilah sistem
+Also hides your screen's navigation bar (bottom or side). Swipe from the edge to see it for a moment	Juga menyembunyikan bilah navigasi. Usap dari tepi untuk melihatnya sebentar
+Speedometer correction	Koreksi spidometer
+Adds or subtracts from the GPS speed so it matches your car's dashboard	Menambah atau mengurangi kecepatan GPS agar cocok dengan dasbor mobil
+Go to…	Pergi ke…
+Rerouting…	Menghitung ulang rute…
+You have arrived at your destination	Anda telah tiba di tujuan
+Turn on Live map in Settings → Map & weather	Aktifkan Peta langsung di Pengaturan → Peta & cuaca
+Type an address or place	Ketik alamat atau tempat
+RECENTS	TERBARU
+Where to?	Mau ke mana?
+Search	Cari
+Searching…	Mencari…
+Couldn't search	Tidak dapat mencari
+No results found	Tidak ada hasil ditemukan
+Results	Hasil
+Waiting for GPS signal to calculate the route	Menunggu sinyal GPS untuk menghitung rute
+Calculating route…	Menghitung rute…
+Couldn't calculate route	Tidak dapat menghitung rute
+Change destination	Ubah tujuan
+Mute voice guidance	Bisukan panduan suara
+Turn on voice guidance	Nyalakan panduan suara
+North up view	Tampilan utara di atas
+Direction of travel view	Tampilan arah perjalanan
+Open in another app	Buka di aplikasi lain
+Stop navigation	Hentikan navigasi
+Map navigation	Navigasi peta
+Voice on	Suara aktif
+Voice muted	Suara dibisukan
+On Crux map	Di peta Crux
+Opens with the map button (Waze, Maps, OsmAnd… or built-in on map)	Dibuka dengan tombol peta (Waze, Maps, OsmAnd… atau peta bawaan)
+Navigation voice	Suara navigasi
+Spoken turn-by-turn directions during the trip	Petunjuk arah suara belokan demi belokan selama perjalanan
+★  On Crux map (built-in)	★  Di peta Crux (bawaan)
+Coordinates	Koordinat
+No route found	Rute tidak ditemukan
+Route recalculated	Rute dihitung ulang
+Start on {}	Mulai di {}
+Start driving	Mulai berkendara
+At the roundabout, take exit {} onto {}	Di bundaran, ambil pintu keluar {} ke {}
+At the roundabout, take exit {}	Di bundaran, ambil pintu keluar {}
+At the roundabout, continue onto {}	Di bundaran, lanjutkan ke {}
+At the roundabout, take the exit	Di bundaran, ambil pintu keluar
+Make a U-turn onto {}	Putar balik ke {}
+Make a U-turn	Putar balik
+Turn slight right onto {}	Belok sedikit ke kanan ke {}
+Turn slight right	Belok sedikit ke kanan
+Turn right onto {}	Belok kanan ke {}
+Turn right	Belok kanan
+Turn sharp right onto {}	Belok tajam ke kanan ke {}
+Turn sharp right	Belok tajam ke kanan
+Turn slight left onto {}	Belok sedikit ke kiri ke {}
+Turn slight left	Belok sedikit ke kiri
+Turn left onto {}	Belok kiri ke {}
+Turn left	Belok kiri
+Turn sharp left onto {}	Belok tajam ke kiri ke {}
+Turn sharp left	Belok tajam ke kiri
+Merge onto {}	Masuk ke {}
+Take the ramp	Ambil jalur tanjakan/turunan
+Continue on {}	Lanjutkan di {}
+Go straight	Jalan lurus
+In 500 meters	Dalam 500 meter
+In 150 meters	Dalam 150 meter
+In 500 feet	Dalam 500 kaki
+In a quarter mile	Dalam seperempat mil
+In {}	Dalam {}
+Offline · return to route	Luring · kembali ke rute
+Home	Rumah
+Work	Kantor
+Tap to save current GPS	Ketuk untuk simpan GPS saat ini
+Go now	Berangkat
+Update with current GPS	Perbarui dengan GPS saat ini
+Removed	Dihapus
+Waiting for GPS signal to save location	Menunggu sinyal GPS untuk menyimpan lokasi
+Saved as Home	Disimpan sebagai Rumah
+Saved as Work	Disimpan sebagai Kantor
+Fuel	BBM
+Health	Kesehatan
+Parking	Parkir
+Food	Kuliner
+FAVORITES	FAVORIT
+Remove from favorites	Hapus dari favorit
+Add to favorites	Tambah ke favorit
+Save as Home	Simpan sebagai Rumah
+Save as Work	Simpan sebagai Kantor
+Added to favorites	Ditambahkan ke favorit
+Approximate route (local offline map)	Rute perkiraan (peta luring lokal)
+Saved route (offline)	Rute tersimpan (luring)
+Recalculate route	Hitung ulang rute
+saved route	rute tersimpan
+offline · approximate	luring · perkiraan
+approximate	perkiraan
+Internet is required for long routes or without a local map	Internet diperlukan untuk rute panjang atau tanpa peta lokal
+Local map	Peta lokal
+Town	Kota kecil
+Neighborhood	Lingkungan
+Street	Jalan
+Gas station	SPBU
+Clinic	Klinik
+Pharmacy	Apotek
+Restaurant	Restoran
+Cafe	Kafe
+Supermarket	Supermarket
+Airport	Bandara
+Station	Stasiun
+Place	Tempat
+with traffic	dengan lalu lintas
+Live traffic enabled	Lalu lintas langsung aktif
+Live traffic	Lalu lintas langsung
+Shows road congestion on the map and avoids jams (uses free TomTom key)	Menampilkan kemacetan di peta dan menghindari macet (pakai kunci TomTom gratis)
+Free TomTom key	Kunci TomTom gratis
+For live traffic layers and traffic-aware routes (free sign-up at developer.tomtom.com)	Untuk lapisan lalu lintas langsung & rute (daftar gratis di developer.tomtom.com)
+Free TomTom API key	Kunci API TomTom gratis
+Custom traffic layer (advanced)	Lapisan lalu lintas kustom (lanjutan)
+Transparent traffic tile URL with {z}/{x}/{y}	URL tile lalu lintas transparan dengan {z}/{x}/{y}
+Traffic layer URL {z}/{x}/{y} (empty = automatic)	URL lapisan lalu lintas {z}/{x}/{y} (kosong = otomatis)
+OSRM routing server (advanced)	Server rute OSRM (lanjutan)
+Custom OSRM-compatible URL (empty = automatic)	URL kompatibel OSRM kustom (kosong = otomatis)
+OSRM server URL (empty = automatic)	URL server OSRM (kosong = otomatis)
+TLS compatibility for routing	Kompatibilitas TLS untuk rute
+For older head units where HTTPS routing or search fails	Untuk head unit lama saat pencarian atau rute HTTPS gagal
+Showing arrival time	Menampilkan waktu tiba
+Showing remaining time	Menampilkan sisa waktu
+Speed camera	Kamera kecepatan
+Navigate Home	Navigasi ke Rumah
+Navigate Work	Navigasi ke Kantor
+Volume	Volume
+Set up “{}” first in Navigation	Atur "{}" terlebih dahulu di Navigasi
+Audio unavailable	Audio tidak tersedia
+Media volume	Volume media
+Muted	Dibisukan
+Unmute	Bunyikan
+Mute	Bisukan
+Trip distance	Jarak perjalanan
+Driving time	Waktu berkendara
+Average speed	Kecepatan rata-rata
+Top speed	Kecepatan tertinggi
+Total distance	Total jarak
+Trip computer	Komputer perjalanan
+GPS trip distance, driving time, and speeds	Jarak perjalanan GPS, waktu berkendara, dan kecepatan
+Trip	Perjalanan
+Reset trip	Atur ulang perjalanan
+Trip reset	Perjalanan diatur ulang
+STOPS	PEMBERHENTIAN
++ Add stop along route	+ Tambah pemberhentian di rute
+Stop mode active: pick a stop	Mode hentian aktif: pilih tempat
+Search stop along route	Cari pemberhentian di rute
+Add stop along route	Tambah pemberhentian di rute
+Choose final destination	Pilih tujuan akhir
+Parked car	Mobil terparkir
+Saved at	Disimpan pada
+Add as stop	Tambah sebagai pemberhentian
+Stop added	Pemberhentian ditambahkan
+Pick a stop	Pilih pemberhentian
+Choose route	Pilih rute
+Route	Rute
+Fastest	Tercepat
+incident	insiden
+incidents	insiden
+incident on route	insiden di rute
+incidents on route	insiden di rute
+Route incidents	Insiden rute
+Sun	Matahari
+Auto: fixed schedule. Sun: sunrise/sunset from GPS. System: follows headlights or display theme	Otomatis: jadwal tetap. Matahari: terbit/terbenam dari GPS. Sistem: ikuti lampu atau tema layar
+Sunrise	Matahari terbit
+Sunset	Matahari terbenam
+No GPS fix yet (using fixed hours until signal)	Belum ada sinyal GPS (memakai jam tetap)
+Today's solar schedule	Jadwal surya hari ini
+Map card	Kartu peta
+When hidden, next turn appears in top bar and other cards expand	Saat disembunyikan, belokan berikutnya tampil di bilah atas
+Navigation & alerts	Navigasi & peringatan
+Avoid tolls	Hindari tol
+Try to avoid toll roads when routing	Usahakan menghindari jalan tol saat membuat rute
+Avoid highways	Hindari jalan raya tol
+Try to avoid motorways or freeways	Usahakan menghindari jalan bebas hambatan
+Alternative routes	Rute alternatif
+Show 2 or 3 route options before starting	Tampilkan 2 atau 3 pilihan rute sebelum berangkat
+Show estimated arrival clock time instead of remaining duration	Tampilkan perkiraan jam tiba bukan sisa waktu
+Check closures or accidents once when routing (TomTom)	Periksa penutupan atau kecelakaan sekali saat membuat rute (TomTom)
+Speed limit & alert	Batas kecepatan & peringatan
+Show speed limit sign on the map and alert when exceeding it	Tampilkan rambu batas kecepatan di peta dan ingatkan saat terlampaui
+Overspeed threshold	Batas toleransi kecepatan
+Margin above speed limit before triggering alert	Batas kelebihan kecepatan sebelum peringatan berbunyi
+Speeding alert sound	Suara peringatan kecepatan
+Play a beep when exceeding the threshold	Bunyikan bip saat melampaui batas
+Offline speed camera alerts	Peringatan kamera kecepatan luring
+Alert when approaching speed cameras in the local .map file	Beri peringatan saat mendekati kamera di file .map lokal
+Road closed	Jalan ditutup
+Lane closed	Lajur ditutup
+Accident	Kecelakaan
+Roadworks	Perbaikan jalan
+Stopped traffic	Lalu lintas berhenti
+Road incident	Gangguan jalan
+Speed camera ahead	Kamera kecepatan di depan
+Afnon (Islamic)	Afnon (Islami)
+Afnon (Islamic Dashboard)	Afnon (Dasbor Islami)
+Afnon (Emerald)	Afnon (Zamrud)
+Afnon Gold	Afnon Emas
+Emerald	Zamrud
+Countdown in top bar or card, calculation, Qibla, and Quran Radio	Hitung mundur di bilah atau kartu, perhitungan, Kiblat, dan Radio Al-Qur'an
+Top bar only	Bilah atas saja
+Hijri date in top bar	Tanggal Hijriah di bilah atas
+Hijri date adjustment	Penyesuaian tanggal Hijriah
+-2 days	-2 hari
+-1 day	-1 hari
+0 (Standard)	0 (Standar)
++1 day	+1 hari
++2 days	+2 hari
+Ramadan & Jumu'ah badges	Lencana Ramadan & Jumat
+Calculation method	Metode perhitungan
+100% offline astronomical calculation	Perhitungan astronomis 100% luring
+Muslim World League (MWL)	Liga Muslim Dunia (MWL)
+ISNA (North America)	ISNA (Amerika Utara)
+Egyptian General Authority	Otoritas Umum Mesir
+Umm al-Qura (Makkah)	Ummul Qura (Mekkah)
+Karachi (Univ. of Islamic Sciences)	Karachi (Univ. Ilmu Islam)
+Gulf / UAE / Qatar	Teluk / UEA / Qatar
+Tehran	Teheran
+Standard	Standar
+Tone	Nada
+Voice	Suara
+Minutes before each prayer	Menit sebelum setiap shalat
+Traveler mode (Qasr > 80 km)	Mode musafir (Qasar > 80 km)
+Travel prayer (Du'a al-Safar)	Doa perjalanan (Du'a al-Safar)
+Prayer · GPS…	Shalat · GPS…
+Waiting for GPS signal	Menunggu sinyal GPS
+N	U
+NE	TL
+E	T
+SE	TG
+S	S
+SW	BD
+W	B
+NW	BL
+Companion	Pendamping
+Faith Companion	Pendamping Ibadah
+Schedule & Compass	Jadwal & Kompas
+Schedule & compass	Jadwal & kompas
+Devotional Radio	Radio Rohani
+Nearest Worship	Tempat Ibadah Terdekat
+Nearest Place of Worship	Tempat Ibadah Terdekat
+Worship	Ibadah
+Crux · Auto Head Unit UI	Crux · Antarmuka Head Unit Mobil
+Free and open source. A new life for Android car head units.	Gratis dan sumber terbuka. Kehidupan baru untuk head unit Android mobil.
+Based on StradaOS	Berdasarkan StradaOS
+Upstream project by lordnordic-debug (GPL-3.0)	Proyek hulu oleh lordnordic-debug (GPL-3.0)
+StradaOS by lordnordic-debug (GPL-3.0)	StradaOS oleh lordnordic-debug (GPL-3.0)
+Crux builds on StradaOS by lordnordic-debug, licensed under GNU GPL-3.0.	Crux dibangun di atas StradaOS oleh lordnordic-debug, berlisensi GNU GPL-3.0.
+Upstream	Proyek hulu
+Head unit Android version	Versi Android head unit
+Technical log to send to the developer (saved in English).	Log teknis untuk dikirim ke pengembang (disimpan dalam bahasa Inggris).
+Exit Crux	Keluar dari Crux
+Also notify about GitHub releases	Beri tahu juga rilis GitHub
+Optional: GitHub downloads do not go through store review	Opsional: unduhan GitHub tidak melewati tinjauan toko
+You installed Crux from {}. If you turn this on, Crux will check releases at github.com/{} once a day and offer to download them directly.\n\nThose downloads bypass store review and may be available earlier than the store.	Anda menginstal Crux dari {}. Jika diaktifkan, Crux akan memeriksa rilis di github.com/{} sekali sehari dan menawarkan unduhan langsung.\n\nUnduhan tersebut melewati tinjauan toko dan mungkin tersedia lebih awal.
+Enable	Aktifkan
+Star on GitHub	Beri bintang di GitHub
+Help more drivers discover Crux	Bantu lebih banyak pengemudi menemukan Crux
+Star on GitHub ⭐	Beri bintang di GitHub ⭐
+Open the repository and tap Star. Thank you!	Buka repositori dan ketuk Star. Terima kasih!
+Report a bug or suggest a feature	Laporkan bug atau sarankan fitur
+Open a GitHub issue (attach diagnostics)	Buka issue di GitHub (lampirkan diagnostik)
+Report an issue	Laporkan masalah
+Share your head unit model and Android version. You can attach the CruxDiag folder (System → Export diagnostics).	Bagikan model head unit dan versi Android Anda. Anda dapat melampirkan folder CruxDiag (Sistem → Ekspor diagnostik).
+Asia	Asia
+empty index	indeks kosong
+offline, retrying…	luring, mencoba lagi…
+file is incomplete	file tidak lengkap
+could not save file	tidak dapat menyimpan file
+not enough storage space	ruang penyimpanan tidak cukup
+download interrupted	unduhan terganggu
+Prayer/devotion schedules, sacred calendars, direction compass, travel prayer, and live radio	Jadwal ibadah/doa, kalender suci, kompas arah, doa perjalanan, dan radio langsung
+Companion settings	Pengaturan Pendamping
+Countdown placement, calculation options, compass, and radio	Letak hitung mundur, opsi perhitungan, kompas, dan radio
+Active tradition	Tradisi aktif
+Schedule countdown	Hitung mundur jadwal
+Show in the top bar, on the home card, or both	Tampilkan di bilah atas, kartu beranda, atau keduanya
+Top bar and home card	Bilah atas dan kartu beranda
+Home card only	Kartu beranda saja
+Travel prayer on departure	Doa perjalanan saat berangkat
+Announces the travel prayer when driving faster than 15 km/h	Mengumumkan doa perjalanan saat melaju lebih dari 15 km/jam
+Displays the Islamic calendar beside the date	Menampilkan kalender Hijriah di samping tanggal
+Match your local lunar sighting	Sesuaikan dengan rukyatul hilal setempat
+Shows Iftar/Suhoor during Ramadan and Friday reminder	Menampilkan Iftar/Sahur di Ramadan dan pengingat Jumat
+Prayer calculation & alerts	Perhitungan shalat & peringatan
+Asr juristic school	Mazhab waktu Asar
+Alert at prayer time	Peringatan saat waktu shalat
+Briefly ducks music for the chime or voice	Mengecilkan musik sejenak untuk nada atau suara
+Advance reminder	Pengingat awal
+Travel (Safar)	Perjalanan (Safar)
+Detects long routes or distance from Home	Mendeteksi rute jauh atau jarak dari Rumah
+Active	Aktif
+Tools	Alat
+Daily schedule	Jadwal harian
+View times and direction to {}	Lihat jadwal dan arah menuju {}
+View daily schedule and sacred calendar	Lihat jadwal harian dan kalender suci
+Sacred text, translation, and voice playback	Teks suci, terjemahan, dan pemutaran suara
+{} live devotional stations	{} stasiun rohani langsung
+Offline (.map) or online search	Pencarian luring (.map) atau daring
+Islam	Islam
+Christianity	Kristen
+Judaism	Yahudi
+Hinduism	Hindu
+Sikhism	Sikh
+Christian Radio	Radio Kristen
+Jewish Radio	Radio Yahudi
+Gurbani Radio	Radio Gurbani
+Prayer	Doa
+Tap for details	Ketuk untuk detail
+Waiting for GPS signal to calculate local times.	Menunggu sinyal GPS untuk menghitung waktu setempat.
+Arrow points relative to the vehicle heading	Panah menunjuk relatif terhadap arah depan kendaraan
+Arrow points relative to North (drive to calibrate heading)	Panah menunjuk relatif terhadap Utara (kendarai untuk kalibrasi arah)
+Listen (Voice)	Dengarkan (Suara)
+Kaaba	Ka'bah
+Church	Gereja
+Synagogue	Sinagoga
+Temple	Pura
+Gurdwara	Gurdwara
+Nearest Church	Gereja Terdekat
+Nearest Synagogue	Sinagoga Terdekat
+Nearest Temple	Pura Terdekat
+Nearest Gurdwara	Gurdwara Terdekat
+Nearest {}	{} Terdekat
+Sunday Worship	Ibadah Minggu
+Devotion · GPS…	Renungan · GPS…
+Morning Prayer	Doa Pagi
+Midday Prayer	Doa Siang
+Evening Vespers	Doa Sore
+Night Compline	Doa Malam
+Traveler's Safe Driving Prayer	Doa Keselamatan Berkendara
+Christmas Day	Hari Natal
+Easter Sunday	Minggu Paskah
+Good Friday	Jumat Agung
+Lent	Pra-Paskah
+Advent	Adven
+Mizrach (Jerusalem)	Mizrach (Yerusalem)
+Jerusalem	Yerusalem
+Wayfarer's Prayer (Tefilat HaDerech)	Doa Perjalanan (Tefilat HaDerech)
+Zmanim · GPS…	Zmanim · GPS…
+Shabbat	Sabat
+Safe Journey Mantra (Shubh Yatra)	Mantra Perjalanan Selamat (Shubh Yatra)
+Panchang · GPS…	Panchang · GPS…
+Travel Prayer (Ardas Shabad)	Doa Perjalanan (Ardas Shabad)
+Nitnem · GPS…	Nitnem · GPS…
+Stop	Hentikan
+Safar	Safar
+Quran	Al-Qur'an
+Radio	Radio
+Masjid	Masjid
+Nearest Masjid	Masjid Terdekat
+Iftar	Berbuka
+Suhoor	Sahur
+Qasr	Qasar
+Travel (Qasr)	Perjalanan (Qasar)
+Prayer time	Waktu shalat
+in %d min	dalam %d mnt
+Quran Radio	Radio Al-Qur'an
+Qibla	Kiblat
+Qibla direction	Arah Kiblat
+Distance to Kaaba	Jarak ke Ka'bah
+Connecting…	Menghubungkan…
+LIVE	LANGSUNG
+Paused	Dijeda
+2 rak'ahs (Qasr)	2 rakaat (Qasar)
+3 rak'ahs	3 rakaat
+2 rak'ahs	2 rakaat
+Ramadan	Ramadan
+Jumu'ah	Jumat
+Day of Arafah	Hari Arafah
+White Days	Ayyamul Bidh
+Eid al-Fitr	Idul Fitri
+Eid al-Adha	Idul Adha
+Ashura	Asyura
+Tefilah	Tefilah
+Yatra	Yatra
+Bhajans	Bhajan
+Ardas	Ardas
+Gurbani	Gurbani
+Panchang	Panchang
+Nitnem	Nitnem
+Safar active (>80 km): Dhuhr + Asr and Maghrib + Isha may be combined (Jam').	Safar aktif (>80 km): Zuhur + Asar dan Magrib + Isya dapat dijamak.
+Christmastide	Masa Natal
+Epiphany	Epifani
+Palm Sunday	Minggu Palma
+Eastertide	Masa Paskah
+Pentecost	Pentakosta
+Ordinary Time	Masa Biasa
+Rosh Hashanah	Rosh Hashanah
+Yom Kippur	Yom Kippur
+Hanukkah	Hanukkah
+Passover	Paskah Yahudi
+Ekadashi	Ekadashi
+Purnima	Purnama
+Amavasya	Tilem (Amavasya)
+Rahu Kaal	Rahu Kaal
+Daily window	Jendela harian
+Tithi	Tithi
+Shukla Paksha	Shukla Paksha
+Krishna Paksha	Krishna Paksha
+Vaisakhi	Vaisakhi
+Erev Shabbat	Malam Sabat
+Sukkot	Sukkot
+Purim	Purim
+Alot HaShachar	Alot HaShachar
+Netz HaHamah (Sunrise)	Netz HaHamah (Terbit)
+Sof Zman Shema	Sof Zman Shema
+Chatzot	Chatzot (Tengah hari)
+Mincha Gedolah	Mincha Gedolah
+Plag HaMincha	Plag HaMincha
+Candle Lighting	Menyalakan Lilin
+Shkiah (Sunset)	Shkiah (Terbenam)
+Havdalah (Tzeit)	Havdalah (Tzeit)
+Tzeit HaKochavim	Tzeit HaKochavim
+Brahma Muhurta	Brahma Muhurta
+Suryodaya (Sunrise)	Suryodaya (Terbit)
+Abhijit Muhurta	Abhijit Muhurta
+Sandhya (Sunset)	Sandhya (Terbenam)
+Amrit Vela	Amrit Vela
+Sunrise (Asa Di Var)	Terbit (Asa Di Var)
+Rehras Sahib	Rehras Sahib
+Kirtan Sohila	Kirtan Sohila
+The Lord will watch over your coming and going both now and forevermore.	Tuhan akan menjaga keluar masukmu, dari sekarang sampai selama-lamanya.
+Heavenly Father, grant me wisdom, alertness, and patience on the road. Watch over every passenger and fellow traveler, and bring us safely to our destination. Amen.	Bapa Surgawi, berilah aku kebijaksanaan, kewaspadaan, dan kesabaran di jalan. Jagalah setiap penumpang dan sesama pelancong, serta antarkan kami dengan selamat sampai tujuan. Amin.
+Travel prayer	Doa perjalanan
+Nearest	Terdekat
+Saved: Map navigation	Tersimpan: Navigasi peta
+Removed from favorites	Dihapus dari favorit
+Show remaining time	Tampilkan sisa waktu
+Show arrival time	Tampilkan waktu tiba
+Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display	Afnon: malam zamrud. Auto: jam tetap. Matahari: terbit/terbenam GPS. Sistem: lampu atau layar
+Digital	Digital
+Normal	Normal
+Color	Warna
+Auto	Otomatis
+Zoom: {}	Zoom: {}
+error: {}	galat: {}
+no	tidak
+Hospital	Rumah sakit
+Hotel	Hotel
+Error	Galat

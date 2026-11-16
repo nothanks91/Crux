@@ -1,0 +1,67 @@
+name: Milestone 5 Screenshots (v2.17)
+
+# Manual: captures screenshots of v2.17 options in emulators and pushes to "milestone5-screenshots".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 16, arch: x86 }
+          - { api: 30, arch: x86_64 }
+          - { api: 34, arch: x86_64 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Crux Beta
+        run: curl -fsSL --retry 5 -o beta.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/beta/Crux-beta.apk"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android Emulator API ${{ matrix.api }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          target: default
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
+          emulator-boot-timeout: 900
+          script: bash .github/scripts/bloque5.sh ${{ matrix.api }} capturas/api${{ matrix.api }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: milestone5-api${{ matrix.api }}
+          path: capturas/
+
+  publish:
+    needs: emulator
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: milestone5-*
+          path: out
+          merge-multiple: true
+      - name: Push screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          echo "# Milestone 5 · ${GITHUB_SHA::7}" > README.md
+          git init -q -b milestone5-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Milestone 5 screenshots (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" milestone5-screenshots

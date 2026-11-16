@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acc_desc">Permite que StradaOS muestre la carátula y la pista de Android Auto leyendo la notificación de Open Headunit. No lee nada más.</string>
-    <string name="acc_label">Carátula de Android Auto</string>
+    <string name="acc_desc">Lets Crux show the Android Auto album art and track by reading the Open Headunit notification. It reads nothing else.</string>
+    <string name="acc_label">Android Auto album art</string>
 </resources>

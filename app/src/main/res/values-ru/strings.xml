@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acc_desc">Позволяет Crux показывать обложку и трек Android Auto из уведомления Open Headunit. Больше ничего не читает.</string>
+    <string name="acc_label">Обложки Android Auto</string>
+</resources>
