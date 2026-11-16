@@ -948,6 +948,7 @@ public class OfflineMap {
                 String tagLabel = null;
                 int boost = 0;
                 boolean catOk = cat == null;
+                boolean worship = false, muslim = false, otherRel = false;
                 for (int t = 0; t < nt; t++) {
                     int id = tagIds[t];
                     String k = poiK[id], v = poiV[id];
@@ -958,16 +959,26 @@ public class OfflineMap {
                         else if ("town".equals(v)) boost = 40;
                         else if ("village".equals(v) || "suburb".equals(v)) boost = 30;
                         else boost = 15;
-                    } else if ("amenity".equals(k) || "shop".equals(k) || "tourism".equals(k) || "railway".equals(k) || "aeroway".equals(k)) {
+                    } else if ("amenity".equals(k) || "shop".equals(k) || "tourism".equals(k) || "railway".equals(k) || "aeroway".equals(k) || "building".equals(k)) {
                         if (tagLabel == null) tagLabel = v;
                         boost = Math.max(boost, 22);
+                        if ("amenity".equals(k) && "place_of_worship".equals(v)) worship = true;
                         if (cat != null && matchesCat(cat, k, v)) catOk = true;
+                    } else if ("religion".equals(k)) {
+                        if ("muslim".equals(v)) muslim = true;
+                        else otherRel = true;
                     }
                 }
                 int fb = b.byte8();
                 String name = (fb & 0x80) != 0 ? local(b.str()) : null;
                 if ((fb & 0x40) != 0) b.str();
                 if ((fb & 0x20) != 0) b.svar();
+                if (!catOk && "masjid".equals(cat) && worship) {
+                    if (muslim || (!otherRel && isMasjidName(name))) {
+                        catOk = true;
+                        tagLabel = "mosque";
+                    }
+                }
                 if (!catOk) continue;
                 if (name == null) {
                     if (cat == null) continue;
@@ -1051,12 +1062,21 @@ public class OfflineMap {
         return 80;
     }
 
+    private static boolean isMasjidName(String name) {
+        if (name == null) return false;
+        String f = fold(name);
+        return f.contains("masjid") || f.contains("mosque") || f.contains("jamia") || f.contains("jami")
+                || f.contains("mezquita") || f.contains("mesquita") || f.contains("camii")
+                || f.contains("moschee") || f.contains("mosquee") || name.contains("مسجد") || name.contains("جامع");
+    }
+
     private static boolean matchesCat(String cat, String k, String v) {
         if ("fuel".equals(cat)) return "amenity".equals(k) && "fuel".equals(v);
         if ("health".equals(cat)) return "amenity".equals(k) && ("hospital".equals(v) || "clinic".equals(v) || "pharmacy".equals(v) || "doctors".equals(v));
         if ("parking".equals(cat)) return "amenity".equals(k) && "parking".equals(v);
         if ("food".equals(cat)) return ("amenity".equals(k) && ("restaurant".equals(v) || "cafe".equals(v) || "fast_food".equals(v)))
                 || ("shop".equals(k) && ("supermarket".equals(v) || "convenience".equals(v)));
+        if ("masjid".equals(cat)) return ("amenity".equals(k) || "building".equals(k)) && "mosque".equals(v);
         return false;
     }
 
@@ -1068,6 +1088,7 @@ public class OfflineMap {
         if ("parking".equals(v)) return "Parqueadero";
         if ("restaurant".equals(v)) return "Restaurante";
         if ("supermarket".equals(v)) return "Supermercado";
+        if ("mosque".equals(v) || "place_of_worship".equals(v)) return "Mezquita";
         return v != null ? v : "Lugar";
     }
 
