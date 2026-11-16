@@ -7,13 +7,13 @@ Requirement: a free Codeberg account.
 
 ---
 
-**Title:** `[AppRequest] Strada-Reloaded`
+**Title:** `[AppRequest] Crux`
 
 **Repository URL:** https://github.com/nothanks91/Strada-Reloaded
 
 **License:** GPL-3.0-only
 
-**Package name:** `com.stradaos.launcher`
+**Package name:** `com.crux.launcher`
 
 **Checklist:**
 - [x] The app complies with the App Inclusion Policy.

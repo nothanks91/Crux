@@ -1,20 +1,14 @@
-<p><b>Strada-Reloaded</b> is based on <b>StradaOS</b> — a free, ad-free, open-source launcher for Android car head units (Android 4.1+, under 1 MB) that replaces generic factory menus without flashing or modifying the system.</p>
-<p><b>New features added on top of StradaOS</b></p>
+<p><b>Crux</b> (based on <b>StradaOS</b> by lordnordic-debug) is a free, ad-free, open-source launcher for Android car head units (Android 4.1+, under 1 MB) that replaces generic factory menus without flashing or modifying the system.</p>
+<p><b>Highlights in Crux</b></p>
 <ul>
-<li>Built-in live turn-by-turn navigation directly on the home map with a maneuver HUD, lane guidance, route polyline, destination pin, alternative routes, intermediate stops, avoid tolls/highways, arrival time toggle, and automatic rerouting.</li>
-<li>Spoken voice guidance using Android's built-in Text-to-Speech (TTS) with automatic music audio ducking and quick mute controls.</li>
-<li>Online and offline destination search (Photon, Nominatim, GPS coordinates, and local .map POI/street search), category shortcuts (Fuel, Health, Parking, Food), Recents, Home, Work, Favorites, and Parked car location.</li>
-<li>Offline corridor A* routing inside downloaded .map files plus persistent active routes and cached offline routes.</li>
-<li>Live traffic tile overlay, traffic-aware routing, and one-time route incident alerts (via free TomTom API key or custom tile URL), automatic OSRM/offline fallback, custom OSRM server option, and GPS speed-adjusted ETA.</li>
-<li>Driving helpers: speed limit sign &amp; overspeed alert, offline .map speed camera alerts, GPS trip computer, automatic parked car saving, sunrise/sunset dark mode, top-bar turn pill when hiding the map card, Home/Work shortcuts, and in-app volume control.</li>
-<li>Opt-in TLS compatibility for routing/search on older Android 4.1–9 head units.</li>
+<li><b>Modular Multi-Religion Faith Companion:</b> Toggle between <b>Off</b> (zero overhead), <b>Islam</b> (prayer times, Hijri date, Iftar/Suhoor, Qibla compass, Safar Qasr, Du'a al-Safar &amp; 16 Quran Radio stations), <b>Christianity</b>, <b>Judaism</b> (Zmanim, Hebrew calendar, Jerusalem compass, Tefilat HaDerech), <b>Hinduism</b> (Panchang, Tithi, Shubh Yatra), and <b>Sikhism</b> (Nanakshahi, Nitnem, Ardas, Gurbani Radio) — with top-bar and/or home card countdown options.</li>
+<li><b>Built-in Live Turn-by-Turn Navigation:</b> Integrated map search, maneuver HUD, lane guidance, route polyline, alternative routes, intermediate stops, avoid tolls/highways, arrival time toggle, and spoken TTS directions with automatic music ducking.</li>
+<li><b>Online &amp; Offline Search + A* Routing:</b> Photon, Nominatim, GPS coordinates, and local .map POI/street search (including Fuel, Health, Parking, Food, and nearby places of worship), plus offline corridor A* routing inside downloaded .map files.</li>
+<li><b>Live Traffic &amp; Driving Helpers:</b> Optional TomTom live traffic overlay, traffic-aware routing, route incident warnings, speed limit sign &amp; overspeed alert, offline speed camera alerts, GPS trip computer, parked car memory, and sunrise/sunset theme switching.</li>
+<li><b>English-Native in 14 Languages:</b> English, Spanish, Arabic, Urdu, Indonesian, Hindi, Russian, Chinese, French, German, Italian, Portuguese, Malay, and Turkish.</li>
 </ul>
 <p><b>Core features from StradaOS</b></p>
 <ul>
-<li>Live and offline OpenStreetMap maps: download your country's map right in the app and use it without internet.</li>
-<li>Android Auto and CarPlay buttons: launches your unit's projection app or Open Headunit.</li>
-<li>Now-playing media card: title, artist, and progress over Bluetooth; with Android Auto, album art too.</li>
-<li>Digital, analog, or mixed GPS speedometer, weather forecast, clock, oil/maintenance reminders, and vehicle photo.</li>
-<li>Customizable layouts (left/right player, normal/compact/side/hidden bar, portrait mode), light/dark/scheduled/system themes, icon packs, USB settings backup, and 9 languages.</li>
+<li>Live and offline OpenStreetMap maps, Android Auto and CarPlay quick buttons, now-playing card with cover art, GPS speedometer gauges, weather forecast, oil/maintenance reminders, vehicle photo background removal, customizable layouts, icon packs, and USB backup/restore.</li>
 </ul>
 <p>Works on Android 4.1+. Under 1 MB. Free, no ads, open source (GPL-3.0).</p>

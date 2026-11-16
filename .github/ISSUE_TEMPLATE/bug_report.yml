@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve Strada-Reloaded! Every car head unit is different, so details really help.
+        Thanks for helping improve Crux! Every car head unit is different, so details really help.
   - type: input
     id: version
     attributes:
@@ -39,9 +39,9 @@ body:
     id: area
     attributes:
       label: Area
-      options: [Installation, Home screen, Turn-by-turn navigation, Live traffic / routing, Android Auto / CarPlay, Music / Bluetooth, Map, Weather, Settings, Other]
+      options: [Installation, Home screen, Faith companion, Turn-by-turn navigation, Live traffic / routing, Android Auto / CarPlay, Music / Bluetooth, Map, Weather, Settings, Other]
   - type: textarea
     id: diag
     attributes:
       label: Diagnostics (optional)
-      description: Settings → System → Export diagnostics. Zip the StradaDiag folder and attach it here.
+      description: Settings → System → Export diagnostics. Zip the CruxDiag folder and attach it here.

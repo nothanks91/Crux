@@ -2,8 +2,8 @@
 # Prueba de humo en un emulador: instala la versión de prueba, abre cada pantalla, toma capturas y revisa
 # que no haya cierres. Uso: smoke.sh API APK CARPETA
 API=$1; APK=$2; OUT=$3
-PKG=com.stradaos.launcher.debug
-ACT=$PKG/com.stradaos.launcher.Main
+PKG=com.crux.launcher.debug
+ACT=$PKG/com.crux.launcher.Main
 mkdir -p "$OUT"
 adb wait-for-device
 for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done
@@ -139,8 +139,8 @@ go inicio 3
 
 adb logcat -d > "$OUT/logcat.txt"
 adb shell "run-as $PKG cat files/fallos.txt" > "$OUT/fallos.txt" 2>/dev/null || true
-grep -E "FATAL EXCEPTION|ANR in com.stradaos" -A 30 "$OUT/logcat.txt" > "$OUT/CIERRES.txt"
-if grep -q "com.stradaos" "$OUT/CIERRES.txt"; then
+grep -E "FATAL EXCEPTION|ANR in com.crux" -A 30 "$OUT/logcat.txt" > "$OUT/CIERRES.txt"
+if grep -q "com.crux" "$OUT/CIERRES.txt"; then
   echo "::error::API $API: StradaOS se cerró o se trabó (ver CIERRES.txt)"
   exit 1
 fi

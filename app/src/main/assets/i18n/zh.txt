@@ -1,0 +1,1287 @@
+# Crux · zh translation. Format: english<TAB>translation. See I18n.java.
+Camera	相机
+Files	文件
+Settings	设置
+Music	音乐
+Navigation	导航
+Browser	浏览器
+Web browser	网页浏览器
+Head unit	车机主机
+First choose the Bluetooth music app	请先选择蓝牙音乐应用
+Bluetooth music	蓝牙音乐
+Couldn't open the app	无法打开应用
+My app	我的应用
+My vehicle	我的车辆
+Tap to add a photo of your vehicle	点击添加车辆照片
+Speed	车速
+Map diagnostics	地图诊断
+Searching for GPS…	正在搜索 GPS…
+Searching GPS	搜索 GPS
+Live · offline	实时 · 离线
+Last position · offline	上次位置 · 离线
+Live map	实时地图
+Last known position	上次已知位置
+Nothing playing	暂无播放内容
+Radio, Bluetooth or USB	收音机、蓝牙或 USB
+Internet on the screen	车机已联网
+Couldn't open “{}”. Long-press it to choose another app.	无法打开“{}”。长按可更换其他应用。
+Button {} · {}	按钮 {} · {}
+Change app or function	更换应用或功能
+Rename	重命名
+Reset ({})	重置 ({})
+Button reset	按钮已重置
+Close	关闭
+Close  ✕	关闭  ✕
+★  Crux functions (Music, Navigation, Android Auto…)	★  Crux 功能（音乐、导航、Android Auto…）
+What does button {} open?	按钮 {} 打开什么？
+Button {} function	按钮 {} 功能
+Button {} name (empty = the app's name)	按钮 {} 名称（留空则使用应用名）
+Save	保存
+Cancel	取消
+Saved: {}	已保存: {}
+Choose your music app	选择音乐应用
+Choose your navigation app	选择导航应用
+Automatic · {}	自动 · {}
+Good morning	早上好
+Good afternoon	下午好
+Good evening	晚上好
+Player diagnostics	播放器诊断
+Accessibility	无障碍服务
+Turn on “Android Auto album art” (Crux)	开启“Android Auto 专辑封面”(Crux)
+Couldn't open Accessibility	无法打开无障碍设置
+Turn on “AA current track” in Open Headunit	请在 Open Headunit 中开启“AA current track”
+“No installed apps work with this USB accessory”	“没有已安装的应用适用于此 USB 配件”
+That message is caused by a factory mirroring app (EasyConnection/CarbitLink) that grabs the USB before the app you chose.\n\n1. Unplug the phone.\n2. Settings → Apps → EasyConnection → “Clear data”.\n3. Turn the car off and on.\n4. In Open Headunit → USB, if your phone shows as “Ignored”, tap it to allow it.	此提示是由原厂互联应用 (EasyConnection/CarbitLink) 抢先占用 USB 引起的。\n\n1. 拔掉手机线。\n2. 设置 → 应用 → EasyConnection → 清除数据。\n3. 重启车辆电源。\n4. 在 Open Headunit → USB 中点击“Ignored”的手机以允许连接。
+Open EasyConnection	打开 EasyConnection
+No mirroring apps installed	未安装投屏互联应用
+Exporting… this can take a minute	正在导出… 可能需要一分钟
+Diagnostics ready	诊断已完成
+Saved to:\n{}\n\nCopy the CruxDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	已保存至:\n{}\n\n请将 CruxDiag 文件夹复制到 U 盘并在 GitHub 的 Crux 仓库提交 Issue。
+12 hours	12 小时
+24 hours	24 小时
+Automatic	自动
+12 hours (a.m./p.m.)	12 小时制 (上午/下午)
+Time format	时间格式
+Applies when Crux restarts	将在 Crux 重启后生效
+Red	红色
+Orange	橙色
+Yellow	黄色
+Green	绿色
+Teal	青色
+Blue	蓝色
+Purple	紫色
+Pink	粉色
+Silver	银色
+Welcome to Crux	欢迎使用 Crux
+Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.	让我们按您的喜好设置桌面：姓名、车辆、配色和照片。只需不到一分钟，之后可随时通过 ⚙ 修改。
+Start	开始
+What's your name?	如何称呼您？
+Vehicle name (e.g. Mazda 2, Spark GT)	车辆名称（如 思域、Model 3）
+Short tag (trim or plate). Leave it empty if you don't want one	简短标签（型号或车牌，无需可留空）
+Later	稍后
+Not found	未找到
+Which app does each button open?	每个按钮分别打开哪个应用？
+Looks good	看起来不错
+Next	下一步
+Accent color	主题强调色
+Choose another photo	选择其他照片
+Remove the photo	移除照片
+Choose photo	选择照片
+Vehicle photo	车辆照片
+Where should we get the photo from?	从哪里获取照片？
+Tip: use a side or front photo of the car on a plain background (white, gray or sky). The background is removed automatically.	提示：建议使用纯色背景（白、灰或天空）的侧面/正面车照，系统会自动抠图去背景。
+Storage / USB	存储 / U 盘
+Gallery	相册
+Choose the photo	选择照片
+Looking for photos…	正在查找照片…
+No photos found (.jpg/.png). Copy them to the USB drive or to Download.	未找到照片 (.jpg/.png)。请复制到 U 盘或 Download 文件夹。
+Removing the background…	正在去除背景…
+Couldn't open the image	无法打开图片
+Couldn't open the image: {}	无法打开图片: {}
+The photo already has a transparent background	该照片已带透明背景
+No plain background detected (it will be used as is)	未检测到纯色背景（将直接使用原图）
+Preview · level {} of 4	预览 · 第 {} / 4 级
+Preview · level {} of 4 (also removes the floor reflection)	预览 · 第 {} / 4 级（同时去除地面反光）
+Use this one	使用这张
+Photo saved	照片已保存
+Couldn't save the photo	无法保存照片
+Remove more background	进一步抠除背景
+Removing more background…	正在进一步去除背景…
+Not a valid image	不是有效的图片文件
+Chosen app	已选应用
+CarPlay needs an Apple authentication chip inside the head unit, so it can't be enabled with an app alone.\n\n• If your screen has built-in CarPlay, long-press this button and choose its app (ZLink, CarLink, TLink…).\n• If not, you can use a USB CarPlay adapter for Android screens (Carlinkit/AutoKit style): install its app and this button will open it.	CarPlay 需要主机内置苹果认证芯片，无法仅靠软件开启。\n\n• 若原车带 CarPlay，请长按此按钮选择对应应用（ZLink、CarLink、TLink…）。\n• 否则可使用 Android 车机 USB CarPlay 盒子（如 Carlinkit/AutoKit）。
+Got it	知道了
+Choose app	选择应用
+Back to home	返回主屏幕
+Your vehicle	您的车辆
+Appearance	外观样式
+Connection	手机互联
+Shortcuts & apps	快捷栏与应用
+Map & weather	地图与天气
+System	系统设置
+About	关于本机
+Details	车辆信息
+Your name	您的姓名
+Shown in the home screen greeting	显示在主屏幕问候语中
+Vehicle name	车辆名称
+Tag	标签
+Trim or plate. Leave it empty to hide it	型号或车牌，留空则隐藏
+Tag (empty to hide it)	标签（留空隐藏）
+Photo	照片
+It's cropped and its background removed automatically	自动裁剪并去除背景
+Set	已设置
+No photo	无照片
+Language	语言
+Automatic: the system's language	自动：跟随系统语言
+Theme	主题
+Mode	模式
+Automatic: light from 6 a.m. to 6 p.m.	自动：6:00–18:00 为浅色模式
+Dark	深色
+Light	浅色
+Buttons, player ring, route and tags	按钮、播放器光环、路线和标签
+Clock	时钟
+Phone	手机
+How to connect the phone	如何连接手机
+The app that opens when connecting via USB	连接 USB 时打开的应用
+Ask	每次询问
+Android Auto app	Android Auto 应用
+Orange button on the center card	中间卡片上的橙色按钮
+CarPlay app	CarPlay 应用
+Needs a screen with CarPlay or an adapter	需要内置 CarPlay 或互联盒子
+None	无
+Help	帮助
+The phone says “No installed apps work…”	手机提示“没有已安装的应用可用…”
+How to stop EasyConnection from grabbing the USB	如何防止 EasyConnection 抢占 USB
+Bottom bar (long-press them on the home screen to change them)	底部快捷栏（主屏幕长按可更换）
+Function: {}	功能: {}
+Preferred apps	首选应用
+Opens when you tap the player	点击播放器时打开
+Tap to choose	点击选择
+Opens with the map button	点击地图按钮时打开
+App for each function	各功能对应应用
+The app that plays Bluetooth audio (used to switch the sound)	用于播放蓝牙音频的应用
+Review all buttons	检查所有按钮
+Quick list of what each one opens, like in the setup wizard	快速查看各按钮对应的应用
+Reset	重置
+Reset shortcuts	重置快捷方式
+The bar goes back to default and factory apps are searched again	快捷栏恢复默认并重新扫描原厂应用
+Shortcuts reset	快捷方式已重置
+Weather	天气
+Show the weather	显示天气
+At the top, next to the greeting (needs internet)	位于顶部问候语旁（需联网）
+Unit	单位
+City	城市
+Empty = automatic via GPS	留空 = 通过 GPS 自动定位
+City (empty = automatic via GPS)	城市（留空 = 通过 GPS 自动定位）
+Preferred navigation app	首选导航应用
+Opens with the map button (Waze, Maps, OsmAnd…)	点击地图按钮打开（高德、Waze、Maps…）
+Map	地图
+Map brightness	地图亮度
+Dark mode only	仅在深色模式下
+Low	低
+Medium	中
+High	高
+Sources tried and errors	尝试过的数据源与错误
+Map unavailable	地图不可用
+Map source (advanced)	地图源（高级）
+Custom URL with {z}/{x}/{y}	自定义包含 {z}/{x}/{y} 的地址
+Custom	自定义
+Tile URL {z}/{x}/{y} (empty = automatic)	瓦片地址 {z}/{x}/{y}（留空 = 自动）
+© OpenStreetMap contributors	© OpenStreetMap 贡献者
+Music app	音乐应用
+Preferred music app	首选音乐应用
+Opens when you tap the player on the home screen	点击主屏播放器时打开
+Now playing	正在播放
+Android Auto album art	Android Auto 封面
+Reads the Open Headunit notification (accessibility)	读取 Open Headunit 通知（无障碍）
+On	开启
+Off	关闭
+Music from any app	任意应用音乐信息
+Android 5+: notification access	Android 5+：需通知读取权限
+Couldn't open the setting	无法打开该设置
+Active source, notification reader and Bluetooth	当前音源、通知读取与蓝牙
+Bluetooth audio	蓝牙音频
+Back to Bluetooth when Android Auto disconnects	Android Auto 断开后切回蓝牙
+When the cable is unplugged, briefly opens the Bluetooth music app so the sound keeps playing over Bluetooth	拔线后短暂打开蓝牙音乐应用以恢复蓝牙发声
+Listen to Bluetooth	收听蓝牙
+On this screen, tap ▶ on the home screen: Crux switches the sound to Bluetooth (for example, coming from the radio)	点击主屏 ▶，Crux 会将音频切换至蓝牙（例如从收音机切回）
+Switch to Bluetooth when you press play on the phone (beta)	手机点击播放时切到蓝牙（测试版）
+Briefly opens “Bluetooth audio” and comes back. Some screens don't detect play from the phone	短暂打开“蓝牙音乐”再返回。部分车机无法检测手机播放信号
+Try now	立即测试
+Briefly opens “Bluetooth audio” and returns home	短暂打开“蓝牙音频”并返回桌面
+Open the Bluetooth music app when the phone connects	手机连接时打开蓝牙音乐应用
+For screens that only play Bluetooth with their app open: opens it for a moment and returns home	适用于需打开蓝牙应用才发声的车机：短暂打开后返回桌面
+Bluetooth music app	蓝牙音乐应用
+The one that plays Bluetooth on this screen	本车机上播放蓝牙的应用
+Time before returning home	返回桌面前的延迟
+Raise it if the audio cuts out when returning	若返回后断音，可适当调大
+Opens the Bluetooth music app and returns home	打开蓝牙音乐应用并返回桌面
+Advanced	高级
+Extra music broadcasts	额外音乐广播
+Broadcast names from other head units	来自其他车机的广播名称
+Extra broadcast actions (comma separated)	额外广播 Action（逗号分隔）
+Head unit settings	车机系统设置
+The screen's settings (the brand's own, if any)	原厂车机设置
+Setup wizard	设置向导
+Name, vehicle, color and photo	姓名、车辆、配色和照片
+Compatibility	兼容性
+What works on this screen	当前车机功能支持情况
+Each feature, the Android version it needs and its status here	各项功能所需 Android 版本及当前状态
+Support	支持与帮助
+Export diagnostics	导出诊断日志
+Saves information about the audio apps to internal storage	将音频应用信息保存至内部存储
+This screen:	本设备:
+Note: the screen says Android {}, but inside it's {}.	提示：系统标称 Android {}，实际内核为 {}。
+Requires:	需要:
+Here:	当前:
+Home, map, weather, speedometer	桌面、地图、天气、车速表
+Track and album art over Bluetooth	蓝牙曲目与封面显示
+factory Bluetooth app detected	已检测到原厂蓝牙应用
+depends on the brand	取决于车机品牌
+Home ▶ button switches the sound to Bluetooth	主屏 ▶ 按钮切换音频至蓝牙
+Clinkway / Autochips screens	Clinkway / 杰发方案车机
+works even coming from the radio	从收音机切换同样有效
+on other brands: “Open the Bluetooth music app when the phone connects”	其他方案：开启“手机连接时打开蓝牙音乐应用”
+on	已开启
+off; some screens don't detect play from the phone	未开启；部分车机无法检测手机播放
+Android Auto album art (Open Headunit)	Android Auto 封面 (Open Headunit)
+Android 4.1+ · accessibility	Android 4.1+ · 无障碍服务
+accessibility not turned on yet	尚未开启无障碍服务
+Music from any app (Spotify, YouTube…)	任意音乐应用曲目（Spotify、YouTube…）
+notification access not granted yet	尚未授予通知访问权限
+not available on {}	在 {} 上不可用
+Android Auto with Open Headunit	通过 Open Headunit 使用 Android Auto
+Android 4.1+ · USB cable	Android 4.1+ · USB 数据线
+Open Headunit installed	已安装 Open Headunit
+Open Headunit not installed yet	尚未安装 Open Headunit
+Screen's own Android Auto / CarPlay	车机原厂 Android Auto / CarPlay
+If the screen has it	若原厂自带该功能
+not detected	未检测到
+Screen with CarPlay or USB adapter	带 CarPlay 的屏幕或 USB 盒子
+Map with secure internet (TLS 1.2)	安全 HTTPS 地图 (TLS 1.2)
+Android 4.1+ (Crux enables it)	Android 4.1+（由 Crux 启用）
+on Android 4.x only some map servers respond	Android 4.x 上仅部分地图服务器支持
+Install updates from the app	应用内直接安装更新
+asks for “Install unknown apps” permission	需授予“安装未知应用”权限
+No crashes logged	暂无崩溃记录
+Crash log	崩溃日志
+Clear	清除
+Log cleared	日志已清除
+Free and open source. A new life for Android car screens.	免费开源，让 Android 车机屏幕重获新生。
+Version	版本
+Screen's Android	车机 Android 版本
+Actual: {} · see what works here	实际: {} · 查看兼容性详情
+Unexpected crashes or freezes of Crux on this screen	此屏幕上 Crux 的意外崩溃或卡顿
+No crashes	无崩溃记录
+View	查看
+Updates	版本更新
+Installed from {}	安装自 {}
+Updates arrive through that app	更新将通过该应用推送
+Also notify about versions on GitHub	同时提醒 GitHub 新版本
+Check for updates automatically	自动检查更新
+Optional: GitHub downloads don't go through the store's review	可选：GitHub 下载不经过应用商店审核
+When Crux opens with internet, once a day	联网打开 Crux 时，每天一次
+Updates from GitHub	来自 GitHub 的更新
+You installed Crux from {}. If you turn this on, Crux will check the versions published at github.com/{} once a day and offer to download them from there.\n\nThose downloads don't go through the store's review. GitHub may have a version a little before the store.	您是从 {} 安装 Crux 的。开启后将每天检查一次 github.com/{} 的新版本并可直接下载。\n\n此类下载不经过应用商店审核。
+Turn on	开启
+Update channel	更新渠道
+Check for updates	检查更新
+Not checked yet	尚未检查
+Last checked: {}	上次检查: {}
+Community	社区
+Star it on GitHub	在 GitHub 点星
+Helps more people find Crux	帮助更多人发现 Crux
+Give it a star ⭐	点个赞 ⭐
+Open the repository and tap “Star”. Thanks!	打开仓库并点击“Star”，谢谢！
+Donate	捐赠支持
+If Crux brought your screen back to life, buy me a coffee	如果 Crux 让您的车机重获新生，请我喝杯咖啡吧
+Support the project ☕	支持项目 ☕
+Crux is free. Donations help maintain it and test it on more screens.	Crux 完全免费，捐赠有助于长期维护与适配更多机型。
+Report a problem or suggest something	反馈问题或提出建议
+Create an issue on GitHub (attach the diagnostics)	在 GitHub 提交 Issue（附上诊断日志）
+Report a problem	反馈问题
+Tell us your screen model and its Android version. You can attach the CruxDiag folder (System → Export diagnostics).	请提供车机型号及 Android 版本，可附上 CruxDiag 文件夹（系统 → 导出诊断）。
+Source code	源代码
+GPL-3.0 license	GPL-3.0 协议
+Credits & licenses	致谢与开源协议
+License	许可证
+Maps	地图数据
+© OpenStreetMap contributors, OpenTopoMap, Esri	© OpenStreetMap 贡献者、OpenTopoMap、Esri
+Open Headunit (GPL-3.0) · Android Auto is a Google trademark	Open Headunit (GPL-3.0) · Android Auto 为 Google 商标
+QR codes	二维码
+Icons	图标
+Root certificates	根证书
+Checking for updates…	正在检查更新…
+Couldn't check	检查失败
+This screen couldn't connect to GitHub ({}). You can check the versions from your phone:	本机无法连接 GitHub ({})，可在手机上查看新版本：
+You have the latest version ({})	已是最新版本 ({})
+Sources checked:\n{}	已检查来源:\n{}
+incompatible encryption	加密协议不兼容
+no internet	无网络连接
+no internet / DNS	无网络 / DNS 失败
+timed out	连接超时
+network error	网络错误
+your app store	您的应用商店
+You have {} · new: {}	当前版本 {} · 新版本: {}
+Improvements and fixes.	功能改进与问题修复。
+New Crux version	发现 Crux 新版本
+You have {} · on GitHub: {}\nUpdate from {} when it arrives. Downloading from GitHub skips the store's review.	当前 {} · GitHub 最新: {}\n建议从 {} 更新，GitHub 下载跳过商店审核。
+View on GitHub	在 GitHub 查看
+Download from GitHub:	从 GitHub 下载:
+Download and install	下载并安装
+Download the new version from:	从以下地址下载新版:
+Skip this version	跳过此版本
+Downloading Crux {}…	正在下载 Crux {}…
+Download it from your phone	使用手机下载
+This screen couldn't download the file. Scan the code, download the APK and copy it via USB.	车机无法下载文件，请扫码在手机下载 APK 后通过 U 盘拷入安装。
+Enjoying Crux?	喜欢 Crux 吗？
+If you like using Crux, give it a star on GitHub. And if it brought your screen back to life, consider buying me a coffee ☕	喜欢 Crux 的话请在 GitHub 点星，或考虑请开发者喝杯咖啡 ☕
+Give a star	点亮星标
+Crux is free. Donations help maintain it.	Crux 免费开源，您的支持有助于继续维护。
+Scan it with your phone's camera or go to:	用手机扫码或访问:
+Open here	在此打开
+No browser available	未找到浏览器
+Tap to install	点击安装
+Screen or adapter	车机或盒子
+Choose your screen's settings app	选择车机系统设置应用
+Couldn't open settings	无法打开设置
+Couldn't find the {} app. Choose it from the list.	未找到{}应用，请从列表中选择。
+↺  Automatic (default)	↺  自动（默认）
+Which app opens “{}”?	哪个应用打开“{}”？
+This screen doesn't have built-in Android Auto.\n\nInstall the free app “Open Headunit” (github.com/andreknieriem/headunit-revived): copy its APK to the USB drive or to Download and tap the button again. Then connect the phone with a USB cable.	本车机未内置 Android Auto。\n\n请安装免费应用“Open Headunit”（github.com/andreknieriem/headunit-revived）：将 APK 放入 U 盘或 Download 文件夹并重试，然后通过 USB 线连接手机。
+Android Auto via USB cable (needs the Android Auto app on the phone)	通过 USB 线使用 Android Auto（手机需安装 Android Auto）
+Screen mirroring (needs the CarbitLink app on the phone)	手机投屏（手机需安装 CarbitLink）
+Android Auto / CarPlay built into the screen	车机内置 Android Auto / CarPlay
+Another app…	其他应用…
+How do you want to connect your phone?	希望如何连接手机？
+Connection: {}. Change it by long-pressing the button.	连接方式: {}。长按按钮可更改。
+the browser	浏览器
+“{}” needs a newer Android than this screen has. Opening the factory browser.	“{}”需要更高版本 Android，将打开原厂浏览器。
+No browser found. Long-press it to choose one.	未找到浏览器，长按可手动指定。
+Allow “Install unknown apps” for Crux and tap again.	请允许 Crux“安装未知应用”后再点击。
+Turn on “Unknown sources” and tap again.	请开启“未知来源”权限后再点击。
+Couldn't prepare {}	无法准备 {}
+Couldn't open the installer for {}	无法打开 {} 的安装器
+Apps  ·  Android {} (API {})	全部应用  ·  Android {} (API {})
+Partly cloudy	多云
+Cloudy	阴天
+Fog	大雾
+Drizzle	小雨
+Rain	下雨
+Snow	下雪
+Storm	雷暴
+Live map off	实时地图已关闭
+Performance	性能模式
+Turn it off if the screen is slow: a decorative map stays and the speedometer keeps working	若车机卡顿可关闭：保留示意地图，车速表照常工作
+Crux isn't your home screen yet	Crux 尚未设为默认主屏幕
+That's why the factory menu shows up when you start the car or tap Home.\n\nTap “Set now”, choose Crux and then “Always”.	因此开机或按主页键会回到原厂界面。\n\n请点击“立即设置”，选择 Crux 并选“始终”。
+Set now	立即设置
+Not now	暂不
+Don't ask again	不再询问
+Choose Crux and tap “Always”	选择 Crux 并点击“始终”
+Done: Crux is your home screen	完成：Crux 已设为主屏幕
+Set Crux manually	手动设置 Crux
+Some screens don't show the list to choose from. Try this:\n\n1. Tap the screen's Home button (the house). If it asks which app to use, choose Crux → Always.\n2. If it doesn't ask: in the screen's settings look for Apps → Default apps → Home app and choose Crux.\n3. On Android 10 or newer, don't choose it from the screen's factory mode (“Launcher”, “Interface” or “UI”): on some brands that leaves other apps unable to open. On Android 4 to 9 you can use that option.\n\nIf your screen always goes back to its factory menu when it starts, turn on “Open Crux at startup” in Settings → System.	部分车机不弹出选择器：\n\n1. 按主页键并选择 Crux → 始终。\n2. 或在设置 → 应用 → 默认应用 → 主屏幕应用中选择 Crux。\n3. 若开机总回原厂界面，请在设置 → 系统中开启“开机打开 Crux”。
+Home screen	主屏幕桌面
+The one that shows at startup and when you tap Home	开机或点击主页键时显示的桌面
+Another · tap to change	其他桌面 · 点击更改
+Open Crux at startup	开机自动打开 Crux
+For screens that always start on their factory menu (Android 4 to 9)	适用于开机总进原厂菜单的车机 (Android 4–9)
+Bluetooth music cuts out or doesn't show?	蓝牙音乐中断或不显示曲目？
+What to do in each case	常见问题解决方法
+• It cuts out when you leave the Bluetooth app: leave with the Home button (the house), not Back. Back closes the factory app, and the music with it.\n\n• It doesn't play until you open the Bluetooth app: turn on “Open the Bluetooth music app when the phone connects” (right here). It opens the app for a moment and returns home.\n\n• The song doesn't show on the home screen (Android 5 or newer): turn on “Music from any app” above and give Crux notification access.\n\n• Check in Settings → Shortcuts & apps that “Bluetooth music” is your screen's Bluetooth app.	• 离开蓝牙应用即断音：请用 Home 键返回而非返回键。\n• 连接不放音：开启“连接手机时打开蓝牙音乐应用”。\n• 主屏不显示歌曲（Android 5+）：开启“任意应用音乐”并授予 Crux 通知权限。
+No permission	无定位权限
+GPS off	GPS 已关闭
+Units	单位设置
+Automatic: mph in the US and UK	自动：美英自动使用 mph
+Permissions → Location → Allow	权限 → 位置信息 → 允许
+Turn on location for Crux in the screen's settings	请在车机设置中开启 Crux 的定位权限
+Turn on location (GPS)	开启定位 (GPS)
+Turn on location (GPS) in the screen's settings	请在车机设置中开启定位 (GPS)
+No location permission · tap here	无定位权限 · 点击处理
+Location off · tap here	定位已关闭 · 点击处理
+No GPS signal · tap here	无 GPS 信号 · 点击查看
+Test version	测试版
+Simulate screen	屏幕尺寸模拟
+To try other sizes on a tablet or phone	用于在手机或平板体验不同车机比例
+Oil	机油保养
+Set up	去设置
+Change it!	该换机油了!
+Estimated odometer	估算总里程
+Next change	下次保养
+{} to go	还剩 {}
+It's due!	已到期!
+Oil change	更换机油
+I've done the oil change	我已更换机油
+Correct the current odometer	校准当前里程
+Change how often it's done	修改保养周期
+Turn off the reminder	关闭提醒
+Oil change reminder	机油保养提醒
+Crux can't read the car's dashboard odometer. Enter it once and Crux will add the distance you drive using GPS, to remind you when the change is due.\n\nNow and then you can correct it with the real dashboard reading.	Crux 无法读取仪表盘总里程。输入一次当前读数后，Crux 将用 GPS 累加行驶距离并按期提醒。
+Odometer at the last oil change ({})	上次换机油时里程 ({})
+Current dashboard odometer	当前仪表盘里程
+How many {} between oil changes?	每隔多少 {} 更换机油？
+Enter a valid number	请输入有效数字
+Dashboard odometer at the change	换机油时的仪表里程
+Time for an oil change	该更换机油了
+The estimated odometer is ≈ {} and the oil change is due (every {}).	当前估算里程约 {}，已到保养里程（每 {}）。
+Have you done it?	已完成保养吗？
+Done	已完成
+Not yet	还没有
+Shown next to the speed; alerts you when it's due	显示在车速旁，到期时弹窗提醒
+Current odometer	当前里程
+Estimated with GPS. Correct it with the dashboard reading anytime	通过 GPS 估算，随时可用仪表实际读数校准
+How often	保养周期
+Map orientation	地图朝向
+Map points	地图方向
+Direction of travel: turns with the car while you drive	车头朝上：随车辆行驶方向旋转
+North up	正北朝上
+Direction of travel	车头朝上
+Last change	上次保养
+Correct the last change	修改上次里程
+Does your dashboard show kilometers or miles?	仪表盘显示公里还是英里？
+Kilometers (km)	公里 (km)
+Miles (mi)	英里 (mi)
+Check the last change	核对上次里程
+The last change ({}) is higher than the current odometer ({}). Did you type it in a different unit?	上次里程 ({}) 大于当前里程 ({})，是否单位填错了？
+Correct	去修改
+Save anyway	仍然保存
+Dashboard odometer when it was done	保养时仪表盘读数
+Hidden: {}	已隐藏: {}
+Hide from the drawer	从应用列表隐藏
+App info	应用信息
+Hidden. To show it again: Settings → Shortcuts & apps → Hidden apps	已隐藏，恢复路径：设置 → 快捷栏与应用 → 隐藏的应用
+App drawer	应用抽屉
+Hidden apps	已隐藏应用
+Not shown in the drawer, but still installed and available for the buttons	不显示在列表，但仍可用作快捷按钮
+Search apps	搜索应用
+Apps hidden from the drawer	隐藏的应用
+All apps are shown	已显示全部应用
+Hidden apps: {}	隐藏应用: {}
+Uninstall	卸载
+Leave Crux	退出 Crux
+Open the factory launcher	打开原厂桌面
+Leaves Crux without uninstalling it	退出 Crux 而不卸载
+Disable Crux	停用 Crux
+If the screen got stuck on Crux: it turns itself off, with no Android pop-ups	卡在 Crux 时可直接关闭自身，无需系统确认
+Uninstall Crux	卸载 Crux
+Android asks for confirmation	Android 将弹出卸载确认
+I couldn't find another home screen on this device	本机未找到其他桌面应用
+Which one is the factory launcher?	哪个是原厂桌面？
+Couldn't open it	无法打开
+I couldn't find another home screen: Crux can't be disabled on this device	未找到其他桌面，无法停用 Crux
+Disable Crux?	确定停用 Crux？
+Crux stops being the home screen, no longer opens at startup and the factory launcher comes back. It doesn't need Android confirmations, so it works even if the screen got stuck.\n\nTo use it again later: uninstall it from the screen's settings and install it again.	Crux 将不再作为默认桌面并恢复原厂桌面。如需重新使用，请在设置中卸载后重新安装。
+Disable	停用
+Home layout	主屏布局
+Music player	音乐播放器
+Put it on the driver's side to keep it within reach	放在驾驶位一侧更顺手
+Right	右侧
+Left	左侧
+Vehicle card	车辆卡片
+If you hide it, the speed moves to the top and the map and player get more room	隐藏后车速移至顶部，地图与播放器更大
+Button bar	快捷按钮栏
+Side: the buttons go to the side and everything looks bigger on short screens like 1280×480	侧边：按钮移至侧边，宽矮屏（如 1280×480）显示更大
+Compact	紧凑
+Side	侧边
+Oil: set up	机油: 去设置
+Change the oil!	请换机油!
+Oil: {}	机油: {}
+Offline map	离线地图
+Map file	地图文件
+A .map file (e.g. colombia.map) in the screen's storage or on a USB drive: the map works without internet	内存或 U 盘中的 .map 文件：无需网络即可显示地图
+Couldn't open: {}	无法打开: {}
+Tap to stop using it	点击停用
+Offline map removed	已移除离线地图
+Where do I get the map?	如何获取地图？
+Free OpenStreetMap maps by country	按国家免费下载 OpenStreetMap 地图
+Looking for maps…	正在扫描地图…
+No map found	未找到地图文件
+There are no .map files in the screen's storage or on connected USB drives. Tap “How to get it” to see where to download one.	内存与 U 盘中未找到 .map 文件，点击“获取教程”查看下载方法。
+How to get it	获取教程
+Choose the map	选择地图
+This file can't be used	无法使用此文件
+It must be a mapsforge map (.map), copied completely.	必须是完整复制的 mapsforge (.map) 地图文件。
+Offline map ready: {}	离线地图就绪: {}
+Without storage permission, maps can't be searched	没有存储权限无法扫描地图文件
+Last position · offline map	上次位置 · 离线地图
+file not found	未找到文件
+no permission to read the file	无权读取文件
+not a mapsforge map (.map)	不是 mapsforge (.map) 文件
+the file is incomplete (was it copied completely?)	文件不完整（请确认复制完整）
+1. On a computer or phone, download your country's map (mapsforge format, free):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copy it to a USB drive or to the screen's Download folder.\n\n3. In Settings → Map & weather → Offline map, tap “Map file” and choose it.\n\nThe map is used on the home screen even with internet. To update it, download a new one and replace the file.	1. 在电脑或手机下载免费 mapsforge 地图:\ndownload.mapsforge.org/maps/v5\n\n2. 复制到 U 盘或车机 Download 文件夹。\n\n3. 在设置 → 地图与天气 → 离线地图中点击“地图文件”选择即可。
+Tap to stop using or delete it	点击停用或删除
+Download a map	下载地图
+Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet	选择国家/地区：免费下载 OpenStreetMap，可离线使用
+Loading the list of maps…	正在加载地图列表…
+Couldn't load the list of maps	无法加载地图列表
+Check your internet connection and try again.	请检查网络后重试。
+by region	按地区
+Choose the continent	选择大洲
+Size	大小
+Saved to	保存位置
+Free space	可用空间
+storage	存储空间
+Uses data: best on WiFi or a generous plan. You can keep using the screen; if the signal drops or you turn it off, the download resumes later.	将消耗流量，建议在 Wi-Fi 下下载。途中可正常用车机，断网后可断点续传。
+There isn't enough free storage.	可用存储空间不足。
+Download	下载
+Downloading the map… you can keep using the screen	正在下载地图… 可继续正常使用
+Download in progress	正在下载
+Download paused	下载已暂停
+Pause	暂停
+Resume	继续
+Cancel download	取消下载
+Download canceled	已取消下载
+Crux downloaded this map. You can stop using it or delete it to free up space.	此地图由 Crux 下载，可停用或删除以释放空间。
+You can stop using this map (the file isn't deleted).	可停用此地图（不会删除原文件）。
+Stop using it	停用地图
+Delete the file	删除文件
+Map deleted	地图已删除
+Map downloaded and ready: {}	地图下载完成: {}
+Downloading	下载中
+Africa	非洲
+Australia & Oceania	大洋洲
+Central America & Caribbean	中美洲与加勒比
+Europe	欧洲
+North America	北美洲
+Russia	俄罗斯
+South America	南美洲
+no connection, retrying…	无网络，正在重试…
+the file is incomplete	文件不完整
+couldn't save the file	无法保存文件
+not enough space	空间不足
+the download was interrupted	下载已中断
+No GPS signal · offline map	无 GPS · 离线地图
+No GPS signal or internet	无 GPS 或网络连接
+No GPS signal · last position	无 GPS · 上次位置
+Auto: by schedule. System: follows the screen's dark mode (some switch it when you turn on the headlights)	自动：按时间段；系统：跟随系统夜间模式（部分车型随车灯切换）
+Dark from	深色开始
+Light from	浅色开始
+Wi-Fi and Bluetooth icons	Wi-Fi 与蓝牙图标
+At the top, next to the weather. Tap to turn on or off; press and hold to open its settings	位于顶部天气旁，点击开关，长按打开设置
+Turn off Wi-Fi?	关闭 Wi-Fi？
+The screen will lose internet (live map, weather and updates).	车机将断开网络（在线地图、天气及更新）。
+Turn off	关闭
+This screen doesn't let other apps change Wi-Fi: opening its settings	本机禁止其他应用切换 Wi-Fi：已打开系统设置
+Turning on Wi-Fi…	正在开启 Wi-Fi…
+Wi-Fi off	Wi-Fi 已关闭
+Turn off Bluetooth?	关闭蓝牙？
+Your phone will disconnect (music and calls).	手机将断开连接（音乐与通话）。
+This screen doesn't let other apps change Bluetooth: opening its settings	本机禁止其他应用切换蓝牙：已打开系统设置
+Turning on Bluetooth…	正在开启蓝牙…
+Bluetooth off	蓝牙已关闭
+Side bar position	侧边栏位置
+Automatic: on the player's side	自动：位于播放器同侧
+Button names	按钮名称
+Under each icon in the bar	显示在每个图标下方
+Location permission: {}	定位权限: {}
+NO (tap the map label)	无（点击地图提示条）
+yes	是
+Head unit GPS: {} · network location: {}	车机 GPS: {} · 网络定位: {}
+not found	未找到
+off	关闭
+Last signal: {}	上次定位信号: {}
+none since Crux opened	打开 Crux 以来无信号
+{} s ago	{} 秒前
+{} min ago	{} 分钟前
+Searching for {} min	已搜索 {} 分钟
+Position: {}	坐标: {}
+no GPS	无 GPS
+Offline map: {}	离线地图: {}
+none	无
+{} · in use	{} · 使用中
+{} · outside the file's area	{} · 超出地图文件范围
+Tiles drawn from the file: {} · {} ms each	从文件绘制瓦片: {} · 每块 {} ms
+Provider: {}	图层源: {}
+{} · no source answered ({} rounds)	{} · 无图源响应（第 {} 轮）
+Tiles downloaded: {} · cached: {}	已下载瓦片: {} · 缓存: {}
+Errors in a row: {}	连续出错次数: {}
+Last error: {}	最近错误: {}
+Sources tried:	已尝试图源:
+not tried	未尝试
+certificate	证书
+OSM Germany	OSM 德国
+OSM France	OSM 法国
+OSM Humanitarian	OSM 人道主义
+Esri dark gray	Esri 深灰底图
+not started	未启动
+TLS ready ({}), {} roots	TLS 就绪 ({})，{} 个根证书
+TLS ready ({}), {} roots, {} skipped	TLS 就绪 ({})，{} 个根证书，跳过 {}
+TLS not available: {}	TLS 不可用: {}
+Wi-Fi and Bluetooth icons at the top	顶部 Wi-Fi 与蓝牙图标
+Bluetooth: phone status from the factory app; tap to open it	蓝牙：读取原厂应用的手机状态，点击打开
+Theme that follows the system dark mode	跟随系统深色模式切换主题
+Screens that switch it (e.g. with the headlights)	支持自动切换的屏幕（如随车灯切换）
+the system is in dark mode	当前系统为深色模式
+the system is in light mode	当前系统为浅色模式
+Loading…	加载中…
+Waiting for location…	正在获取位置…
+High {} · Low {}	最高 {} · 最低 {}
+Feels like {}	体感 {}
+Humidity {}	湿度 {}
+Wind {}	风速 {}
+NEXT HOURS	未来数小时
+NEXT DAYS	未来几天
+Now	现在
+Today	今天
+Weather is off in Settings → Map & weather	已在“设置 → 地图与天气”中关闭天气
+Waiting for location to get the weather…	等待定位以获取天气…
+Loading the weather…	正在加载天气…
+Speed and service	车速与保养
+On the vehicle card (or at the top if you hide it). Turn it off if your car or screen has no GPS: the photo takes that space	显示在车辆卡片（隐藏卡片时移到顶部）。无 GPS 可关闭
+Oil on the home screen	主屏机油提醒
+Next to the speed. Even if you hide it, the oil change alert still shows up	位于车速旁；即使隐藏，到期仍会弹窗提醒
+Player card	播放器卡片
+If you hide it, the map gets more space	隐藏后地图卡片可获得更大显示空间
+Connection buttons	互联按钮
+With one or none, the weather fills the free space on the map	仅保留一个或隐藏后，天气信息将填补地图空位
+Android Auto and CarPlay	Android Auto 与 CarPlay
+Android Auto only	仅 Android Auto
+CarPlay only	仅 CarPlay
+Navigation button	导航按钮
+The round map button that opens your navigation app	地图上的圆形按钮，点击打开导航应用
+Large	大
+Extra large	超大
+Hidden	隐藏
+Navigation button side	导航按钮位置
+Automatic: on the player's side (the driver's side)	自动：位于播放器同侧（驾驶位一侧）
+Use the original photo, without cropping or removing the background	使用原图（不裁剪也不去背景）
+The background is removed automatically, or you can use it as is	系统自动抠图去背景，也可保留原图
+Rain {}	降水 {}
+Opening the photo…	正在打开图片…
+Preview	预览
+Background removed · level {} of 4	已去背景 · 级别 {} / 4
+Background removed · level {} of 4 (also removes the floor reflection)	已去背景 · 级别 {} / 4（同时去除地面反光）
+Use the original photo, with background	保留背景使用原图
+Remove background	去除背景
+No plain background found: the photo is used as is	未检测到纯色背景：保留原图使用
+Used as is; you can remove the background if you want	已保留原图，如需可手动去除背景
+Number of buttons	按钮数量
+"Apps" always stays last	“应用”按钮始终位于最后
+Icon size	图标大小
+Small	小
+Bar icons	快捷栏图标
+Apps: the icon of the app each button opens (radio, camera…)	应用图标：显示各按钮对应应用的图标（收音机、相机等）
+Icon pack	图标包
+Install one (Nova or ADW packs work) and pick it here	安装图标包（支持 Nova 或 ADW 格式）并在此选择
+Changes the icons of the bar and the app drawer	同时更换底部栏与应用抽屉图标
+None (default icons)	无（默认图标）
+No icon packs installed	未安装任何图标包
+That pack has no icon list (appfilter)	该图标包缺少 appfilter 清单
+Pack ready: {} icons	图标包就绪: {} 个图标
+Side: buttons go on the side and everything looks bigger on short screens like 1280×480. Hidden: the Apps button goes at the top	侧边：按钮移至侧边以适配 1280×480 等宽矮屏
+Text size	文字大小
+To read better from afar or fit more	调节字体大小以方便远看或显示更多信息
+Speedometer	车速表
+On the vehicle card. Uses the accent color	显示在车辆卡片中，使用主题强调色
+Analog	指针仪表
+Mixed	指针+数字
+Speedometer on the map	地图内嵌车速表
+Round, in a corner of the map (instead of the speed at the top)	圆形显示在地图一角（替代顶部车速）
+Maintenance	车辆保养
+Other maintenance	其他保养项目
+Add maintenance	添加保养项
+Filters, spark plugs, brakes, belt, insurance… Reminds you by distance, by time or whichever comes first	滤芯、火花塞、刹车、皮带、保险… 按里程或时间先到提醒
+Air filter	空气滤清器
+Spark plugs	火花塞
+Brake pads	刹车片
+Brake fluid	刹车油
+Coolant	防冻液
+Timing belt	正时皮带
+Tire rotation	轮胎换位
+Alignment and balancing	四轮定位与动平衡
+Battery check	电瓶检查
+Mandatory insurance	交强险
+Vehicle inspection	车辆年检
+Other (type the name)	其他（自定义名称）
+Maintenance name	保养项目名称
+By distance	按行驶里程
+By time	按时间周期
+Whichever comes first	先到为准
+Every how many months?	每隔几个月？
+Every how many {}?	每隔多少 {}？
+At how many {} was the last time?	上次保养时是多少 {}？
+When was the last time?	上次保养是何时？
+Dashboard odometer	仪表盘总里程
+Crux can't read the car's odometer. Type it once and Crux adds what you drive using GPS.	Crux 无法读取仪表盘里程，填一次后自动按 GPS 累加。
+Type it	输入数值
+Last time	上次保养
+Change how often	修改周期
+Fix the last time	修改上次记录
+Delete "{}"?	删除“{}”？
+Dashboard odometer when done	完成时仪表盘里程
+Time for: {}	该保养了: {}
+Due: {}!	已到期: {}!
+Every {}	每 {}
+every {} month	每 {} 个月
+every {} months	每 {} 个月
+How often?	周期是多久？
+Days	天
+Weeks	周
+Months	个月
+every day	每天
+every week	每周
+every month	每月
+every {} days	每 {} 天
+every {} weeks	每 {} 周
+(whichever first)	（先到为准）
+{} months	{} 个月
+{} day	{} 天
+{} days	{} 天
+App bar	快捷栏
+Cards	主屏卡片
+Top bar	顶部栏
+Bar layout	快捷栏布局
+Buttons (press and hold them on the home screen to change them)	按钮（在主屏长按按钮即可更改）
+Text	文本显示
+Odometer	里程表
+Type it once and Crux adds what you drive using GPS	填入一次后，Crux 将用 GPS 自动累计里程
+Reminds you when the change is due	到达周期时及时提醒您
+On the home screen	主屏幕显示
+Maintenance on the home screen	主屏显示保养
+Next to the speed you see the closest one (oil or another). Alerts still show up even if you hide it	在车速旁显示最近到期的项目，隐藏后仍会弹出到期提醒
+Shown next to the speed: turn on "Speed and service" in Home screen	在车速旁显示：请在主屏幕设置中开启“车速与保养”
+Oil, filters, insurance and more	机油、滤芯、保险等
+They now have their own section	现在拥有独立设置分类
+At startup	开机启动
+Default launcher	默认桌面
+Speedometer corner	车速表位置
+Automatic: top, opposite the navigation button	自动：顶部，导航按钮对侧
+Top left	左上角
+Top right	右上角
+Bottom left	左下角
+Bottom right	右下角
+Speedometer size	车速表大小
+On short screens it's limited so it doesn't cover the map	在宽矮屏上会限制尺寸以免遮挡地图
+Choose an icon	选择图标
+Change the icon	更换图标
+Fuel filter	燃油滤清器
+Air conditioning	空调保养
+Car wash	洗车
+Source: {}	音源: {}
+Track: {}	曲目: {}
+Album art: {}	封面: {}
+Notification reader (accessibility): {}	通知读取服务（无障碍）: {}
+ACTIVE	已启用
+Last Open Headunit notification: {}	最新 Open Headunit 通知: {}
+{} s, album art {}, texts {}	{} 秒，封面 {}，文本 {}
+Open Headunit running: {} · phone on USB in Android Auto mode: {}	Open Headunit 运行中: {} · 手机 USB AA 模式: {}
+unknown	未知
+Android Auto connected (for Crux): {}	Android Auto 已连接 (Crux): {}
+Bluetooth app connected: {}	蓝牙应用已连接: {}
+Automatic Bluetooth audio: {}	自动切换蓝牙音频: {}
+not applicable (other brand)	不适用（非该方案车机）
+Bluetooth music app: {} · open on connect: {}	蓝牙音乐应用: {} · 连接时打开: {}
+Sound on Bluetooth (estimated): {} · app in front: {}	当前声音在蓝牙（估算）: {} · 前台应用: {}
+Activations: {}	触发次数: {}
+Bluetooth events:	蓝牙事件日志:
+(no events)	（暂无事件）
+connected to the Bluetooth app	已连接蓝牙应用
+the Bluetooth app closed	蓝牙应用已关闭
+it restarts too often: pausing for 15 min	重启过于频繁：暂停 15 分钟
+enable audio: the phone isn't connected over Bluetooth	启用音频：手机未连接蓝牙
+enable audio: the phone is paused	启用音频：手机处于暂停
+Bluetooth audio mode requested	已请求蓝牙音频模式
+enabling audio failed: {}	启用音频失败: {}
+the phone started playing	手机已开始播放
+check failed: {}	检查失败: {}
+another source in front: {}	前台为其他音源: {}
+not switched: Crux has just started	未切换：Crux 刚刚启动
+not switched: call in progress	未切换：正在通话中
+not switched: Android Auto has the sound	未切换：当前音频归属 Android Auto
+the sound is already on Bluetooth	当前音频已在蓝牙
+phone connected over Bluetooth	手机已通过蓝牙连接
+BT app not opened: reverse camera in front	未打开蓝牙应用：倒车影像在前台
+BT app not opened: can't tell which app is in front	未打开蓝牙应用：无法识别前台应用
+BT app not opened: settings are open	未打开蓝牙应用：设置界面正打开
+opened {} to take the sound (then back to {})	已打开 {} 获取音源（随后返回 {}）
+opened {} to take the sound	已打开 {} 获取音源
+didn't return: the user opened {}	未自动返回：用户打开了 {}
+Android Auto disconnected	Android Auto 已断开
+Preparing {}…	正在准备 {}…
+Backup	备份与恢复
+Save a backup	保存备份
+Settings, maintenance, odometer and the vehicle photo in one file, on the screen or on a USB drive. Nothing is uploaded to the internet	将设置、保养、里程及车辆照片保存为一个文件（本地或 U 盘），不上传网络
+Restore a backup	恢复备份
+Get everything back after resetting the screen, or move it to another screen	重置车机或换机后一键恢复所有设置
+Automatic backup	自动备份
+Every time you change something, a backup is updated on the screen and on the connected USB drive	每次修改配置都会自动更新车机与 U 盘中的备份文件
+Screen storage	本机存储
+USB drive	U 盘
+Choose another folder…	选择其他目录…
+Where should the backup be saved?	备份保存到哪里？
+Couldn't open the file picker	无法打开文件选择器
+Couldn't save the backup	无法保存备份
+That storage didn't allow writing the file. Try another one or “Choose another folder…”.	该目录无写入权限，请更换位置或“选择其他目录…”。
+Backup saved	备份已保存
+Saved to:	已保存至:
+A factory reset of the screen can also erase its storage: keep another backup on a USB drive to be safe.	车机恢复出厂会清空内置存储，建议在 U 盘额外留存一份备份。
+Couldn't read the file	无法读取文件
+Looking for backups…	正在查找备份…
+No backup found	未找到备份文件
+There are no Crux backups in the screen's storage or on connected USB drives. The file is called “Crux-backup” and ends in .json.	未在内存或 U 盘找到 Crux 备份（文件名含 Crux-backup 且以 .json 结尾）。
+automatic	自动
+Browse for the file…	浏览文件…
+Choose the backup	选择备份文件
+Couldn't restore	无法恢复
+This file is not a Crux backup	此文件不是 Crux 备份文件
+Backup from	备份日期
+Screen:	设备:
+Settings saved:	包含设置项:
+with the vehicle photo	含车辆照片
+All current Crux settings are replaced with the ones in the backup.	当前所有 Crux 设置将被此备份覆盖。
+Restore this backup?	确认恢复此备份？
+Restore	恢复
+Backup restored	备份已恢复
+This backup was made with a newer version of Crux. Update Crux and try again	此备份由更新版本的 Crux 创建，请先升级 Crux 后再试
+Couldn't save the settings	无法保存设置
+The backup is damaged or incomplete	备份文件已损坏或不完整
+Open an app at startup	开机自启某应用
+Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home	开机后短暂打开该应用（如收音机以便自动出声）然后返回桌面
+Backup to a file (screen or USB)	备份至文件（内存或 U 盘）
+on Android 10+ you choose the folder with the file picker	Android 10+ 需通过系统文件选择器指定目录
+Portrait layout	竖屏布局
+Portrait screens (Tesla style)	竖屏车机（特斯拉竖屏样式）
+in use	使用中
+this screen is landscape	当前为横屏
+Full screen	全屏模式
+Hide the system bar	隐藏系统导航栏
+Also hides your screen's navigation bar (bottom or side). Swipe from the edge to see it for a moment	同时隐藏车机底部/侧边虚拟按键栏，从边缘滑动可临时呼出
+Speedometer correction	车速表校准
+Adds or subtracts from the GPS speed so it matches your car's dashboard	微调 GPS 车速以匹配原车仪表盘读数
+Go to…	前往…
+Rerouting…	正在重新规划路线…
+You have arrived at your destination	您已到达目的地
+Turn on Live map in Settings → Map & weather	请在“设置 → 地图与天气”中开启实时地图
+Type an address or place	输入地址或地点
+RECENTS	最近记录
+Where to?	去哪里？
+Search	搜索
+Searching…	搜索中…
+Couldn't search	无法搜索
+No results found	未找到结果
+Results	结果
+Waiting for GPS signal to calculate the route	等待 GPS 信号以计算路线
+Calculating route…	正在计算路线…
+Couldn't calculate route	无法计算路线
+Change destination	更改目的地
+Mute voice guidance	关闭语音导航
+Turn on voice guidance	开启语音导航
+North up view	正北朝上视图
+Direction of travel view	车头朝上视图
+Open in another app	在其他应用中打开
+Stop navigation	停止导航
+Map navigation	地图导航
+Voice on	语音开启
+Voice muted	语音已静音
+On Crux map	使用 Crux 地图
+Opens with the map button (Waze, Maps, OsmAnd… or built-in on map)	点击地图按钮打开（Waze、Maps、OsmAnd… 或内置导航）
+Navigation voice	导航语音
+Spoken turn-by-turn directions during the trip	行程中播报逐向语音导航
+★  On Crux map (built-in)	★  在 Crux 地图上（内置）
+Coordinates	坐标
+No route found	未找到路线
+Route recalculated	已重新规划路线
+Start on {}	从 {} 出发
+Start driving	开始行驶
+At the roundabout, take exit {} onto {}	在环岛第 {} 出口驶入 {}
+At the roundabout, take exit {}	在环岛第 {} 出口驶出
+At the roundabout, continue onto {}	在环岛继续驶向 {}
+At the roundabout, take the exit	在环岛驶出
+Make a U-turn onto {}	掉头进入 {}
+Make a U-turn	掉头
+Turn slight right onto {}	向右前方驶入 {}
+Turn slight right	向右前方行驶
+Turn right onto {}	右转进入 {}
+Turn right	右转
+Turn sharp right onto {}	向右急转进入 {}
+Turn sharp right	向右急转
+Turn slight left onto {}	向左前方驶入 {}
+Turn slight left	向左前方行驶
+Turn left onto {}	左转进入 {}
+Turn left	左转
+Turn sharp left onto {}	向左急转进入 {}
+Turn sharp left	向左急转
+Merge onto {}	汇入 {}
+Take the ramp	驶上匝道
+Continue on {}	沿 {} 继续行驶
+Go straight	直行
+In 500 meters	前方 500 米
+In 150 meters	前方 150 米
+In 500 feet	前方 500 英尺
+In a quarter mile	前方四分之一英里
+In {}	前方 {}
+Offline · return to route	离线 · 请返回路线
+Home	家
+Work	公司
+Tap to save current GPS	点击保存当前 GPS 位置
+Go now	立即出发
+Update with current GPS	使用当前 GPS 更新
+Removed	已移除
+Waiting for GPS signal to save location	等待 GPS 信号以保存位置
+Saved as Home	已设为家
+Saved as Work	已设为公司
+Fuel	加油
+Health	医疗
+Parking	停车
+Food	餐饮
+FAVORITES	收藏夹
+Remove from favorites	从收藏夹移除
+Add to favorites	添加到收藏夹
+Save as Home	设为家
+Save as Work	设为公司
+Added to favorites	已添加到收藏夹
+Approximate route (local offline map)	近似路线（本地离线地图）
+Saved route (offline)	已保存路线（离线）
+Recalculate route	重新计算路线
+saved route	已存路线
+offline · approximate	离线 · 近似
+approximate	约
+Internet is required for long routes or without a local map	长途路线或无本地地图时需要联网
+Local map	本地地图
+Town	城镇
+Neighborhood	街区
+Street	街道
+Gas station	加油站
+Clinic	诊所
+Pharmacy	药店
+Restaurant	餐厅
+Cafe	咖啡馆
+Supermarket	超市
+Airport	机场
+Station	车站
+Place	地点
+with traffic	含实时路况
+Live traffic enabled	已开启实时路况
+Live traffic	实时路况
+Shows road congestion on the map and avoids jams (uses free TomTom key)	在地图显示拥堵并避开堵塞路段（使用免费 TomTom 密钥）
+Free TomTom key	免费 TomTom 密钥
+For live traffic layers and traffic-aware routes (free sign-up at developer.tomtom.com)	用于实时路况图层与避堵路线（可在 developer.tomtom.com 免费申请）
+Free TomTom API key	免费 TomTom API 密钥
+Custom traffic layer (advanced)	自定义路况图层（高级）
+Transparent traffic tile URL with {z}/{x}/{y}	包含 {z}/{x}/{y} 的透明路况瓦片地址
+Traffic layer URL {z}/{x}/{y} (empty = automatic)	路况图层地址 {z}/{x}/{y}（留空 = 自动）
+OSRM routing server (advanced)	OSRM 路径规划服务器（高级）
+Custom OSRM-compatible URL (empty = automatic)	自定义兼容 OSRM 的地址（留空 = 自动）
+OSRM server URL (empty = automatic)	OSRM 服务器地址（留空 = 自动）
+TLS compatibility for routing	路径规划 TLS 兼容模式
+For older head units where HTTPS routing or search fails	适用于 HTTPS 搜寻或导航失败的旧款车机
+Showing arrival time	显示预计到达时间
+Showing remaining time	显示剩余时间
+Speed camera	测速摄像头
+Navigate Home	导航回家
+Navigate Work	导航去公司
+Volume	音量
+Set up “{}” first in Navigation	请先在导航中设置“{}”
+Audio unavailable	音频不可用
+Media volume	媒体音量
+Muted	已静音
+Unmute	取消静音
+Mute	静音
+Trip distance	行程距离
+Driving time	驾驶时间
+Average speed	平均速度
+Top speed	最高速度
+Total distance	总里程
+Trip computer	行车电脑
+GPS trip distance, driving time, and speeds	GPS 行程距离、驾驶时间与车速统计
+Trip	行程
+Reset trip	重置行程
+Trip reset	行程已重置
+STOPS	途经点
++ Add stop along route	+ 添加沿途停靠点
+Stop mode active: pick a stop	途经点模式：请选择停靠点
+Search stop along route	搜索沿途停靠点
+Add stop along route	添加沿途停靠点
+Choose final destination	选择最终目的地
+Parked car	已停车辆位置
+Saved at	保存于
+Add as stop	添加为途经点
+Stop added	已添加途经点
+Pick a stop	选择途经点
+Choose route	选择路线
+Route	路线
+Fastest	最快
+incident	起事件
+incidents	起事件
+incident on route	路上有突发事件
+incidents on route	路上有突发事件
+Route incidents	沿途路况事件
+Sun	随日出日落
+Auto: fixed schedule. Sun: sunrise/sunset from GPS. System: follows headlights or display theme	自动：固定时段；太阳：按 GPS 日出日落；系统：跟随大灯或屏幕主题
+Sunrise	日出
+Sunset	日落
+No GPS fix yet (using fixed hours until signal)	尚无 GPS 定位（获取信号前使用固定时间）
+Today's solar schedule	今日日出日落时间
+Map card	地图卡片
+When hidden, next turn appears in top bar and other cards expand	隐藏后，下一转向会显示在顶部栏，其余卡片自动扩展
+Navigation & alerts	导航与提醒
+Avoid tolls	避开收费站
+Try to avoid toll roads when routing	规划路线时尽量避开收费公路
+Avoid highways	避开高速公路
+Try to avoid motorways or freeways	尽量避开高速公路或快速路
+Alternative routes	备选路线
+Show 2 or 3 route options before starting	出发前提供 2 至 3 条备选路线
+Show estimated arrival clock time instead of remaining duration	显示预计到达时刻而不是剩余时长
+Check closures or accidents once when routing (TomTom)	规划路线时检查道路封闭或事故 (TomTom)
+Speed limit & alert	限速标志与超速提醒
+Show speed limit sign on the map and alert when exceeding it	在地图显示限速标志并在超速时提醒
+Overspeed threshold	超速容差阈值
+Margin above speed limit before triggering alert	触发提醒前允许超出限速的余量
+Speeding alert sound	超速提示音
+Play a beep when exceeding the threshold	超过容差阈值时发出提示音
+Offline speed camera alerts	离线测速摄像头提醒
+Alert when approaching speed cameras in the local .map file	接近本地 .map 地图文件中的测速点时提醒
+Road closed	道路封闭
+Lane closed	车道封闭
+Accident	交通事故
+Roadworks	道路施工
+Stopped traffic	交通拥堵停滞
+Road incident	道路事件
+Speed camera ahead	前方有测速摄像头
+Afnon (Islamic)	Afnon (伊斯兰)
+Afnon (Islamic Dashboard)	Afnon（伊斯兰面板）
+Afnon (Emerald)	Afnon（翡翠绿）
+Afnon Gold	Afnon 金
+Emerald	翡翠绿
+Countdown in top bar or card, calculation, Qibla, and Quran Radio	顶部或卡片倒计时、算法、天房方向及古兰经电台
+Top bar only	仅顶部栏
+Hijri date in top bar	顶部栏显示伊斯兰历日期
+Hijri date adjustment	伊斯兰历日期微调
+-2 days	-2 天
+-1 day	-1 天
+0 (Standard)	0（标准）
++1 day	+1 天
++2 days	+2 天
+Ramadan & Jumu'ah badges	斋月与主麻提醒徽章
+Calculation method	计算方法
+100% offline astronomical calculation	100% 离线天文算法
+Muslim World League (MWL)	世界穆斯林联盟 (MWL)
+ISNA (North America)	北美伊斯兰协会 (ISNA)
+Egyptian General Authority	埃及测量总局
+Umm al-Qura (Makkah)	乌姆古拉历（麦加）
+Karachi (Univ. of Islamic Sciences)	卡拉奇（伊斯兰科学大学）
+Gulf / UAE / Qatar	海湾 / 阿联酋 / 卡塔尔
+Tehran	德黑兰
+Standard	标准
+Tone	提示音
+Voice	语音
+Minutes before each prayer	每次礼拜前提前几分钟
+Traveler mode (Qasr > 80 km)	旅行模式（减拜 > 80 公里）
+Travel prayer (Du'a al-Safar)	出行祈祷 (Du'a al-Safar)
+Prayer · GPS…	礼拜 · GPS…
+Waiting for GPS signal	等待 GPS 信号
+N	北
+NE	东北
+E	东
+SE	东南
+S	南
+SW	西南
+W	西
+NW	西北
+Companion	助手
+Faith Companion	信仰助手
+Schedule & Compass	时刻表与指南针
+Schedule & compass	时刻表与指南针
+Devotional Radio	灵修电台
+Nearest Worship	最近的礼拜场所
+Nearest Place of Worship	最近的礼拜场所
+Worship	礼拜场所
+Crux · Auto Head Unit UI	Crux · 车载主机界面
+Free and open source. A new life for Android car head units.	免费且开源，让 Android 车载主机焕发新生。
+Based on StradaOS	基于 StradaOS
+Upstream project by lordnordic-debug (GPL-3.0)	上游项目：lordnordic-debug (GPL-3.0)
+StradaOS by lordnordic-debug (GPL-3.0)	StradaOS (lordnordic-debug，GPL-3.0)
+Crux builds on StradaOS by lordnordic-debug, licensed under GNU GPL-3.0.	Crux 基于 lordnordic-debug 开发的 StradaOS，采用 GNU GPL-3.0 协议。
+Upstream	上游项目
+Head unit Android version	车机 Android 版本
+Technical log to send to the developer (saved in English).	发送给开发者的技术日志（以英文保存）。
+Exit Crux	退出 Crux
+Also notify about GitHub releases	同时通知 GitHub 发布版
+Optional: GitHub downloads do not go through store review	可选：从 GitHub 下载不经过商店审核
+You installed Crux from {}. If you turn this on, Crux will check releases at github.com/{} once a day and offer to download them directly.\n\nThose downloads bypass store review and may be available earlier than the store.	您是从 {} 安装的 Crux。开启后，Crux 每天会检查一次 github.com/{} 的新版本并提供直接下载。\n\n此类下载不经过应用商店审核，可能比商店更新更快。
+Enable	启用
+Star on GitHub	在 GitHub 点亮星标
+Help more drivers discover Crux	帮助更多车主发现 Crux
+Star on GitHub ⭐	在 GitHub 点星 ⭐
+Open the repository and tap Star. Thank you!	打开代码仓库并点击 Star。谢谢！
+Report a bug or suggest a feature	反馈问题或建议新功能
+Open a GitHub issue (attach diagnostics)	在 GitHub 提交 Issue（请附上诊断信息）
+Report an issue	报告问题
+Share your head unit model and Android version. You can attach the CruxDiag folder (System → Export diagnostics).	请提供车机型号和 Android 版本，可附上 CruxDiag 文件夹（系统 → 导出诊断）。
+Asia	亚洲
+empty index	索引为空
+offline, retrying…	离线，重试中…
+file is incomplete	文件不完整
+could not save file	无法保存文件
+not enough storage space	存储空间不足
+download interrupted	下载中断
+Prayer/devotion schedules, sacred calendars, direction compass, travel prayer, and live radio	祈祷/灵修时刻、宗教历法、方向罗盘、出行祈祷与直播电台
+Companion settings	助手设置
+Countdown placement, calculation options, compass, and radio	倒计时位置、计算方式、罗盘和电台
+Active tradition	当前信仰
+Schedule countdown	日程倒计时
+Show in the top bar, on the home card, or both	在顶部栏、主屏卡片或两者中同时显示
+Top bar and home card	顶部栏和主屏卡片
+Home card only	仅主屏卡片
+Travel prayer on departure	出发时播报出行祈祷
+Announces the travel prayer when driving faster than 15 km/h	车速超过 15 km/h 时播报出行祈祷
+Displays the Islamic calendar beside the date	在日期旁显示伊斯兰历
+Match your local lunar sighting	匹配当地新月观测日期
+Shows Iftar/Suhoor during Ramadan and Friday reminder	斋月期间显示开斋/封斋及周五提醒
+Prayer calculation & alerts	礼拜计算与提醒
+Asr juristic school	晡礼学派
+Alert at prayer time	礼拜时间提醒
+Briefly ducks music for the chime or voice	播报提示音或语音时短暂降低音乐音量
+Advance reminder	提前提醒
+Travel (Safar)	旅行 (Safar)
+Detects long routes or distance from Home	自动检测长途路线或距家距离
+Active	开启
+Tools	工具
+Daily schedule	每日时间表
+View times and direction to {}	查看时间及朝向 {} 的方向
+View daily schedule and sacred calendar	查看每日时间与宗教历法
+Sacred text, translation, and voice playback	经典原文、译文与语音朗读
+{} live devotional stations	{} 个直播宗教电台
+Offline (.map) or online search	离线 (.map) 或在线搜索
+Islam	伊斯兰教
+Christianity	基督教
+Judaism	犹太教
+Hinduism	印度教
+Sikhism	锡克教
+Christian Radio	基督教电台
+Jewish Radio	犹太教电台
+Gurbani Radio	古尔巴尼电台
+Prayer	祈祷
+Tap for details	点击查看详情
+Waiting for GPS signal to calculate local times.	正在等待 GPS 信号以计算当地时间。
+Arrow points relative to the vehicle heading	箭头相对于车辆行驶方向指示目标
+Arrow points relative to North (drive to calibrate heading)	箭头相对于正北指示方向（行驶一段以校准车头方向）
+Listen (Voice)	语音朗读
+Kaaba	天房
+Church	教堂
+Synagogue	犹太会堂
+Temple	寺庙
+Gurdwara	锡克谒师所
+Nearest Church	最近的教堂
+Nearest Synagogue	最近的犹太会堂
+Nearest Temple	最近的寺庙
+Nearest Gurdwara	最近的锡克谒师所
+Nearest {}	最近的{}
+Sunday Worship	主日崇拜
+Devotion · GPS…	灵修 · GPS…
+Morning Prayer	晨祷
+Midday Prayer	午祷
+Evening Vespers	晚祷
+Night Compline	夜祷
+Traveler's Safe Driving Prayer	平安驾驶出行祈祷
+Christmas Day	圣诞节
+Easter Sunday	复活节
+Good Friday	受难日
+Lent	大斋期
+Advent	将临期
+Mizrach (Jerusalem)	朝向耶路撒冷
+Jerusalem	耶路撒冷
+Wayfarer's Prayer (Tefilat HaDerech)	旅途祈祷 (Tefilat HaDerech)
+Zmanim · GPS…	礼拜时间 · GPS…
+Shabbat	安息日
+Safe Journey Mantra (Shubh Yatra)	平安旅途真言 (Shubh Yatra)
+Panchang · GPS…	印度历 · GPS…
+Travel Prayer (Ardas Shabad)	出行祈祷 (Ardas Shabad)
+Nitnem · GPS…	每日诵经 · GPS…
+Stop	停止
+Safar	旅行
+Quran	古兰经
+Radio	电台
+Masjid	清真寺
+Nearest Masjid	最近的清真寺
+Iftar	开斋
+Suhoor	封斋
+Qasr	减短礼拜
+Travel (Qasr)	旅行 (减拜)
+Prayer time	礼拜时间
+in %d min	%d 分钟后
+Quran Radio	古兰经电台
+Qibla	朝向天房
+Qibla direction	朝向天房方位
+Distance to Kaaba	距天房距离
+Connecting…	正在连接…
+LIVE	直播
+Paused	已暂停
+2 rak'ahs (Qasr)	2 拜 (减拜)
+3 rak'ahs	3 拜
+2 rak'ahs	2 拜
+Ramadan	斋月
+Jumu'ah	主麻日
+Day of Arafah	阿拉法特日
+White Days	白昼日
+Eid al-Fitr	开斋节
+Eid al-Adha	宰牲节
+Ashura	阿舒拉节
+Tefilah	祈祷文
+Yatra	出行祝福
+Bhajans	灵歌
+Ardas	祈祷词
+Gurbani	圣诗
+Panchang	印度历
+Nitnem	每日诵经
+Safar active (>80 km): Dhuhr + Asr and Maghrib + Isha may be combined (Jam').	旅行模式已开启（>80 公里）：晌礼+晡礼及昏礼+宵礼可合并礼拜。
+Christmastide	圣诞节期
+Epiphany	主显节
+Palm Sunday	棕枝主日
+Eastertide	复活节期
+Pentecost	五旬节
+Ordinary Time	常年期
+Rosh Hashanah	犹太新年
+Yom Kippur	赎罪日
+Hanukkah	光明节
+Passover	逾越节
+Ekadashi	十一日斋
+Purnima	满月日
+Amavasya	新月日
+Rahu Kaal	罗睺时段
+Daily window	每日时段
+Tithi	太阴日
+Shukla Paksha	白半月
+Krishna Paksha	黑半月
+Vaisakhi	光明节 (Vaisakhi)
+Erev Shabbat	安息日前夕
+Sukkot	住棚节
+Purim	普珥节
+Alot HaShachar	黎明 (Alot HaShachar)
+Netz HaHamah (Sunrise)	日出 (Netz HaHamah)
+Sof Zman Shema	诵读示玛截止时间
+Chatzot	正午 (Chatzot)
+Mincha Gedolah	午后祈祷 (Mincha)
+Plag HaMincha	黄昏前祈祷 (Plag)
+Candle Lighting	点蜡烛时刻
+Shkiah (Sunset)	日落 (Shkiah)
+Havdalah (Tzeit)	安息日结束 (Havdalah)
+Tzeit HaKochavim	星现时刻
+Brahma Muhurta	梵天时刻
+Suryodaya (Sunrise)	日出 (Suryodaya)
+Abhijit Muhurta	吉祥午时
+Sandhya (Sunset)	黄昏礼敬 (Sandhya)
+Amrit Vela	甘露时刻
+Sunrise (Asa Di Var)	日出诵经 (Asa Di Var)
+Rehras Sahib	傍晚诵经 (Rehras)
+Kirtan Sohila	睡前诵经 (Kirtan Sohila)
+The Lord will watch over your coming and going both now and forevermore.	你出你入，耶和华要保护你，从今时直到永远。
+Heavenly Father, grant me wisdom, alertness, and patience on the road. Watch over every passenger and fellow traveler, and bring us safely to our destination. Amen.	天父啊，求你赐我行车中的智慧、警醒与耐心，保守每一位乘客和同行者，平安抵达目的地。阿门。
+Travel prayer	出行祈祷
+Nearest	最近的
+Saved: Map navigation	已保存: 地图导航
+Removed from favorites	已从收藏夹移除
+Show remaining time	显示剩余时间
+Show arrival time	显示到达时间
+Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display	Afnon：翡翠夜色；自动：固定时段；太阳：按 GPS 日出日落；系统：随车灯或屏幕
+Digital	数字
+Normal	标准
+Color	颜色
+Auto	自动
+Zoom: {}	缩放: {}
+error: {}	错误: {}
+no	否
+Hospital	医院
+Hotel	酒店
+Error	错误

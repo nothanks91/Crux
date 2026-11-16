@@ -1,7 +1,7 @@
 <div align="center">
-<img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="Strada-Reloaded">
-<h1>Strada-Reloaded</h1>
-<b>Android car head unit launcher based on <a href="https://github.com/lordnordic-debug/StradaOS">StradaOS</a>, with built-in turn-by-turn navigation, offline routing, and live traffic</b>
+<img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="Crux">
+<h1>Crux</h1>
+<b>Android car head unit launcher based on <a href="https://github.com/lordnordic-debug/StradaOS">StradaOS</a>, with built-in turn-by-turn navigation, offline routing, live traffic, and a multi-religion driving companion</b>
 <br><br>
 <a href="https://github.com/nothanks91/Strada-Reloaded/releases"><img src="https://img.shields.io/github/v/release/nothanks91/Strada-Reloaded?color=FE3211&label=version"></a>
 <a href="https://github.com/nothanks91/Strada-Reloaded/releases"><img src="https://img.shields.io/github/downloads/nothanks91/Strada-Reloaded/total?color=FE3211&label=downloads"></a>
@@ -13,37 +13,39 @@
 
 ---
 
-**Strada-Reloaded** is a fork based on [**StradaOS**](https://github.com/lordnordic-debug/StradaOS) by `lordnordic-debug` — a **free, ad-free, open-source** launcher (home screen) for Android car head units. It installs like a regular app, **without flashing or modifying the system**, and if you remove it everything returns to how it was. It was originally built to revive head units that claim *"Android 6"* while actually running Android 4.x underneath, and also works on modern units.
+**Crux** (`com.crux.launcher`) is an independent, **free, ad-free, open-source** Android car head unit launcher built on top of [**StradaOS**](https://github.com/lordnordic-debug/StradaOS) by `lordnordic-debug`. It installs like a regular app — **without flashing or modifying the system** — and if you remove it everything returns to how it was. Originally built to revive head units that report *"Android 6+"* while running Android 4.x underneath (`minSdk 16`), Crux also runs smoothly on modern units up to Android 17.
 
-## 🚀 What's New on Top of StradaOS
+## 🚀 What's Added in Crux on Top of StradaOS
 
-Built on top of **StradaOS (v2.21.1)**, **Strada-Reloaded** adds full turn-by-turn navigation, offline search & routing, live traffic, and driving helpers directly on the home screen:
+Built on top of **StradaOS (v2.21.1)**, **Crux** adds built-in turn-by-turn navigation, offline search & routing, live traffic, a toggleable multi-religion companion, and an English-native core across **14 languages**:
 
+- 🕌⛪🕍🛕☬ **Modular Multi-Religion Faith Companion (`Off` by choice · zero overhead when off)**
+  - Choose your active tradition in **Settings → Home screen** or **Settings → Companion**: **Off**, **Islam**, **Christianity**, **Judaism**, **Hinduism**, or **Sikhism**.
+  - **Islam:** 100% offline astronomical prayer times (7 calculation methods, Standard & Hanafi Asr), **Hijri** calendar with moon-sighting offset, **Iftar/Suhoor** & **Jumu'ah** badges, **Qibla** vehicle-relative compass & Kaaba distance, **Safar (Travel Qasr > 80 km)** detection, automatic/on-demand **Du'a al-Safar** (Arabic, transliteration, translation & TTS), and **16 live Quran Radio stations**.
+  - **Christianity:** Liturgical seasons (Advent, Christmas, Lent, Eastertide, Pentecost), solar prayer hours (Morning, Midday, Evening Vespers, Night Compline), safe-driving prayer (Psalm 121:8 + TTS), nearest Church search, and Christian Radio stations.
+  - **Judaism:** Hebrew calendar & festivals (Shabbat, Rosh Hashanah, Yom Kippur, Sukkot, Hanukkah, Purim, Passover), **Zmanim** daily times (including Candle Lighting & Havdalah), **Mizrach (Jerusalem)** compass, **Tefilat HaDerech** wayfarer's prayer, nearest Synagogue search, and Jewish Radio.
+  - **Hinduism:** Lunar **Panchang** (Tithi & Paksha, Ekadashi, Purnima, Amavasya), auspicious daily windows (Brahma Muhurta, Suryodaya, Abhijit Muhurta, Rahu Kaal, Sandhya), **Shubh Yatra** safe-journey mantra, nearest Temple search, and Devotional Radio.
+  - **Sikhism:** **Nanakshahi** solar calendar & Vaisakhi, **Nitnem** windows (Amrit Vela, Asa Di Var, Rehras Sahib, Kirtan Sohila), **Ardas Shabad** travel prayer, nearest Gurdwara search, and **Gurbani Radio** (Harmandir Sahib Live, SikhNet, Sukhmani Sahib).
+  - Flexible countdown display: **Top bar & home card**, **Top bar only**, **Home card only**, or **Hidden**.
 - 🧭 **Built-in Live Turn-by-Turn Navigation (`Nav`)**
-  - **Go to…** destination search button and live navigation HUD directly on the home map, showing a vector maneuver icon, lane guidance strip, distance to next turn, street/instruction text, and remaining distance / ETA (with an **arrival clock time** or **remaining duration** toggle).
-  - Draws the active route polyline and destination pin directly on the map, with **direction-of-travel** or **north-up** toggle, **automatic off-route rerouting**, **intermediate stops (waypoints)**, **alternative routes** (2–3 options before starting), **avoid tolls / avoid highways** preferences, and an **Open in another app** fallback (Waze, Google Maps, OsmAnd, etc.).
+  - **Go to…** destination search button and live navigation HUD directly on the home map, showing a vector maneuver icon, lane guidance strip, distance to next turn, street/instruction text, and remaining distance / ETA (**arrival clock time** or **remaining duration** toggle).
+  - Draws active route polyline & destination pin on the map with **direction-of-travel** or **north-up** toggle, **automatic off-route rerouting**, **intermediate stops (waypoints)**, **alternative routes**, **avoid tolls / avoid highways** options, and **Open in another app** fallback (Waze, Google Maps, OsmAnd, etc.).
 - 🔊 **Spoken Voice Guidance (TTS) with Audio Ducking**
-  - Uses Android's built-in `TextToSpeech` engine to announce upcoming maneuvers in advance and at turns, automatically ducking music volume (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`) during prompts, with one-tap **mute / unmute** controls.
+  - Uses Android's built-in `TextToSpeech` engine to announce upcoming turns, travel prayers, and reminders while automatically ducking media audio (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`), with one-tap **mute / unmute** controls.
 - 🔍 **Online & Offline Search + Saved Places**
-  - Search addresses and places online via **Photon** and **Nominatim**, enter **GPS coordinates** directly, or search POIs, neighborhoods, and streets **offline** inside downloaded `.map` files.
-  - Includes quick category shortcuts (**Fuel**, **Health**, **Parking**, **Food**), **Recent** destinations, **Home**, **Work**, **Favorites**, and **Parked car** location.
+  - Search addresses & places online via **Photon** and **Nominatim**, enter **GPS coordinates**, or search POIs, places of worship (`masjid`, `church`, `synagogue`, `temple`, `gurdwara`), neighborhoods, and streets **offline** inside downloaded `.map` files.
+  - Quick category pills (**Fuel**, **Health**, **Parking**, **Food**, plus your active faith's nearest **Place of Worship**), **Recents**, **Home**, **Work**, **Favorites**, and **Parked car** location.
 - 🗺️ **Offline `.map` Routing & Route Persistence**
-  - Built-in corridor **A\* offline routing** directly over downloaded mapsforge `.map` files — generating approximate turn-by-turn steps and spoken directions with no internet connection.
-  - Automatically restores your active route after restarts and caches destination routes locally with dashed off-route return guidance when offline.
+  - Built-in corridor **A\* offline routing** directly over downloaded mapsforge `.map` files — generating approximate turn-by-turn steps and spoken directions without internet.
+  - Automatically restores active routes after restarts and caches destination routes locally with dashed off-route return guidance.
 - 🚦 **Live Traffic Overlay, Traffic-Aware Routing, Incidents & Speed-Based ETA**
-  - Optional **live traffic flow overlay** on the map (supports light/dark themes, refreshed every 4 minutes) using a free **TomTom** API key or a custom `{z}/{x}/{y}` transparent traffic tile URL.
-  - **Traffic-aware routing** via the TomTom Routing API (displaying traffic delay in ETA) and optional one-time **route incident warnings** (closures, accidents, roadworks) when calculating a route, with automatic fallback to **OSRM** (or a custom OSRM server URL) and **offline `.map` routing**.
-  - **GPS speed-adjusted ETA** dynamically adapts remaining trip time based on smoothed live driving speed in slow traffic.
+  - Optional **live traffic flow overlay** (light/dark themes) via free **TomTom** API key or custom `{z}/{x}/{y}` transparent traffic tile URL.
+  - **Traffic-aware routing** and **route incident warnings** (closures, accidents, roadworks) via TomTom, with automatic **OSRM** (or custom OSRM server) and offline `.map` fallback, plus **GPS speed-adjusted ETA**.
 - 🚗 **Driving & Safety Helpers**
-  - **Speed limit sign & overspeed alert:** Displays road speed limits (from `.map` `maxspeed` tags offline or OSRM/TomTom online) with configurable overspeed threshold and alert sound.
-  - **Offline speed camera alerts:** Warns when approaching `highway=speed_camera` locations from your local `.map` file along the route.
-  - **Trip computer:** Tracks current trip & total distance, driving time, average speed, and top speed from GPS.
-  - **Remember parked car:** Automatically saves your last GPS position on power disconnect / screen off for one-tap navigation back to your car.
-  - **Sunrise / sunset ("Sun") theme mode:** Calculates local sunrise/sunset times from GPS coordinates once per day for automatic day/night switching.
-- 🎛️ **Additional UI & Head Unit Controls**
-  - **Hide map card option:** Expands other home cards and moves the next-turn maneuver pill into the top bar.
-  - **One-tap Navigate Home / Work** dock actions and an **in-app media volume control** dialog.
-  - **Opt-in TLS compatibility toggle** for routing/search on older Android 4.1–9 head units.
+  - **Speed limit sign & overspeed alert** (`.map` `maxspeed` tags offline or OSRM/TomTom online) with configurable threshold and alert sound.
+  - **Offline speed camera alerts** from local `.map` files, **GPS trip computer**, **automatic parked car saving**, **sunrise / sunset ("Sun") theme mode**, **hide map card** option (with top-bar turn pill), **Navigate Home / Work** shortcuts, **in-app volume dialog**, and **TLS compatibility toggle** for Android 4.1–9 head units.
+- 🌐 **English-Native UI & 14 Languages**
+  - Full English source strings with updated translations in **14 languages**: **English**, **Spanish**, **Arabic**, **Urdu**, **Indonesian**, **Hindi**, **Russian**, **Chinese**, **French**, **German**, **Italian**, **Portuguese**, **Malay**, and **Turkish**.
 
 <p align="center">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="49%">
@@ -57,25 +59,24 @@ Built on top of **StradaOS (v2.21.1)**, **Strada-Reloaded** adds full turn-by-tu
 **On the Home Screen**
 - 🗺️ **Live and Offline Maps:** Download your country or region map right inside the app (free, from OpenStreetMap / mapsforge) and use it without internet. Smooth GPS marker movement.
 - 📲 **Android Auto & CarPlay** with one tap: launches your unit's projection app or [Open Headunit](https://github.com/andreknieriem/headunit-revived) over USB.
-- 🎵 **Media Card:** Track title, artist, and progress for Bluetooth playback with large touch controls (and album art with Android Auto or local music apps).
-- ⏱️ **Speedometer, Weather & Maintenance:** Digital, analog, or mixed speedometer (plus optional map gauge and dashboard offset calibration), weather forecast, clock, and oil change + custom maintenance reminders.
-- 🚗 **Vehicle Photo:** Display a photo of your car on the home card (with optional background removal).
+- 🎵 **Media Card:** Track title, artist, and progress for Bluetooth playback, live devotional radio streams, or Android Auto / local music apps with album art.
+- ⏱️ **Speedometer, Weather & Maintenance:** Digital, analog, or mixed speedometer (plus optional map gauge and dashboard calibration), weather forecast, clock, and oil change + custom maintenance reminders.
+- 🚗 **Vehicle Photo:** Display a photo of your car on the home card (with automatic background removal).
 
 **Design Your Layout**
 - Swap player left or right, show or hide the vehicle card, and fold/unfold Android Auto & CarPlay buttons.
 - **Normal, compact, side-rail, or hidden** button bar (plus portrait mode for vertical Tesla-style screens and wide layouts like `1280×480`).
-- **Light, dark, scheduled, or system** theme with 10 accent colors and icon pack support.
+- **Light, dark, scheduled, or system** theme with 12 accent colors and icon pack support.
 
 **Tailored to Your Unit**
 - Customize each bar button to launch any app or head unit function, and hide unused apps from the drawer.
-- 9 languages (English, Spanish, Portuguese, French, Italian, German, Malay, Arabic, and Turkish), `km/h` or `mph`.
-- Settings backup & restore to local storage or USB drive. Lightweight (**under 1 MB**).
+- `km/h` or `mph` units, settings backup & restore to local storage or USB drive (also compatible with legacy `StradaOS-backup` files). Lightweight (**under 1 MB**).
 
 ## 📥 Installation
 
-1. Download the APK from [Releases](https://github.com/nothanks91/Strada-Reloaded/releases/latest) and copy it to your head unit (if using a USB drive, copy it to internal storage first).
-2. Enable **Settings → Security → Unknown sources** and install the APK.
-3. Press **Home** and select **StradaOS → Always**. An onboarding wizard guides you through the rest.
+1. Download the APK (`Crux-*.apk`) from [Releases](https://github.com/nothanks91/Strada-Reloaded/releases/latest) and copy it to your head unit (if using a USB drive, copy it to internal storage first).
+2. Enable **Settings → Security → Unknown sources** and install the APK (`com.crux.launcher` installs cleanly alongside legacy `com.stradaos.launcher`).
+3. Press **Home** and select **Crux → Always**. An onboarding wizard guides you through the rest.
 
 **Android Auto on head units without built-in support:** Install [Open Headunit](https://github.com/andreknieriem/headunit-revived/releases), connect your phone over USB, and tap **Android Auto**. Enable Android Auto cover art in *Settings → Music*.
 
@@ -87,16 +88,16 @@ Built on top of **StradaOS (v2.21.1)**, **Strada-Reloaded** adds full turn-by-tu
 |---|---|
 | Android 4.1 (API 16), any landscape or portrait screen | Android 4.2 (Autochips AC8227, 1024×600), Android 10, and Android 17 |
 
-Tried it on another head unit? Let us know in an [issue](https://github.com/nothanks91/Strada-Reloaded/issues).
+Tried Crux on another head unit? Let us know in an [issue](https://github.com/nothanks91/Strada-Reloaded/issues).
 
 ## ❓ Frequently Asked Questions
 
-<details><summary><b>Why is it based on StradaOS and why does StradaOS have "OS" in the name?</b></summary>
-<b>Strada-Reloaded</b> builds on top of <a href="https://github.com/lordnordic-debug/StradaOS">StradaOS</a> by adding built-in turn-by-turn navigation, offline search/routing, and live traffic. In StradaOS, "OS" stands for <b>Open Source</b> (it is a launcher, not an operating system — it does not replace Android or touch system files), and "Strada" means "road" in Italian.
+<details><summary><b>How does Crux relate to StradaOS?</b></summary>
+<b>Crux</b> builds upon <a href="https://github.com/lordnordic-debug/StradaOS">StradaOS</a> by <code>lordnordic-debug</code> (licensed under GNU GPL-3.0). On top of StradaOS's lightweight Android 4.1+ head unit shell, Crux adds built-in turn-by-turn navigation, offline A* routing, live traffic, the modular Multi-Religion Faith Companion, a refreshed identity/logo, and full English-native localization in 14 languages.
 </details>
 
-<details><summary><b>At startup the factory menu opens instead of Strada</b></summary>
-Set Strada as your default home app: <b>Settings → System → Home screen</b>. If your head unit resets to its factory launcher after every boot, enable <b>"Open StradaOS at startup"</b> in <b>Settings → System</b>.
+<details><summary><b>At startup the factory menu opens instead of Crux</b></summary>
+Set Crux as your default home app: <b>Settings → System → Home screen</b>. If your head unit resets to its factory launcher after every boot, enable <b>"Open Crux at startup"</b> in <b>Settings → System</b>.
 </details>
 
 <details><summary><b>Why doesn't album art show for Bluetooth music?</b></summary>
@@ -117,7 +118,7 @@ In <b>Settings → System</b> you can switch back to the factory launcher, disab
 
 ## 🔒 Privacy
 
-No accounts, no ads, and no analytics or tracking. Your GPS location is processed on-device and sent only to the map, weather, search, or routing services you choose to use (or stays 100% on-device with offline `.map` files). See [PRIVACY.md](PRIVACY.md) for full details.
+No accounts, no ads, and no analytics or tracking. Your GPS location is processed on-device and sent only to the map, weather, search, or routing services you choose to use (or stays 100% on-device with offline `.map` files and the offline Faith Companion astronomical engine). See [PRIVACY.md](PRIVACY.md) for full details.
 
 ## 🤝 Contributing
 
@@ -134,4 +135,4 @@ Bug reports, feature ideas, pull requests, and translations are welcome — plea
 - Android Auto integration: [Open Headunit](https://github.com/andreknieriem/headunit-revived) (GPL-3.0).
 - QR codes by [Project Nayuki](https://github.com/nayuki/QR-Code-generator) (MIT). Icons by [Material Symbols](https://fonts.google.com/icons) (Apache 2.0).
 
-Strada-Reloaded is an independent open-source project, not affiliated with Google, Apple, TomTom, or any vehicle/head unit manufacturer. *Android Auto* is a trademark of Google LLC and *CarPlay* is a trademark of Apple Inc. Do not interact with the screen while driving.
+Crux is an independent open-source project, not affiliated with Google, Apple, TomTom, or any vehicle/head unit manufacturer. *Android Auto* is a trademark of Google LLC and *CarPlay* is a trademark of Apple Inc. Do not interact with the screen while driving.

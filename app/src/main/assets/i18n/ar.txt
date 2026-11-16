@@ -1,897 +1,1294 @@
-# StradaOS · traducción ar (árabe). Formato: español<TAB>traducción. Ver I18n.java. Números con dígitos latinos (0-9).
-Radio	الراديو
-Cámara	الكاميرا
-Archivos	الملفات
-Ajustes	الإعدادات
-Música	الموسيقى
-Navegación	الملاحة
-Navegador	المتصفح
-Navegador web	متصفح الويب
-Equipo	جهاز السيارة
-Elige primero la app de música Bluetooth	اختر أولاً تطبيق موسيقى البلوتوث
-Música Bluetooth	موسيقى البلوتوث
-No se pudo abrir la app	تعذّر فتح التطبيق
-Mi app	تطبيقي
-Mi vehículo	مركبتي
-Toca para poner la foto de tu vehículo	اضغط لإضافة صورة مركبتك
-Velocidad	السرعة
-Diagnóstico del mapa	تشخيص الخريطة
-Buscando GPS…	جارٍ البحث عن GPS…
-Buscando GPS	البحث عن GPS
-En vivo · sin internet	مباشر · بلا إنترنت
-Última posición · sin internet	آخر موقع · بلا إنترنت
-Mapa en vivo	خريطة مباشرة
-Última posición conocida	آخر موقع معروف
-Nada sonando	لا شيء قيد التشغيل
-Radio, Bluetooth o USB	راديو أو بلوتوث أو USB
-Internet desde la pantalla	الإنترنت على الشاشة
-No se pudo abrir «{}». Déjalo presionado para elegir otra app.	تعذّر فتح «{}». اضغط عليه مطولاً لاختيار تطبيق آخر.
-Botón {} · {}	الزر {} · {}
-Cambiar app o función	تغيير التطبيق أو الوظيفة
-Cambiar el nombre	إعادة التسمية
-Restablecer ({})	استعادة الافتراضي ({})
-Botón restablecido	تمت استعادة الزر
-Cerrar	إغلاق
-Cerrar  ✕	إغلاق  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  وظائف StradaOS (الموسيقى، الملاحة، Android Auto…)
-¿Qué abre el botón {}?	ماذا يفتح الزر {}؟
-Función del botón {}	وظيفة الزر {}
-Nombre del botón {} (vacío = el de la app)	اسم الزر {} (فارغ = اسم التطبيق)
-Guardar	حفظ
-Cancelar	إلغاء
-Guardado: {}	تم الحفظ: {}
-Elige tu app de música	اختر تطبيق الموسيقى
-Elige tu app de navegación	اختر تطبيق الملاحة
-Automático · {}	تلقائي · {}
+# Crux · ar translation. Format: english<TAB>translation. See I18n.java.
+Radio	راديو
+Camera	الكاميرا
+Files	الملفات
+Settings	الإعدادات
+Music	الموسيقى
+Navigation	الملاحة
+Browser	المتصفح
+Web browser	متصفح الويب
+Head unit	جهاز السيارة
+First choose the Bluetooth music app	اختر أولاً تطبيق موسيقى البلوتوث
+Bluetooth music	موسيقى البلوتوث
+Couldn't open the app	تعذّر فتح التطبيق
+My app	تطبيقي
+My vehicle	مركبتي
+Tap to add a photo of your vehicle	اضغط لإضافة صورة مركبتك
+Speed	السرعة
+Map diagnostics	تشخيص الخريطة
+Searching for GPS…	جارٍ البحث عن GPS…
+Searching GPS	البحث عن GPS
+Live · offline	مباشر · بلا إنترنت
+Last position · offline	آخر موقع · بلا إنترنت
+Live map	خريطة مباشرة
+Last known position	آخر موقع معروف
+Nothing playing	لا شيء قيد التشغيل
+Radio, Bluetooth or USB	راديو أو بلوتوث أو USB
+Internet on the screen	الإنترنت على الشاشة
+Couldn't open “{}”. Long-press it to choose another app.	تعذّر فتح «{}». اضغط عليه مطولاً لاختيار تطبيق آخر.
+Button {} · {}	الزر {} · {}
+Change app or function	تغيير التطبيق أو الوظيفة
+Rename	إعادة التسمية
+Reset ({})	استعادة الافتراضي ({})
+Button reset	تمت استعادة الزر
+Close	إغلاق
+Close  ✕	إغلاق  ✕
+★  Crux functions (Music, Navigation, Android Auto…)	★  وظائف Crux (الموسيقى، الملاحة، Android Auto…)
+What does button {} open?	ماذا يفتح الزر {}؟
+Button {} function	وظيفة الزر {}
+Button {} name (empty = the app's name)	اسم الزر {} (فارغ = اسم التطبيق)
+Save	حفظ
+Cancel	إلغاء
+Saved: {}	تم الحفظ: {}
+Choose your music app	اختر تطبيق الموسيقى
+Choose your navigation app	اختر تطبيق الملاحة
+Automatic · {}	تلقائي · {}
 {}\n    → {}	{}\n    → {}
-Buenos días	صباح الخير
-Buenas tardes	مساء الخير
-Buenas noches	مساء الخير
-Diagnóstico del reproductor	تشخيص المشغّل
-Accesibilidad	إمكانية الوصول
-Activa «Carátula de Android Auto» (StradaOS)	فعّل «غلاف ألبوم Android Auto» (StradaOS)
-No se pudo abrir Accesibilidad	تعذّر فتح إعدادات إمكانية الوصول
-Activa «Pista actual de AA» en Open Headunit	فعّل «المقطع الحالي لـ AA» في Open Headunit
-«Ninguna aplic. funciona con este accesorio USB»	«لا توجد تطبيقات مثبّتة تعمل مع ملحق USB هذا»
-Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	سبب هذه الرسالة تطبيق نسخ شاشة من المصنع (EasyConnection/CarbitLink) يستحوذ على USB قبل التطبيق الذي اخترته.\n\n1. افصل الهاتف.\n2. الإعدادات ← التطبيقات ← EasyConnection ← «مسح البيانات».\n3. أطفئ السيارة ثم شغّلها.\n4. في Open Headunit ← USB، إذا ظهر هاتفك كـ«متجاهَل»، اضغط عليه للسماح به.
-Abrir EasyConnection	فتح EasyConnection
-No hay apps de espejo instaladas	لا توجد تطبيقات نسخ شاشة مثبّتة
-Exportando… puede tardar un minuto	جارٍ التصدير… قد يستغرق دقيقة
-Diagnóstico listo	التشخيص جاهز
-Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de StradaOS en GitHub.	تم الحفظ في:\n{}\n\nانسخ مجلد StradaDiag إلى ذاكرة USB وأرفقه في بلاغ (issue) في مستودع StradaOS على GitHub.
-12 horas	12 ساعة
-24 horas	24 ساعة
-Automático	تلقائي
-Automática	تلقائية
+Good morning	صباح الخير
+Good afternoon	مساء الخير
+Good evening	مساء الخير
+Player diagnostics	تشخيص المشغّل
+Accessibility	إمكانية الوصول
+Turn on “Android Auto album art” (Crux)	فعّل «غلاف ألبوم Android Auto» (Crux)
+Couldn't open Accessibility	تعذّر فتح إعدادات إمكانية الوصول
+Turn on “AA current track” in Open Headunit	فعّل «المقطع الحالي لـ AA» في Open Headunit
+“No installed apps work with this USB accessory”	«لا توجد تطبيقات مثبّتة تعمل مع ملحق USB هذا»
+That message is caused by a factory mirroring app (EasyConnection/CarbitLink) that grabs the USB before the app you chose.\n\n1. Unplug the phone.\n2. Settings → Apps → EasyConnection → “Clear data”.\n3. Turn the car off and on.\n4. In Open Headunit → USB, if your phone shows as “Ignored”, tap it to allow it.	سبب هذه الرسالة تطبيق نسخ شاشة من المصنع (EasyConnection/CarbitLink) يستحوذ على USB قبل التطبيق الذي اخترته.\n\n1. افصل الهاتف.\n2. الإعدادات ← التطبيقات ← EasyConnection ← «مسح البيانات».\n3. أطفئ السيارة ثم شغّلها.\n4. في Open Headunit ← USB، إذا ظهر هاتفك كـ«متجاهَل»، اضغط عليه للسماح به.
+Open EasyConnection	فتح EasyConnection
+No mirroring apps installed	لا توجد تطبيقات نسخ شاشة مثبّتة
+Exporting… this can take a minute	جارٍ التصدير… قد يستغرق دقيقة
+Diagnostics ready	التشخيص جاهز
+Saved to:\n{}\n\nCopy the CruxDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	تم الحفظ في:\n{}\n\nانسخ مجلد CruxDiag إلى ذاكرة USB وأرفقه في بلاغ (issue) في مستودع Crux على GitHub.
+12 hours	12 ساعة
+24 hours	24 ساعة
+Automatic	تلقائية
 Auto	تلقائي
-12 horas (a.m./p.m.)	12 ساعة (ص/م)
-Formato de hora	تنسيق الوقت
-Se aplicará al reiniciar StradaOS	يُطبَّق عند إعادة تشغيل StradaOS
-Rojo	أحمر
-Naranja	برتقالي
-Amarillo	أصفر
-Verde	أخضر
-Turquesa	فيروزي
-Azul	أزرق
-Morado	بنفسجي
-Rosa	وردي
-Plata	فضي
-Bienvenido a StradaOS	مرحباً بك في StradaOS
-Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	لنضبط الواجهة على ذوقك: اسمك، مركبتك، اللون والصورة. يستغرق ذلك أقل من دقيقة ويمكنك تغييره لاحقاً من الترس ⚙.
-Empezar	ابدأ
-¿Cómo te llamas?	ما اسمك؟
-Nombre del vehículo (ej.: Mazda 2, Spark GT)	اسم المركبة (مثال: Mazda 2، Spark GT)
-Etiqueta corta (versión o placa). Déjalo vacío si no quieres	وسم قصير (الفئة أو رقم اللوحة). اتركه فارغاً إن لم ترغب
-Después	لاحقاً
-No encontrada	غير موجود
-¿Qué app abre cada botón?	ماذا يفتح كل زر؟
-Están bien	تبدو جيدة
-Siguiente	التالي
-Color de acento	لون التمييز
-Elegir otra foto	اختيار صورة أخرى
-Quitar la foto	إزالة الصورة
-Elegir foto	اختيار صورة
-Foto del vehículo	صورة المركبة
-¿De dónde sacamos la foto?	من أين نأخذ الصورة؟
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	نصيحة: استخدم صورة للسيارة من الجانب أو من الأمام على خلفية سادة (بيضاء أو رمادية أو سماء). تُزال الخلفية تلقائياً.
-Memoria / USB	الذاكرة / USB
-Galería	المعرض
-Elige la foto	اختر الصورة
-Buscando fotos…	جارٍ البحث عن الصور…
-No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	لم أجد صوراً (.jpg/.png). انسخها إلى ذاكرة USB أو إلى مجلد Download.
-Quitando el fondo…	جارٍ إزالة الخلفية…
-No se pudo abrir la imagen	تعذّر فتح الصورة
-No se pudo abrir la imagen: {}	تعذّر فتح الصورة: {}
-La foto ya trae fondo transparente	الصورة ذات خلفية شفافة أصلاً
-No se detectó un fondo liso (se usará tal cual)	لم تُكتشف خلفية سادة (ستُستخدم كما هي)
-Vista previa · nivel {} de 4	معاينة · المستوى {} من 4
-Vista previa · nivel {} de 4 (también quita el reflejo del piso)	معاينة · المستوى {} من 4 (يزيل أيضاً انعكاس الأرضية)
-Usar esta	استخدم هذه
-Foto guardada	تم حفظ الصورة
-No se pudo guardar la foto	تعذّر حفظ الصورة
-Quitar más fondo	إزالة المزيد من الخلفية
-Quitando más fondo…	جارٍ إزالة المزيد من الخلفية…
-No es una imagen válida	ليست صورة صالحة
-App elegida	التطبيق المختار
-CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	يحتاج CarPlay إلى شريحة مصادقة من Apple داخل جهاز السيارة، لذلك لا يمكن تفعيله بتطبيق فقط.\n\n• إذا كانت شاشتك تتضمن CarPlay مدمجاً، اضغط على هذا الزر مطولاً واختر تطبيقه (ZLink، CarLink، TLink…).\n• وإلا يمكنك استخدام محوّل CarPlay عبر USB لشاشات Android (مثل Carlinkit/AutoKit): ثبّت تطبيقه وسيفتحه هذا الزر.
-Entendido	فهمت
-Elegir app	اختيار تطبيق
-Volver al inicio	العودة إلى الرئيسية
-Tu vehículo	مركبتك
-Apariencia	المظهر
-Conexión	الاتصال
-Accesos y apps	الاختصارات والتطبيقات
-Mapa y clima	الخريطة والطقس
-Sistema	النظام
-Acerca de	حول
-Datos	التفاصيل
-Tu nombre	اسمك
-Aparece en el saludo de la pantalla de inicio	يظهر في التحية على الشاشة الرئيسية
-Nombre del vehículo	اسم المركبة
-Etiqueta	الوسم
-Versión o placa. Déjala vacía para ocultarla	الفئة أو رقم اللوحة. اتركه فارغاً لإخفائه
-Etiqueta (vacío para ocultarla)	الوسم (فارغ لإخفائه)
-Foto	الصورة
-Se recorta y se le quita el fondo automáticamente	تُقص وتُزال خلفيتها تلقائياً
-Configurada	مضبوطة
-Sin foto	بلا صورة
-Idioma	اللغة
-Automático: el del sistema	تلقائي: لغة النظام
-Tema	السمة
-Modo	الوضع
-Automático: claro de 6 a.m. a 6 p.m.	تلقائي: فاتح من 6 صباحاً إلى 6 مساءً
-Oscuro	داكن
-Claro	فاتح
+12 hours (a.m./p.m.)	12 ساعة (ص/م)
+Time format	تنسيق الوقت
+Applies when Crux restarts	يُطبَّق عند إعادة تشغيل Crux
+Red	أحمر
+Orange	برتقالي
+Yellow	أصفر
+Green	أخضر
+Teal	فيروزي
+Blue	أزرق
+Purple	بنفسجي
+Pink	وردي
+Silver	فضي
+Welcome to Crux	مرحباً بك في Crux
+Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.	لنضبط الواجهة على ذوقك: اسمك، مركبتك، اللون والصورة. يستغرق ذلك أقل من دقيقة ويمكنك تغييره لاحقاً من الترس ⚙.
+Start	ابدأ
+What's your name?	ما اسمك؟
+Vehicle name (e.g. Mazda 2, Spark GT)	اسم المركبة (مثال: Mazda 2، Spark GT)
+Short tag (trim or plate). Leave it empty if you don't want one	وسم قصير (الفئة أو رقم اللوحة). اتركه فارغاً إن لم ترغب
+Later	لاحقاً
+Not found	غير موجود
+Which app does each button open?	ماذا يفتح كل زر؟
+Looks good	تبدو جيدة
+Next	التالي
+Accent color	لون التمييز
+Choose another photo	اختيار صورة أخرى
+Remove the photo	إزالة الصورة
+Choose photo	اختيار صورة
+Vehicle photo	صورة المركبة
+Where should we get the photo from?	من أين نأخذ الصورة؟
+Tip: use a side or front photo of the car on a plain background (white, gray or sky). The background is removed automatically.	نصيحة: استخدم صورة للسيارة من الجانب أو من الأمام على خلفية سادة (بيضاء أو رمادية أو سماء). تُزال الخلفية تلقائياً.
+Storage / USB	الذاكرة / USB
+Gallery	المعرض
+Choose the photo	اختر الصورة
+Looking for photos…	جارٍ البحث عن الصور…
+No photos found (.jpg/.png). Copy them to the USB drive or to Download.	لم أجد صوراً (.jpg/.png). انسخها إلى ذاكرة USB أو إلى مجلد Download.
+Removing the background…	جارٍ إزالة الخلفية…
+Couldn't open the image	تعذّر فتح الصورة
+Couldn't open the image: {}	تعذّر فتح الصورة: {}
+The photo already has a transparent background	الصورة ذات خلفية شفافة أصلاً
+No plain background detected (it will be used as is)	لم تُكتشف خلفية سادة (ستُستخدم كما هي)
+Preview · level {} of 4	معاينة · المستوى {} من 4
+Preview · level {} of 4 (also removes the floor reflection)	معاينة · المستوى {} من 4 (يزيل أيضاً انعكاس الأرضية)
+Use this one	استخدم هذه
+Photo saved	تم حفظ الصورة
+Couldn't save the photo	تعذّر حفظ الصورة
+Remove more background	إزالة المزيد من الخلفية
+Removing more background…	جارٍ إزالة المزيد من الخلفية…
+Not a valid image	ليست صورة صالحة
+Chosen app	التطبيق المختار
+CarPlay needs an Apple authentication chip inside the head unit, so it can't be enabled with an app alone.\n\n• If your screen has built-in CarPlay, long-press this button and choose its app (ZLink, CarLink, TLink…).\n• If not, you can use a USB CarPlay adapter for Android screens (Carlinkit/AutoKit style): install its app and this button will open it.	يحتاج CarPlay إلى شريحة مصادقة من Apple داخل جهاز السيارة، لذلك لا يمكن تفعيله بتطبيق فقط.\n\n• إذا كانت شاشتك تتضمن CarPlay مدمجاً، اضغط على هذا الزر مطولاً واختر تطبيقه (ZLink، CarLink، TLink…).\n• وإلا يمكنك استخدام محوّل CarPlay عبر USB لشاشات Android (مثل Carlinkit/AutoKit): ثبّت تطبيقه وسيفتحه هذا الزر.
+Got it	فهمت
+Choose app	اختيار تطبيق
+Back to home	العودة إلى الرئيسية
+Your vehicle	مركبتك
+Appearance	المظهر
+Connection	الاتصال
+Shortcuts & apps	الاختصارات والتطبيقات
+Map & weather	الخريطة والطقس
+System	النظام
+About	حول
+Details	التفاصيل
+Your name	اسمك
+Shown in the home screen greeting	يظهر في التحية على الشاشة الرئيسية
+Vehicle name	اسم المركبة
+Tag	الوسم
+Trim or plate. Leave it empty to hide it	الفئة أو رقم اللوحة. اتركه فارغاً لإخفائه
+Tag (empty to hide it)	الوسم (فارغ لإخفائه)
+Photo	الصورة
+It's cropped and its background removed automatically	تُقص وتُزال خلفيتها تلقائياً
+Set	مضبوطة
+No photo	بلا صورة
+Language	اللغة
+Automatic: the system's language	تلقائي: لغة النظام
+Theme	السمة
+Mode	الوضع
+Automatic: light from 6 a.m. to 6 p.m.	تلقائي: فاتح من 6 صباحاً إلى 6 مساءً
+Dark	داكن
+Light	فاتح
 Color	اللون
-Botones, anillo del reproductor, ruta y etiquetas	الأزرار وحلقة المشغّل والمسار والوسوم
-Reloj	الساعة
-Celular	الهاتف
-Cómo conectar el celular	طريقة توصيل الهاتف
-La app que se abre al conectar por USB	التطبيق الذي يُفتح عند التوصيل عبر USB
-Preguntar	اسألني
-App de Android Auto	تطبيق Android Auto
-Botón naranja de la tarjeta central	الزر البرتقالي في البطاقة الوسطى
-App de CarPlay	تطبيق CarPlay
-Requiere pantalla con CarPlay o un adaptador	يتطلب شاشة تدعم CarPlay أو محوّلاً
-Ninguna	لا شيء
-Ninguno	لا شيء
-Ayuda	مساعدة
-El celular dice «Ninguna aplic. funciona…»	الهاتف يقول «لا توجد تطبيقات مثبّتة تعمل…»
-Cómo evitar que EasyConnection tome el USB	كيف تمنع EasyConnection من الاستحواذ على USB
-Barra inferior (déjalos presionados en el inicio para cambiarlos)	الشريط السفلي (اضغط عليها مطولاً في الرئيسية لتغييرها)
+Buttons, player ring, route and tags	الأزرار وحلقة المشغّل والمسار والوسوم
+Clock	الساعة
+Phone	الهاتف
+How to connect the phone	طريقة توصيل الهاتف
+The app that opens when connecting via USB	التطبيق الذي يُفتح عند التوصيل عبر USB
+Ask	اسألني
+Android Auto app	تطبيق Android Auto
+Orange button on the center card	الزر البرتقالي في البطاقة الوسطى
+CarPlay app	تطبيق CarPlay
+Needs a screen with CarPlay or an adapter	يتطلب شاشة تدعم CarPlay أو محوّلاً
+None	لا شيء
+Help	مساعدة
+The phone says “No installed apps work…”	الهاتف يقول «لا توجد تطبيقات مثبّتة تعمل…»
+How to stop EasyConnection from grabbing the USB	كيف تمنع EasyConnection من الاستحواذ على USB
+Bottom bar (long-press them on the home screen to change them)	الشريط السفلي (اضغط عليها مطولاً في الرئيسية لتغييرها)
 App: {}	تطبيق: {}
-Función: {}	وظيفة: {}
-Apps preferidas	التطبيقات المفضلة
-Se abre al tocar el reproductor	يُفتح عند الضغط على المشغّل
-Toca para elegir	اضغط للاختيار
-Se abre con el botón del mapa	يُفتح بزر الخريطة
-Apps de cada función	تطبيق كل وظيفة
-La app que hace sonar el Bluetooth (se usa para pasar el sonido)	التطبيق الذي يشغّل صوت البلوتوث (يُستخدم لتحويل الصوت)
-Revisar todos los botones	مراجعة كل الأزرار
-Lista rápida de qué abre cada uno, como en el asistente	قائمة سريعة بما يفتحه كل زر، كما في معالج الإعداد
-Restablecer	استعادة الافتراضي
-Restablecer accesos	استعادة الاختصارات
-La barra vuelve a lo de siempre y se buscan las apps de fábrica	يعود الشريط إلى الوضع الافتراضي ويُعاد البحث عن تطبيقات المصنع
-Accesos restablecidos	تمت استعادة الاختصارات
-Clima	الطقس
-Mostrar el clima	إظهار الطقس
-Arriba, junto al saludo (necesita internet)	في الأعلى بجانب التحية (يحتاج إنترنت)
-Unidad	الوحدة
-Ciudad	المدينة
-Vacío = automática por GPS	فارغ = تلقائية عبر GPS
+Function: {}	وظيفة: {}
+Preferred apps	التطبيقات المفضلة
+Opens when you tap the player	يُفتح عند الضغط على المشغّل
+Tap to choose	اضغط للاختيار
+Opens with the map button	يُفتح بزر الخريطة
+App for each function	تطبيق كل وظيفة
+The app that plays Bluetooth audio (used to switch the sound)	التطبيق الذي يشغّل صوت البلوتوث (يُستخدم لتحويل الصوت)
+Review all buttons	مراجعة كل الأزرار
+Quick list of what each one opens, like in the setup wizard	قائمة سريعة بما يفتحه كل زر، كما في معالج الإعداد
+Reset	تمت الاستعادة
+Reset shortcuts	استعادة الاختصارات
+The bar goes back to default and factory apps are searched again	يعود الشريط إلى الوضع الافتراضي ويُعاد البحث عن تطبيقات المصنع
+Shortcuts reset	تمت استعادة الاختصارات
+Weather	الطقس
+Show the weather	إظهار الطقس
+At the top, next to the greeting (needs internet)	في الأعلى بجانب التحية (يحتاج إنترنت)
+Unit	الوحدة
+City	المدينة
+Empty = automatic via GPS	فارغ = تلقائية عبر GPS
 {} (GPS)	{} (GPS)
-Ciudad (vacío = automática por GPS)	المدينة (فارغ = تلقائية عبر GPS)
-App de navegación preferida	تطبيق الملاحة المفضل
-Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	يُفتح بزر الخريطة (Waze، Maps، OsmAnd…)
-Mapa	الخريطة
-Brillo del mapa	سطوع الخريطة
-Solo en modo oscuro	في الوضع الداكن فقط
-Bajo	منخفض
-Medio	متوسط
-Alto	مرتفع
-Fuentes probadas y errores	المصادر المجرّبة والأخطاء
-Mapa no disponible	الخريطة غير متاحة
-Fuente del mapa (avanzado)	مصدر الخريطة (متقدم)
-URL propia con {z}/{x}/{y}	رابط مخصص بصيغة {z}/{x}/{y}
-Personalizada	مخصص
-URL de teselas {z}/{x}/{y} (vacío = automático)	رابط البلاطات {z}/{x}/{y} (فارغ = تلقائي)
-© colaboradores de OpenStreetMap	© المساهمون في OpenStreetMap
-App de música	تطبيق الموسيقى
-App de música preferida	تطبيق الموسيقى المفضل
-Se abre al tocar el reproductor del inicio	يُفتح عند الضغط على المشغّل في الشاشة الرئيسية
-Pista en reproducción	قيد التشغيل الآن
-Carátula de Android Auto	غلاف ألبوم Android Auto
-Lee la notificación de Open Headunit (accesibilidad)	يقرأ إشعار Open Headunit (إمكانية الوصول)
-Activada	مفعّلة
-Desactivada	معطّلة
-Activado	مفعّل
-Desactivado	معطّل
-Música de cualquier app	موسيقى من أي تطبيق
-Android 5+: acceso a notificaciones	Android 5+: الوصول إلى الإشعارات
-No se pudo abrir el ajuste	تعذّر فتح الإعداد
-Fuente activa, lector de notificaciones y Bluetooth	المصدر النشط وقارئ الإشعارات والبلوتوث
-Audio Bluetooth	صوت البلوتوث
-Volver al Bluetooth al desconectar Android Auto	العودة إلى البلوتوث عند فصل Android Auto
-Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	عند نزع الكابل، يفتح تطبيق موسيقى البلوتوث للحظة كي يستمر الصوت عبر البلوتوث
-Escuchar el Bluetooth	الاستماع إلى البلوتوث
-En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	في هذه الشاشة، اضغط ▶ في الرئيسية: يحوّل StradaOS الصوت إلى البلوتوث (مثلاً إذا كنت تستمع إلى الراديو)
-Pasar a Bluetooth al dar play en el celular (en prueba)	التحويل إلى البلوتوث عند التشغيل من الهاتف (تجريبي)
-Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	يفتح «صوت البلوتوث» للحظة ثم يعود. بعض الشاشات لا تكتشف التشغيل من الهاتف
-Probar ahora	جرّب الآن
-Abre «Audio Bluetooth» un instante y vuelve al inicio	يفتح «صوت البلوتوث» للحظة ثم يعود إلى الرئيسية
-Abrir la app de música Bluetooth al conectar el celular	فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف
-Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	للشاشات التي لا تشغّل البلوتوث إلا وتطبيقها مفتوح: يفتحه للحظة ثم يعود إلى الرئيسية
-App de música Bluetooth	تطبيق موسيقى البلوتوث
-La que hace sonar el Bluetooth en esta pantalla	التطبيق الذي يشغّل البلوتوث في هذه الشاشة
-Tiempo antes de volver al inicio	المدة قبل العودة إلى الرئيسية
-Súbelo si el audio se corta al volver	زِدها إذا انقطع الصوت عند العودة
-Abre la app de música Bluetooth y vuelve al inicio	يفتح تطبيق موسيقى البلوتوث ثم يعود إلى الرئيسية
-Avanzado	متقدم
-Avisos extra de música	بثّ موسيقى إضافي
-Nombres de avisos (broadcast) de otros equipos	أسماء البثّ (broadcast) من أجهزة أخرى
-Configurados	مضبوطة
-Acciones de aviso extra (separadas por coma)	إجراءات بثّ إضافية (مفصولة بفاصلة)
-Ajustes del equipo	إعدادات جهاز السيارة
-Los ajustes de la pantalla (los de la marca si los tiene)	إعدادات الشاشة (إعدادات الشركة المصنّعة إن وُجدت)
-Asistente de configuración inicial	معالج الإعداد الأولي
-Nombre, vehículo, color y foto	الاسم والمركبة واللون والصورة
-Compatibilidad	التوافق
-Qué funciona en esta pantalla	ما الذي يعمل على هذه الشاشة
-Cada función, desde qué Android sirve y su estado aquí	كل ميزة، وإصدار Android الذي تحتاجه، وحالتها هنا
-Soporte	الدعم
-Exportar diagnóstico	تصدير التشخيص
-Guarda información de las apps de audio en la memoria interna	يحفظ معلومات عن تطبيقات الصوت في الذاكرة الداخلية
-Esta pantalla:	هذه الشاشة:
-Ojo: la pantalla dice Android {}, pero por dentro es {}.	انتبه: الشاشة تقول Android {}، لكنها من الداخل {}.
-Requiere:	يتطلب:
-Aquí:	هنا:
-Inicio, mapa, clima, velocímetro	الرئيسية، الخريطة، الطقس، عدّاد السرعة
-Pista y carátula por Bluetooth	المقطع وغلاف الألبوم عبر البلوتوث
-app Bluetooth de fábrica detectada	تم اكتشاف تطبيق بلوتوث المصنع
-depende de la marca	يعتمد على الشركة المصنّعة
-Botón ▶ del inicio pasa el sonido a Bluetooth	زر ▶ في الرئيسية يحوّل الصوت إلى البلوتوث
-Pantallas Clinkway / Autochips	شاشات Clinkway / Autochips
-funciona aunque vengas de la radio	يعمل حتى لو كنت على الراديو
-en otras marcas: «Abrir la app de música Bluetooth al conectar»	في الشركات الأخرى: «فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف»
-activado	مفعّل
-activada	مفعّلة
-desactivado; en algunas pantallas no detecta el play del celular	معطّل؛ بعض الشاشات لا تكتشف التشغيل من الهاتف
-Carátula de Android Auto (Open Headunit)	غلاف ألبوم Android Auto (Open Headunit)
-Android 4.1+ · accesibilidad	Android 4.1+ · إمكانية الوصول
-falta activar la accesibilidad	لم تُفعَّل إمكانية الوصول بعد
-Música de cualquier app (Spotify, YouTube…)	موسيقى من أي تطبيق (Spotify، YouTube…)
-falta dar acceso a notificaciones	لم يُمنح الوصول إلى الإشعارات بعد
-no disponible en {}	غير متاح على {}
-Android Auto con Open Headunit	Android Auto عبر Open Headunit
-Android 4.1+ · cable USB	Android 4.1+ · كابل USB
-Open Headunit instalado	Open Headunit مثبّت
-falta instalar Open Headunit	لم يُثبَّت Open Headunit بعد
-Android Auto / CarPlay de la pantalla	Android Auto / CarPlay الخاص بالشاشة
-Si la pantalla lo trae	إذا كانت الشاشة تتضمنه
-no detectado	لم يُكتشف
-Pantalla con CarPlay o adaptador USB	شاشة تدعم CarPlay أو محوّل USB
-Mapa con internet seguro (TLS 1.2)	خريطة عبر إنترنت آمن (TLS 1.2)
-Android 4.1+ (StradaOS lo activa)	Android 4.1+ (يفعّله StradaOS)
-en Android 4.x solo algunos servidores de mapas responden	على Android 4.x تستجيب بعض خوادم الخرائط فقط
-Instalar actualizaciones desde la app	تثبيت التحديثات من التطبيق
-pide permiso «Instalar apps desconocidas»	يطلب إذن «تثبيت تطبيقات غير معروفة»
-No hay fallos registrados	لا توجد أعطال مسجّلة
-Registro de fallos	سجل الأعطال
-Borrar	مسح
-Registro borrado	تم مسح السجل
-Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	مجاني ومفتوح المصدر. حياة جديدة لشاشات Android في السيارة.
-Versión	الإصدار
-Android de la pantalla	إصدار Android في الشاشة
-Real: {} · ver qué funciona aquí	الفعلي: {} · شاهد ما يعمل هنا
-Cierres inesperados o bloqueos de StradaOS en esta pantalla	الإغلاقات المفاجئة أو تجمّد StradaOS على هذه الشاشة
-Sin fallos	لا أعطال
-Ver	عرض
-Actualizaciones	التحديثات
-Instalado desde {}	مثبّت من {}
-Las actualizaciones llegan por esa app	تصل التحديثات عبر ذلك التطبيق
-Avisar también de versiones en GitHub	التنبيه أيضاً بالإصدارات على GitHub
-Comprobar actualizaciones automáticamente	التحقق من التحديثات تلقائياً
-Opcional: las descargas de GitHub no pasan por la revisión de la tienda	اختياري: تنزيلات GitHub لا تمر بمراجعة المتجر
-Al abrir StradaOS con internet, una vez al día	عند فتح StradaOS مع وجود إنترنت، مرة يومياً
-Actualizaciones desde GitHub	التحديثات من GitHub
-Instalaste StradaOS desde {}. Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	لقد ثبّت StradaOS من {}. إذا فعّلت هذا، سيتحقق StradaOS مرة يومياً من الإصدارات المنشورة على github.com/{} ويعرض عليك تنزيلها من هناك.\n\nهذه التنزيلات لا تمر بمراجعة المتجر. قد يتوفر الإصدار على GitHub قبل المتجر بقليل.
-Activar	تفعيل
-Canal de actualizaciones	قناة التحديثات
-Buscar actualizaciones	البحث عن تحديثات
-Aún no se ha comprobado	لم يتم التحقق بعد
-Última comprobación: {}	آخر تحقق: {}
-Comunidad	المجتمع
-Dar una estrella en GitHub	امنحه نجمة على GitHub
-Ayuda a que más personas encuentren StradaOS	يساعد المزيد من الناس على اكتشاف StradaOS
-Dar una estrella ⭐	امنحه نجمة ⭐
-Abre el repositorio y toca «Star». ¡Gracias!	افتح المستودع واضغط «Star». شكراً!
-Donar	تبرّع
-Si StradaOS revivió tu pantalla, invítame un café	إذا أعاد StradaOS الحياة إلى شاشتك، ادعُني على فنجان قهوة
-Apoya el proyecto ☕	ادعم المشروع ☕
-StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	StradaOS مجاني. التبرعات تساعد على صيانته وتجربته على المزيد من الشاشات.
-Reportar un problema o sugerir algo	الإبلاغ عن مشكلة أو اقتراح شيء
-Crea un «issue» en GitHub (adjunta el diagnóstico)	أنشئ بلاغاً (issue) على GitHub (أرفق التشخيص)
-Reportar un problema	الإبلاغ عن مشكلة
-Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).	اذكر طراز شاشتك وإصدار Android فيها. يمكنك إرفاق مجلد StradaDiag (النظام ← تصدير التشخيص).
-Código fuente	الشيفرة المصدرية
-Licencia GPL-3.0	رخصة GPL-3.0
-Créditos y licencias	الشكر والتراخيص
-Licencia	الرخصة
-Mapas	الخرائط
-© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© المساهمون في OpenStreetMap وOpenTopoMap وEsri
-Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit (GPL-3.0) · Android Auto علامة تجارية لـ Google
-Códigos QR	رموز QR
-Íconos	الأيقونات
-Certificados raíz	شهادات الجذر
-Buscando actualizaciones…	جارٍ البحث عن تحديثات…
-No se pudo comprobar	تعذّر التحقق
-Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	لم تتمكن هذه الشاشة من الاتصال بـ GitHub ({}). يمكنك مراجعة الإصدارات من هاتفك:
-Tienes la última versión ({})	لديك أحدث إصدار ({})
-Fuentes consultadas:\n{}	المصادر التي فُحصت:\n{}
-cifrado no compatible	تشفير غير متوافق
-sin internet	لا يوجد إنترنت
-sin internet / DNS	لا يوجد إنترنت / DNS
-tiempo agotado	انتهت المهلة
-error de red	خطأ في الشبكة
-tu tienda de apps	متجر التطبيقات لديك
-Tienes la {} · nueva: {}	لديك {} · الجديد: {}
-Mejoras y correcciones.	تحسينات وإصلاحات.
-Nueva versión de StradaOS	إصدار جديد من StradaOS
-Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	لديك {} · على GitHub: {}\nحدّث من {} عند وصوله. التنزيل من GitHub يتجاوز مراجعة المتجر.
-Ver en GitHub	عرض على GitHub
-Descarga desde GitHub:	التنزيل من GitHub:
-Descargar e instalar	تنزيل وتثبيت
-Descarga la nueva versión desde:	نزّل الإصدار الجديد من:
-Omitir esta versión	تخطّي هذا الإصدار
-Más tarde	لاحقاً
-Descargando StradaOS {}…	جارٍ تنزيل StradaOS {}…
-Descárgala desde tu celular	نزّله من هاتفك
-Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	لم تتمكن هذه الشاشة من تنزيل الملف. امسح الرمز، ونزّل ملف APK، وانقله عبر USB.
-¿Disfrutando StradaOS?	هل يعجبك StradaOS؟
-Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	إذا أعجبك استخدام StradaOS، امنحه نجمة على GitHub. وإذا أعاد الحياة إلى شاشتك، فكّر في دعوتي على فنجان قهوة ☕
-Dar una estrella	امنحه نجمة
-StradaOS es gratis. Las donaciones ayudan a mantenerlo.	StradaOS مجاني. التبرعات تساعد على صيانته.
-Escanéalo con la cámara de tu celular o entra a:	امسحه بكاميرا هاتفك أو ادخل إلى:
-Abrir aquí	افتح هنا
-No hay navegador disponible	لا يوجد متصفح متاح
+City (empty = automatic via GPS)	المدينة (فارغ = تلقائية عبر GPS)
+Preferred navigation app	تطبيق الملاحة المفضل
+Opens with the map button (Waze, Maps, OsmAnd…)	يُفتح بزر الخريطة (Waze، Maps، OsmAnd…)
+Map	الخريطة
+Map brightness	سطوع الخريطة
+Dark mode only	في الوضع الداكن فقط
+Low	منخفض
+Medium	متوسط
+High	مرتفع
+Sources tried and errors	المصادر المجرّبة والأخطاء
+Map unavailable	الخريطة غير متاحة
+Map source (advanced)	مصدر الخريطة (متقدم)
+Custom URL with {z}/{x}/{y}	رابط مخصص بصيغة {z}/{x}/{y}
+Custom	مخصص
+Tile URL {z}/{x}/{y} (empty = automatic)	رابط البلاطات {z}/{x}/{y} (فارغ = تلقائي)
+© OpenStreetMap contributors	© المساهمون في OpenStreetMap
+Music app	تطبيق الموسيقى
+Preferred music app	تطبيق الموسيقى المفضل
+Opens when you tap the player on the home screen	يُفتح عند الضغط على المشغّل في الشاشة الرئيسية
+Now playing	قيد التشغيل الآن
+Android Auto album art	غلاف ألبوم Android Auto
+Reads the Open Headunit notification (accessibility)	يقرأ إشعار Open Headunit (إمكانية الوصول)
+On	مفعّل
+Off	معطّل
+Music from any app	موسيقى من أي تطبيق
+Android 5+: notification access	Android 5+: الوصول إلى الإشعارات
+Couldn't open the setting	تعذّر فتح الإعداد
+Active source, notification reader and Bluetooth	المصدر النشط وقارئ الإشعارات والبلوتوث
+Bluetooth audio	صوت البلوتوث
+Back to Bluetooth when Android Auto disconnects	العودة إلى البلوتوث عند فصل Android Auto
+When the cable is unplugged, briefly opens the Bluetooth music app so the sound keeps playing over Bluetooth	عند نزع الكابل، يفتح تطبيق موسيقى البلوتوث للحظة كي يستمر الصوت عبر البلوتوث
+Listen to Bluetooth	الاستماع إلى البلوتوث
+On this screen, tap ▶ on the home screen: Crux switches the sound to Bluetooth (for example, coming from the radio)	في هذه الشاشة، اضغط ▶ في الرئيسية: يحوّل Crux الصوت إلى البلوتوث (مثلاً إذا كنت تستمع إلى الراديو)
+Switch to Bluetooth when you press play on the phone (beta)	التحويل إلى البلوتوث عند التشغيل من الهاتف (تجريبي)
+Briefly opens “Bluetooth audio” and comes back. Some screens don't detect play from the phone	يفتح «صوت البلوتوث» للحظة ثم يعود. بعض الشاشات لا تكتشف التشغيل من الهاتف
+Try now	جرّب الآن
+Briefly opens “Bluetooth audio” and returns home	يفتح «صوت البلوتوث» للحظة ثم يعود إلى الرئيسية
+Open the Bluetooth music app when the phone connects	فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف
+For screens that only play Bluetooth with their app open: opens it for a moment and returns home	للشاشات التي لا تشغّل البلوتوث إلا وتطبيقها مفتوح: يفتحه للحظة ثم يعود إلى الرئيسية
+Bluetooth music app	تطبيق موسيقى البلوتوث
+The one that plays Bluetooth on this screen	التطبيق الذي يشغّل البلوتوث في هذه الشاشة
+Time before returning home	المدة قبل العودة إلى الرئيسية
+Raise it if the audio cuts out when returning	زِدها إذا انقطع الصوت عند العودة
+Opens the Bluetooth music app and returns home	يفتح تطبيق موسيقى البلوتوث ثم يعود إلى الرئيسية
+Advanced	متقدم
+Extra music broadcasts	بثّ موسيقى إضافي
+Broadcast names from other head units	أسماء البثّ (broadcast) من أجهزة أخرى
+Extra broadcast actions (comma separated)	إجراءات بثّ إضافية (مفصولة بفاصلة)
+Head unit settings	إعدادات جهاز السيارة
+The screen's settings (the brand's own, if any)	إعدادات الشاشة (إعدادات الشركة المصنّعة إن وُجدت)
+Setup wizard	معالج الإعداد الأولي
+Name, vehicle, color and photo	الاسم والمركبة واللون والصورة
+Compatibility	التوافق
+What works on this screen	ما الذي يعمل على هذه الشاشة
+Each feature, the Android version it needs and its status here	كل ميزة، وإصدار Android الذي تحتاجه، وحالتها هنا
+Support	الدعم
+Export diagnostics	تصدير التشخيص
+Saves information about the audio apps to internal storage	يحفظ معلومات عن تطبيقات الصوت في الذاكرة الداخلية
+This screen:	هذه الشاشة:
+Note: the screen says Android {}, but inside it's {}.	انتبه: الشاشة تقول Android {}، لكنها من الداخل {}.
+Requires:	يتطلب:
+Here:	هنا:
+Home, map, weather, speedometer	الرئيسية، الخريطة، الطقس، عدّاد السرعة
+Track and album art over Bluetooth	المقطع وغلاف الألبوم عبر البلوتوث
+factory Bluetooth app detected	تم اكتشاف تطبيق بلوتوث المصنع
+depends on the brand	يعتمد على الشركة المصنّعة
+Home ▶ button switches the sound to Bluetooth	زر ▶ في الرئيسية يحوّل الصوت إلى البلوتوث
+Clinkway / Autochips screens	شاشات Clinkway / Autochips
+works even coming from the radio	يعمل حتى لو كنت على الراديو
+on other brands: “Open the Bluetooth music app when the phone connects”	في الشركات الأخرى: «فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف»
+on	مفعّلة
+off; some screens don't detect play from the phone	معطّل؛ بعض الشاشات لا تكتشف التشغيل من الهاتف
+Android Auto album art (Open Headunit)	غلاف ألبوم Android Auto (Open Headunit)
+Android 4.1+ · accessibility	Android 4.1+ · إمكانية الوصول
+accessibility not turned on yet	لم تُفعَّل إمكانية الوصول بعد
+Music from any app (Spotify, YouTube…)	موسيقى من أي تطبيق (Spotify، YouTube…)
+notification access not granted yet	لم يُمنح الوصول إلى الإشعارات بعد
+not available on {}	غير متاح على {}
+Android Auto with Open Headunit	Android Auto عبر Open Headunit
+Android 4.1+ · USB cable	Android 4.1+ · كابل USB
+Open Headunit installed	Open Headunit مثبّت
+Open Headunit not installed yet	لم يُثبَّت Open Headunit بعد
+Screen's own Android Auto / CarPlay	Android Auto / CarPlay الخاص بالشاشة
+If the screen has it	إذا كانت الشاشة تتضمنه
+not detected	لم يُكتشف
+Screen with CarPlay or USB adapter	شاشة تدعم CarPlay أو محوّل USB
+Map with secure internet (TLS 1.2)	خريطة عبر إنترنت آمن (TLS 1.2)
+Android 4.1+ (Crux enables it)	Android 4.1+ (يفعّله Crux)
+on Android 4.x only some map servers respond	على Android 4.x تستجيب بعض خوادم الخرائط فقط
+Install updates from the app	تثبيت التحديثات من التطبيق
+asks for “Install unknown apps” permission	يطلب إذن «تثبيت تطبيقات غير معروفة»
+No crashes logged	لا توجد أعطال مسجّلة
+Crash log	سجل الأعطال
+Clear	صافٍ
+Log cleared	تم مسح السجل
+Free and open source. A new life for Android car screens.	مجاني ومفتوح المصدر. حياة جديدة لشاشات Android في السيارة.
+Version	الإصدار
+Screen's Android	إصدار Android في الشاشة
+Actual: {} · see what works here	الفعلي: {} · شاهد ما يعمل هنا
+Unexpected crashes or freezes of Crux on this screen	أعطال أو تجمّد غير متوقع لـ Crux على هذه الشاشة
+No crashes	لا أعطال
+View	عرض
+Updates	التحديثات
+Installed from {}	مثبّت من {}
+Updates arrive through that app	التحديثات تصل عبر ذلك التطبيق
+Also notify about versions on GitHub	التنبيه أيضاً بالإصدارات على GitHub
+Check for updates automatically	التحقق من التحديثات تلقائياً
+Optional: GitHub downloads don't go through the store's review	اختياري: تنزيلات GitHub لا تمر بمراجعة المتجر
+When Crux opens with internet, once a day	عند فتح Crux مع الإنترنت، مرة في اليوم
+Updates from GitHub	التحديثات من GitHub
+You installed Crux from {}. If you turn this on, Crux will check the versions published at github.com/{} once a day and offer to download them from there.\n\nThose downloads don't go through the store's review. GitHub may have a version a little before the store.	لقد ثبّت Crux من {}. إذا فعّلت هذا، سيتحقق Crux مرة يومياً من الإصدارات المنشورة على github.com/{} ويعرض عليك تنزيلها من هناك.\n\nهذه التنزيلات لا تمر بمراجعة المتجر. قد يتوفر الإصدار على GitHub قبل المتجر بقليل.
+Turn on	تفعيل
+Update channel	قناة التحديثات
+Check for updates	البحث عن تحديثات
+Not checked yet	لم يتم التحقق بعد
+Last checked: {}	آخر تحقق: {}
+Community	المجتمع
+Star it on GitHub	امنحه نجمة على GitHub
+Helps more people find Crux	يساعد المزيد من الناس على اكتشاف Crux
+Give it a star ⭐	امنحه نجمة ⭐
+Open the repository and tap “Star”. Thanks!	افتح المستودع واضغط «Star». شكراً!
+Donate	تبرّع
+If Crux brought your screen back to life, buy me a coffee	إذا أعاد Crux الحياة إلى شاشتك، ادعُني على فنجان قهوة
+Support the project ☕	ادعم المشروع ☕
+Crux is free. Donations help maintain it and test it on more screens.	Crux مجاني. التبرعات تساعد على صيانته وتجربته على المزيد من الشاشات.
+Report a problem or suggest something	الإبلاغ عن مشكلة أو اقتراح شيء
+Create an issue on GitHub (attach the diagnostics)	أنشئ بلاغاً (issue) على GitHub (أرفق التشخيص)
+Report a problem	الإبلاغ عن مشكلة
+Tell us your screen model and its Android version. You can attach the CruxDiag folder (System → Export diagnostics).	اذكر طراز شاشتك وإصدار Android فيها. يمكنك إرفاق مجلد CruxDiag (النظام ← تصدير التشخيص).
+Source code	الشيفرة المصدرية
+GPL-3.0 license	رخصة GPL-3.0
+Credits & licenses	الشكر والتراخيص
+License	الرخصة
+Maps	الخرائط
+© OpenStreetMap contributors, OpenTopoMap, Esri	© المساهمون في OpenStreetMap وOpenTopoMap وEsri
+Open Headunit (GPL-3.0) · Android Auto is a Google trademark	Open Headunit (GPL-3.0) · Android Auto علامة تجارية لـ Google
+QR codes	رموز QR
+Icons	الأيقونات
+Root certificates	شهادات الجذر
+Checking for updates…	جارٍ البحث عن تحديثات…
+Couldn't check	تعذّر التحقق
+This screen couldn't connect to GitHub ({}). You can check the versions from your phone:	لم تتمكن هذه الشاشة من الاتصال بـ GitHub ({}). يمكنك مراجعة الإصدارات من هاتفك:
+You have the latest version ({})	لديك أحدث إصدار ({})
+Sources checked:\n{}	المصادر التي فُحصت:\n{}
+incompatible encryption	تشفير غير متوافق
+no internet	لا يوجد إنترنت
+no internet / DNS	لا يوجد إنترنت / DNS
+timed out	انتهت المهلة
+network error	خطأ في الشبكة
+your app store	متجر التطبيقات لديك
+You have {} · new: {}	لديك {} · الجديد: {}
+Improvements and fixes.	تحسينات وإصلاحات.
+New Crux version	إصدار جديد من Crux
+You have {} · on GitHub: {}\nUpdate from {} when it arrives. Downloading from GitHub skips the store's review.	لديك {} · على GitHub: {}\nحدّث من {} عند وصوله. التنزيل من GitHub يتجاوز مراجعة المتجر.
+View on GitHub	عرض على GitHub
+Download from GitHub:	التنزيل من GitHub:
+Download and install	تنزيل وتثبيت
+Download the new version from:	نزّل الإصدار الجديد من:
+Skip this version	تخطّي هذا الإصدار
+Downloading Crux {}…	جارٍ تنزيل Crux {}…
+Download it from your phone	نزّله من هاتفك
+This screen couldn't download the file. Scan the code, download the APK and copy it via USB.	لم تتمكن هذه الشاشة من تنزيل الملف. امسح الرمز، ونزّل ملف APK، وانقله عبر USB.
+Enjoying Crux?	هل يعجبك Crux؟
+If you like using Crux, give it a star on GitHub. And if it brought your screen back to life, consider buying me a coffee ☕	إذا أعجبك استخدام Crux، امنحه نجمة على GitHub. وإذا أعاد الحياة إلى شاشتك، فكّر في دعوتي على فنجان قهوة ☕
+Give a star	امنحه نجمة
+Crux is free. Donations help maintain it.	Crux مجاني. التبرعات تساعد على صيانته.
+Scan it with your phone's camera or go to:	امسحه بكاميرا هاتفك أو ادخل إلى:
+Open here	افتح هنا
+No browser available	لا يوجد متصفح متاح
 Open Headunit · USB	Open Headunit · USB
-Toca para instalar	اضغط للتثبيت
-Pantalla o adaptador	الشاشة أو المحوّل
-Elige la app de ajustes de tu pantalla	اختر تطبيق إعدادات شاشتك
-No se pudieron abrir los ajustes	تعذّر فتح الإعدادات
-No encontré la app de {}. Elígela de la lista.	لم أجد تطبيق {}. اختره من القائمة.
-↺  Automático (por defecto)	↺  تلقائي (افتراضي)
-¿Qué app abre «{}»?	ما التطبيق الذي يفتح «{}»؟
-Restablecido	تمت الاستعادة
-Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	هذه الشاشة لا تتضمن Android Auto مدمجاً.\n\nثبّت التطبيق المجاني «Open Headunit» (github.com/andreknieriem/headunit-revived): انسخ ملف APK الخاص به إلى ذاكرة USB أو إلى مجلد Download ثم اضغط الزر مجدداً. بعد ذلك صِل الهاتف بكابل USB.
-Android Auto por cable USB (necesita la app Android Auto en el celular)	Android Auto عبر كابل USB (يحتاج تطبيق Android Auto على الهاتف)
-Espejo de pantalla (necesita la app CarbitLink en el celular)	نسخ الشاشة (يحتاج تطبيق CarbitLink على الهاتف)
-Android Auto / CarPlay integrados en la pantalla	Android Auto / CarPlay مدمج في الشاشة
-Otra app…	تطبيق آخر…
-¿Cómo quieres conectar tu celular?	كيف تريد توصيل هاتفك؟
-Conexión: {}. Cámbiala dejando presionado el botón.	الاتصال: {}. غيّره بالضغط المطوّل على الزر.
-el navegador	المتصفح
-«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	«{}» يحتاج إصدار Android أحدث من الموجود في هذه الشاشة. سأفتح متصفح المصنع.
-No encontré un navegador. Déjalo presionado para elegir uno.	لم أجد متصفحاً. اضغط عليه مطولاً لاختيار واحد.
-Permite «Instalar apps desconocidas» para StradaOS y vuelve a tocar.	اسمح بـ«تثبيت تطبيقات غير معروفة» لـ StradaOS ثم اضغط مجدداً.
-Activa «Orígenes desconocidos» y vuelve a tocar.	فعّل «مصادر غير معروفة» ثم اضغط مجدداً.
-No se pudo preparar {}	تعذّر تجهيز {}
-No se pudo abrir el instalador para {}	تعذّر فتح المثبّت لـ {}
-Aplicaciones  ·  Android {} (API {})	التطبيقات  ·  Android {} (API {})
-Despejado	صافٍ
-Parcialmente nublado	غائم جزئياً
-Nublado	غائم
-Niebla	ضباب
-Llovizna	رذاذ
-Lluvia	مطر
-Nieve	ثلج
-Tormenta	عاصفة
-Mapa en vivo apagado	الخريطة المباشرة متوقفة
-Rendimiento	الأداء
-Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	أوقفها إذا كانت الشاشة بطيئة: تبقى خريطة للزينة ويستمر عدّاد السرعة في العمل
-StradaOS aún no es tu pantalla de inicio	StradaOS ليس شاشتك الرئيسية بعد
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	لهذا تظهر قائمة المصنع عند تشغيل السيارة أو الضغط على زر الرئيسية.\n\nاضغط «تعيين الآن»، واختر StradaOS ثم «دائماً».
-Fijar ahora	تعيين الآن
-Ahora no	ليس الآن
-No volver a preguntar	لا تسألني مرة أخرى
-Elige StradaOS y toca «Siempre»	اختر StradaOS واضغط «دائماً»
-Listo: StradaOS es tu pantalla de inicio	تم: StradaOS هو شاشتك الرئيسية
-Fijar StradaOS a mano	تعيين StradaOS يدوياً
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	بعض الشاشات لا تعرض قائمة الاختيار. جرّب ما يلي:\n\n1. اضغط زر الرئيسية (البيت) في الشاشة. إذا سألك أي تطبيق تستخدم، اختر StradaOS ← دائماً.\n2. إذا لم يسأل: في إعدادات الشاشة ابحث عن التطبيقات ← التطبيقات الافتراضية ← الشاشة الرئيسية (أو «تطبيق الرئيسية») واختر StradaOS.\n3. على Android 10 أو أحدث، لا تختره من وضع المصنع في الشاشة («Launcher» أو «Interface» أو «UI»): في بعض الشركات يمنع ذلك باقي التطبيقات من الفتح. على Android 4 إلى 9 يمكنك استخدام هذا الخيار.\n\nإذا كانت شاشتك تعود دائماً إلى قائمة المصنع عند التشغيل، فعّل «فتح StradaOS عند التشغيل» في الإعدادات ← النظام.
-Pantalla de inicio	الشاشة الرئيسية
-La que aparece al encender y al tocar Inicio	التي تظهر عند التشغيل وعند الضغط على زر الرئيسية
-StradaOS ✓	StradaOS ✓
-Otra · toca para cambiar	أخرى · اضغط للتغيير
-Abrir StradaOS al encender	فتح StradaOS عند التشغيل
-Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	للشاشات التي تبدأ دائماً بقائمة المصنع (Android 4 إلى 9)
-¿La música Bluetooth se corta o no aparece?	هل تنقطع موسيقى البلوتوث أو لا تظهر؟
-Qué hacer en cada caso	ماذا تفعل في كل حالة
-• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a StradaOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• تنقطع عند الخروج من تطبيق البلوتوث: اخرج بزر الرئيسية (البيت)، لا بزر الرجوع. زر الرجوع يغلق تطبيق المصنع ومعه الموسيقى.\n\n• لا يعمل الصوت حتى تفتح تطبيق البلوتوث: فعّل «فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف» (هنا مباشرة). يفتح التطبيق للحظة ثم يعود إلى الرئيسية.\n\n• الأغنية لا تظهر في الرئيسية (Android 5 أو أحدث): فعّل «موسيقى من أي تطبيق» في الأعلى وامنح StradaOS الوصول إلى الإشعارات.\n\n• تحقق في الإعدادات ← الاختصارات والتطبيقات أن «موسيقى البلوتوث» هو تطبيق البلوتوث الخاص بشاشتك.
-Sin permiso	بلا إذن
-GPS apagado	GPS متوقف
-Unidades	الوحدات
-Automático: mph en EE. UU. y Reino Unido	تلقائي: mph في الولايات المتحدة والمملكة المتحدة
-Permisos → Ubicación → Permitir	الأذونات ← الموقع ← السماح
-Activa la ubicación para StradaOS en los ajustes de la pantalla	فعّل الموقع لـ StradaOS في إعدادات الشاشة
-Activa la ubicación (GPS)	فعّل الموقع (GPS)
-Activa la ubicación (GPS) en los ajustes de la pantalla	فعّل الموقع (GPS) في إعدادات الشاشة
-Sin permiso de ubicación · toca aquí	لا يوجد إذن الموقع · اضغط هنا
-Ubicación apagada · toca aquí	الموقع متوقف · اضغط هنا
-Sin señal GPS · toca aquí	لا توجد إشارة GPS · اضغط هنا
-Versión de prueba	نسخة تجريبية
-Simular pantalla	محاكاة الشاشة
-Para probar otros tamaños en una tablet o celular	لتجربة مقاسات أخرى على جهاز لوحي أو هاتف
+Tap to install	اضغط للتثبيت
+Screen or adapter	الشاشة أو المحوّل
+Choose your screen's settings app	اختر تطبيق إعدادات شاشتك
+Couldn't open settings	تعذّر فتح الإعدادات
+Couldn't find the {} app. Choose it from the list.	لم أجد تطبيق {}. اختره من القائمة.
+↺  Automatic (default)	↺  تلقائي (افتراضي)
+Which app opens “{}”?	ما التطبيق الذي يفتح «{}»؟
+This screen doesn't have built-in Android Auto.\n\nInstall the free app “Open Headunit” (github.com/andreknieriem/headunit-revived): copy its APK to the USB drive or to Download and tap the button again. Then connect the phone with a USB cable.	هذه الشاشة لا تتضمن Android Auto مدمجاً.\n\nثبّت التطبيق المجاني «Open Headunit» (github.com/andreknieriem/headunit-revived): انسخ ملف APK الخاص به إلى ذاكرة USB أو إلى مجلد Download ثم اضغط الزر مجدداً. بعد ذلك صِل الهاتف بكابل USB.
+Android Auto via USB cable (needs the Android Auto app on the phone)	Android Auto عبر كابل USB (يحتاج تطبيق Android Auto على الهاتف)
+Screen mirroring (needs the CarbitLink app on the phone)	نسخ الشاشة (يحتاج تطبيق CarbitLink على الهاتف)
+Android Auto / CarPlay built into the screen	Android Auto / CarPlay مدمج في الشاشة
+Another app…	تطبيق آخر…
+How do you want to connect your phone?	كيف تريد توصيل هاتفك؟
+Connection: {}. Change it by long-pressing the button.	الاتصال: {}. غيّره بالضغط المطوّل على الزر.
+the browser	المتصفح
+“{}” needs a newer Android than this screen has. Opening the factory browser.	«{}» يحتاج إصدار Android أحدث من الموجود في هذه الشاشة. سأفتح متصفح المصنع.
+No browser found. Long-press it to choose one.	لم أجد متصفحاً. اضغط عليه مطولاً لاختيار واحد.
+Allow “Install unknown apps” for Crux and tap again.	اسمح بـ«تثبيت تطبيقات غير معروفة» لـ Crux ثم اضغط مجدداً.
+Turn on “Unknown sources” and tap again.	فعّل «مصادر غير معروفة» ثم اضغط مجدداً.
+Couldn't prepare {}	تعذّر تجهيز {}
+Couldn't open the installer for {}	تعذّر فتح المثبّت لـ {}
+Apps  ·  Android {} (API {})	التطبيقات  ·  Android {} (API {})
+Partly cloudy	غائم جزئياً
+Cloudy	غائم
+Fog	ضباب
+Drizzle	رذاذ
+Rain	مطر
+Snow	ثلج
+Storm	عاصفة
+Live map off	الخريطة المباشرة متوقفة
+Performance	الأداء
+Turn it off if the screen is slow: a decorative map stays and the speedometer keeps working	أوقفها إذا كانت الشاشة بطيئة: تبقى خريطة للزينة ويستمر عدّاد السرعة في العمل
+Crux isn't your home screen yet	Crux ليس شاشتك الرئيسية بعد
+That's why the factory menu shows up when you start the car or tap Home.\n\nTap “Set now”, choose Crux and then “Always”.	لهذا تظهر قائمة المصنع عند تشغيل السيارة أو الضغط على زر الرئيسية.\n\nاضغط «تعيين الآن»، واختر Crux ثم «دائماً».
+Set now	تعيين الآن
+Not now	ليس الآن
+Don't ask again	لا تسألني مرة أخرى
+Choose Crux and tap “Always”	اختر Crux واضغط «دائماً»
+Done: Crux is your home screen	تم: Crux هو شاشتك الرئيسية
+Set Crux manually	تعيين Crux يدوياً
+Some screens don't show the list to choose from. Try this:\n\n1. Tap the screen's Home button (the house). If it asks which app to use, choose Crux → Always.\n2. If it doesn't ask: in the screen's settings look for Apps → Default apps → Home app and choose Crux.\n3. On Android 10 or newer, don't choose it from the screen's factory mode (“Launcher”, “Interface” or “UI”): on some brands that leaves other apps unable to open. On Android 4 to 9 you can use that option.\n\nIf your screen always goes back to its factory menu when it starts, turn on “Open Crux at startup” in Settings → System.	بعض الشاشات لا تعرض قائمة الاختيار. جرّب ما يلي:\n\n1. اضغط زر الرئيسية (البيت) في الشاشة. إذا سألك أي تطبيق تستخدم، اختر Crux ← دائماً.\n2. إذا لم يسأل: في إعدادات الشاشة ابحث عن التطبيقات ← التطبيقات الافتراضية ← الشاشة الرئيسية (أو «تطبيق الرئيسية») واختر Crux.\n3. على Android 10 أو أحدث، لا تختره من وضع المصنع في الشاشة («Launcher» أو «Interface» أو «UI»): في بعض الشركات يمنع ذلك باقي التطبيقات من الفتح. على Android 4 إلى 9 يمكنك استخدام هذا الخيار.\n\nإذا كانت شاشتك تعود دائماً إلى قائمة المصنع عند التشغيل، فعّل «فتح Crux عند التشغيل» في الإعدادات ← النظام.
+Home screen	الشاشة الرئيسية
+The one that shows at startup and when you tap Home	التي تظهر عند التشغيل وعند الضغط على زر الرئيسية
+Crux ✓	Crux ✓
+Another · tap to change	أخرى · اضغط للتغيير
+Open Crux at startup	فتح Crux عند التشغيل
+For screens that always start on their factory menu (Android 4 to 9)	للشاشات التي تبدأ دائماً بقائمة المصنع (Android 4 إلى 9)
+Bluetooth music cuts out or doesn't show?	هل تنقطع موسيقى البلوتوث أو لا تظهر؟
+What to do in each case	ماذا تفعل في كل حالة
+• It cuts out when you leave the Bluetooth app: leave with the Home button (the house), not Back. Back closes the factory app, and the music with it.\n\n• It doesn't play until you open the Bluetooth app: turn on “Open the Bluetooth music app when the phone connects” (right here). It opens the app for a moment and returns home.\n\n• The song doesn't show on the home screen (Android 5 or newer): turn on “Music from any app” above and give Crux notification access.\n\n• Check in Settings → Shortcuts & apps that “Bluetooth music” is your screen's Bluetooth app.	• تنقطع عند الخروج من تطبيق البلوتوث: اخرج بزر الرئيسية (البيت)، لا بزر الرجوع. زر الرجوع يغلق تطبيق المصنع ومعه الموسيقى.\n\n• لا يعمل الصوت حتى تفتح تطبيق البلوتوث: فعّل «فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف» (هنا مباشرة). يفتح التطبيق للحظة ثم يعود إلى الرئيسية.\n\n• الأغنية لا تظهر في الرئيسية (Android 5 أو أحدث): فعّل «موسيقى من أي تطبيق» في الأعلى وامنح Crux الوصول إلى الإشعارات.\n\n• تحقق في الإعدادات ← الاختصارات والتطبيقات أن «موسيقى البلوتوث» هو تطبيق البلوتوث الخاص بشاشتك.
+No permission	بلا إذن
+GPS off	GPS متوقف
+Units	الوحدات
+Automatic: mph in the US and UK	تلقائي: mph في الولايات المتحدة والمملكة المتحدة
+Permissions → Location → Allow	الأذونات ← الموقع ← السماح
+Turn on location for Crux in the screen's settings	فعّل الموقع لـ Crux في إعدادات الشاشة
+Turn on location (GPS)	فعّل الموقع (GPS)
+Turn on location (GPS) in the screen's settings	فعّل الموقع (GPS) في إعدادات الشاشة
+No location permission · tap here	لا يوجد إذن الموقع · اضغط هنا
+Location off · tap here	الموقع متوقف · اضغط هنا
+No GPS signal · tap here	لا توجد إشارة GPS · اضغط هنا
+Test version	نسخة تجريبية
+Simulate screen	محاكاة الشاشة
+To try other sizes on a tablet or phone	لتجربة مقاسات أخرى على جهاز لوحي أو هاتف
 Real	الفعلي
-Aceite	الزيت
-Configurar	إعداد
-¡Cambiar!	غيّره!
-Kilometraje estimado	عدّاد المسافة التقديري
-Próximo cambio	التغيير القادم
-Faltan {}	متبقٍ {}
-¡Ya toca!	حان الوقت!
-Cambio de aceite	تغيير الزيت
-Ya hice el cambio de aceite	لقد غيّرت الزيت
-Corregir el kilometraje actual	تصحيح عدّاد المسافة الحالي
-Cambiar cada cuánto se hace	تغيير عدد مرات التغيير
-Desactivar el recordatorio	إيقاف التذكير
-Recordatorio de cambio de aceite	تذكير تغيير الزيت
-StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	لا يستطيع StradaOS قراءة عدّاد المسافة في لوحة عدادات السيارة. أدخله مرة واحدة وسيضيف StradaOS إليه المسافة التي تقطعها عبر GPS، لينبّهك عندما يحين موعد التغيير.\n\nيمكنك تصحيحه من حين لآخر بالقراءة الفعلية من لوحة العدادات.
-¿A cuántos {} fue el último cambio de aceite?	عدّاد المسافة عند آخر تغيير زيت ({})
-Kilometraje actual del tablero	عدّاد المسافة الحالي في لوحة العدادات
-¿Cada cuántos {} cambias el aceite?	كل كم {} تغيّر الزيت؟
-Escribe un número válido	أدخل رقماً صالحاً
-Kilometraje del tablero al hacer el cambio	عدّاد المسافة عند التغيير
-Es hora del cambio de aceite	حان وقت تغيير الزيت
-El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	عدّاد المسافة التقديري ≈ {} وقد حان وقت تغيير الزيت (كل {}).
-¿Ya lo hiciste?	هل غيّرته؟
-Ya lo hice	نعم، غيّرته
-Aún no	ليس بعد
-Se muestra al lado de la velocidad y avisa cuando toca	يظهر بجانب السرعة وينبّهك عند حلول الموعد
-Kilometraje actual	عدّاد المسافة الحالي
-Estimado con el GPS. Corrígelo con el del tablero cuando quieras	تقديري عبر GPS. صحّحه بقراءة لوحة العدادات متى شئت
-Cada cuánto	كل كم
-Orientación del mapa	اتجاه الخريطة
-El mapa apunta	اتجاه الخريطة
-Según tu dirección: gira con el carro mientras te mueves	حسب اتجاهك: تدور مع السيارة أثناء القيادة
-Norte arriba	الشمال للأعلى
-Según tu dirección	حسب اتجاهك
-# 2.13: aceite (último cambio, unidad) y apps ocultas del cajón
-Último cambio	آخر تغيير
-Corregir el último cambio	تصحيح آخر تغيير
-¿Tu tablero marca kilómetros o millas?	هل تعرض لوحة عداداتك الكيلومترات أم الأميال؟
-Kilómetros (km)	كيلومترات (km)
-Millas (mi)	أميال (mi)
-Revisa el último cambio	راجع آخر تغيير
-El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	آخر تغيير ({}) أعلى من عدّاد المسافة الحالي ({}). هل أدخلته بوحدة مختلفة؟
-Corregir	تصحيح
-Guardar igual	احفظ على أي حال
-Kilometraje del tablero cuando se hizo	عدّاد المسافة عند إجرائه
-Ocultas: {}	مخفية: {}
-Ocultar del cajón	إخفاء من الدرج
-Información de la app	معلومات التطبيق
-Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	مخفي. لإظهاره مجدداً: الإعدادات ← الاختصارات والتطبيقات ← التطبيقات المخفية
-Cajón de apps	درج التطبيقات
-Apps ocultas	التطبيقات المخفية
-No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	لا تظهر في الدرج، لكنها ما زالت مثبّتة ويمكن وضعها في الأزرار
-Buscar app	البحث عن تطبيق
-Apps ocultas en el cajón	التطبيقات المخفية من الدرج
-Se muestran todas las apps	تظهر كل التطبيقات
-Apps ocultas: {}	التطبيقات المخفية: {}
-# 2.14: desinstalar desde el cajón
-Desinstalar	إلغاء التثبيت
-# 2.14: salir de StradaOS (issue #9)
-Salir de StradaOS	الخروج من StradaOS
-Abrir el launcher de fábrica	فتح واجهة المصنع
-Sale de StradaOS sin desinstalarlo	يخرج من StradaOS دون إلغاء تثبيته
-Desactivar StradaOS	تعطيل StradaOS
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	إذا علقت الشاشة في StradaOS: يتعطل تلقائياً دون نوافذ Android
-Desinstalar StradaOS	إلغاء تثبيت StradaOS
-Android pide confirmar	سيطلب Android التأكيد
-No encontré otra pantalla de inicio en este equipo	لم أجد شاشة رئيسية أخرى على هذا الجهاز
-¿Cuál es el launcher de fábrica?	ما هي واجهة المصنع؟
-No se pudo abrir	تعذّر الفتح
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	لم أجد شاشة رئيسية أخرى: لا يمكن تعطيل StradaOS على هذا الجهاز
-¿Desactivar StradaOS?	تعطيل StradaOS؟
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	يتوقف StradaOS عن كونه الشاشة الرئيسية، ولا يُفتح عند التشغيل، وتعود واجهة المصنع. لا يحتاج إلى تأكيدات Android، لذلك يعمل حتى لو علقت الشاشة.\n\nلاستخدامه مجدداً لاحقاً: ألغِ تثبيته من إعدادات الشاشة ثم ثبّته من جديد.
-Desactivar	تعطيل
-# 2.15: diseño del inicio
-Diseño del inicio	تخطيط الرئيسية
-Reproductor de música	مشغّل الموسيقى
-Ponlo del lado del conductor para tenerlo a la mano	ضعه في جهة السائق ليكون في متناول يدك
-Derecha	يمين
-Izquierda	يسار
-Tarjeta del vehículo	بطاقة المركبة
-Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	إذا أخفيتها، تنتقل السرعة إلى الأعلى وتحصل الخريطة والمشغّل على مساحة أكبر
-Barra de botones	شريط الأزرار
-Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	جانبي: تنتقل الأزرار إلى الجانب ويبدو كل شيء أكبر في الشاشات القصيرة مثل 1280×480
+Oil	الزيت
+Set up	إعداد
+Change it!	غيّره!
+Estimated odometer	عدّاد المسافة التقديري
+Next change	التغيير القادم
+{} to go	متبقٍ {}
+It's due!	حان الوقت!
+Oil change	تغيير الزيت
+I've done the oil change	لقد غيّرت الزيت
+Correct the current odometer	تصحيح عدّاد المسافة الحالي
+Change how often it's done	تغيير عدد مرات التغيير
+Turn off the reminder	إيقاف التذكير
+Oil change reminder	تذكير تغيير الزيت
+Crux can't read the car's dashboard odometer. Enter it once and Crux will add the distance you drive using GPS, to remind you when the change is due.\n\nNow and then you can correct it with the real dashboard reading.	لا يستطيع Crux قراءة عدّاد المسافة في لوحة عدادات السيارة. أدخله مرة واحدة وسيضيف Crux إليه المسافة التي تقطعها عبر GPS، لينبّهك عندما يحين موعد التغيير.\n\nيمكنك تصحيحه من حين لآخر بالقراءة الفعلية من لوحة العدادات.
+Odometer at the last oil change ({})	عدّاد المسافة عند آخر تغيير زيت ({})
+Current dashboard odometer	عدّاد المسافة الحالي في لوحة العدادات
+How many {} between oil changes?	كل كم {} تغيّر الزيت؟
+Enter a valid number	أدخل رقماً صالحاً
+Dashboard odometer at the change	عدّاد المسافة عند التغيير
+Time for an oil change	حان وقت تغيير الزيت
+The estimated odometer is ≈ {} and the oil change is due (every {}).	عدّاد المسافة التقديري ≈ {} وقد حان وقت تغيير الزيت (كل {}).
+Have you done it?	هل غيّرته؟
+Done	نعم، غيّرته
+Not yet	ليس بعد
+Shown next to the speed; alerts you when it's due	يظهر بجانب السرعة وينبّهك عند حلول الموعد
+Current odometer	عدّاد المسافة الحالي
+Estimated with GPS. Correct it with the dashboard reading anytime	تقديري عبر GPS. صحّحه بقراءة لوحة العدادات متى شئت
+How often	كل كم
+Map orientation	اتجاه الخريطة
+Map points	اتجاه الخريطة
+Direction of travel: turns with the car while you drive	حسب اتجاهك: تدور مع السيارة أثناء القيادة
+North up	الشمال للأعلى
+Direction of travel	حسب اتجاهك
+Last change	آخر تغيير
+Correct the last change	تصحيح آخر تغيير
+Does your dashboard show kilometers or miles?	هل تعرض لوحة عداداتك الكيلومترات أم الأميال؟
+Kilometers (km)	كيلومترات (km)
+Miles (mi)	أميال (mi)
+Check the last change	راجع آخر تغيير
+The last change ({}) is higher than the current odometer ({}). Did you type it in a different unit?	آخر تغيير ({}) أعلى من عدّاد المسافة الحالي ({}). هل أدخلته بوحدة مختلفة؟
+Correct	تصحيح
+Save anyway	احفظ على أي حال
+Dashboard odometer when it was done	عدّاد المسافة عند إجرائه
+Hidden: {}	مخفية: {}
+Hide from the drawer	إخفاء من الدرج
+App info	معلومات التطبيق
+Hidden. To show it again: Settings → Shortcuts & apps → Hidden apps	مخفي. لإظهاره مجدداً: الإعدادات ← الاختصارات والتطبيقات ← التطبيقات المخفية
+App drawer	درج التطبيقات
+Hidden apps	التطبيقات المخفية
+Not shown in the drawer, but still installed and available for the buttons	لا تظهر في الدرج، لكنها ما زالت مثبّتة ويمكن وضعها في الأزرار
+Search apps	البحث عن تطبيق
+Apps hidden from the drawer	التطبيقات المخفية من الدرج
+All apps are shown	تظهر كل التطبيقات
+Hidden apps: {}	التطبيقات المخفية: {}
+Uninstall	إلغاء التثبيت
+Leave Crux	الخروج من Crux
+Open the factory launcher	فتح واجهة المصنع
+Leaves Crux without uninstalling it	يخرج من Crux دون إلغاء تثبيته
+Disable Crux	تعطيل Crux
+If the screen got stuck on Crux: it turns itself off, with no Android pop-ups	إذا علقت الشاشة في Crux: يتعطل تلقائياً دون نوافذ Android
+Uninstall Crux	إلغاء تثبيت Crux
+Android asks for confirmation	سيطلب Android التأكيد
+I couldn't find another home screen on this device	لم أجد شاشة رئيسية أخرى على هذا الجهاز
+Which one is the factory launcher?	ما هي واجهة المصنع؟
+Couldn't open it	تعذّر الفتح
+I couldn't find another home screen: Crux can't be disabled on this device	لم أجد شاشة رئيسية أخرى: لا يمكن تعطيل Crux على هذا الجهاز
+Disable Crux?	تعطيل Crux؟
+Crux stops being the home screen, no longer opens at startup and the factory launcher comes back. It doesn't need Android confirmations, so it works even if the screen got stuck.\n\nTo use it again later: uninstall it from the screen's settings and install it again.	يتوقف Crux عن كونه الشاشة الرئيسية، ولا يُفتح عند التشغيل، وتعود واجهة المصنع. لا يحتاج إلى تأكيدات Android، لذلك يعمل حتى لو علقت الشاشة.\n\nلاستخدامه مجدداً لاحقاً: ألغِ تثبيته من إعدادات الشاشة ثم ثبّته من جديد.
+Disable	تعطيل
+Home layout	تخطيط الرئيسية
+Music player	مشغّل الموسيقى
+Put it on the driver's side to keep it within reach	ضعه في جهة السائق ليكون في متناول يدك
+Right	يمين
+Left	يسار
+Vehicle card	بطاقة المركبة
+If you hide it, the speed moves to the top and the map and player get more room	إذا أخفيتها، تنتقل السرعة إلى الأعلى وتحصل الخريطة والمشغّل على مساحة أكبر
+Button bar	شريط الأزرار
+Side: the buttons go to the side and everything looks bigger on short screens like 1280×480	جانبي: تنتقل الأزرار إلى الجانب ويبدو كل شيء أكبر في الشاشات القصيرة مثل 1280×480
 Normal	عادي
-Compacta	مضغوط
-Lateral	جانبي
-Aceite: configurar	الزيت: إعداد
-¡Cambiar aceite!	غيّر الزيت!
-Aceite: {}	الزيت: {}
-Mapa sin conexión	خريطة بلا اتصال
-Archivo del mapa	ملف الخريطة
-Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	ملف بصيغة map (مثل colombia.map) في ذاكرة الشاشة أو على ذاكرة USB: تعمل الخريطة دون إنترنت
+Compact	مضغوط
+Side	جانبي
+Oil: set up	الزيت: إعداد
+Change the oil!	غيّر الزيت!
+Oil: {}	الزيت: {}
+Offline map	خريطة بلا اتصال
+Map file	ملف الخريطة
+A .map file (e.g. colombia.map) in the screen's storage or on a USB drive: the map works without internet	ملف بصيغة map (مثل colombia.map) في ذاكرة الشاشة أو على ذاكرة USB: تعمل الخريطة دون إنترنت
 Error	خطأ
-No se pudo abrir: {}	تعذّر الفتح: {}
-Toca para dejar de usarlo	اضغط لإيقاف استخدامه
-Mapa sin conexión quitado	تمت إزالة الخريطة بلا اتصال
-¿Dónde consigo el mapa?	من أين أحصل على الخريطة؟
-Mapas gratis de OpenStreetMap por país	خرائط OpenStreetMap مجانية حسب الدولة
-Buscando mapas…	جارٍ البحث عن الخرائط…
-No se encontró ningún mapa	لم يُعثر على أي خريطة
-No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	لا توجد ملفات بصيغة map في ذاكرة الشاشة ولا على ذواكر USB الموصولة. اضغط «طريقة الحصول عليها» لمعرفة مصدر تنزيلها.
-Cómo conseguirlo	طريقة الحصول عليها
-Elige el mapa	اختر الخريطة
-No se pudo usar este archivo	لا يمكن استخدام هذا الملف
-Debe ser un mapa de mapsforge (.map) copiado completo.	يجب أن تكون خريطة mapsforge بصيغة map منسوخة بالكامل.
-Mapa sin conexión listo: {}	الخريطة بلا اتصال جاهزة: {}
-Sin permiso de almacenamiento no se pueden buscar mapas	لا يمكن البحث عن الخرائط دون إذن التخزين
-Última posición · mapa sin conexión	آخر موقع · خريطة بلا اتصال
-no se encuentra el archivo	الملف غير موجود
-sin permiso para leer el archivo	لا يوجد إذن لقراءة الملف
-no es un mapa de mapsforge (.map)	ليست خريطة mapsforge بصيغة map
-el archivo está incompleto (¿se copió entero?)	الملف غير مكتمل (هل نُسخ بالكامل؟)
-1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. من حاسوب أو هاتف، نزّل خريطة بلدك (بصيغة mapsforge، مجاناً):\ndownload.mapsforge.org/maps/v5\n\nكولومبيا:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. انسخها إلى ذاكرة USB أو إلى مجلد Download في الشاشة.\n\n3. في الإعدادات ← الخريطة والطقس ← خريطة بلا اتصال، اضغط «ملف الخريطة» واخترها.\n\nتُستخدم الخريطة في الرئيسية حتى مع وجود إنترنت. لتحديثها، نزّل خريطة جديدة واستبدل الملف.
-Toca para dejar de usarlo o borrarlo	اضغط لإيقاف استخدامه أو حذفه
-Descargar un mapa	تنزيل خريطة
-Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	اختر بلدك: تُنزَّل مجاناً من OpenStreetMap (mapsforge) وتعمل دون إنترنت
-Cargando la lista de mapas…	جارٍ تحميل قائمة الخرائط…
-No se pudo cargar la lista de mapas	تعذّر تحميل قائمة الخرائط
-Revisa la conexión a internet e inténtalo de nuevo.	تحقق من اتصالك بالإنترنت وحاول مجدداً.
-por regiones	حسب المناطق
-Elige el continente	اختر القارة
-Tamaño	الحجم
-Se guarda en	يُحفظ في
-Espacio libre	المساحة الفارغة
-memoria	الذاكرة
-Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	يستهلك البيانات: الأفضل عبر WiFi أو باقة كبيرة. يمكنك مواصلة استخدام الشاشة؛ إذا انقطعت الإشارة أو أطفأتها، يستأنف التنزيل لاحقاً.
-No hay espacio suficiente en la memoria.	لا توجد مساحة كافية في الذاكرة.
-Descargar	تنزيل
-Descargando el mapa… puedes seguir usando la pantalla	جارٍ تنزيل الخريطة… يمكنك مواصلة استخدام الشاشة
-Descarga en curso	التنزيل جارٍ
-Descarga en pausa	التنزيل متوقف مؤقتاً
-Pausar	إيقاف مؤقت
-Continuar	استئناف
-Cancelar descarga	إلغاء التنزيل
-Descarga cancelada	تم إلغاء التنزيل
-Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	نزّل StradaOS هذه الخريطة. يمكنك إيقاف استخدامها أو حذفها لتحرير المساحة.
-Puedes dejar de usar este mapa (el archivo no se borra).	يمكنك إيقاف استخدام هذه الخريطة (لن يُحذف الملف).
-Dejar de usarlo	إيقاف استخدامها
-Borrar el archivo	حذف الملف
-Mapa borrado	تم حذف الخريطة
-Mapa descargado y listo: {}	تم تنزيل الخريطة وهي جاهزة: {}
-Descargando	جارٍ التنزيل
-África	أفريقيا
-Australia y Oceanía	أستراليا وأوقيانوسيا
-Centroamérica y el Caribe	أمريكا الوسطى والكاريبي
-Europa	أوروبا
-Norteamérica	أمريكا الشمالية
-Rusia	روسيا
-Sudamérica	أمريكا الجنوبية
-sin conexión, reintentando…	لا يوجد اتصال، جارٍ إعادة المحاولة…
-el archivo quedó incompleto	الملف غير مكتمل
-no se pudo guardar el archivo	تعذّر حفظ الملف
-no hay espacio suficiente	لا توجد مساحة كافية
-se cortó la descarga	انقطع التنزيل
-Sin señal GPS · mapa sin conexión	لا توجد إشارة GPS · خريطة بلا اتصال
-Sin señal GPS ni internet	لا توجد إشارة GPS ولا إنترنت
-Sin señal GPS · última posición	لا توجد إشارة GPS · آخر موقع
-# 2.17: tema por horario o del sistema, íconos de Wi-Fi y Bluetooth, barra, diagnóstico del mapa
-Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	تلقائي: حسب الجدول. النظام: يتبع الوضع الداكن للشاشة (بعض الشاشات تغيّره عند تشغيل الأضواء)
-Oscuro desde	داكن من
-Claro desde	فاتح من
-Íconos de Wi-Fi y Bluetooth	أيقونات Wi-Fi والبلوتوث
-Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	في الأعلى بجانب الطقس. اضغط للتشغيل أو الإيقاف؛ اضغط مطولاً لفتح الإعدادات
-¿Apagar el Wi-Fi?	إيقاف Wi-Fi؟
-La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	ستفقد الشاشة الاتصال بالإنترنت (الخريطة المباشرة والطقس والتحديثات).
-Apagar	إيقاف
-Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	هذه الشاشة لا تسمح لتطبيق آخر بتغيير Wi-Fi: سيتم فتح الإعدادات
-Encendiendo el Wi-Fi…	جارٍ تشغيل Wi-Fi…
-Wi-Fi apagado	تم إيقاف Wi-Fi
-¿Apagar el Bluetooth?	إيقاف البلوتوث؟
-Se desconecta el celular (música y llamadas).	سينقطع اتصال الهاتف (الموسيقى والمكالمات).
-Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	هذه الشاشة لا تسمح لتطبيق آخر بتغيير البلوتوث: سيتم فتح الإعدادات
-Encendiendo el Bluetooth…	جارٍ تشغيل البلوتوث…
-Bluetooth apagado	تم إيقاف البلوتوث
-Lado de la barra lateral	جانب الشريط الجانبي
-Automático: del lado del reproductor	تلقائي: في جهة المشغّل
-Nombres de los botones	أسماء الأزرار
-Debajo de cada ícono de la barra	أسفل كل أيقونة في الشريط
-Permiso de ubicación: {}	إذن الموقع: {}
-NO (toca el letrero del mapa)	لا (اضغط على شارة الخريطة)
-sí	نعم
-GPS del equipo: {} · ubicación por red: {}	GPS الجهاز: {} · الموقع عبر الشبكة: {}
-no encontrado	غير موجود
-encendido	مفعّل
-apagado	معطّل
-encendida	مفعّلة
-apagada	معطّلة
-Última señal: {}	آخر إشارة: {}
-ninguna desde que abrió StradaOS	لا شيء منذ فتح StradaOS
-hace {} s	منذ {} ث
-hace {} min	منذ {} د
-Buscando desde hace {} min	جارٍ البحث منذ {} د
-Posición: {}	الموقع: {}
-sin GPS	بدون GPS
+Couldn't open: {}	تعذّر الفتح: {}
+Tap to stop using it	اضغط لإيقاف استخدامه
+Offline map removed	تمت إزالة الخريطة بلا اتصال
+Where do I get the map?	من أين أحصل على الخريطة؟
+Free OpenStreetMap maps by country	خرائط OpenStreetMap مجانية حسب الدولة
+Looking for maps…	جارٍ البحث عن الخرائط…
+No map found	لم يُعثر على أي خريطة
+There are no .map files in the screen's storage or on connected USB drives. Tap “How to get it” to see where to download one.	لا توجد ملفات بصيغة map في ذاكرة الشاشة ولا على ذواكر USB الموصولة. اضغط «طريقة الحصول عليها» لمعرفة مصدر تنزيلها.
+How to get it	طريقة الحصول عليها
+Choose the map	اختر الخريطة
+This file can't be used	لا يمكن استخدام هذا الملف
+It must be a mapsforge map (.map), copied completely.	يجب أن تكون خريطة mapsforge بصيغة map منسوخة بالكامل.
+Offline map ready: {}	الخريطة بلا اتصال جاهزة: {}
+Without storage permission, maps can't be searched	لا يمكن البحث عن الخرائط دون إذن التخزين
+Last position · offline map	آخر موقع · خريطة بلا اتصال
+file not found	الملف غير موجود
+no permission to read the file	لا يوجد إذن لقراءة الملف
+not a mapsforge map (.map)	ليست خريطة mapsforge بصيغة map
+the file is incomplete (was it copied completely?)	الملف غير مكتمل (هل نُسخ بالكامل؟)
+1. On a computer or phone, download your country's map (mapsforge format, free):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copy it to a USB drive or to the screen's Download folder.\n\n3. In Settings → Map & weather → Offline map, tap “Map file” and choose it.\n\nThe map is used on the home screen even with internet. To update it, download a new one and replace the file.	1. من حاسوب أو هاتف، نزّل خريطة بلدك (بصيغة mapsforge، مجاناً):\ndownload.mapsforge.org/maps/v5\n\nكولومبيا:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. انسخها إلى ذاكرة USB أو إلى مجلد Download في الشاشة.\n\n3. في الإعدادات ← الخريطة والطقس ← خريطة بلا اتصال، اضغط «ملف الخريطة» واخترها.\n\nتُستخدم الخريطة في الرئيسية حتى مع وجود إنترنت. لتحديثها، نزّل خريطة جديدة واستبدل الملف.
+Tap to stop using or delete it	اضغط لإيقاف استخدامه أو حذفه
+Download a map	تنزيل خريطة
+Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet	اختر بلدك: تُنزَّل مجاناً من OpenStreetMap (mapsforge) وتعمل دون إنترنت
+Loading the list of maps…	جارٍ تحميل قائمة الخرائط…
+Couldn't load the list of maps	تعذّر تحميل قائمة الخرائط
+Check your internet connection and try again.	تحقق من اتصالك بالإنترنت وحاول مجدداً.
+by region	حسب المناطق
+Choose the continent	اختر القارة
+Size	الحجم
+Saved to	يُحفظ في
+Free space	المساحة الفارغة
+storage	الذاكرة
+Uses data: best on WiFi or a generous plan. You can keep using the screen; if the signal drops or you turn it off, the download resumes later.	يستهلك البيانات: الأفضل عبر WiFi أو باقة كبيرة. يمكنك مواصلة استخدام الشاشة؛ إذا انقطعت الإشارة أو أطفأتها، يستأنف التنزيل لاحقاً.
+There isn't enough free storage.	لا توجد مساحة كافية في الذاكرة.
+Download	تنزيل
+Downloading the map… you can keep using the screen	جارٍ تنزيل الخريطة… يمكنك مواصلة استخدام الشاشة
+Download in progress	التنزيل جارٍ
+Download paused	التنزيل متوقف مؤقتاً
+Pause	إيقاف مؤقت
+Resume	استئناف
+Cancel download	إلغاء التنزيل
+Download canceled	تم إلغاء التنزيل
+Crux downloaded this map. You can stop using it or delete it to free up space.	نزّل Crux هذه الخريطة. يمكنك إيقاف استخدامها أو حذفها لتحرير المساحة.
+You can stop using this map (the file isn't deleted).	يمكنك إيقاف استخدام هذه الخريطة (لن يُحذف الملف).
+Stop using it	إيقاف استخدامها
+Delete the file	حذف الملف
+Map deleted	تم حذف الخريطة
+Map downloaded and ready: {}	تم تنزيل الخريطة وهي جاهزة: {}
+Downloading	جارٍ التنزيل
+Africa	أفريقيا
+Australia & Oceania	أستراليا وأوقيانوسيا
+Central America & Caribbean	أمريكا الوسطى والكاريبي
+Europe	أوروبا
+North America	أمريكا الشمالية
+Russia	روسيا
+South America	أمريكا الجنوبية
+no connection, retrying…	لا يوجد اتصال، جارٍ إعادة المحاولة…
+the file is incomplete	الملف غير مكتمل
+couldn't save the file	تعذّر حفظ الملف
+not enough space	لا توجد مساحة كافية
+the download was interrupted	انقطع التنزيل
+No GPS signal · offline map	لا توجد إشارة GPS · خريطة بلا اتصال
+No GPS signal or internet	لا توجد إشارة GPS ولا إنترنت
+No GPS signal · last position	لا توجد إشارة GPS · آخر موقع
+Auto: by schedule. System: follows the screen's dark mode (some switch it when you turn on the headlights)	تلقائي: حسب الجدول. النظام: يتبع الوضع الداكن للشاشة (بعض الشاشات تغيّره عند تشغيل الأضواء)
+Dark from	داكن من
+Light from	فاتح من
+Wi-Fi and Bluetooth icons	أيقونات Wi-Fi والبلوتوث
+At the top, next to the weather. Tap to turn on or off; press and hold to open its settings	في الأعلى بجانب الطقس. اضغط للتشغيل أو الإيقاف؛ اضغط مطولاً لفتح الإعدادات
+Turn off Wi-Fi?	إيقاف Wi-Fi؟
+The screen will lose internet (live map, weather and updates).	ستفقد الشاشة الاتصال بالإنترنت (الخريطة المباشرة والطقس والتحديثات).
+Turn off	إيقاف
+This screen doesn't let other apps change Wi-Fi: opening its settings	هذه الشاشة لا تسمح لتطبيق آخر بتغيير Wi-Fi: سيتم فتح الإعدادات
+Turning on Wi-Fi…	جارٍ تشغيل Wi-Fi…
+Wi-Fi off	تم إيقاف Wi-Fi
+Turn off Bluetooth?	إيقاف البلوتوث؟
+Your phone will disconnect (music and calls).	سينقطع اتصال الهاتف (الموسيقى والمكالمات).
+This screen doesn't let other apps change Bluetooth: opening its settings	هذه الشاشة لا تسمح لتطبيق آخر بتغيير البلوتوث: سيتم فتح الإعدادات
+Turning on Bluetooth…	جارٍ تشغيل البلوتوث…
+Bluetooth off	تم إيقاف البلوتوث
+Side bar position	جانب الشريط الجانبي
+Automatic: on the player's side	تلقائي: في جهة المشغّل
+Button names	أسماء الأزرار
+Under each icon in the bar	أسفل كل أيقونة في الشريط
+Location permission: {}	إذن الموقع: {}
+NO (tap the map label)	لا (اضغط على شارة الخريطة)
+yes	نعم
+Head unit GPS: {} · network location: {}	GPS الجهاز: {} · الموقع عبر الشبكة: {}
+not found	غير موجود
+off	معطّل
+Last signal: {}	آخر إشارة: {}
+none since Crux opened	لا شيء منذ فتح Crux
+{} s ago	منذ {} ث
+{} min ago	منذ {} د
+Searching for {} min	جارٍ البحث منذ {} د
+Position: {}	الموقع: {}
+no GPS	بدون GPS
 Zoom: {}	التكبير: {}
-Mapa sin conexión: {}	الخريطة بلا اتصال: {}
-ninguno	لا يوجد
+Offline map: {}	الخريطة بلا اتصال: {}
+none	لا شيء
 error: {}	خطأ: {}
-{} · en uso	{} · قيد الاستخدام
-{} · fuera del área del archivo	{} · خارج منطقة الملف
-Teselas dibujadas desde el archivo: {} · {} ms cada una	بلاطات مرسومة من الملف: {} · {} ms لكل منها
-Proveedor: {}	المزوّد: {}
-{} · ninguna fuente respondió ({} vueltas)	{} · لم يستجب أي مصدر ({} جولات)
-Teselas descargadas: {} · en caché: {}	بلاطات تم تنزيلها: {} · في الذاكرة المؤقتة: {}
-Errores seguidos: {}	أخطاء متتالية: {}
-Último error: {}	آخر خطأ: {}
-Fuentes probadas:	المصادر المجرّبة:
+{} · in use	{} · قيد الاستخدام
+{} · outside the file's area	{} · خارج منطقة الملف
+Tiles drawn from the file: {} · {} ms each	بلاطات مرسومة من الملف: {} · {} ms لكل منها
+Provider: {}	المزوّد: {}
+{} · no source answered ({} rounds)	{} · لم يستجب أي مصدر ({} جولات)
+Tiles downloaded: {} · cached: {}	بلاطات تم تنزيلها: {} · في الذاكرة المؤقتة: {}
+Errors in a row: {}	أخطاء متتالية: {}
+Last error: {}	آخر خطأ: {}
+Sources tried:	المصادر المجرّبة:
 • {}: {}	• {}: {}
-sin probar	لم يُجرَّب
-certificado	الشهادة
-OSM Alemania	OSM ألمانيا
-OSM Francia	OSM فرنسا
-OSM Humanitario	OSM الإنساني
-Esri gris oscuro	Esri رمادي داكن
-sin iniciar	لم يبدأ
-TLS listo ({}), {} raíces	TLS جاهز ({})، {} جذور
-TLS listo ({}), {} raíces, {} omitidas	TLS جاهز ({})، {} جذور، {} متخطّاة
-TLS no disponible: {}	TLS غير متاح: {}
-Íconos de Wi-Fi y Bluetooth arriba	أيقونات Wi-Fi والبلوتوث في الأعلى
-Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	البلوتوث: حالة الهاتف من تطبيق المصنع؛ اضغط لفتحه
-Tema según el modo oscuro del sistema	سمة تتبع الوضع الداكن للنظام
-Pantallas que lo cambian (p. ej. con las luces)	الشاشات التي تغيّره (مثلًا مع الأضواء)
-el sistema está en modo oscuro	النظام في الوضع الداكن
-el sistema está en modo claro	النظام في الوضع الفاتح
-# 2.18: botones de conexión, clima detallado, ocultar velocidad/aceite/reproductor, botón del navegador, foto tal cual
-Cargando…	جارٍ التحميل…
-Esperando la ubicación…	في انتظار الموقع…
-Máx {} · Mín {}	العظمى {} · الصغرى {}
-Sensación {}	المحسوسة {}
-Humedad {}	الرطوبة {}
-Viento {}	الرياح {}
-PRÓXIMAS HORAS	الساعات القادمة
-PRÓXIMOS DÍAS	الأيام القادمة
-Ahora	الآن
-Hoy	اليوم
-El clima está apagado en Ajustes → Mapa y clima	الطقس متوقف في الإعدادات ← الخريطة والطقس
-Esperando la ubicación para el clima…	في انتظار الموقع لعرض الطقس…
-Cargando el clima…	جارٍ تحميل الطقس…
-Velocidad y servicio	السرعة والصيانة
-En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	في بطاقة المركبة (أو في الأعلى إذا أخفيتها). أوقفه إذا لم يكن في سيارتك أو شاشتك GPS: ستشغل الصورة تلك المساحة
-Aceite en el inicio	الزيت في الشاشة الرئيسية
-Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	بجانب السرعة. حتى لو أخفيته، سيظل تنبيه تغيير الزيت يظهر
-Tarjeta del reproductor	بطاقة المشغّل
-Si la ocultas, el mapa gana espacio	إذا أخفيتها، تحصل الخريطة على مساحة أكبر
-Botones de conexión	أزرار الاتصال
-Con uno o ninguno, el clima ocupa el espacio libre del mapa	مع زر واحد أو بدون أزرار، يملأ الطقس المساحة الفارغة في الخريطة
-Android Auto y CarPlay	Android Auto وCarPlay
-Solo Android Auto	Android Auto فقط
-Solo CarPlay	CarPlay فقط
-Botón del navegador	زر الملاحة
-El botón redondo del mapa que abre tu app de navegación	زر الخريطة الدائري الذي يفتح تطبيق الملاحة
-Grande	كبير
-Muy grande	كبير جدًا
-Oculto	مخفي
-Lado del botón del navegador	جانب زر الملاحة
-Automático: del lado del reproductor (el del conductor)	تلقائي: في جهة المشغّل (جهة السائق)
-Usar la foto original, sin recortar ni quitar el fondo	استخدم الصورة الأصلية دون قص أو إزالة الخلفية
-Se le quita el fondo automáticamente, o la puedes usar tal cual	تتم إزالة الخلفية تلقائيًا، أو يمكنك استخدامها كما هي
-Lluvia {}	مطر {}
-Abriendo la foto…	جارٍ فتح الصورة…
-Vista previa	معاينة
-Sin fondo · nivel {} de 4	بدون خلفية · المستوى {} من 4
-Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	بدون خلفية · المستوى {} من 4 (يزيل أيضًا انعكاس الأرضية)
-Usar la foto original, con fondo	استخدم الصورة الأصلية مع الخلفية
-Quitar el fondo	إزالة الخلفية
-No se detectó un fondo liso: se usa la foto tal cual	لم يتم العثور على خلفية سادة: ستُستخدم الصورة كما هي
-Se usa tal cual; si quieres, le puedes quitar el fondo	تُستخدم كما هي؛ ويمكنك إزالة الخلفية إن أردت
-# 2.19: cantidad y tamaño de los botones, íconos de apps, packs de íconos, barra oculta, tamaño de la letra
-Cantidad de botones	عدد الأزرار
-«Apps» siempre queda al final	يبقى «التطبيقات» دائمًا في النهاية
-Tamaño de los íconos	حجم الأيقونات
-Pequeño	صغير
-Pequeña	صغير
-Íconos de la barra	أيقونات الشريط
-Apps: el ícono de la app que abre cada botón (radio, cámara…)	التطبيقات: أيقونة التطبيق الذي يفتحه كل زر (الراديو، الكاميرا…)
-Pack de íconos	حزمة الأيقونات
-Instala uno (los de Nova o ADW sirven) y elígelo aquí	ثبّت حزمة (حزم Nova أو ADW تعمل) واخترها هنا
-Cambia los íconos de la barra y del cajón de apps	يغيّر أيقونات الشريط ودرج التطبيقات
-Ninguno (íconos de siempre)	لا شيء (الأيقونات المعتادة)
-No hay packs de íconos instalados	لا توجد حزم أيقونات مثبتة
-Ese pack no trae la lista de íconos (appfilter)	هذه الحزمة لا تحتوي على قائمة الأيقونات (appfilter)
-Pack listo: {} íconos	الحزمة جاهزة: {} أيقونة
-Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	جانبي: تنتقل الأزرار إلى الجانب ويبدو كل شيء أكبر في الشاشات المنخفضة مثل 1280×480. مخفي: ينتقل زر التطبيقات إلى الأعلى
-Oculta	مخفي
-Tamaño de la letra	حجم الخط
-Para leer mejor de lejos o que quepa más	للقراءة بشكل أفضل من بعيد أو لاحتواء المزيد
-# 2.20: velocímetro analógico, velocímetro sobre el mapa, mantenimientos a medida
-Velocímetro	عداد السرعة
-En la tarjeta del vehículo. Toma el color de acento	في بطاقة المركبة. يستخدم لون التمييز
+not tried	لم يُجرَّب
+certificate	الشهادة
+OSM Germany	OSM ألمانيا
+OSM France	OSM فرنسا
+OSM Humanitarian	OSM الإنساني
+Esri dark gray	Esri رمادي داكن
+not started	لم يبدأ
+TLS ready ({}), {} roots	TLS جاهز ({})، {} جذور
+TLS ready ({}), {} roots, {} skipped	TLS جاهز ({})، {} جذور، {} متخطّاة
+TLS not available: {}	TLS غير متاح: {}
+Wi-Fi and Bluetooth icons at the top	أيقونات Wi-Fi والبلوتوث في الأعلى
+Bluetooth: phone status from the factory app; tap to open it	البلوتوث: حالة الهاتف من تطبيق المصنع؛ اضغط لفتحه
+Theme that follows the system dark mode	سمة تتبع الوضع الداكن للنظام
+Screens that switch it (e.g. with the headlights)	الشاشات التي تغيّره (مثلًا مع الأضواء)
+the system is in dark mode	النظام في الوضع الداكن
+the system is in light mode	النظام في الوضع الفاتح
+Loading…	جارٍ التحميل…
+Waiting for location…	في انتظار الموقع…
+High {} · Low {}	العظمى {} · الصغرى {}
+Feels like {}	المحسوسة {}
+Humidity {}	الرطوبة {}
+Wind {}	الرياح {}
+NEXT HOURS	الساعات القادمة
+NEXT DAYS	الأيام القادمة
+Now	الآن
+Today	اليوم
+Weather is off in Settings → Map & weather	الطقس متوقف في الإعدادات ← الخريطة والطقس
+Waiting for location to get the weather…	في انتظار الموقع لعرض الطقس…
+Loading the weather…	جارٍ تحميل الطقس…
+Speed and service	السرعة والصيانة
+On the vehicle card (or at the top if you hide it). Turn it off if your car or screen has no GPS: the photo takes that space	في بطاقة المركبة (أو في الأعلى إذا أخفيتها). أوقفه إذا لم يكن في سيارتك أو شاشتك GPS: ستشغل الصورة تلك المساحة
+Oil on the home screen	الزيت في الشاشة الرئيسية
+Next to the speed. Even if you hide it, the oil change alert still shows up	بجانب السرعة. حتى لو أخفيته، سيظل تنبيه تغيير الزيت يظهر
+Player card	بطاقة المشغّل
+If you hide it, the map gets more space	إذا أخفيتها، تحصل الخريطة على مساحة أكبر
+Connection buttons	أزرار الاتصال
+With one or none, the weather fills the free space on the map	مع زر واحد أو بدون أزرار، يملأ الطقس المساحة الفارغة في الخريطة
+Android Auto and CarPlay	Android Auto وCarPlay
+Android Auto only	Android Auto فقط
+CarPlay only	CarPlay فقط
+Navigation button	زر الملاحة
+The round map button that opens your navigation app	زر الخريطة الدائري الذي يفتح تطبيق الملاحة
+Large	كبير
+Extra large	كبير جدًا
+Hidden	مخفي
+Navigation button side	جانب زر الملاحة
+Automatic: on the player's side (the driver's side)	تلقائي: في جهة المشغّل (جهة السائق)
+Use the original photo, without cropping or removing the background	استخدم الصورة الأصلية دون قص أو إزالة الخلفية
+The background is removed automatically, or you can use it as is	تتم إزالة الخلفية تلقائيًا، أو يمكنك استخدامها كما هي
+Rain {}	مطر {}
+Opening the photo…	جارٍ فتح الصورة…
+Preview	معاينة
+Background removed · level {} of 4	بدون خلفية · المستوى {} من 4
+Background removed · level {} of 4 (also removes the floor reflection)	بدون خلفية · المستوى {} من 4 (يزيل أيضًا انعكاس الأرضية)
+Use the original photo, with background	استخدم الصورة الأصلية مع الخلفية
+Remove background	إزالة الخلفية
+No plain background found: the photo is used as is	لم يتم العثور على خلفية سادة: ستُستخدم الصورة كما هي
+Used as is; you can remove the background if you want	تُستخدم كما هي؛ ويمكنك إزالة الخلفية إن أردت
+Number of buttons	عدد الأزرار
+"Apps" always stays last	يبقى «التطبيقات» دائمًا في النهاية
+Icon size	حجم الأيقونات
+Small	صغير
+Bar icons	أيقونات الشريط
+Apps: the icon of the app each button opens (radio, camera…)	التطبيقات: أيقونة التطبيق الذي يفتحه كل زر (الراديو، الكاميرا…)
+Icon pack	حزمة الأيقونات
+Install one (Nova or ADW packs work) and pick it here	ثبّت حزمة (حزم Nova أو ADW تعمل) واخترها هنا
+Changes the icons of the bar and the app drawer	يغيّر أيقونات الشريط ودرج التطبيقات
+None (default icons)	لا شيء (الأيقونات المعتادة)
+No icon packs installed	لا توجد حزم أيقونات مثبتة
+That pack has no icon list (appfilter)	هذه الحزمة لا تحتوي على قائمة الأيقونات (appfilter)
+Pack ready: {} icons	الحزمة جاهزة: {} أيقونة
+Side: buttons go on the side and everything looks bigger on short screens like 1280×480. Hidden: the Apps button goes at the top	جانبي: تنتقل الأزرار إلى الجانب ويبدو كل شيء أكبر في الشاشات المنخفضة مثل 1280×480. مخفي: ينتقل زر التطبيقات إلى الأعلى
+Text size	حجم الخط
+To read better from afar or fit more	للقراءة بشكل أفضل من بعيد أو لاحتواء المزيد
+Speedometer	عداد السرعة
+On the vehicle card. Uses the accent color	في بطاقة المركبة. يستخدم لون التمييز
 Digital	رقمي
-Analógico	تناظري
-Mixto	مختلط
-Velocímetro sobre el mapa	عداد السرعة على الخريطة
-Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	دائري، في زاوية الخريطة (بدلًا من السرعة في الأعلى)
-Mantenimiento	صيانة
-Otros mantenimientos	صيانة أخرى
-Agregar mantenimiento	إضافة صيانة
-Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	فلاتر، شمعات، فرامل، سير، تأمين… يذكّرك حسب المسافة أو الوقت أو أيهما أقرب
-Filtro de aire	فلتر الهواء
-Bujías	شمعات الإشعال
-Pastillas de freno	فحمات الفرامل
-Líquido de frenos	سائل الفرامل
-Refrigerante	سائل التبريد
-Correa de distribución	سير التوقيت
-Rotación de llantas	تدوير الإطارات
-Alineación y balanceo	الترصيص والموازنة
-Revisión de la batería	فحص البطارية
-Seguro obligatorio (SOAT)	التأمين الإلزامي
-Revisión técnico-mecánica	الفحص الفني للمركبة
-Otro (escribe el nombre)	أخرى (اكتب الاسم)
-Nombre del mantenimiento	اسم الصيانة
-Por kilómetros	حسب المسافة
-Por tiempo	حسب الوقت
-Lo que llegue primero	أيهما أقرب
-¿Cada cuántos meses?	كل كم شهرًا؟
-¿Cada cuántos {}?	كل كم {}؟
-¿A cuántos {} fue la última vez?	عند كم {} كانت آخر مرة؟
-¿Cuándo fue la última vez?	متى كانت آخر مرة؟
-Kilometraje del tablero	عداد المسافة في لوحة القيادة
-StradaOS no puede leer el kilometraje del carro. Escríbelo una vez y StradaOS le suma lo que recorras con el GPS.	لا يستطيع StradaOS قراءة عداد السيارة. اكتبه مرة واحدة وسيضيف StradaOS ما تقطعه عبر GPS.
-Escribirlo	اكتبه
-Última vez	آخر مرة
-Cambiar cada cuánto	تغيير المدة
-Corregir la última vez	تصحيح آخر مرة
-¿Borrar «{}»?	حذف «{}»؟
-Kilometraje del tablero al hacerlo	عداد المسافة عند التنفيذ
-Es hora de: {}	حان وقت: {}
-¡Toca: {}!	مستحق: {}!
-Cada {}	كل {}
-cada {} mes	كل {} شهر
-cada {} meses	كل {} أشهر
-¿Cada cuánto tiempo?	كل كم من الوقت؟
-Días	أيام
-Semanas	أسابيع
-Meses	أشهر
-cada día	كل يوم
-cada semana	كل أسبوع
-cada mes	كل شهر
-cada {} días	كل {} أيام
-cada {} semanas	كل {} أسابيع
-(lo primero)	(أيهما أقرب)
-{} meses	{} أشهر
-{} día	{} يوم
-{} días	{} أيام
-# 2.20: Ajustes reordenados, sección Mantenimientos, íconos, velocímetro del mapa
-Mantenimientos	الصيانة
-Barra de apps	شريط التطبيقات
-Tarjetas	البطاقات
-Barra de arriba	الشريط العلوي
-Diseño de la barra	تصميم الشريط
-Botones (déjalos presionados en el inicio para cambiarlos)	الأزرار (اضغط عليها مطولًا في الشاشة الرئيسية لتغييرها)
-Texto	النص
-Kilometraje	عداد المسافة
-Escríbelo una vez y StradaOS le suma lo que recorras con el GPS	اكتبه مرة واحدة وسيضيف StradaOS ما تقطعه عبر GPS
-Avisa cuando toca el cambio	ينبهك عندما يحين وقت التغيير
-En el inicio	في الشاشة الرئيسية
-Mantenimiento en el inicio	الصيانة في الشاشة الرئيسية
-Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	بجانب السرعة يظهر الأقرب (الزيت أو غيره). تستمر التنبيهات حتى لو أخفيته
-Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	يظهر بجانب السرعة: فعّل «السرعة والصيانة» في الشاشة الرئيسية
-Aceite, filtros, SOAT y más	الزيت والفلاتر والتأمين والمزيد
-Ahora están en su propia sección	أصبح لها قسم خاص الآن
-Al encender	عند التشغيل
-Launcher predeterminado	المشغّل الافتراضي
-Esquina del velocímetro	زاوية عداد السرعة
-Automático: arriba, en el lado contrario al botón del navegador	تلقائي: في الأعلى، عكس جهة زر الملاحة
-Arriba a la izquierda	أعلى اليسار
-Arriba a la derecha	أعلى اليمين
-Abajo a la izquierda	أسفل اليسار
-Abajo a la derecha	أسفل اليمين
-Tamaño del velocímetro	حجم عداد السرعة
-En pantallas bajas se limita para no tapar el mapa	في الشاشات المنخفضة يُحدّ حتى لا يغطي الخريطة
-Elige un ícono	اختر أيقونة
-Cambiar el ícono	تغيير الأيقونة
-Filtro de combustible	فلتر الوقود
-Aire acondicionado	التكييف
-Lavado	غسيل السيارة
-# 2.21: ventanas propias, diagnósticos traducidos, copia de seguridad, app al encender, diseño vertical
-Fuente: {}	المصدر: {}
-Pista: {}	المقطع: {}
-Carátula: {}	غلاف الألبوم: {}
-Lector de notificaciones (accesibilidad): {}	قارئ الإشعارات (إمكانية الوصول): {}
-ACTIVO	مفعّل
-Última notificación de Open Headunit: {}	آخر إشعار من Open Headunit: {}
-ninguna	لا شيء
-{} s, carátula {}, textos {}	{} ث، غلاف الألبوم {}، النصوص {}
-Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit يعمل: {} · الهاتف عبر USB في وضع Android Auto: {}
-no se sabe	غير معروف
-Android Auto conectado (para StradaOS): {}	Android Auto متصل (بالنسبة إلى StradaOS): {}
-App Bluetooth conectada: {}	تطبيق البلوتوث متصل: {}
-Audio Bluetooth automático: {}	صوت البلوتوث التلقائي: {}
-desactivado	معطّل
-no aplica (otra marca)	لا ينطبق (علامة تجارية أخرى)
-App de música Bluetooth: {} · abrir al conectar: {}	تطبيق موسيقى البلوتوث: {} · الفتح عند الاتصال: {}
-no encontrada	غير موجود
-Sonido en Bluetooth (estimado): {} · app al frente: {}	الصوت على البلوتوث (تقديري): {} · التطبيق في الواجهة: {}
-Activaciones: {}	مرات التفعيل: {}
-Eventos Bluetooth:	أحداث البلوتوث:
-(sin eventos)	(لا توجد أحداث)
+Analog	تناظري
+Mixed	مختلط
+Speedometer on the map	عداد السرعة على الخريطة
+Round, in a corner of the map (instead of the speed at the top)	دائري، في زاوية الخريطة (بدلًا من السرعة في الأعلى)
+Maintenance	الصيانة
+Other maintenance	صيانة أخرى
+Add maintenance	إضافة صيانة
+Filters, spark plugs, brakes, belt, insurance… Reminds you by distance, by time or whichever comes first	فلاتر، شمعات، فرامل، سير، تأمين… يذكّرك حسب المسافة أو الوقت أو أيهما أقرب
+Air filter	فلتر الهواء
+Spark plugs	شمعات الإشعال
+Brake pads	فحمات الفرامل
+Brake fluid	سائل الفرامل
+Coolant	سائل التبريد
+Timing belt	سير التوقيت
+Tire rotation	تدوير الإطارات
+Alignment and balancing	الترصيص والموازنة
+Battery check	فحص البطارية
+Mandatory insurance	التأمين الإلزامي
+Vehicle inspection	الفحص الفني للمركبة
+Other (type the name)	أخرى (اكتب الاسم)
+Maintenance name	اسم الصيانة
+By distance	حسب المسافة
+By time	حسب الوقت
+Whichever comes first	أيهما أقرب
+Every how many months?	كل كم شهرًا؟
+Every how many {}?	كل كم {}؟
+At how many {} was the last time?	عند كم {} كانت آخر مرة؟
+When was the last time?	متى كانت آخر مرة؟
+Dashboard odometer	عداد المسافة في لوحة القيادة
+Crux can't read the car's odometer. Type it once and Crux adds what you drive using GPS.	لا يستطيع Crux قراءة عداد السيارة. اكتبه مرة واحدة وسيضيف Crux ما تقطعه عبر GPS.
+Type it	اكتبه
+Last time	آخر مرة
+Change how often	تغيير المدة
+Fix the last time	تصحيح آخر مرة
+Delete "{}"?	حذف «{}»؟
+Dashboard odometer when done	عداد المسافة عند التنفيذ
+Time for: {}	حان وقت: {}
+Due: {}!	مستحق: {}!
+Every {}	كل {}
+every {} month	كل {} شهر
+every {} months	كل {} أشهر
+How often?	كل كم من الوقت؟
+Days	أيام
+Weeks	أسابيع
+Months	أشهر
+every day	كل يوم
+every week	كل أسبوع
+every month	كل شهر
+every {} days	كل {} أيام
+every {} weeks	كل {} أسابيع
+(whichever first)	(أيهما أقرب)
+{} months	{} أشهر
+{} day	{} يوم
+{} days	{} أيام
+App bar	شريط التطبيقات
+Cards	البطاقات
+Top bar	الشريط العلوي
+Bar layout	تصميم الشريط
+Buttons (press and hold them on the home screen to change them)	الأزرار (اضغط عليها مطولًا في الشاشة الرئيسية لتغييرها)
+Text	النص
+Odometer	عداد المسافة
+Type it once and Crux adds what you drive using GPS	اكتبه مرة واحدة وسيضيف Crux ما تقطعه عبر GPS
+Reminds you when the change is due	ينبهك عندما يحين وقت التغيير
+On the home screen	في الشاشة الرئيسية
+Maintenance on the home screen	الصيانة في الشاشة الرئيسية
+Next to the speed you see the closest one (oil or another). Alerts still show up even if you hide it	بجانب السرعة يظهر الأقرب (الزيت أو غيره). تستمر التنبيهات حتى لو أخفيته
+Shown next to the speed: turn on "Speed and service" in Home screen	يظهر بجانب السرعة: فعّل «السرعة والصيانة» في الشاشة الرئيسية
+Oil, filters, insurance and more	الزيت والفلاتر والتأمين والمزيد
+They now have their own section	أصبح لها قسم خاص الآن
+At startup	عند التشغيل
+Default launcher	المشغّل الافتراضي
+Speedometer corner	زاوية عداد السرعة
+Automatic: top, opposite the navigation button	تلقائي: في الأعلى، عكس جهة زر الملاحة
+Top left	أعلى اليسار
+Top right	أعلى اليمين
+Bottom left	أسفل اليسار
+Bottom right	أسفل اليمين
+Speedometer size	حجم عداد السرعة
+On short screens it's limited so it doesn't cover the map	في الشاشات المنخفضة يُحدّ حتى لا يغطي الخريطة
+Choose an icon	اختر أيقونة
+Change the icon	تغيير الأيقونة
+Fuel filter	فلتر الوقود
+Air conditioning	التكييف
+Car wash	غسيل السيارة
+Source: {}	المصدر: {}
+Track: {}	المقطع: {}
+Album art: {}	غلاف الألبوم: {}
+Notification reader (accessibility): {}	قارئ الإشعارات (إمكانية الوصول): {}
+ACTIVE	مفعّل
+Last Open Headunit notification: {}	آخر إشعار من Open Headunit: {}
+{} s, album art {}, texts {}	{} ث، غلاف الألبوم {}، النصوص {}
+Open Headunit running: {} · phone on USB in Android Auto mode: {}	Open Headunit يعمل: {} · الهاتف عبر USB في وضع Android Auto: {}
+unknown	غير معروف
+Android Auto connected (for Crux): {}	Android Auto متصل (بالنسبة إلى Crux): {}
+Bluetooth app connected: {}	تطبيق البلوتوث متصل: {}
+Automatic Bluetooth audio: {}	صوت البلوتوث التلقائي: {}
+not applicable (other brand)	لا ينطبق (علامة تجارية أخرى)
+Bluetooth music app: {} · open on connect: {}	تطبيق موسيقى البلوتوث: {} · الفتح عند الاتصال: {}
+Sound on Bluetooth (estimated): {} · app in front: {}	الصوت على البلوتوث (تقديري): {} · التطبيق في الواجهة: {}
+Activations: {}	مرات التفعيل: {}
+Bluetooth events:	أحداث البلوتوث:
+(no events)	(لا توجد أحداث)
 no	لا
-conectado a la app Bluetooth	تم الاتصال بتطبيق البلوتوث
-la app Bluetooth se cerró	أُغلق تطبيق البلوتوث
-se reinicia muy seguido: pausa de 15 min	يُعاد تشغيله كثيرًا: توقف لمدة 15 دقيقة
-activar audio: el celular no está conectado por Bluetooth	تفعيل الصوت: الهاتف غير متصل عبر البلوتوث
-activar audio: el celular está en pausa	تفعيل الصوت: الهاتف متوقف مؤقتًا
-modo de audio Bluetooth solicitado	تم طلب وضع صوت البلوتوث
-activar audio falló: {}	فشل تفعيل الصوت: {}
-el celular empezó a sonar	بدأ الهاتف بالتشغيل
-revisión falló: {}	فشل الفحص: {}
-otra fuente al frente: {}	مصدر آخر في الواجهة: {}
-no se cambió: StradaOS acaba de arrancar	لم يتم التبديل: StradaOS بدأ للتو
-no se cambió: llamada en curso	لم يتم التبديل: مكالمة جارية
-no se cambió: Android Auto tiene el sonido	لم يتم التبديل: الصوت لدى Android Auto
-el sonido ya es Bluetooth	الصوت على البلوتوث بالفعل
-celular conectado por Bluetooth	الهاتف متصل عبر البلوتوث
-no se abrió la app BT: cámara de reversa al frente	لم يُفتح تطبيق البلوتوث: كاميرا الرجوع للخلف في الواجهة
-no se abrió la app BT: no sé qué app está al frente	لم يُفتح تطبيق البلوتوث: لا يُعرف أي تطبيق في الواجهة
-no se abrió la app BT: ajustes abiertos	لم يُفتح تطبيق البلوتوث: الإعدادات مفتوحة
-abierta {} para tomar el sonido (luego vuelve a {})	تم فتح {} لأخذ الصوت (ثم العودة إلى {})
-abierta {} para tomar el sonido	تم فتح {} لأخذ الصوت
-no se volvió: el usuario abrió {}	لم تتم العودة: المستخدم فتح {}
-Android Auto se desconectó	انقطع اتصال Android Auto
-Registro técnico para enviar al desarrollador (se guarda en español).	سجل تقني لإرساله إلى المطوّر (يُحفظ بالإسبانية).
-Preparando {}…	جارٍ تجهيز {}…
-Copia de seguridad	النسخ الاحتياطي
-Guardar una copia	حفظ نسخة احتياطية
-Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	الإعدادات والصيانة وعداد المسافة وصورة المركبة في ملف واحد، على الشاشة أو على ذاكرة USB. لا يُرفع أي شيء إلى الإنترنت
-Restaurar una copia	استعادة نسخة احتياطية
-Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	استرجع كل شيء بعد إعادة ضبط الشاشة، أو انقله إلى شاشة أخرى
-Copia automática	نسخ احتياطي تلقائي
-Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	في كل مرة تغيّر شيئًا، تُحدَّث نسخة احتياطية على الشاشة وعلى ذاكرة USB المتصلة
-Memoria de la pantalla	ذاكرة الشاشة
-Memoria USB	ذاكرة USB
-Elegir otra carpeta…	اختيار مجلد آخر…
-¿Dónde guardar la copia?	أين تريد حفظ النسخة الاحتياطية؟
-No se pudo abrir el selector de archivos	تعذّر فتح منتقي الملفات
-No se pudo guardar la copia	تعذّر حفظ النسخة الاحتياطية
-Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	هذه الذاكرة لم تسمح بكتابة الملف. جرّب ذاكرة أخرى أو «اختيار مجلد آخر…».
-Copia guardada	تم حفظ النسخة الاحتياطية
-Se guardó en:	تم الحفظ في:
-Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	إعادة ضبط المصنع للشاشة قد تمسح ذاكرتها أيضًا: احتفظ بنسخة احتياطية أخرى على ذاكرة USB للأمان.
-No se pudo leer el archivo	تعذّرت قراءة الملف
-Buscando copias…	جارٍ البحث عن النسخ الاحتياطية…
-No se encontró ninguna copia	لم يُعثر على أي نسخة احتياطية
-No hay copias de StradaOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «StradaOS-backup» y termina en .json.	لا توجد نسخ احتياطية لـ StradaOS في ذاكرة الشاشة ولا على ذواكر USB المتصلة. اسم الملف «StradaOS-backup» وينتهي بـ .json.
-automática	تلقائية
-Buscar el archivo…	البحث عن الملف…
-Elige la copia	اختر النسخة الاحتياطية
-No se pudo restaurar	تعذّرت الاستعادة
-Este archivo no es una copia de seguridad de StradaOS	هذا الملف ليس نسخة احتياطية من StradaOS
-Copia del	نسخة بتاريخ
-Pantalla:	الشاشة:
-Ajustes guardados:	الإعدادات المحفوظة:
-con la foto del vehículo	مع صورة المركبة
-Se reemplaza toda la configuración actual de StradaOS por la de la copia.	تُستبدل جميع إعدادات StradaOS الحالية بإعدادات النسخة الاحتياطية.
-¿Restaurar esta copia?	هل تريد استعادة هذه النسخة؟
-Restaurar	استعادة
-Copia restaurada	تمت استعادة النسخة الاحتياطية
-Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo	أُنشئت هذه النسخة بإصدار أحدث من StradaOS. حدّث StradaOS ثم حاول مجددًا
-No se pudo guardar la configuración	تعذّر حفظ الإعدادات
-La copia está dañada o incompleta	النسخة الاحتياطية تالفة أو غير مكتملة
-Abrir una app al encender	فتح تطبيق عند التشغيل
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	يفتحه StradaOS للحظة عند بدء التشغيل (مثل الراديو ليبدأ بالتشغيل) ثم يعود إلى الشاشة الرئيسية
-Copia de seguridad en un archivo (pantalla o USB)	نسخ احتياطي إلى ملف (الشاشة أو USB)
-en Android 10+ la carpeta se elige con el selector de archivos	في Android 10+ يُختار المجلد عبر منتقي الملفات
-Diseño vertical	التخطيط العمودي
-Pantallas en vertical (tipo Tesla)	الشاشات العمودية (على غرار Tesla)
-en uso	قيد الاستخدام
-esta pantalla es horizontal	هذه الشاشة أفقية
-# 2.21.1: PR #26 (wsx79)
-Pantalla completa	ملء الشاشة
-Ocultar la barra del sistema	إخفاء شريط النظام
-Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	يخفي أيضًا شريط التنقل في شاشتك (في الأسفل أو على الجانب). اسحب من الحافة لرؤيته للحظة
-Corrección del velocímetro	تصحيح عداد السرعة
-Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	يضيف إلى سرعة GPS أو يطرح منها لتطابق لوحة عدادات سيارتك
+connected to the Bluetooth app	تم الاتصال بتطبيق البلوتوث
+the Bluetooth app closed	أُغلق تطبيق البلوتوث
+it restarts too often: pausing for 15 min	يُعاد تشغيله كثيرًا: توقف لمدة 15 دقيقة
+enable audio: the phone isn't connected over Bluetooth	تفعيل الصوت: الهاتف غير متصل عبر البلوتوث
+enable audio: the phone is paused	تفعيل الصوت: الهاتف متوقف مؤقتًا
+Bluetooth audio mode requested	تم طلب وضع صوت البلوتوث
+enabling audio failed: {}	فشل تفعيل الصوت: {}
+the phone started playing	بدأ الهاتف بالتشغيل
+check failed: {}	فشل الفحص: {}
+another source in front: {}	مصدر آخر في الواجهة: {}
+not switched: Crux has just started	لم يتم التبديل: Crux بدأ للتو
+not switched: call in progress	لم يتم التبديل: مكالمة جارية
+not switched: Android Auto has the sound	لم يتم التبديل: الصوت لدى Android Auto
+the sound is already on Bluetooth	الصوت على البلوتوث بالفعل
+phone connected over Bluetooth	الهاتف متصل عبر البلوتوث
+BT app not opened: reverse camera in front	لم يُفتح تطبيق البلوتوث: كاميرا الرجوع للخلف في الواجهة
+BT app not opened: can't tell which app is in front	لم يُفتح تطبيق البلوتوث: لا يُعرف أي تطبيق في الواجهة
+BT app not opened: settings are open	لم يُفتح تطبيق البلوتوث: الإعدادات مفتوحة
+opened {} to take the sound (then back to {})	تم فتح {} لأخذ الصوت (ثم العودة إلى {})
+opened {} to take the sound	تم فتح {} لأخذ الصوت
+didn't return: the user opened {}	لم تتم العودة: المستخدم فتح {}
+Android Auto disconnected	انقطع اتصال Android Auto
+Preparing {}…	جارٍ تجهيز {}…
+Backup	النسخ الاحتياطي
+Save a backup	حفظ نسخة احتياطية
+Settings, maintenance, odometer and the vehicle photo in one file, on the screen or on a USB drive. Nothing is uploaded to the internet	الإعدادات والصيانة وعداد المسافة وصورة المركبة في ملف واحد، على الشاشة أو على ذاكرة USB. لا يُرفع أي شيء إلى الإنترنت
+Restore a backup	استعادة نسخة احتياطية
+Get everything back after resetting the screen, or move it to another screen	استرجع كل شيء بعد إعادة ضبط الشاشة، أو انقله إلى شاشة أخرى
+Automatic backup	نسخ احتياطي تلقائي
+Every time you change something, a backup is updated on the screen and on the connected USB drive	في كل مرة تغيّر شيئًا، تُحدَّث نسخة احتياطية على الشاشة وعلى ذاكرة USB المتصلة
+Screen storage	ذاكرة الشاشة
+USB drive	ذاكرة USB
+Choose another folder…	اختيار مجلد آخر…
+Where should the backup be saved?	أين تريد حفظ النسخة الاحتياطية؟
+Couldn't open the file picker	تعذّر فتح منتقي الملفات
+Couldn't save the backup	تعذّر حفظ النسخة الاحتياطية
+That storage didn't allow writing the file. Try another one or “Choose another folder…”.	هذه الذاكرة لم تسمح بكتابة الملف. جرّب ذاكرة أخرى أو «اختيار مجلد آخر…».
+Backup saved	تم حفظ النسخة الاحتياطية
+Saved to:	تم الحفظ في:
+A factory reset of the screen can also erase its storage: keep another backup on a USB drive to be safe.	إعادة ضبط المصنع للشاشة قد تمسح ذاكرتها أيضًا: احتفظ بنسخة احتياطية أخرى على ذاكرة USB للأمان.
+Couldn't read the file	تعذّرت قراءة الملف
+Looking for backups…	جارٍ البحث عن النسخ الاحتياطية…
+No backup found	لم يُعثر على أي نسخة احتياطية
+There are no Crux backups in the screen's storage or on connected USB drives. The file is called “Crux-backup” and ends in .json.	لا توجد نسخ احتياطية لـ Crux في ذاكرة الشاشة ولا على ذواكر USB المتصلة. اسم الملف «Crux-backup» وينتهي بـ .json.
+automatic	تلقائية
+Browse for the file…	البحث عن الملف…
+Choose the backup	اختر النسخة الاحتياطية
+Couldn't restore	تعذّرت الاستعادة
+This file is not a Crux backup	هذا الملف ليس نسخة احتياطية من Crux
+Backup from	نسخة بتاريخ
+Screen:	الشاشة:
+Settings saved:	الإعدادات المحفوظة:
+with the vehicle photo	مع صورة المركبة
+All current Crux settings are replaced with the ones in the backup.	تُستبدل جميع إعدادات Crux الحالية بإعدادات النسخة الاحتياطية.
+Restore this backup?	هل تريد استعادة هذه النسخة؟
+Restore	استعادة
+Backup restored	تمت استعادة النسخة الاحتياطية
+This backup was made with a newer version of Crux. Update Crux and try again	أُنشئت هذه النسخة بإصدار أحدث من Crux. حدّث Crux ثم حاول مجددًا
+Couldn't save the settings	تعذّر حفظ الإعدادات
+The backup is damaged or incomplete	النسخة الاحتياطية تالفة أو غير مكتملة
+Open an app at startup	فتح تطبيق عند التشغيل
+Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home	يفتحه Crux للحظة عند بدء التشغيل (مثل الراديو ليبدأ بالتشغيل) ثم يعود إلى الشاشة الرئيسية
+Backup to a file (screen or USB)	نسخ احتياطي إلى ملف (الشاشة أو USB)
+on Android 10+ you choose the folder with the file picker	في Android 10+ يُختار المجلد عبر منتقي الملفات
+Portrait layout	التخطيط العمودي
+Portrait screens (Tesla style)	الشاشات العمودية (على غرار Tesla)
+in use	قيد الاستخدام
+this screen is landscape	هذه الشاشة أفقية
+Full screen	ملء الشاشة
+Hide the system bar	إخفاء شريط النظام
+Also hides your screen's navigation bar (bottom or side). Swipe from the edge to see it for a moment	يخفي أيضًا شريط التنقل في شاشتك (في الأسفل أو على الجانب). اسحب من الحافة لرؤيته للحظة
+Speedometer correction	تصحيح عداد السرعة
+Adds or subtracts from the GPS speed so it matches your car's dashboard	يضيف إلى سرعة GPS أو يطرح منها لتطابق لوحة عدادات سيارتك
+Go to…	انتقل إلى…
+Rerouting…	إعادة حساب المسار…
+You have arrived at your destination	لقد وصلت إلى وجهتك
+Turn on Live map in Settings → Map & weather	فعّل الخريطة المباشرة من الإعدادات ← الخريطة والطقس
+Type an address or place	اكتب عنواناً أو مكاناً
+RECENTS	الأخيرة
+Where to?	إلى أين؟
+Search	بحث
+Searching…	جارٍ البحث…
+Couldn't search	تعذر البحث
+No results found	لم يتم العثور على نتائج
+Results	النتائج
+Waiting for GPS signal to calculate the route	في انتظار إشارة GPS لحساب المسار
+Calculating route…	جارٍ حساب المسار…
+Couldn't calculate route	تعذر حساب المسار
+Change destination	تغيير الوجهة
+Mute voice guidance	كتم التوجيه الصوتي
+Turn on voice guidance	تشغيل التوجيه الصوتي
+North up view	عرض الشمال للأعلى
+Direction of travel view	عرض باتجاه القيادة
+Open in another app	فتح في تطبيق آخر
+Stop navigation	إيقاف الملاحة
+Map navigation	الملاحة على الخريطة
+Voice on	الصوت مفعل
+Voice muted	الصوت مكتوم
+On Crux map	على خريطة Crux
+Opens with the map button (Waze, Maps, OsmAnd… or built-in on map)	يُفتح بزر الخريطة (Waze أو Maps أو OsmAnd… أو المدمجة)
+Navigation voice	صوت الملاحة
+Spoken turn-by-turn directions during the trip	توجيهات صوتية خطوة بخطوة أثناء الرحلة
+★  On Crux map (built-in)	★  على خريطة Crux (مدمجة)
+Coordinates	الإحداثيات
+No route found	لم يتم العثور على مسار
+Route recalculated	تمت إعادة حساب المسار
+Start on {}	انطلق عبر {}
+Start driving	ابدأ القيادة
+At the roundabout, take exit {} onto {}	في الدوار، اسلك المخرج {} نحو {}
+At the roundabout, take exit {}	في الدوار، اسلك المخرج {}
+At the roundabout, continue onto {}	في الدوار، واصل نحو {}
+At the roundabout, take the exit	في الدوار، اسلك المخرج
+Make a U-turn onto {}	استدر للخلف عبر {}
+Make a U-turn	استدر للخلف
+Turn slight right onto {}	انعطف يميناً قليلاً نحو {}
+Turn slight right	انعطف يميناً قليلاً
+Turn right onto {}	انعطف يميناً نحو {}
+Turn right	انعطف يميناً
+Turn sharp right onto {}	انعطف يميناً بحدة نحو {}
+Turn sharp right	انعطف يميناً بحدة
+Turn slight left onto {}	انعطف يساراً قليلاً نحو {}
+Turn slight left	انعطف يساراً قليلاً
+Turn left onto {}	انعطف يساراً نحو {}
+Turn left	انعطف يساراً
+Turn sharp left onto {}	انعطف يساراً بحدة نحو {}
+Turn sharp left	انعطف يساراً بحدة
+Merge onto {}	اندمج في {}
+Take the ramp	اسلك المنحدر
+Continue on {}	واصل على {}
+Go straight	اتجه للأمام مباشرة
+In 500 meters	بعد 500 متر
+In 150 meters	بعد 150 متراً
+In 500 feet	بعد 500 قدم
+In a quarter mile	بعد ربع ميل
+In {}	بعد {}
+Offline · return to route	دون إنترنت · عد إلى المسار
+Home	المنزل
+Work	العمل
+Tap to save current GPS	اضغط لحفظ موقع GPS الحالي
+Go now	انطلق الآن
+Update with current GPS	تحديث بموقع GPS الحالي
+Removed	تمت الإزالة
+Waiting for GPS signal to save location	في انتظار إشارة GPS لحفظ الموقع
+Saved as Home	تم الحفظ كـ المنزل
+Saved as Work	تم الحفظ كـ العمل
+Fuel	وقود
+Health	صحة
+Parking	موقف
+Food	طعام
+FAVORITES	المفضلة
+Remove from favorites	إزالة من المفضلة
+Add to favorites	إضافة إلى المفضلة
+Save as Home	حفظ كـ المنزل
+Save as Work	حفظ كـ العمل
+Added to favorites	تمت الإضافة إلى المفضلة
+Approximate route (local offline map)	مسار تقريبي (خريطة محلية دون إنترنت)
+Saved route (offline)	مسار محفوظ (دون إنترنت)
+Recalculate route	إعادة حساب المسار
+saved route	مسار محفوظ
+offline · approximate	دون إنترنت · تقريبي
+approximate	تقريبي
+Internet is required for long routes or without a local map	مطلوب إنترنت للمسارات الطويلة أو بدون خريطة محلية
+Local map	خريطة محلية
+Town	بلدة
+Neighborhood	حي
+Street	شارع
+Gas station	محطة وقود
+Clinic	عيادة
+Pharmacy	صيدلية
+Restaurant	مطعم
+Cafe	مقهى
+Supermarket	سوبرماركت
+Airport	مطار
+Station	محطة
+Place	مكان
+with traffic	مع حركة المرور
+Live traffic enabled	تم تفعيل حركة المرور الحية
+Live traffic	حركة المرور الحية
+Shows road congestion on the map and avoids jams (uses free TomTom key)	يعرض الازدحام على الخريطة ويتجنب الاختناقات (بمفتاح TomTom مجاني)
+Free TomTom key	مفتاح TomTom المجاني
+For live traffic layers and traffic-aware routes (free sign-up at developer.tomtom.com)	لطبقات المرور الحية والمسارات (تسجيل مجاني في developer.tomtom.com)
+Free TomTom API key	مفتاح TomTom API المجاني
+Custom traffic layer (advanced)	طبقة مرور مخصصة (متقدم)
+Transparent traffic tile URL with {z}/{x}/{y}	رابط مربعات مرور شفاف بصيغة {z}/{x}/{y}
+Traffic layer URL {z}/{x}/{y} (empty = automatic)	رابط طبقة المرور {z}/{x}/{y} (فارغ = تلقائي)
+OSRM routing server (advanced)	خادم التوجيه OSRM (متقدم)
+Custom OSRM-compatible URL (empty = automatic)	رابط متوافق مع OSRM مخصص (فارغ = تلقائي)
+OSRM server URL (empty = automatic)	رابط خادم OSRM (فارغ = تلقائي)
+TLS compatibility for routing	توافق TLS للتوجيه
+For older head units where HTTPS routing or search fails	للشاشات القديمة حيث يفشل البحث أو التوجيه عبر HTTPS
+Showing arrival time	يُعرض وقت الوصول
+Showing remaining time	يُعرض الوقت المتبقي
+Speed camera	كاميرا سرعة
+Navigate Home	الملاحة إلى المنزل
+Navigate Work	الملاحة إلى العمل
+Volume	مستوى الصوت
+Set up “{}” first in Navigation	اضبط "{}" أولاً في الملاحة
+Audio unavailable	الصوت غير متوفر
+Media volume	صوت الوسائط
+Muted	مكتوم
+Unmute	إلغاء الكتم
+Mute	كتم الصوت
+Trip distance	مسافة الرحلة
+Driving time	وقت القيادة
+Average speed	السرعة المتوسطة
+Top speed	أقصى سرعة
+Total distance	المسافة الإجمالية
+Trip computer	حاسوب الرحلة
+GPS trip distance, driving time, and speeds	مسافة الرحلة عبر GPS ووقت القيادة والسرعات
+Trip	الرحلة
+Reset trip	إعادة ضبط الرحلة
+Trip reset	تمت إعادة ضبط الرحلة
+STOPS	التوقفات
++ Add stop along route	+ إضافة محطة على المسار
+Stop mode active: pick a stop	وضع المحطة مفعل: اختر محطة
+Search stop along route	البحث عن محطة على المسار
+Add stop along route	إضافة محطة على المسار
+Choose final destination	اختر الوجهة النهائية
+Parked car	السيارة المتوقفة
+Saved at	محفوظ في
+Add as stop	إضافة كمحطة توقف
+Stop added	تمت إضافة المحطة
+Pick a stop	اختر محطة توقف
+Choose route	اختر المسار
+Route	المسار
+Fastest	الأسرع
+incident	حادث
+incidents	حوادث
+incident on route	حادث على المسار
+incidents on route	حوادث على المسار
+Route incidents	حوادث المسار
+Sun	الشمس
+Auto: fixed schedule. Sun: sunrise/sunset from GPS. System: follows headlights or display theme	تلقائي: جدول ثابت. الشمس: الشروق/الغروب عبر GPS. النظام: يتبع الأضواء أو سمة الشاشة
+Sunrise	الشروق
+Sunset	الغروب
+No GPS fix yet (using fixed hours until signal)	لا توجد إشارة GPS بعد (تُستخدم ساعات ثابتة حتى الوصول)
+Today's solar schedule	الجدول الشمسي لليوم
+Map card	بطاقة الخريطة
+When hidden, next turn appears in top bar and other cards expand	عند إخفائها يظهر المنعطف التالي في الشريط العلوي وتتوسع البطاقات
+Navigation & alerts	الملاحة والتنبيهات
+Avoid tolls	تجنب الرسوم
+Try to avoid toll roads when routing	محاولة تجنب الطرق ذات الرسوم عند التوجيه
+Avoid highways	تجنب الطرق السريعة
+Try to avoid motorways or freeways	محاولة تجنب الطرق السريعة
+Alternative routes	مسارات بديلة
+Show 2 or 3 route options before starting	عرض خيارين أو 3 مسارات قبل البدء
+Show estimated arrival clock time instead of remaining duration	عرض وقت الوصول المتوقع بدلاً من المدة المتبقية
+Check closures or accidents once when routing (TomTom)	فحص الإغلاقات والحوادث مرة واحدة عند الحساب (TomTom)
+Speed limit & alert	حد السرعة والتنبيه
+Show speed limit sign on the map and alert when exceeding it	عرض لوحة حد السرعة على الخريطة والتنبيه عند تجاوزها
+Overspeed threshold	هامش تجاوز السرعة
+Margin above speed limit before triggering alert	الهامش فوق حد السرعة قبل إطلاق التنبيه
+Speeding alert sound	صوت تنبيه تجاوز السرعة
+Play a beep when exceeding the threshold	تشغيل صافرة تنبيه عند تجاوز الهامش
+Offline speed camera alerts	تنبيهات كاميرات السرعة دون إنترنت
+Alert when approaching speed cameras in the local .map file	تنبيه عند الاقتراب من كاميرات السرعة في ملف .map المحلي
+Road closed	الطريق مغلق
+Lane closed	مسار مغلق
+Accident	حادث مروري
+Roadworks	أعمال طريق
+Stopped traffic	حركة سير متوقفة
+Road incident	عائق على الطريق
+Speed camera ahead	كاميرا سرعة أمامك
+Afnon (Islamic)	أفنون (الإسلامي)
+Afnon (Islamic Dashboard)	أفنون (لوحة إسلامية)
+Afnon (Emerald)	أفنون (زمردي)
+Afnon Gold	أفنون الذهبي
+Emerald	زمردي
+Countdown in top bar or card, calculation, Qibla, and Quran Radio	العد التنازلي في الشريط أو البطاقة والحساب والقبلة وإذاعة القرآن
+Top bar only	الشريط العلوي فقط
+Hijri date in top bar	التاريخ الهجري في الشريط العلوي
+Hijri date adjustment	تعديل التاريخ الهجري
+-2 days	-2 يوم
+-1 day	-1 يوم
+0 (Standard)	0 (قياسي)
++1 day	+1 يوم
++2 days	+2 يوم
+Ramadan & Jumu'ah badges	شارات رمضان والجمعة
+Calculation method	طريقة الحساب
+100% offline astronomical calculation	حساب فلكي 100% دون إنترنت
+Muslim World League (MWL)	رابطة العالم الإسلامي (MWL)
+ISNA (North America)	الجمعية الإسلامية بأمريكا الشمالية (ISNA)
+Egyptian General Authority	الهيئة المصرية العامة للمساحة
+Umm al-Qura (Makkah)	أم القرى (مكة)
+Karachi (Univ. of Islamic Sciences)	كراتشي (جامعة العلوم الإسلامية)
+Gulf / UAE / Qatar	الخليج / الإمارات / قطر
+Tehran	طهران
+Standard	الجمهور
+Tone	نغمة
+Voice	صوت
+Minutes before each prayer	دقائق قبل كل صلاة
+Traveler mode (Qasr > 80 km)	وضع المسافر (قصر > 80 كم)
+Travel prayer (Du'a al-Safar)	دعاء السفر
+Prayer · GPS…	الصلاة · GPS…
+Waiting for GPS signal	في انتظار إشارة GPS
+N	ش
+NE	ش.ق
+E	ق
+SE	ج.ق
+S	ج
+SW	ج.غ
+W	غ
+NW	ش.غ
+Companion	المرافق
+Faith Companion	مرافق الإيمان
+Schedule & Compass	المواقيت والبوصلة
+Schedule & compass	المواقيت والبوصلة
+Devotional Radio	راديو روحي
+Nearest Worship	أقرب دار عبادة
+Nearest Place of Worship	أقرب دار عبادة
+Worship	العبادة
+Crux · Auto Head Unit UI	Crux · واجهة لشاشات السيارات
+Free and open source. A new life for Android car head units.	مجاني ومفتوح المصدر. حياة جديدة لشاشات السيارات بنظام أندرويد.
+Based on StradaOS	مبني على StradaOS
+Upstream project by lordnordic-debug (GPL-3.0)	المشروع الأصلي من lordnordic-debug (GPL-3.0)
+StradaOS by lordnordic-debug (GPL-3.0)	StradaOS بواسطة lordnordic-debug (GPL-3.0)
+Crux builds on StradaOS by lordnordic-debug, licensed under GNU GPL-3.0.	يعتمد Crux على StradaOS من lordnordic-debug، المرخص بموجب GNU GPL-3.0.
+Upstream	المشروع الأصلي
+Head unit Android version	أندرويد الشاشة
+Technical log to send to the developer (saved in English).	سجل تقني لإرساله إلى المطور (محفوظ بالإنجليزية).
+Exit Crux	الخروج من Crux
+Also notify about GitHub releases	التنبيه أيضاً بإصدارات GitHub
+Optional: GitHub downloads do not go through store review	اختياري: تنزيلات GitHub لا تمر بمراجعة المتجر
+You installed Crux from {}. If you turn this on, Crux will check releases at github.com/{} once a day and offer to download them directly.\n\nThose downloads bypass store review and may be available earlier than the store.	لقد ثبتّ Crux من {}. إذا فعّلت هذا، سيتحقق Crux مرة يومياً من الإصدارات في github.com/{} ويعرض تنزيلها مباشرة.\n\nتتجاوز هذه التنزيلات مراجعة المتجر وقد تتوفر قبل المتجر.
+Enable	تفعيل
+Star on GitHub	امنحه نجمة على GitHub
+Help more drivers discover Crux	ساعد المزيد من السائقين على اكتشاف Crux
+Star on GitHub ⭐	امنح نجمة على GitHub ⭐
+Open the repository and tap Star. Thank you!	افتح المستودع واضغط على Star. شكراً لك!
+Report a bug or suggest a feature	الإبلاغ عن خطأ أو اقتراح ميزة
+Open a GitHub issue (attach diagnostics)	افتح بلاغاً على GitHub (أرفق التشخيص)
+Report an issue	الإبلاغ عن مشكلة
+Share your head unit model and Android version. You can attach the CruxDiag folder (System → Export diagnostics).	شارك طراز شاشتك وإصدار أندرويد. يمكنك إرفاق مجلد CruxDiag (النظام ← تصدير التشخيص).
+Asia	آسيا
+empty index	فهرس فارغ
+offline, retrying…	غير متصل، جارٍ إعادة المحاولة…
+file is incomplete	الملف غير مكتمل
+could not save file	تعذر حفظ الملف
+not enough storage space	مساحة التخزين غير كافية
+download interrupted	انقطع التنزيل
+Prayer/devotion schedules, sacred calendars, direction compass, travel prayer, and live radio	مواقيت الصلاة والعبادة، التقويمات الدينية، البوصلة، دعاء السفر والإذاعات المباشرة
+Companion settings	إعدادات المرافق
+Countdown placement, calculation options, compass, and radio	موضع العد التنازلي وخيارات الحساب والبوصلة والراديو
+Active tradition	الديانة النشطة
+Schedule countdown	العد التنازلي
+Show in the top bar, on the home card, or both	العرض في الشريط العلوي أو بطاقة الرئيسية أو كليهما
+Top bar and home card	الشريط العلوي وبطاقة الرئيسية
+Home card only	بطاقة الرئيسية فقط
+Travel prayer on departure	دعاء السفر عند الانطلاق
+Announces the travel prayer when driving faster than 15 km/h	يُعلن دعاء السفر عند تجاوز سرعة 15 كم/س
+Displays the Islamic calendar beside the date	يعرض التقويم الهجري بجانب التاريخ
+Match your local lunar sighting	لمطابقة رؤية الهلال المحلية
+Shows Iftar/Suhoor during Ramadan and Friday reminder	يعرض الإفطار والسحور في رمضان وتذكير الجمعة
+Prayer calculation & alerts	حساب الصلاة والتنبيهات
+Asr juristic school	مذهب العصر
+Alert at prayer time	تنبيه عند وقت الصلاة
+Briefly ducks music for the chime or voice	يخفض الموسيقى مؤقتاً للنغمة أو الصوت
+Advance reminder	تذكير مسبق
+Travel (Safar)	السفر
+Detects long routes or distance from Home	يكتشف المسارات الطويلة أو المسافة عن المنزل
+Active	نشط
+Tools	الأدوات
+Daily schedule	الجدول اليومي
+View times and direction to {}	عرض المواقيت والاتجاه نحو {}
+View daily schedule and sacred calendar	عرض الجدول اليومي والتقويم الديني
+Sacred text, translation, and voice playback	النص المقدس والترجمة والتشغيل الصوتي
+{} live devotional stations	{} إذاعة دينية مباشرة
+Offline (.map) or online search	بحث دون إنترنت (.map) أو عبر الإنترنت
+Islam	الإسلام
+Christianity	المسيحية
+Judaism	اليهودية
+Hinduism	الهندوسية
+Sikhism	السيخية
+Christian Radio	راديو مسيحي
+Jewish Radio	راديو يهودي
+Gurbani Radio	راديو غورباني
+Prayer	الصلاة
+Tap for details	اضغط للتفاصيل
+Waiting for GPS signal to calculate local times.	في انتظار إشارة GPS لحساب المواقيت المحلية.
+Arrow points relative to the vehicle heading	السهم يشير بالنسبة لاتجاه مقدمة المركبة
+Arrow points relative to North (drive to calibrate heading)	السهم يشير بالنسبة للشمال (قد قليلاً لمعايرة الاتجاه)
+Listen (Voice)	استماع (صوت)
+Kaaba	الكعبة
+Church	كنيسة
+Synagogue	كنيس
+Temple	معبد
+Gurdwara	غوردوارا
+Nearest Church	أقرب كنيسة
+Nearest Synagogue	أقرب كنيس
+Nearest Temple	أقرب معبد
+Nearest Gurdwara	أقرب غوردوارا
+Nearest {}	أقرب {}
+Sunday Worship	عبادة الأحد
+Devotion · GPS…	تأمل · GPS…
+Morning Prayer	صلاة الصباح
+Midday Prayer	صلاة الظهر
+Evening Vespers	صلاة المساء
+Night Compline	صلاة الليل
+Traveler's Safe Driving Prayer	صلاة المسافر للقيادة الآمنة
+Christmas Day	عيد الميلاد
+Easter Sunday	أحد الفصح
+Good Friday	الجمعة العظيمة
+Lent	الصوم الكبير
+Advent	زمن المجيء
+Mizrach (Jerusalem)	القبلة (القدس)
+Jerusalem	القدس
+Wayfarer's Prayer (Tefilat HaDerech)	صلاة المسافر (تفيلا هدرخ)
+Zmanim · GPS…	الأوقات · GPS…
+Shabbat	السبت
+Safe Journey Mantra (Shubh Yatra)	ترنيمة السفر الآمن (شوبه ياترا)
+Panchang · GPS…	بانتشانغ · GPS…
+Travel Prayer (Ardas Shabad)	دعاء السفر (أرداس شاباد)
+Nitnem · GPS…	نيتنيم · GPS…
+Stop	إيقاف
+Safar	سفر
+Quran	القرآن
+Masjid	مسجد
+Nearest Masjid	أقرب مسجد
+Iftar	الإفطار
+Suhoor	السحور
+Qasr	قصر
+Travel (Qasr)	سفر (قصر)
+Prayer time	حان وقت الصلاة
+in %d min	بعد %d د
+Quran Radio	إذاعة القرآن
+Qibla	القبلة
+Qibla direction	اتجاه القبلة
+Distance to Kaaba	المسافة إلى الكعبة
+Connecting…	جارٍ الاتصال…
+LIVE	مباشر
+Paused	متوقف مؤقتاً
+2 rak'ahs (Qasr)	ركعتان (قصر)
+3 rak'ahs	3 ركعات
+2 rak'ahs	ركعتان
+Ramadan	رمضان
+Jumu'ah	الجمعة
+Day of Arafah	يوم عرفة
+White Days	الأيام البيض
+Eid al-Fitr	عيد الفطر
+Eid al-Adha	عيد الأضحى
+Ashura	عاشوراء
+Tefilah	تفيله
+Yatra	ياترا
+Bhajans	باجان
+Ardas	أرداس
+Gurbani	غورباني
+Panchang	بانتشانغ
+Nitnem	نيتنيم
+Safar active (>80 km): Dhuhr + Asr and Maghrib + Isha may be combined (Jam').	السفر مفعّل (>80 كم): يمكن جمع الظهر مع العصر والمغرب مع العشاء.
+Christmastide	موسم الميلاد
+Epiphany	عيد الغطاس
+Palm Sunday	أحد الشعانين
+Eastertide	زمن الفصح
+Pentecost	عيد العنصرة
+Ordinary Time	الزمن العادي
+Rosh Hashanah	رأس السنة العبرية
+Yom Kippur	يوم الغفران
+Hanukkah	حانوكا
+Passover	عيد الفصح اليهودي
+Ekadashi	إيكاداشي
+Purnima	بورنيما
+Amavasya	أمافاسيا
+Rahu Kaal	راهو كال
+Daily window	نافذة يومية
+Tithi	تيثي
+Shukla Paksha	شوكلا باكشا
+Krishna Paksha	كريشنا باكشا
+Vaisakhi	فيساخي
+Erev Shabbat	ليلة السبت
+Sukkot	عيد العرش
+Purim	بوريم
+Alot HaShachar	الفجر (عالوت هشاحر)
+Netz HaHamah (Sunrise)	الشروق (نيتس هحماه)
+Sof Zman Shema	آخر وقت قراءة شيما
+Chatzot	منتصف النهار (حتسوت)
+Mincha Gedolah	منحاه غدولاه
+Plag HaMincha	بلاغ هامنحاه
+Candle Lighting	إضاءة الشموع
+Shkiah (Sunset)	الغروب (شكيعاه)
+Havdalah (Tzeit)	هافدالاه (خروج النجوم)
+Tzeit HaKochavim	ظهور النجوم
+Brahma Muhurta	براهما موهورتا
+Suryodaya (Sunrise)	سوريودايا (الشروق)
+Abhijit Muhurta	أبهيجيت موهورتا
+Sandhya (Sunset)	سانديا (الغروب)
+Amrit Vela	أمريت فيلا
+Sunrise (Asa Di Var)	الشروق (آسا دي فار)
+Rehras Sahib	ريهراس صاحب
+Kirtan Sohila	كيرتان سوهيلا
+The Lord will watch over your coming and going both now and forevermore.	الرَّبُّ يَحْفَظُ خُرُوجَكَ وَدُخُولَكَ مِنَ الآنَ وَإِلَى الأَبَدِ.
+Heavenly Father, grant me wisdom, alertness, and patience on the road. Watch over every passenger and fellow traveler, and bring us safely to our destination. Amen.	أبانا السماوي، امنحني الحكمة واليقظة والصبر على الطريق. احفظ كل راكب ومسافر، وأوصلنا بسلام إلى وجهتنا. آمين.
+Travel prayer	دعاء السفر
+Nearest	الأقرب
+Saved: Map navigation	محفوظ: الملاحة على الخريطة
+Removed from favorites	تمت الإزالة من المفضلة
+Show remaining time	عرض الوقت المتبقي
+Show arrival time	عرض وقت الوصول
+Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display	أفنون: ليل زمردي. تلقائي: ساعات ثابتة. الشمس: الشروق/الغروب عبر GPS. النظام: الأضواء أو الشاشة
+Hospital	مستشفى
+Hotel	فندق

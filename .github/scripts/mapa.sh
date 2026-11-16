@@ -2,8 +2,8 @@
 # Mapa sin conexión en el emulador: copia colombia.map, corta el internet y toma capturas del mapa
 # (Medellín como ciudad de ejemplo) en oscuro y claro, a varios zooms, y del diagnóstico.
 API=${API:-30}
-PKG=com.stradaos.launcher.debug
-ACT=$PKG/com.stradaos.launcher.Main
+PKG=com.crux.launcher.debug
+ACT=$PKG/com.crux.launcher.Main
 OUT=salida; mkdir -p $OUT
 adb wait-for-device
 for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done

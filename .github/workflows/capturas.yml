@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Descargar StradaOS Prueba
-        run: curl -fsSL --retry 5 -o prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/prueba/StradaOS-prueba.apk"
+        run: curl -fsSL --retry 5 -o prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/prueba/Crux-beta.apk"
       - name: Mapa de Colombia (con caché)
         if: inputs.modo == 'proyecto' || inputs.modo == 'promo' || inputs.modo == 'promo-v'
         uses: actions/cache@v4

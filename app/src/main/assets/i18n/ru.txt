@@ -1,0 +1,1287 @@
+# Crux · ru translation. Format: english<TAB>translation. See I18n.java.
+Camera	Камера
+Files	Файлы
+Settings	Настройки
+Music	Музыка
+Navigation	Навигация
+Browser	Браузер
+Web browser	Веб-браузер
+Head unit	Магнитола
+First choose the Bluetooth music app	Сначала выберите Bluetooth-плеер
+Bluetooth music	Bluetooth-музыка
+Couldn't open the app	Не удалось открыть приложение
+My app	Моё приложение
+My vehicle	Мой автомобиль
+Tap to add a photo of your vehicle	Нажмите, чтобы добавить фото авто
+Speed	Скорость
+Map diagnostics	Диагностика карты
+Searching for GPS…	Поиск GPS…
+Searching GPS	Поиск GPS
+Live · offline	Живая · офлайн
+Last position · offline	Последняя позиция · офлайн
+Live map	Живая карта
+Last known position	Последняя позиция
+Nothing playing	Ничего не играет
+Radio, Bluetooth or USB	Радио, Bluetooth или USB
+Internet on the screen	Интернет на экране
+Couldn't open “{}”. Long-press it to choose another app.	Не удалось открыть «{}». Удерживайте для выбора другого приложения.
+Button {} · {}	Кнопка {} · {}
+Change app or function	Сменить приложение или функцию
+Rename	Переименовать
+Reset ({})	Сбросить ({})
+Button reset	Кнопка сброшена
+Close	Закрыть
+Close  ✕	Закрыть  ✕
+★  Crux functions (Music, Navigation, Android Auto…)	★  Функции Crux (Музыка, Навигация, Android Auto…)
+What does button {} open?	Что открывает кнопка {}?
+Button {} function	Функция кнопки {}
+Button {} name (empty = the app's name)	Имя кнопки {} (пусто = имя приложения)
+Save	Сохранить
+Cancel	Отмена
+Saved: {}	Сохранено: {}
+Choose your music app	Выберите музыкальный плеер
+Choose your navigation app	Выберите навигатор
+Automatic · {}	Авто · {}
+Good morning	Доброе утро
+Good afternoon	Добрый день
+Good evening	Добрый вечер
+Player diagnostics	Диагностика плеера
+Accessibility	Спец. возможности
+Turn on “Android Auto album art” (Crux)	Включите «Обложки Android Auto» (Crux)
+Couldn't open Accessibility	Не удалось открыть спец. возможности
+Turn on “AA current track” in Open Headunit	Включите «AA current track» в Open Headunit
+“No installed apps work with this USB accessory”	«Нет приложений для этого USB-аксессуара»
+That message is caused by a factory mirroring app (EasyConnection/CarbitLink) that grabs the USB before the app you chose.\n\n1. Unplug the phone.\n2. Settings → Apps → EasyConnection → “Clear data”.\n3. Turn the car off and on.\n4. In Open Headunit → USB, if your phone shows as “Ignored”, tap it to allow it.	Причина — штатное приложение зеркалирования (EasyConnection/CarbitLink), перехватывающее USB.\n\n1. Отключите телефон.\n2. Настройки → Приложения → EasyConnection → «Очистить данные».\n3. Перезапустите авто.\n4. В Open Headunit → USB разрешите телефон, если он в «Ignored».
+Open EasyConnection	Открыть EasyConnection
+No mirroring apps installed	Приложения зеркалирования не найдены
+Exporting… this can take a minute	Экспорт… это займёт около минуты
+Diagnostics ready	Диагностика готова
+Saved to:\n{}\n\nCopy the CruxDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	Сохранено в:\n{}\n\nСкопируйте папку CruxDiag на флешку и приложите к issue в репозитории Crux на GitHub.
+12 hours	12 часов
+24 hours	24 часа
+Automatic	Автоматически
+12 hours (a.m./p.m.)	12 часов (AM/PM)
+Time format	Формат времени
+Applies when Crux restarts	Применится после перезапуска Crux
+Red	Красный
+Orange	Оранжевый
+Yellow	Жёлтый
+Green	Зелёный
+Teal	Бирюзовый
+Blue	Синий
+Purple	Фиолетовый
+Pink	Розовый
+Silver	Серебристый
+Welcome to Crux	Добро пожаловать в Crux
+Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.	Настроим лаунчер под вас: имя, автомобиль, цвет и фото. Это займёт меньше минуты, позже всё можно изменить через ⚙.
+Start	Начать
+What's your name?	Как вас зовут?
+Vehicle name (e.g. Mazda 2, Spark GT)	Название авто (напр. Mazda 2, Polo)
+Short tag (trim or plate). Leave it empty if you don't want one	Короткий тег (модель или номер). Оставьте пустым, если не нужно
+Later	Позже
+Not found	Не найдено
+Which app does each button open?	Какое приложение открывает каждая кнопка?
+Looks good	Отлично
+Next	Далее
+Accent color	Акцентный цвет
+Choose another photo	Выбрать другое фото
+Remove the photo	Удалить фото
+Choose photo	Выбрать фото
+Vehicle photo	Фото автомобиля
+Where should we get the photo from?	Откуда взять фото?
+Tip: use a side or front photo of the car on a plain background (white, gray or sky). The background is removed automatically.	Совет: используйте фото машины сбоку или спереди на однотонном фоне. Фон удалится автоматически.
+Storage / USB	Память / USB
+Gallery	Галерея
+Choose the photo	Выберите фото
+Looking for photos…	Поиск фото…
+No photos found (.jpg/.png). Copy them to the USB drive or to Download.	Фото (.jpg/.png) не найдены. Скопируйте их на флешку или в Download.
+Removing the background…	Удаление фона…
+Couldn't open the image	Не удалось открыть изображение
+Couldn't open the image: {}	Не удалось открыть изображение: {}
+The photo already has a transparent background	У фото уже прозрачный фон
+No plain background detected (it will be used as is)	Однотонный фон не найден (будет использовано как есть)
+Preview · level {} of 4	Просмотр · уровень {} из 4
+Preview · level {} of 4 (also removes the floor reflection)	Просмотр · уровень {} из 4 (убирает и отражение пола)
+Use this one	Использовать
+Photo saved	Фото сохранено
+Couldn't save the photo	Не удалось сохранить фото
+Remove more background	Убрать больше фона
+Removing more background…	Удаление лишнего фона…
+Not a valid image	Недопустимое изображение
+Chosen app	Выбранное приложение
+CarPlay needs an Apple authentication chip inside the head unit, so it can't be enabled with an app alone.\n\n• If your screen has built-in CarPlay, long-press this button and choose its app (ZLink, CarLink, TLink…).\n• If not, you can use a USB CarPlay adapter for Android screens (Carlinkit/AutoKit style): install its app and this button will open it.	Для CarPlay нужен аппаратный чип Apple в магнитоле.\n\n• Если CarPlay встроен, удерживайте кнопку и выберите приложение (ZLink, CarLink, TLink…).\n• Иначе используйте USB-адаптер CarPlay (Carlinkit/AutoKit).
+Got it	Понятно
+Choose app	Выбрать приложение
+Back to home	На главную
+Your vehicle	Ваш автомобиль
+Appearance	Внешний вид
+Connection	Подключение
+Shortcuts & apps	Ярлыки и приложения
+Map & weather	Карта и погода
+System	Система
+About	О программе
+Details	Данные
+Your name	Ваше имя
+Shown in the home screen greeting	Показывается в приветствии на главном экране
+Vehicle name	Название авто
+Tag	Тег
+Trim or plate. Leave it empty to hide it	Комплектация или номер. Пусто — скрыть
+Tag (empty to hide it)	Тег (пусто — скрыть)
+Photo	Фото
+It's cropped and its background removed automatically	Обрезается и очищается от фона автоматически
+Set	Установлено
+No photo	Нет фото
+Language	Язык
+Automatic: the system's language	Авто: язык системы
+Theme	Тема
+Mode	Режим
+Automatic: light from 6 a.m. to 6 p.m.	Авто: светлая с 6:00 до 18:00
+Dark	Тёмная
+Light	Светлая
+Buttons, player ring, route and tags	Кнопки, кольцо плеера, маршрут и теги
+Clock	Часы
+Phone	Телефон
+How to connect the phone	Как подключать телефон
+The app that opens when connecting via USB	Открывается при подключении по USB
+Ask	Спрашивать
+Android Auto app	Приложение Android Auto
+Orange button on the center card	Оранжевая кнопка на центральной карточке
+CarPlay app	Приложение CarPlay
+Needs a screen with CarPlay or an adapter	Нужен экран с CarPlay или адаптер
+None	Нет
+Help	Справка
+The phone says “No installed apps work…”	Телефон пишет «Нет совместимых приложений…»
+How to stop EasyConnection from grabbing the USB	Как запретить EasyConnection перехватывать USB
+Bottom bar (long-press them on the home screen to change them)	Нижняя панель (удерживайте на главном экране для смены)
+Function: {}	Функция: {}
+Preferred apps	Основные приложения
+Opens when you tap the player	Открывается при нажатии на плеер
+Tap to choose	Нажмите для выбора
+Opens with the map button	Открывается кнопкой карты
+App for each function	Приложения для функций
+The app that plays Bluetooth audio (used to switch the sound)	Приложение для звука Bluetooth
+Review all buttons	Проверить все кнопки
+Quick list of what each one opens, like in the setup wizard	Быстрый список всех кнопок
+Reset	Сброс
+Reset shortcuts	Сбросить ярлыки
+The bar goes back to default and factory apps are searched again	Панель вернётся к стандартной
+Shortcuts reset	Ярлыки сброшены
+Weather	Погода
+Show the weather	Показывать погоду
+At the top, next to the greeting (needs internet)	Сверху у приветствия (нужен интернет)
+Unit	Единицы
+City	Город
+Empty = automatic via GPS	Пусто = авто по GPS
+City (empty = automatic via GPS)	Город (пусто = авто по GPS)
+Preferred navigation app	Навигатор по умолчанию
+Opens with the map button (Waze, Maps, OsmAnd…)	Открывается кнопкой карты (Waze, Maps, OsmAnd…)
+Map	Карта
+Map brightness	Яркость карты
+Dark mode only	Только в тёмной теме
+Low	Низкая
+Medium	Средняя
+High	Высокая
+Sources tried and errors	Источники и ошибки
+Map unavailable	Карта недоступна
+Map source (advanced)	Источник карты (доп.)
+Custom URL with {z}/{x}/{y}	Свой URL с {z}/{x}/{y}
+Custom	Свой
+Tile URL {z}/{x}/{y} (empty = automatic)	URL тайлов {z}/{x}/{y} (пусто = авто)
+© OpenStreetMap contributors	© Участники OpenStreetMap
+Music app	Музыкальный плеер
+Preferred music app	Основной плеер
+Opens when you tap the player on the home screen	Открывается при нажатии на плеер
+Now playing	Сейчас играет
+Android Auto album art	Обложка Android Auto
+Reads the Open Headunit notification (accessibility)	Читает уведомление Open Headunit
+On	Вкл
+Off	Выкл
+Music from any app	Музыка из любых приложений
+Android 5+: notification access	Android 5+: доступ к уведомлениям
+Couldn't open the setting	Не удалось открыть настройку
+Active source, notification reader and Bluetooth	Активный источник, уведомления и Bluetooth
+Bluetooth audio	Bluetooth-аудио
+Back to Bluetooth when Android Auto disconnects	Возврат к Bluetooth после отключения Android Auto
+When the cable is unplugged, briefly opens the Bluetooth music app so the sound keeps playing over Bluetooth	При отключении кабеля на миг открывает Bluetooth-плеер для возврата звука
+Listen to Bluetooth	Слушать Bluetooth
+On this screen, tap ▶ on the home screen: Crux switches the sound to Bluetooth (for example, coming from the radio)	Нажмите ▶ на главном экране — Crux переключит звук на Bluetooth
+Switch to Bluetooth when you press play on the phone (beta)	Переключать на Bluetooth при запуске на телефоне (бета)
+Briefly opens “Bluetooth audio” and comes back. Some screens don't detect play from the phone	Кратковременно открывает Bluetooth и возвращается
+Try now	Проверить сейчас
+Briefly opens “Bluetooth audio” and returns home	Открывает Bluetooth на миг и возвращается домой
+Open the Bluetooth music app when the phone connects	Открывать Bluetooth-плеер при подключении телефона
+For screens that only play Bluetooth with their app open: opens it for a moment and returns home	Для экранов, которым нужно открыть штатный плеер
+Bluetooth music app	Bluetooth-плеер
+The one that plays Bluetooth on this screen	Приложение, играющее Bluetooth
+Time before returning home	Задержка возврата домой
+Raise it if the audio cuts out when returning	Увеличьте, если звук обрывается
+Opens the Bluetooth music app and returns home	Открывает Bluetooth-плеер и возвращается
+Advanced	Дополнительно
+Extra music broadcasts	Доп. события плееров
+Broadcast names from other head units	Имена broadcast-сообщений других магнитол
+Extra broadcast actions (comma separated)	Доп. actions через запятую
+Head unit settings	Настройки магнитолы
+The screen's settings (the brand's own, if any)	Штатные настройки экрана
+Setup wizard	Мастер настройки
+Name, vehicle, color and photo	Имя, авто, цвет и фото
+Compatibility	Совместимость
+What works on this screen	Что работает на этом устройстве
+Each feature, the Android version it needs and its status here	Требования к Android и текущий статус
+Support	Поддержка
+Export diagnostics	Экспорт диагностики
+Saves information about the audio apps to internal storage	Сохраняет данные аудиоприложений в память
+This screen:	Это устройство:
+Note: the screen says Android {}, but inside it's {}.	Внимание: указано Android {}, внутри — {}.
+Requires:	Требуется:
+Here:	Здесь:
+Home, map, weather, speedometer	Главный экран, карта, погода, спидометр
+Track and album art over Bluetooth	Трек и обложка по Bluetooth
+factory Bluetooth app detected	найден штатный Bluetooth-плеер
+depends on the brand	зависит от марки
+Home ▶ button switches the sound to Bluetooth	Кнопка ▶ переключает звук на Bluetooth
+Clinkway / Autochips screens	Экраны Clinkway / Autochips
+works even coming from the radio	работает даже после радио
+on other brands: “Open the Bluetooth music app when the phone connects”	на других марках: «Открывать Bluetooth-плеер при подключении»
+on	вкл
+off; some screens don't detect play from the phone	выкл; не все экраны видят play с телефона
+Android Auto album art (Open Headunit)	Обложка Android Auto (Open Headunit)
+Android 4.1+ · accessibility	Android 4.1+ · спец. возможности
+accessibility not turned on yet	спец. возможности не включены
+Music from any app (Spotify, YouTube…)	Музыка из любых приложений (Spotify, YouTube…)
+notification access not granted yet	нет доступа к уведомлениям
+not available on {}	недоступно на {}
+Android Auto with Open Headunit	Android Auto с Open Headunit
+Android 4.1+ · USB cable	Android 4.1+ · USB-кабель
+Open Headunit installed	Open Headunit установлен
+Open Headunit not installed yet	Open Headunit не установлен
+Screen's own Android Auto / CarPlay	Штатный Android Auto / CarPlay
+If the screen has it	Если есть в прошивке
+not detected	не найдено
+Screen with CarPlay or USB adapter	Экран с CarPlay или USB-адаптер
+Map with secure internet (TLS 1.2)	Карта с защищённым HTTPS (TLS 1.2)
+Android 4.1+ (Crux enables it)	Android 4.1+ (включается в Crux)
+on Android 4.x only some map servers respond	на Android 4.x работают не все серверы карт
+Install updates from the app	Установка обновлений из приложения
+asks for “Install unknown apps” permission	требует разрешение «Неизвестные источники»
+No crashes logged	Сбоев не зафиксировано
+Crash log	Журнал сбоев
+Clear	Очистить
+Log cleared	Журнал очищен
+Free and open source. A new life for Android car screens.	Бесплатно и с открытым кодом. Новая жизнь для Android-магнитол.
+Version	Версия
+Screen's Android	Версия Android
+Actual: {} · see what works here	Фактически: {} · проверить совместимость
+Unexpected crashes or freezes of Crux on this screen	Неожиданные сбои или зависания Crux на этом экране
+No crashes	Сбоев нет
+View	Открыть
+Updates	Обновления
+Installed from {}	Установлено из {}
+Updates arrive through that app	Обновления приходят через это приложение
+Also notify about versions on GitHub	Уведомлять о версиях на GitHub
+Check for updates automatically	Проверять обновления автоматически
+Optional: GitHub downloads don't go through the store's review	Необязательно: сборки GitHub не проверяются магазином
+When Crux opens with internet, once a day	При открытии Crux с интернетом, раз в день
+Updates from GitHub	Обновления с GitHub
+You installed Crux from {}. If you turn this on, Crux will check the versions published at github.com/{} once a day and offer to download them from there.\n\nThose downloads don't go through the store's review. GitHub may have a version a little before the store.	Вы установили Crux из {}. Если включить, Crux будет ежедневно проверять релизы на github.com/{}.\n\nЭти загрузки не проходят проверку магазина.
+Turn on	Включить
+Update channel	Канал обновлений
+Check for updates	Проверить обновления
+Not checked yet	Ещё не проверялось
+Last checked: {}	Последняя проверка: {}
+Community	Сообщество
+Star it on GitHub	Поставить звезду на GitHub
+Helps more people find Crux	Помогает другим узнать о Crux
+Give it a star ⭐	Поставить звезду ⭐
+Open the repository and tap “Star”. Thanks!	Откройте репозиторий и нажмите «Star». Спасибо!
+Donate	Поддержать
+If Crux brought your screen back to life, buy me a coffee	Если Crux оживил ваш экран, угостите кофе
+Support the project ☕	Поддержать проект ☕
+Crux is free. Donations help maintain it and test it on more screens.	Crux бесплатен. Пожертвования помогают развитию проекта.
+Report a problem or suggest something	Сообщить о проблеме или предложить идею
+Create an issue on GitHub (attach the diagnostics)	Создайте issue на GitHub (приложите диагностику)
+Report a problem	Сообщить о проблеме
+Tell us your screen model and its Android version. You can attach the CruxDiag folder (System → Export diagnostics).	Укажите модель экрана и версию Android. Приложите папку CruxDiag (Система → Экспорт диагностики).
+Source code	Исходный код
+GPL-3.0 license	Лицензия GPL-3.0
+Credits & licenses	Благодарности и лицензии
+License	Лицензия
+Maps	Карты
+© OpenStreetMap contributors, OpenTopoMap, Esri	© Участники OpenStreetMap, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto is a Google trademark	Open Headunit (GPL-3.0) · Android Auto — знак Google
+QR codes	QR-коды
+Icons	Иконки
+Root certificates	Корневые сертификаты
+Checking for updates…	Поиск обновлений…
+Couldn't check	Не удалось проверить
+This screen couldn't connect to GitHub ({}). You can check the versions from your phone:	Экран не смог подключиться к GitHub ({}). Проверьте релизы с телефона:
+You have the latest version ({})	Установлена последняя версия ({})
+Sources checked:\n{}	Проверенные источники:\n{}
+incompatible encryption	несовместимое шифрование
+no internet	нет интернета
+no internet / DNS	нет интернета / DNS
+timed out	время ожидания истекло
+network error	ошибка сети
+your app store	ваш магазин приложений
+You have {} · new: {}	У вас {} · новая: {}
+Improvements and fixes.	Улучшения и исправления.
+New Crux version	Новая версия Crux
+You have {} · on GitHub: {}\nUpdate from {} when it arrives. Downloading from GitHub skips the store's review.	У вас {} · на GitHub: {}\nОбновите через {}, когда выйдет. Загрузка с GitHub обходит проверку магазина.
+View on GitHub	Открыть на GitHub
+Download from GitHub:	Скачать с GitHub:
+Download and install	Скачать и установить
+Download the new version from:	Скачать новую версию:
+Skip this version	Пропустить версию
+Downloading Crux {}…	Загрузка Crux {}…
+Download it from your phone	Скачать с телефона
+This screen couldn't download the file. Scan the code, download the APK and copy it via USB.	Не удалось скачать файл. Отсканируйте код и скопируйте APK на флешку.
+Enjoying Crux?	Нравится Crux?
+If you like using Crux, give it a star on GitHub. And if it brought your screen back to life, consider buying me a coffee ☕	Если вам нравится Crux, поставьте звезду на GitHub или угостите кофе ☕
+Give a star	Поставить звезду
+Crux is free. Donations help maintain it.	Crux бесплатен. Пожертвования помогают поддерживать проект.
+Scan it with your phone's camera or go to:	Отсканируйте камерой телефона или перейдите:
+Open here	Открыть здесь
+No browser available	Браузер не найден
+Tap to install	Нажмите для установки
+Screen or adapter	Экран или адаптер
+Choose your screen's settings app	Выберите приложение настроек экрана
+Couldn't open settings	Не удалось открыть настройки
+Couldn't find the {} app. Choose it from the list.	Приложение {} не найдено. Выберите из списка.
+↺  Automatic (default)	↺  Автоматически (по умолчанию)
+Which app opens “{}”?	Какое приложение открывает «{}»?
+This screen doesn't have built-in Android Auto.\n\nInstall the free app “Open Headunit” (github.com/andreknieriem/headunit-revived): copy its APK to the USB drive or to Download and tap the button again. Then connect the phone with a USB cable.	В этой магнитоле нет встроенного Android Auto.\n\nУстановите бесплатный «Open Headunit» (github.com/andreknieriem/headunit-revived): скопируйте APK на флешку и нажмите кнопку снова.
+Android Auto via USB cable (needs the Android Auto app on the phone)	Android Auto по USB-кабелю (нужно приложение Android Auto на телефоне)
+Screen mirroring (needs the CarbitLink app on the phone)	Зеркало экрана (нужно CarbitLink на телефоне)
+Android Auto / CarPlay built into the screen	Встроенный Android Auto / CarPlay
+Another app…	Другое приложение…
+How do you want to connect your phone?	Как подключать телефон?
+Connection: {}. Change it by long-pressing the button.	Подключение: {}. Удерживайте кнопку для смены.
+the browser	браузер
+“{}” needs a newer Android than this screen has. Opening the factory browser.	Для «{}» нужен более новый Android. Открывается штатный браузер.
+No browser found. Long-press it to choose one.	Браузер не найден. Удерживайте кнопку для выбора.
+Allow “Install unknown apps” for Crux and tap again.	Разрешите «Установку неизвестных приложений» для Crux и нажмите снова.
+Turn on “Unknown sources” and tap again.	Включите «Неизвестные источники» и нажмите снова.
+Couldn't prepare {}	Не удалось подготовить {}
+Couldn't open the installer for {}	Не удалось открыть установщик для {}
+Apps  ·  Android {} (API {})	Приложения  ·  Android {} (API {})
+Partly cloudy	Переменная облачность
+Cloudy	Облачно
+Fog	Туман
+Drizzle	Морось
+Rain	Дождь
+Snow	Снег
+Storm	Гроза
+Live map off	Живая карта выкл.
+Performance	Производительность
+Turn it off if the screen is slow: a decorative map stays and the speedometer keeps working	Выключите, если экран тормозит: останется фон и спидометр
+Crux isn't your home screen yet	Crux ещё не выбран главным экраном
+That's why the factory menu shows up when you start the car or tap Home.\n\nTap “Set now”, choose Crux and then “Always”.	Поэтому при запуске авто появляется штатное меню.\n\nНажмите «Назначить», выберите Crux и «Всегда».
+Set now	Назначить
+Not now	Не сейчас
+Don't ask again	Больше не спрашивать
+Choose Crux and tap “Always”	Выберите Crux и нажмите «Всегда»
+Done: Crux is your home screen	Готово: Crux теперь главный экран
+Set Crux manually	Настроить Crux вручную
+Some screens don't show the list to choose from. Try this:\n\n1. Tap the screen's Home button (the house). If it asks which app to use, choose Crux → Always.\n2. If it doesn't ask: in the screen's settings look for Apps → Default apps → Home app and choose Crux.\n3. On Android 10 or newer, don't choose it from the screen's factory mode (“Launcher”, “Interface” or “UI”): on some brands that leaves other apps unable to open. On Android 4 to 9 you can use that option.\n\nIf your screen always goes back to its factory menu when it starts, turn on “Open Crux at startup” in Settings → System.	Если список не появляется:\n\n1. Нажмите кнопку Home и выберите Crux → Всегда.\n2. Либо в Настройки → Приложения → По умолчанию → Главный экран выберите Crux.\n3. Если при старте открывается заводское меню, включите «Открывать Crux при запуске» в Настройки → Система.
+Home screen	Главный экран
+The one that shows at startup and when you tap Home	Открывается при запуске и нажатии Home
+Another · tap to change	Другой · нажмите для смены
+Open Crux at startup	Открывать Crux при запуске
+For screens that always start on their factory menu (Android 4 to 9)	Для экранов, всегда запускающих штатное меню (Android 4–9)
+Bluetooth music cuts out or doesn't show?	Bluetooth-музыка прерывается или не отображается?
+What to do in each case	Что делать в каждом случае
+• It cuts out when you leave the Bluetooth app: leave with the Home button (the house), not Back. Back closes the factory app, and the music with it.\n\n• It doesn't play until you open the Bluetooth app: turn on “Open the Bluetooth music app when the phone connects” (right here). It opens the app for a moment and returns home.\n\n• The song doesn't show on the home screen (Android 5 or newer): turn on “Music from any app” above and give Crux notification access.\n\n• Check in Settings → Shortcuts & apps that “Bluetooth music” is your screen's Bluetooth app.	• Звук пропадает при выходе: выходите кнопкой Home, а не «Назад».\n• Не играет без открытия плеера: включите «Открывать Bluetooth-плеер при подключении».\n• Нет названия трека (Android 5+): включите «Музыка из любых приложений» и дайте доступ к уведомлениям.
+No permission	Нет разрешения
+GPS off	GPS выкл.
+Units	Единицы
+Automatic: mph in the US and UK	Авто: мили/ч в США и Великобритании
+Permissions → Location → Allow	Разрешения → Геоданные → Разрешить
+Turn on location for Crux in the screen's settings	Включите геолокацию для Crux в настройках экрана
+Turn on location (GPS)	Включите геолокацию (GPS)
+Turn on location (GPS) in the screen's settings	Включите геолокацию (GPS) в настройках экрана
+No location permission · tap here	Нет доступа к геоданным · нажмите
+Location off · tap here	Геолокация выкл. · нажмите
+No GPS signal · tap here	Нет сигнала GPS · нажмите
+Test version	Тестовая версия
+Simulate screen	Симуляция экрана
+To try other sizes on a tablet or phone	Для проверки других разрешений на планшете или телефоне
+Oil	Масло
+Set up	Настроить
+Change it!	Пора менять!
+Estimated odometer	Расчётный пробег
+Next change	Следующая замена
+{} to go	осталось {}
+It's due!	Пора!
+Oil change	Замена масла
+I've done the oil change	Я поменял масло
+Correct the current odometer	Исправить текущий пробег
+Change how often it's done	Изменить интервал
+Turn off the reminder	Выключить напоминание
+Oil change reminder	Напоминание о замене масла
+Crux can't read the car's dashboard odometer. Enter it once and Crux will add the distance you drive using GPS, to remind you when the change is due.\n\nNow and then you can correct it with the real dashboard reading.	Crux не может считывать одометр приборной панели. Введите пробег один раз — Crux будет прибавлять путь по GPS и напомнит о замене.
+Odometer at the last oil change ({})	Пробег при последней замене ({})
+Current dashboard odometer	Текущий пробег на приборке
+How many {} between oil changes?	Через сколько {} менять масло?
+Enter a valid number	Введите корректное число
+Dashboard odometer at the change	Пробег на момент замены
+Time for an oil change	Пора менять масло
+The estimated odometer is ≈ {} and the oil change is due (every {}).	Расчётный пробег ≈ {}, пора менять масло (каждые {}).
+Have you done it?	Уже заменили?
+Done	Готово
+Not yet	Пока нет
+Shown next to the speed; alerts you when it's due	Показывается рядом со скоростью и напоминает о замене
+Current odometer	Текущий пробег
+Estimated with GPS. Correct it with the dashboard reading anytime	Считается по GPS. Можно поправить по приборке в любой момент
+How often	Интервал
+Map orientation	Ориентация карты
+Map points	Поворот карты
+Direction of travel: turns with the car while you drive	По ходу движения: поворачивается вместе с машиной
+North up	Север сверху
+Direction of travel	По направлению
+Last change	Последняя замена
+Correct the last change	Исправить прошлую замену
+Does your dashboard show kilometers or miles?	На приборке километры или мили?
+Kilometers (km)	Километры (км)
+Miles (mi)	Мили (mi)
+Check the last change	Проверьте прошлую замену
+The last change ({}) is higher than the current odometer ({}). Did you type it in a different unit?	Прошлая замена ({}) больше текущего пробега ({}). Может, другая единица?
+Correct	Исправить
+Save anyway	Всё равно сохранить
+Dashboard odometer when it was done	Пробег на приборке во время замены
+Hidden: {}	Скрыто: {}
+Hide from the drawer	Скрыть из меню приложений
+App info	О приложении
+Hidden. To show it again: Settings → Shortcuts & apps → Hidden apps	Скрыто. Чтобы вернуть: Настройки → Ярлыки и приложения → Скрытые
+App drawer	Список приложений
+Hidden apps	Скрытые приложения
+Not shown in the drawer, but still installed and available for the buttons	Не видны в списке, но доступны для кнопок
+Search apps	Поиск приложений
+Apps hidden from the drawer	Приложения, скрытые из списка
+All apps are shown	Показаны все приложения
+Hidden apps: {}	Скрытые: {}
+Uninstall	Удалить
+Leave Crux	Выйти из Crux
+Open the factory launcher	Открыть штатный лаунчер
+Leaves Crux without uninstalling it	Выходит из Crux без удаления
+Disable Crux	Отключить Crux
+If the screen got stuck on Crux: it turns itself off, with no Android pop-ups	Если экран застрял в Crux: отключится без системных окон
+Uninstall Crux	Удалить Crux
+Android asks for confirmation	Android запросит подтверждение
+I couldn't find another home screen on this device	Другой домашний экран не найден
+Which one is the factory launcher?	Какой лаунчер штатный?
+Couldn't open it	Не удалось открыть
+I couldn't find another home screen: Crux can't be disabled on this device	Других лаунчеров нет: Crux нельзя отключить
+Disable Crux?	Отключить Crux?
+Crux stops being the home screen, no longer opens at startup and the factory launcher comes back. It doesn't need Android confirmations, so it works even if the screen got stuck.\n\nTo use it again later: uninstall it from the screen's settings and install it again.	Crux перестанет быть домашним экраном и вернётся штатный лаунчер. Чтобы вернуть Crux позже — переустановите его.
+Disable	Отключить
+Home layout	Макет главного экрана
+Music player	Музыкальный плеер
+Put it on the driver's side to keep it within reach	Разместите со стороны водителя для удобства
+Right	Справа
+Left	Слева
+Vehicle card	Карточка авто
+If you hide it, the speed moves to the top and the map and player get more room	Если скрыть, скорость уйдёт вверх, а карта и плеер станут шире
+Button bar	Панель кнопок
+Side: the buttons go to the side and everything looks bigger on short screens like 1280×480	Сбоку: кнопки переносятся на край для широких и узких экранов 1280×480
+Compact	Компактная
+Side	Сбоку
+Oil: set up	Масло: настроить
+Change the oil!	Пора менять масло!
+Oil: {}	Масло: {}
+Offline map	Офлайн-карта
+Map file	Файл карты
+A .map file (e.g. colombia.map) in the screen's storage or on a USB drive: the map works without internet	Файл .map в памяти или на флешке: карта работает без интернета
+Couldn't open: {}	Не удалось открыть: {}
+Tap to stop using it	Нажмите, чтобы отключить
+Offline map removed	Офлайн-карта отключена
+Where do I get the map?	Где взять карту?
+Free OpenStreetMap maps by country	Бесплатные карты OpenStreetMap по странам
+Looking for maps…	Поиск карт…
+No map found	Карты не найдены
+There are no .map files in the screen's storage or on connected USB drives. Tap “How to get it” to see where to download one.	Нет файлов .map в памяти или на флешке. Нажмите «Где взять», чтобы скачать.
+How to get it	Где взять
+Choose the map	Выберите карту
+This file can't be used	Этот файл не подходит
+It must be a mapsforge map (.map), copied completely.	Нужна полностью скопированная карта mapsforge (.map).
+Offline map ready: {}	Офлайн-карта готова: {}
+Without storage permission, maps can't be searched	Без доступа к памяти поиск карт невозможен
+Last position · offline map	Последняя позиция · офлайн-карта
+file not found	файл не найден
+no permission to read the file	нет прав на чтение файла
+not a mapsforge map (.map)	не является картой mapsforge (.map)
+the file is incomplete (was it copied completely?)	файл неполный (скопирован до конца?)
+1. On a computer or phone, download your country's map (mapsforge format, free):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copy it to a USB drive or to the screen's Download folder.\n\n3. In Settings → Map & weather → Offline map, tap “Map file” and choose it.\n\nThe map is used on the home screen even with internet. To update it, download a new one and replace the file.	1. Скачайте карту своей страны (mapsforge):\ndownload.mapsforge.org/maps/v5\n\n2. Скопируйте на флешку или в Download.\n\n3. В Настройки → Карта и погода → Офлайн-карта выберите «Файл карты».
+Tap to stop using or delete it	Нажмите, чтобы отключить или удалить
+Download a map	Скачать карту
+Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet	Выберите страну: бесплатная загрузка OpenStreetMap для работы без интернета
+Loading the list of maps…	Загрузка списка карт…
+Couldn't load the list of maps	Не удалось загрузить список карт
+Check your internet connection and try again.	Проверьте интернет и повторите.
+by region	по регионам
+Choose the continent	Выберите континент
+Size	Размер
+Saved to	Сохранено в
+Free space	Свободно
+storage	память
+Uses data: best on WiFi or a generous plan. You can keep using the screen; if the signal drops or you turn it off, the download resumes later.	Трафик интернета: лучше по Wi-Fi. При обрыве загрузка продолжится позже.
+There isn't enough free storage.	Недостаточно свободного места.
+Download	Скачать
+Downloading the map… you can keep using the screen	Загрузка карты… можно пользоваться экраном
+Download in progress	Идёт загрузка
+Download paused	Загрузка на паузе
+Pause	Пауза
+Resume	Продолжить
+Cancel download	Отменить загрузку
+Download canceled	Загрузка отменена
+Crux downloaded this map. You can stop using it or delete it to free up space.	Эта карта загружена Crux. Можно отключить или удалить для освобождения места.
+You can stop using this map (the file isn't deleted).	Можно перестать использовать карту (файл не удалится).
+Stop using it	Не использовать
+Delete the file	Удалить файл
+Map deleted	Карта удалена
+Map downloaded and ready: {}	Карта скачана и готова: {}
+Downloading	Загрузка
+Africa	Африка
+Australia & Oceania	Австралия и Океания
+Central America & Caribbean	Центральная Америка и Карибы
+Europe	Европа
+North America	Северная Америка
+Russia	Россия
+South America	Южная Америка
+no connection, retrying…	нет связи, повтор…
+the file is incomplete	файл неполный
+couldn't save the file	не удалось сохранить файл
+not enough space	недостаточно места
+the download was interrupted	загрузка прервана
+No GPS signal · offline map	Нет GPS · офлайн-карта
+No GPS signal or internet	Нет сигнала GPS и интернета
+No GPS signal · last position	Нет GPS · последняя точка
+Auto: by schedule. System: follows the screen's dark mode (some switch it when you turn on the headlights)	Авто: по времени. Система: по ночному режиму экрана (иногда от фар)
+Dark from	Тёмная с
+Light from	Светлая с
+Wi-Fi and Bluetooth icons	Значки Wi-Fi и Bluetooth
+At the top, next to the weather. Tap to turn on or off; press and hold to open its settings	Сверху у погоды. Нажмите для вкл/выкл, удерживайте для настроек
+Turn off Wi-Fi?	Выключить Wi-Fi?
+The screen will lose internet (live map, weather and updates).	Экран потеряет доступ в интернет (карта, погода и обновления).
+Turn off	Выключить
+This screen doesn't let other apps change Wi-Fi: opening its settings	Экран не даёт менять Wi-Fi: открываются настройки
+Turning on Wi-Fi…	Включение Wi-Fi…
+Wi-Fi off	Wi-Fi выкл.
+Turn off Bluetooth?	Выключить Bluetooth?
+Your phone will disconnect (music and calls).	Телефон отключится (музыка и звонки).
+This screen doesn't let other apps change Bluetooth: opening its settings	Экран не даёт менять Bluetooth: открываются настройки
+Turning on Bluetooth…	Включение Bluetooth…
+Bluetooth off	Bluetooth выкл.
+Side bar position	Положение боковой панели
+Automatic: on the player's side	Авто: со стороны плеера
+Button names	Названия кнопок
+Under each icon in the bar	Под каждой иконкой панели
+Location permission: {}	Доступ к геолокации: {}
+NO (tap the map label)	НЕТ (нажмите на надпись карты)
+yes	да
+Head unit GPS: {} · network location: {}	GPS магнитолы: {} · по сети: {}
+not found	не найден
+off	выкл
+Last signal: {}	Последний сигнал: {}
+none since Crux opened	не было с запуска Crux
+{} s ago	{} с назад
+{} min ago	{} мин назад
+Searching for {} min	Поиск {} мин
+Position: {}	Позиция: {}
+no GPS	нет GPS
+Offline map: {}	Офлайн-карта: {}
+none	нет
+{} · in use	{} · используется
+{} · outside the file's area	{} · вне зоны карты
+Tiles drawn from the file: {} · {} ms each	Тайлов из файла: {} · по {} мс
+Provider: {}	Провайдер: {}
+{} · no source answered ({} rounds)	{} · источники не ответили ({} кругов)
+Tiles downloaded: {} · cached: {}	Скачано тайлов: {} · в кэше: {}
+Errors in a row: {}	Ошибок подряд: {}
+Last error: {}	Последняя ошибка: {}
+Sources tried:	Проверенные источники:
+not tried	не пробовался
+certificate	сертификат
+OSM Germany	OSM Германия
+OSM France	OSM Франция
+OSM Humanitarian	OSM Гуманитарная
+Esri dark gray	Esri тёмно-серый
+not started	не запущено
+TLS ready ({}), {} roots	TLS готов ({}), {} корней
+TLS ready ({}), {} roots, {} skipped	TLS готов ({}), {} корней, {} пропущено
+TLS not available: {}	TLS недоступен: {}
+Wi-Fi and Bluetooth icons at the top	Значки Wi-Fi и Bluetooth сверху
+Bluetooth: phone status from the factory app; tap to open it	Bluetooth: статус из штатного плеера; нажмите для открытия
+Theme that follows the system dark mode	Тема по системному ночному режиму
+Screens that switch it (e.g. with the headlights)	Экраны, переключающие её (напр. от фар)
+the system is in dark mode	включена тёмная тема системы
+the system is in light mode	включена светлая тема системы
+Loading…	Загрузка…
+Waiting for location…	Ожидание координат…
+High {} · Low {}	Макс {} · Мин {}
+Feels like {}	Ощущается {}
+Humidity {}	Влажность {}
+Wind {}	Ветер {}
+NEXT HOURS	БЛИЖАЙШИЕ ЧАСЫ
+NEXT DAYS	СЛЕДУЮЩИЕ ДНИ
+Now	Сейчас
+Today	Сегодня
+Weather is off in Settings → Map & weather	Погода выключена в Настройки → Карта и погода
+Waiting for location to get the weather…	Ожидание координат для погоды…
+Loading the weather…	Загрузка погоды…
+Speed and service	Скорость и сервис
+On the vehicle card (or at the top if you hide it). Turn it off if your car or screen has no GPS: the photo takes that space	На карточке авто (или вверху при скрытии). Выключите, если нет GPS
+Oil on the home screen	Масло на главном экране
+Next to the speed. Even if you hide it, the oil change alert still shows up	Рядом со скоростью. Уведомление о замене всё равно сработает
+Player card	Карточка плеера
+If you hide it, the map gets more space	Если скрыть, карта станет больше
+Connection buttons	Кнопки подключения
+With one or none, the weather fills the free space on the map	С одной или без кнопок погода займёт место на карте
+Android Auto and CarPlay	Android Auto и CarPlay
+Android Auto only	Только Android Auto
+CarPlay only	Только CarPlay
+Navigation button	Кнопка навигации
+The round map button that opens your navigation app	Круглая кнопка на карте для запуска навигатора
+Large	Большая
+Extra large	Очень большая
+Hidden	Скрыта
+Navigation button side	Сторона кнопки навигации
+Automatic: on the player's side (the driver's side)	Авто: со стороны плеера (сторона водителя)
+Use the original photo, without cropping or removing the background	Использовать оригинал фото без обрезки и удаления фона
+The background is removed automatically, or you can use it as is	Фон удаляется автоматически или остаётся как есть
+Rain {}	Дождь {}
+Opening the photo…	Открытие фото…
+Preview	Предпросмотр
+Background removed · level {} of 4	Фон удалён · уровень {} из 4
+Background removed · level {} of 4 (also removes the floor reflection)	Фон удалён · уровень {} из 4 (убран и отблеск пола)
+Use the original photo, with background	Использовать оригинал с фоном
+Remove background	Удалить фон
+No plain background found: the photo is used as is	Однотонный фон не найден: фото как есть
+Used as is; you can remove the background if you want	Используется как есть; можно удалить фон при желании
+Number of buttons	Количество кнопок
+"Apps" always stays last	«Приложения» всегда в конце
+Icon size	Размер иконок
+Small	Маленький
+Bar icons	Иконки панели
+Apps: the icon of the app each button opens (radio, camera…)	Приложения: иконка выбранного приложения (радио, камера…)
+Icon pack	Набор иконок
+Install one (Nova or ADW packs work) and pick it here	Установите пакет (подходят Nova или ADW) и выберите здесь
+Changes the icons of the bar and the app drawer	Меняет иконки на панели и в меню приложений
+None (default icons)	Нет (стандартные иконки)
+No icon packs installed	Наборы иконок не установлены
+That pack has no icon list (appfilter)	В наборе нет списка иконок (appfilter)
+Pack ready: {} icons	Набор готов: {} иконок
+Side: buttons go on the side and everything looks bigger on short screens like 1280×480. Hidden: the Apps button goes at the top	Сбоку: кнопки на краю для экранов 1280×480. Скрыта: кнопка Приложений сверху
+Text size	Размер шрифта
+To read better from afar or fit more	Чтобы легче читать издалека или уместить больше
+Speedometer	Спидометр
+On the vehicle card. Uses the accent color	На карточке авто. Использует акцентный цвет
+Analog	Стрелочный
+Mixed	Смешанный
+Speedometer on the map	Спидометр на карте
+Round, in a corner of the map (instead of the speed at the top)	Круглый в углу карты (вместо скорости сверху)
+Maintenance	Обслуживание
+Other maintenance	Другое обслуживание
+Add maintenance	Добавить обслуживание
+Filters, spark plugs, brakes, belt, insurance… Reminds you by distance, by time or whichever comes first	Фильтры, свечи, тормоза, ремень, страховка… По пробегу или времени
+Air filter	Воздушный фильтр
+Spark plugs	Свечи зажигания
+Brake pads	Тормозные колодки
+Brake fluid	Тормозная жидкость
+Coolant	Охлаждающая жидкость
+Timing belt	Ремень ГРМ
+Tire rotation	Ротация шин
+Alignment and balancing	Развал-схождение
+Battery check	Проверка АКБ
+Mandatory insurance	Обязательная страховка
+Vehicle inspection	Техосмотр
+Other (type the name)	Другое (ввести название)
+Maintenance name	Название работы
+By distance	По пробегу
+By time	По времени
+Whichever comes first	Что наступит раньше
+Every how many months?	Раз в сколько месяцев?
+Every how many {}?	Каждые сколько {}?
+At how many {} was the last time?	На каких {} было в прошлый раз?
+When was the last time?	Когда было в последний раз?
+Dashboard odometer	Одометр приборки
+Crux can't read the car's odometer. Type it once and Crux adds what you drive using GPS.	Crux не видит одометр авто. Введите один раз, далее учёт идёт по GPS.
+Type it	Ввести
+Last time	Прошлый раз
+Change how often	Изменить интервал
+Fix the last time	Исправить прошлый раз
+Delete "{}"?	Удалить «{}»?
+Dashboard odometer when done	Одометр при выполнении
+Time for: {}	Пора: {}
+Due: {}!	Срок: {}!
+Every {}	Каждые {}
+every {} month	раз в {} месяц
+every {} months	раз в {} мес.
+How often?	Как часто?
+Days	Дни
+Weeks	Недели
+Months	Месяцы
+every day	каждый день
+every week	каждую неделю
+every month	каждый месяц
+every {} days	каждые {} дн.
+every {} weeks	каждые {} нед.
+(whichever first)	(что раньше)
+{} months	{} мес.
+{} day	{} день
+{} days	{} дн.
+App bar	Панель приложений
+Cards	Карточки
+Top bar	Верхняя панель
+Bar layout	Вид панели
+Buttons (press and hold them on the home screen to change them)	Кнопки (удерживайте на главном экране для настройки)
+Text	Текст
+Odometer	Одометр
+Type it once and Crux adds what you drive using GPS	Введите один раз, остальное Crux посчитает по GPS
+Reminds you when the change is due	Напомнит, когда подойдёт срок замены
+On the home screen	На главном экране
+Maintenance on the home screen	ТО на главном экране
+Next to the speed you see the closest one (oil or another). Alerts still show up even if you hide it	Рядом со скоростью ближайшее ТО. Уведомления всё равно сработают
+Shown next to the speed: turn on "Speed and service" in Home screen	Рядом со скоростью: включите «Скорость и сервис» в Главном экране
+Oil, filters, insurance and more	Масло, фильтры, страховка и прочее
+They now have their own section	Теперь у них есть свой раздел
+At startup	При запуске
+Default launcher	Лаунчер по умолчанию
+Speedometer corner	Угол спидометра
+Automatic: top, opposite the navigation button	Авто: сверху, напротив кнопки навигации
+Top left	Сверху слева
+Top right	Сверху справа
+Bottom left	Снизу слева
+Bottom right	Снизу справа
+Speedometer size	Размер спидометра
+On short screens it's limited so it doesn't cover the map	На узких экранах ограничен, чтобы не закрывать карту
+Choose an icon	Выберите иконку
+Change the icon	Сменить иконку
+Fuel filter	Топливный фильтр
+Air conditioning	Кондиционер
+Car wash	Автомойка
+Source: {}	Источник: {}
+Track: {}	Трек: {}
+Album art: {}	Обложка: {}
+Notification reader (accessibility): {}	Чтение уведомлений (спец. возм.): {}
+ACTIVE	АКТИВНО
+Last Open Headunit notification: {}	Последнее уведомление Open Headunit: {}
+{} s, album art {}, texts {}	{} с, обложка {}, тексты {}
+Open Headunit running: {} · phone on USB in Android Auto mode: {}	Open Headunit запущен: {} · телефон по USB в режиме AA: {}
+unknown	неизвестно
+Android Auto connected (for Crux): {}	Android Auto подключён (для Crux): {}
+Bluetooth app connected: {}	Bluetooth-плеер подключён: {}
+Automatic Bluetooth audio: {}	Автозвук Bluetooth: {}
+not applicable (other brand)	не применимо (другая марка)
+Bluetooth music app: {} · open on connect: {}	Bluetooth-плеер: {} · открывать при подключении: {}
+Sound on Bluetooth (estimated): {} · app in front: {}	Звук по Bluetooth (оценка): {} · активное окно: {}
+Activations: {}	Запусков: {}
+Bluetooth events:	События Bluetooth:
+(no events)	(нет событий)
+connected to the Bluetooth app	подключено к Bluetooth-приложению
+the Bluetooth app closed	Bluetooth-приложение закрылось
+it restarts too often: pausing for 15 min	перезапускается слишком часто: пауза 15 мин
+enable audio: the phone isn't connected over Bluetooth	включить звук: телефон не подключён по Bluetooth
+enable audio: the phone is paused	включить звук: телефон на паузе
+Bluetooth audio mode requested	запрошен режим Bluetooth-аудио
+enabling audio failed: {}	сбой включения звука: {}
+the phone started playing	телефон начал воспроизведение
+check failed: {}	сбой проверки: {}
+another source in front: {}	другой источник спереди: {}
+not switched: Crux has just started	не переключено: Crux только запустился
+not switched: call in progress	не переключено: идёт звонок
+not switched: Android Auto has the sound	не переключено: звук в Android Auto
+the sound is already on Bluetooth	звук уже на Bluetooth
+phone connected over Bluetooth	телефон подключён по Bluetooth
+BT app not opened: reverse camera in front	BT-плеер не открыт: открыта камера заднего вида
+BT app not opened: can't tell which app is in front	BT-плеер не открыт: неизвестно переднее окно
+BT app not opened: settings are open	BT-плеер не открыт: открыты настройки
+opened {} to take the sound (then back to {})	открыт {} для перехвата звука (затем возврат в {})
+opened {} to take the sound	открыт {} для перехвата звука
+didn't return: the user opened {}	не вернулись: пользователь открыл {}
+Android Auto disconnected	Android Auto отключён
+Preparing {}…	Подготовка {}…
+Backup	Резервная копия
+Save a backup	Сохранить копию
+Settings, maintenance, odometer and the vehicle photo in one file, on the screen or on a USB drive. Nothing is uploaded to the internet	Настройки, ТО, пробег и фото авто в одном файле на памяти или флешке. В сеть не отправляется
+Restore a backup	Восстановить копию
+Get everything back after resetting the screen, or move it to another screen	Вернуть всё после сброса экрана или перенести на другое устройство
+Automatic backup	Автокопирование
+Every time you change something, a backup is updated on the screen and on the connected USB drive	При каждом изменении копия обновляется на экране и подключённой флешке
+Screen storage	Память экрана
+USB drive	USB-флешка
+Choose another folder…	Выбрать другую папку…
+Where should the backup be saved?	Куда сохранить копию?
+Couldn't open the file picker	Не удалось открыть выбор файлов
+Couldn't save the backup	Не удалось сохранить копию
+That storage didn't allow writing the file. Try another one or “Choose another folder…”.	Нет прав записи на этот носитель. Попробуйте другой.
+Backup saved	Копия сохранена
+Saved to:	Сохранено в:
+A factory reset of the screen can also erase its storage: keep another backup on a USB drive to be safe.	Сброс настроек сотрёт внутреннюю память: храните копию и на флешке.
+Couldn't read the file	Не удалось прочитать файл
+Looking for backups…	Поиск копий…
+No backup found	Копии не найдены
+There are no Crux backups in the screen's storage or on connected USB drives. The file is called “Crux-backup” and ends in .json.	Копии Crux не найдены ни в памяти, ни на USB. Файл называется «Crux-backup» (.json).
+automatic	автоматическая
+Browse for the file…	Выбрать файл…
+Choose the backup	Выберите копию
+Couldn't restore	Не удалось восстановить
+This file is not a Crux backup	Этот файл не является копией Crux
+Backup from	Копия от
+Screen:	Экран:
+Settings saved:	Настроек сохранено:
+with the vehicle photo	с фото автомобиля
+All current Crux settings are replaced with the ones in the backup.	Все текущие настройки Crux будут заменены данными из копии.
+Restore this backup?	Восстановить эту копию?
+Restore	Восстановить
+Backup restored	Копия восстановлена
+This backup was made with a newer version of Crux. Update Crux and try again	Копия создана более новой версией Crux. Обновите Crux и повторите
+Couldn't save the settings	Не удалось сохранить настройки
+The backup is damaged or incomplete	Копия повреждена или неполная
+Open an app at startup	Открыть приложение при старте
+Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home	Crux ненадолго откроет его при запуске (напр. радио) и вернётся домой
+Backup to a file (screen or USB)	Копия в файл (память или USB)
+on Android 10+ you choose the folder with the file picker	на Android 10+ папка выбирается через проводник
+Portrait layout	Портретный режим
+Portrait screens (Tesla style)	Вертикальные экраны (стиль Tesla)
+in use	используется
+this screen is landscape	этот экран горизонтальный
+Full screen	На весь экран
+Hide the system bar	Скрывать системную панель
+Also hides your screen's navigation bar (bottom or side). Swipe from the edge to see it for a moment	Также скрывает навигационную панель. Смахните от края для показа
+Speedometer correction	Коррекция спидометра
+Adds or subtracts from the GPS speed so it matches your car's dashboard	Прибавляет или вычитает поправку скорости GPS под приборную панель
+Go to…	Ехать в…
+Rerouting…	Перерасчёт маршрута…
+You have arrived at your destination	Вы прибыли в пункт назначения
+Turn on Live map in Settings → Map & weather	Включите живую карту в Настройки → Карта и погода
+Type an address or place	Введите адрес или место
+RECENTS	НЕДАВНИЕ
+Where to?	Куда едем?
+Search	Поиск
+Searching…	Поиск…
+Couldn't search	Не удалось выполнить поиск
+No results found	Ничего не найдено
+Results	Результаты
+Waiting for GPS signal to calculate the route	Ожидание GPS для расчёта маршрута
+Calculating route…	Расчёт маршрута…
+Couldn't calculate route	Не удалось рассчитать маршрут
+Change destination	Изменить пункт назначения
+Mute voice guidance	Выключить голосовые подсказки
+Turn on voice guidance	Включить голосовые подсказки
+North up view	Вид «север сверху»
+Direction of travel view	Вид по направлению движения
+Open in another app	Открыть в другом приложении
+Stop navigation	Остановить навигацию
+Map navigation	Навигация по карте
+Voice on	Голос вкл.
+Voice muted	Голос выкл.
+On Crux map	На карте Crux
+Opens with the map button (Waze, Maps, OsmAnd… or built-in on map)	Открывается кнопкой карты (Waze, Maps, OsmAnd… или встроенная)
+Navigation voice	Голос навигации
+Spoken turn-by-turn directions during the trip	Голосовые подсказки поворотов в пути
+★  On Crux map (built-in)	★  На карте Crux (встроенная)
+Coordinates	Координаты
+No route found	Маршрут не найден
+Route recalculated	Маршрут пересчитан
+Start on {}	Начните по {}
+Start driving	Начните движение
+At the roundabout, take exit {} onto {}	На круге съезд {} на {}
+At the roundabout, take exit {}	На круге съезд {}
+At the roundabout, continue onto {}	На круге двигайтесь на {}
+At the roundabout, take the exit	На круге съезжайте
+Make a U-turn onto {}	Развернитесь на {}
+Make a U-turn	Развернитесь
+Turn slight right onto {}	Плавный поворот направо на {}
+Turn slight right	Плавный поворот направо
+Turn right onto {}	Поверните направо на {}
+Turn right	Поверните направо
+Turn sharp right onto {}	Резко направо на {}
+Turn sharp right	Резко направо
+Turn slight left onto {}	Плавный поворот налево на {}
+Turn slight left	Плавный поворот налево
+Turn left onto {}	Поверните налево на {}
+Turn left	Поверните налево
+Turn sharp left onto {}	Резко налево на {}
+Turn sharp left	Резко налево
+Merge onto {}	Перестройтесь на {}
+Take the ramp	Съезд на развязку
+Continue on {}	Двигайтесь по {}
+Go straight	Двигайтесь прямо
+In 500 meters	Через 500 метров
+In 150 meters	Через 150 метров
+In 500 feet	Через 500 футов
+In a quarter mile	Через четверть мили
+In {}	Через {}
+Offline · return to route	Офлайн · вернитесь на маршрут
+Home	Дом
+Work	Работа
+Tap to save current GPS	Нажмите, чтобы сохранить текущий GPS
+Go now	Поехали
+Update with current GPS	Обновить по текущему GPS
+Removed	Удалено
+Waiting for GPS signal to save location	Ожидание GPS для сохранения места
+Saved as Home	Сохранено как Дом
+Saved as Work	Сохранено как Работа
+Fuel	Топливо
+Health	Здоровье
+Parking	Парковка
+Food	Еда
+FAVORITES	ИЗБРАННОЕ
+Remove from favorites	Удалить из избранного
+Add to favorites	Добавить в избранное
+Save as Home	Сохранить как Дом
+Save as Work	Сохранить как Работа
+Added to favorites	Добавлено в избранное
+Approximate route (local offline map)	Приближённый маршрут (локальная карта)
+Saved route (offline)	Сохранённый маршрут (офлайн)
+Recalculate route	Пересчитать маршрут
+saved route	сохранённый маршрут
+offline · approximate	офлайн · приближённо
+approximate	приближённо
+Internet is required for long routes or without a local map	Для длинных маршрутов или без карты нужен интернет
+Local map	Локальная карта
+Town	Город
+Neighborhood	Район
+Street	Улица
+Gas station	АЗС
+Clinic	Клиника
+Pharmacy	Аптека
+Restaurant	Ресторан
+Cafe	Кафе
+Supermarket	Супермаркет
+Airport	Аэропорт
+Station	Станция
+Place	Место
+with traffic	с пробками
+Live traffic enabled	Пробки включены
+Live traffic	Пробки онлайн
+Shows road congestion on the map and avoids jams (uses free TomTom key)	Показывает пробки на карте и строит объезд (бесплатный ключ TomTom)
+Free TomTom key	Бесплатный ключ TomTom
+For live traffic layers and traffic-aware routes (free sign-up at developer.tomtom.com)	Для слоя пробок и объездов (бесплатно на developer.tomtom.com)
+Free TomTom API key	Бесплатный API-ключ TomTom
+Custom traffic layer (advanced)	Свой слой пробок (дополнительно)
+Transparent traffic tile URL with {z}/{x}/{y}	URL прозрачных тайлов пробок {z}/{x}/{y}
+Traffic layer URL {z}/{x}/{y} (empty = automatic)	URL слоя пробок {z}/{x}/{y} (пусто = авто)
+OSRM routing server (advanced)	Сервер маршрутизации OSRM (дополнительно)
+Custom OSRM-compatible URL (empty = automatic)	Свой URL сервера OSRM (пусто = авто)
+OSRM server URL (empty = automatic)	URL сервера OSRM (пусто = авто)
+TLS compatibility for routing	Совместимость TLS для маршрутов
+For older head units where HTTPS routing or search fails	Для старых магнитол со сбоями HTTPS-поиска и маршрутов
+Showing arrival time	Показывается время прибытия
+Showing remaining time	Показывается оставшееся время
+Speed camera	Камера скорости
+Navigate Home	Навигация домой
+Navigate Work	Навигация на работу
+Volume	Громкость
+Set up “{}” first in Navigation	Сначала настройте «{}» в Навигации
+Audio unavailable	Аудио недоступно
+Media volume	Громкость медиа
+Muted	Без звука
+Unmute	Включить звук
+Mute	Выключить звук
+Trip distance	Дистанция поездки
+Driving time	Время в пути
+Average speed	Средняя скорость
+Top speed	Макс. скорость
+Total distance	Общий пробег
+Trip computer	Маршрутный компьютер
+GPS trip distance, driving time, and speeds	Пробег по GPS, время в пути и скорость
+Trip	Поездка
+Reset trip	Сбросить поездку
+Trip reset	Поездка сброшена
+STOPS	ОСТАНОВКИ
++ Add stop along route	+ Добавить остановку на маршруте
+Stop mode active: pick a stop	Режим остановки: выберите точку
+Search stop along route	Поиск остановки по пути
+Add stop along route	Добавить остановку на пути
+Choose final destination	Выберите конечный пункт
+Parked car	Припаркованное авто
+Saved at	Сохранено в
+Add as stop	Добавить как остановку
+Stop added	Остановка добавлена
+Pick a stop	Выберите остановку
+Choose route	Выберите маршрут
+Route	Маршрут
+Fastest	Быстрейший
+incident	происшествие
+incidents	происшествия
+incident on route	происшествие на пути
+incidents on route	происшествия на пути
+Route incidents	Происшествия на маршруте
+Sun	Солнце
+Auto: fixed schedule. Sun: sunrise/sunset from GPS. System: follows headlights or display theme	Авто: по расписанию. Солнце: восход/закат по GPS. Система: по фарам или теме
+Sunrise	Восход
+Sunset	Закат
+No GPS fix yet (using fixed hours until signal)	Нет сигнала GPS (используются фиксированные часы)
+Today's solar schedule	Солнечное расписание сегодня
+Map card	Карточка карты
+When hidden, next turn appears in top bar and other cards expand	Если скрыта, следующий поворот в верхней панели, а карточки шире
+Navigation & alerts	Навигация и оповещения
+Avoid tolls	Избегать платных дорог
+Try to avoid toll roads when routing	По возможности избегать платных трасс
+Avoid highways	Избегать автомагистралей
+Try to avoid motorways or freeways	По возможности избегать скоростных магистралей
+Alternative routes	Альтернативные маршруты
+Show 2 or 3 route options before starting	Показывать 2 или 3 варианта маршрута перед стартом
+Show estimated arrival clock time instead of remaining duration	Показывать время прибытия вместо оставшегося
+Check closures or accidents once when routing (TomTom)	Проверять перекрытия и ДТП при построении маршрута (TomTom)
+Speed limit & alert	Ограничение скорости и сигнал
+Show speed limit sign on the map and alert when exceeding it	Показывать знак ограничения на карте и предупреждать о превышении
+Overspeed threshold	Порог превышения
+Margin above speed limit before triggering alert	Запас сверх ограничения до срабатывания сигнала
+Speeding alert sound	Звук предупреждения о превышении
+Play a beep when exceeding the threshold	Подавать звуковой сигнал при превышении порога
+Offline speed camera alerts	Офлайн-оповещения о камерах
+Alert when approaching speed cameras in the local .map file	Предупреждать о камерах из локального файла .map
+Road closed	Дорога перекрыта
+Lane closed	Полоса закрыта
+Accident	ДТП
+Roadworks	Дорожные работы
+Stopped traffic	Пробка (движение остановлено)
+Road incident	Дорожное происшествие
+Speed camera ahead	Впереди камера скорости
+Afnon (Islamic)	Афнон (Ислам)
+Afnon (Islamic Dashboard)	Афнон (исламская панель)
+Afnon (Emerald)	Афнон (Изумруд)
+Afnon Gold	Афнон Золото
+Emerald	Изумрудный
+Countdown in top bar or card, calculation, Qibla, and Quran Radio	Таймер в панели или карточке, расчёт, Кибла и Коран-радио
+Top bar only	Только верхняя панель
+Hijri date in top bar	Дата Хиджры в верхней панели
+Hijri date adjustment	Корректировка даты Хиджры
+-2 days	-2 дня
+-1 day	-1 день
+0 (Standard)	0 (Стандарт)
++1 day	+1 день
++2 days	+2 дня
+Ramadan & Jumu'ah badges	Значки Рамадана и Джумы
+Calculation method	Метод расчёта
+100% offline astronomical calculation	100% автономный астрономический расчёт
+Muslim World League (MWL)	Всемирная исламская лига (MWL)
+ISNA (North America)	ISNA (Северная Америка)
+Egyptian General Authority	Египетское управление
+Umm al-Qura (Makkah)	Умм аль-Кура (Мекка)
+Karachi (Univ. of Islamic Sciences)	Карачи (Университет исламских наук)
+Gulf / UAE / Qatar	Персидский залив / ОАЭ / Катар
+Tehran	Тегеран
+Standard	Стандартный
+Tone	Звук
+Voice	Голос
+Minutes before each prayer	Минуты до каждой молитвы
+Traveler mode (Qasr > 80 km)	Режим путника (Каср > 80 км)
+Travel prayer (Du'a al-Safar)	Молитва путника (Дуа ас-Сафар)
+Prayer · GPS…	Намаз · GPS…
+Waiting for GPS signal	Ожидание сигнала GPS
+N	С
+NE	СВ
+E	В
+SE	ЮВ
+S	Ю
+SW	ЮЗ
+W	З
+NW	СЗ
+Companion	Компаньон
+Faith Companion	Религиозный компаньон
+Schedule & Compass	Расписание и компас
+Schedule & compass	Расписание и компас
+Devotional Radio	Духовное радио
+Nearest Worship	Ближайший храм
+Nearest Place of Worship	Ближайшее место поклонения
+Worship	Храм
+Crux · Auto Head Unit UI	Crux · Интерфейс автомагнитолы
+Free and open source. A new life for Android car head units.	Бесплатный проект с открытым исходным кодом. Новая жизнь для автомагнитол Android.
+Based on StradaOS	На основе StradaOS
+Upstream project by lordnordic-debug (GPL-3.0)	Исходный проект: lordnordic-debug (GPL-3.0)
+StradaOS by lordnordic-debug (GPL-3.0)	StradaOS от lordnordic-debug (GPL-3.0)
+Crux builds on StradaOS by lordnordic-debug, licensed under GNU GPL-3.0.	Crux основан на StradaOS от lordnordic-debug под лицензией GNU GPL-3.0.
+Upstream	Исходный проект
+Head unit Android version	Версия Android магнитолы
+Technical log to send to the developer (saved in English).	Технический журнал для разработчика (сохранён на английском).
+Exit Crux	Выйти из Crux
+Also notify about GitHub releases	Уведомлять также о релизах на GitHub
+Optional: GitHub downloads do not go through store review	Необязательно: загрузки с GitHub не проходят проверку магазина
+You installed Crux from {}. If you turn this on, Crux will check releases at github.com/{} once a day and offer to download them directly.\n\nThose downloads bypass store review and may be available earlier than the store.	Вы установили Crux из {}. Если включить, Crux будет раз в день проверять релизы на github.com/{} и предлагать прямую загрузку.\n\nЭти сборки не проходят проверку магазина и могут выходить раньше.
+Enable	Включить
+Star on GitHub	Поставить звезду на GitHub
+Help more drivers discover Crux	Помогите другим водителям узнать о Crux
+Star on GitHub ⭐	Звезда на GitHub ⭐
+Open the repository and tap Star. Thank you!	Откройте репозиторий и нажмите Star. Спасибо!
+Report a bug or suggest a feature	Сообщить об ошибке или предложить идею
+Open a GitHub issue (attach diagnostics)	Откройте issue на GitHub (приложите диагностику)
+Report an issue	Сообщить о проблеме
+Share your head unit model and Android version. You can attach the CruxDiag folder (System → Export diagnostics).	Укажите модель магнитолы и версию Android. Приложите папку CruxDiag (Система → Экспорт диагностики).
+Asia	Азия
+empty index	пустой индекс
+offline, retrying…	нет сети, повтор…
+file is incomplete	файл неполный
+could not save file	не удалось сохранить файл
+not enough storage space	недостаточно места на накопителе
+download interrupted	загрузка прервана
+Prayer/devotion schedules, sacred calendars, direction compass, travel prayer, and live radio	Расписание молитв, священные календари, компас, молитва в дорогу и радио
+Companion settings	Настройки компаньона
+Countdown placement, calculation options, compass, and radio	Расположение таймера, расчёт, компас и радио
+Active tradition	Активная традиция
+Schedule countdown	Обратный отсчёт
+Show in the top bar, on the home card, or both	Показывать в верхней панели, на карточке или везде
+Top bar and home card	Верхняя панель и карточка
+Home card only	Только на карточке
+Travel prayer on departure	Молитва в путь при отправлении
+Announces the travel prayer when driving faster than 15 km/h	Озвучивает молитву в дорогу при скорости выше 15 км/ч
+Displays the Islamic calendar beside the date	Показывает исламский календарь рядом с датой
+Match your local lunar sighting	Для совпадения с местным наблюдением луны
+Shows Iftar/Suhoor during Ramadan and Friday reminder	Показывает ифтар и сухур в Рамадан и напоминание в пятницу
+Prayer calculation & alerts	Расчёт молитв и оповещения
+Asr juristic school	Мазхаб для Асра
+Alert at prayer time	Оповещение во время молитвы
+Briefly ducks music for the chime or voice	Приглушает музыку для сигнала или голоса
+Advance reminder	Предварительное напоминание
+Travel (Safar)	Путешествие (Сафар)
+Detects long routes or distance from Home	Определяет длинные маршруты или расстояние от дома
+Active	Активно
+Tools	Инструменты
+Daily schedule	Дневное расписание
+View times and direction to {}	Расписание и направление к {}
+View daily schedule and sacred calendar	Дневное расписание и календарь
+Sacred text, translation, and voice playback	Священный текст, перевод и озвучка
+{} live devotional stations	{} духовных радиостанций
+Offline (.map) or online search	Поиск офлайн (.map) или онлайн
+Islam	Ислам
+Christianity	Христианство
+Judaism	Иудаизм
+Hinduism	Индуизм
+Sikhism	Сикхизм
+Christian Radio	Христианское радио
+Jewish Radio	Еврейское радио
+Gurbani Radio	Радио Гурбани
+Prayer	Молитва
+Tap for details	Нажмите для деталей
+Waiting for GPS signal to calculate local times.	Ожидание сигнала GPS для расчёта местного времени.
+Arrow points relative to the vehicle heading	Стрелка указывает направление относительно курса авто
+Arrow points relative to North (drive to calibrate heading)	Стрелка указывает относительно севера (проедьте для калибровки)
+Listen (Voice)	Слушать (голос)
+Kaaba	Кааба
+Church	Церковь
+Synagogue	Синагога
+Temple	Храм
+Gurdwara	Гурдвара
+Nearest Church	Ближайшая церковь
+Nearest Synagogue	Ближайшая синагога
+Nearest Temple	Ближайший храм
+Nearest Gurdwara	Ближайшая гурдвара
+Nearest {}	Ближайший: {}
+Sunday Worship	Воскресное богослужение
+Devotion · GPS…	Молитва · GPS…
+Morning Prayer	Утренняя молитва
+Midday Prayer	Полуденная молитва
+Evening Vespers	Вечерня
+Night Compline	Повечерие
+Traveler's Safe Driving Prayer	Молитва водителя в путь
+Christmas Day	Рождество
+Easter Sunday	Пасха
+Good Friday	Страстная пятница
+Lent	Великий пост
+Advent	Адвент
+Mizrach (Jerusalem)	Мизрах (Иерусалим)
+Jerusalem	Иерусалим
+Wayfarer's Prayer (Tefilat HaDerech)	Молитва путника (Тфилат ха-Дерех)
+Zmanim · GPS…	Зманим · GPS…
+Shabbat	Шаббат
+Safe Journey Mantra (Shubh Yatra)	Мантра безопасного пути (Шубх Ятра)
+Panchang · GPS…	Панчанг · GPS…
+Travel Prayer (Ardas Shabad)	Молитва в путь (Ардас Шабад)
+Nitnem · GPS…	Нитнем · GPS…
+Stop	Стоп
+Safar	Сафар
+Quran	Коран
+Radio	Радио
+Masjid	Мечеть
+Nearest Masjid	Ближайшая мечеть
+Iftar	Ифтар
+Suhoor	Сухур
+Qasr	Каср
+Travel (Qasr)	Путь (Каср)
+Prayer time	Время молитвы
+in %d min	через %d мин
+Quran Radio	Радио Коран
+Qibla	Кибла
+Qibla direction	Направление Киблы
+Distance to Kaaba	Расстояние до Каабы
+Connecting…	Подключение…
+LIVE	ПРЯМОЙ ЭФИР
+Paused	Пауза
+2 rak'ahs (Qasr)	2 ракаата (Каср)
+3 rak'ahs	3 ракаата
+2 rak'ahs	2 ракаата
+Ramadan	Рамадан
+Jumu'ah	Джума
+Day of Arafah	День Арафа
+White Days	Белые дни
+Eid al-Fitr	Ид аль-Фитр
+Eid al-Adha	Ид аль-Адха
+Ashura	Ашура
+Tefilah	Тфила
+Yatra	Ятра
+Bhajans	Бхаджаны
+Ardas	Ардас
+Gurbani	Гурбани
+Panchang	Панчанг
+Nitnem	Нитнем
+Safar active (>80 km): Dhuhr + Asr and Maghrib + Isha may be combined (Jam').	Режим Сафар (>80 км): Зухр+Аср и Магриб+Иша можно объединять (Джам).
+Christmastide	Святки
+Epiphany	Богоявление
+Palm Sunday	Вербное воскресенье
+Eastertide	Пасхалия
+Pentecost	Пятидесятница
+Ordinary Time	Рядовое время
+Rosh Hashanah	Рош ха-Шана
+Yom Kippur	Йом-Кипур
+Hanukkah	Ханука
+Passover	Песах
+Ekadashi	Экадаши
+Purnima	Пурнима
+Amavasya	Амавасья
+Rahu Kaal	Раху Каал
+Daily window	Ежедневный интервал
+Tithi	Титхи
+Shukla Paksha	Шукла Пакша
+Krishna Paksha	Кришна Пакша
+Vaisakhi	Вайсакхи
+Erev Shabbat	Канун Шаббата
+Sukkot	Суккот
+Purim	Пурим
+Alot HaShachar	Алот ха-Шахар
+Netz HaHamah (Sunrise)	Нец ха-Хама (Восход)
+Sof Zman Shema	Соф Зман Шма
+Chatzot	Хацот (Полдень)
+Mincha Gedolah	Минха Гдола
+Plag HaMincha	Плаг ха-Минха
+Candle Lighting	Зажигание свечей
+Shkiah (Sunset)	Шкия (Закат)
+Havdalah (Tzeit)	Авдала (Цет)
+Tzeit HaKochavim	Цет ха-Кохавим
+Brahma Muhurta	Брахма Мухурта
+Suryodaya (Sunrise)	Сурьодая (Восход)
+Abhijit Muhurta	Абхиджит Мухурта
+Sandhya (Sunset)	Сандхья (Закат)
+Amrit Vela	Амрит Вела
+Sunrise (Asa Di Var)	Восход (Аса Ди Вар)
+Rehras Sahib	Рехрас Сахиб
+Kirtan Sohila	Киртан Сохила
+The Lord will watch over your coming and going both now and forevermore.	Господь будет охранять выхождение твоё и вхождение твоё отныне и вовек.
+Heavenly Father, grant me wisdom, alertness, and patience on the road. Watch over every passenger and fellow traveler, and bring us safely to our destination. Amen.	Небесный Отец, даруй мне мудрость, внимательность и терпение в пути. Храни каждого пассажира и попутчика и благополучно доведи нас до цели. Аминь.
+Travel prayer	Молитва в путь
+Nearest	Ближайший
+Saved: Map navigation	Сохранено: Навигация по карте
+Removed from favorites	Удалено из избранного
+Show remaining time	Показывать оставшееся время
+Show arrival time	Показывать время прибытия
+Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display	Афнон: изумрудная ночь. Авто: расписание. Солнце: восход/закат по GPS. Система: фары/экран
+Digital	Цифровой
+Normal	Обычный
+Color	Цвет
+Auto	Авто
+Zoom: {}	Масштаб: {}
+error: {}	ошибка: {}
+no	нет
+Hospital	Больница
+Hotel	Отель
+Error	Ошибка

@@ -1,8 +1,8 @@
 #!/bin/bash
 # Bloque 8 (2.20 / 2.20.1): velocímetro analógico/mixto y mantenimientos a medida.
 API=$1; OUT=$2; mkdir -p $OUT
-PKG=com.stradaos.launcher.debug
-ACT=$PKG/com.stradaos.launcher.Main
+PKG=com.crux.launcher.debug
+ACT=$PKG/com.crux.launcher.Main
 adb wait-for-device
 for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done
 sleep 15
@@ -34,6 +34,6 @@ adb shell input keyevent 4; sleep 2
 go ajustes:2 6; shot 08-lista-mantenimientos
 go inicio 3; go diseno:base 4; go vel:85 3; shot 09-digital-sin-cambios
 go inicio 3; go diseno:base 4
-adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime: (java|Caused|\tat com.stradaos)" | tail -40 > $OUT/logcat.txt
-if grep -q "com.stradaos" $OUT/logcat.txt; then echo "CIERRE" > $OUT/CIERRES.txt; fi
+adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime: (java|Caused|\tat com.crux)" | tail -40 > $OUT/logcat.txt
+if grep -q "com.crux" $OUT/logcat.txt; then echo "CIERRE" > $OUT/CIERRES.txt; fi
 ls -l $OUT

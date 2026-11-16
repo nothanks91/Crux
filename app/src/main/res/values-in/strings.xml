@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acc_desc">Memungkinkan Crux menampilkan sampul album dan trek Android Auto dengan membaca notifikasi Open Headunit. Tidak membaca hal lain.</string>
+    <string name="acc_label">Sampul album Android Auto</string>
+</resources>

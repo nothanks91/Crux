@@ -1,14 +1,12 @@
-<p><b>StradaOS</b> le da una nueva vida a la pantalla Android de tu carro: reemplaza el menú genérico de fábrica por una pantalla de inicio moderna, sin flashear nada y sin tocar el sistema.</p>
-<p>Está pensado para las radios que dicen «Android 6 o superior» pero por dentro corren Android 4.x, donde ya no funciona la Play Store y casi ninguna app se instala. También funciona en pantallas modernas.</p>
-<p><b>Funciones</b></p>
+<p><b>Crux</b> (basado en <b>StradaOS</b> de lordnordic-debug) le da una nueva vida a la pantalla Android de tu carro: reemplaza el menú genérico de fábrica por una pantalla de inicio moderna con navegación paso a paso, tráfico en vivo y un compañero multirreligioso, sin flashear nada ni tocar el sistema.</p>
+<p><b>Novedades en Crux</b></p>
 <ul>
-<li>Mapa en vivo y sin conexión: descarga el mapa de tu país desde la app y úsalo sin internet.</li>
-<li>Botones de Android Auto y CarPlay: abre la app de proyección de tu pantalla o Open Headunit.</li>
-<li>Tu música en el inicio: título, artista y tiempo de lo que suena por Bluetooth; con Android Auto, también la carátula.</li>
-<li>Velocímetro por GPS, clima, reloj, recordatorio de cambio de aceite y la foto de tu vehículo con el fondo quitado.</li>
-<li>Diseña tu inicio: reproductor a la izquierda o a la derecha, barra normal, compacta o lateral, y Android Auto y CarPlay plegables.</li>
-<li>Barra inferior a tu medida y apps ocultables. La cámara de reversa sigue funcionando.</li>
-<li>Modo oscuro, claro, por horario o del sistema, 10 colores y 9 idiomas.</li>
-<li>Avisos de actualización con código QR.</li>
+<li><b>Compañero multirreligioso modular:</b> Elige entre <b>Apagado</b>, <b>Islam</b> (oraciones, fecha Hijri, Iftar/Suhoor, brújula Qibla, modo Safar, Du'a al-Safar y Radio Corán), <b>Cristianismo</b>, <b>Judaísmo</b> (Zmanim, calendario hebreo, brújula a Jerusalén, Tefilat HaDerech), <b>Hinduismo</b> (Panchang, Tithi, Shubh Yatra) y <b>Sijismo</b> (Nanakshahi, Nitnem, Ardas y Radio Gurbani).</li>
+<li><b>Navegación paso a paso integrada:</b> Búsqueda en línea y sin conexión (.map), rutas A* sin internet, guía por voz con atenuación de música, carriles, rutas alternativas y tráfico en vivo opcional (TomTom).</li>
+<li><b>Inglés nativo y 14 idiomas:</b> Inglés, español, árabe, urdu, indonesio, hindi, ruso, chino, francés, alemán, italiano, portugués, malayo y turco.</li>
+</ul>
+<p><b>Funciones base de StradaOS</b></p>
+<ul>
+<li>Mapa en vivo y sin conexión, botones de Android Auto y CarPlay, reproductor con carátula, velocímetro GPS, clima, recordatorios de aceite y mantenimiento, foto del vehículo sin fondo, copia de seguridad USB y diseños personalizables.</li>
 </ul>
 <p>Compatible desde Android 4.1. Pesa menos de 1 MB. Gratis, sin anuncios y de código abierto (GPL-3.0).</p>

@@ -2,8 +2,8 @@
 # Bloque 9 (2.21): ventanas propias, diagnósticos traducidos, copia de seguridad, francés y diseño vertical.
 # Uso: bloque9.sh API APK CARPETA
 API=$1; APK=$2; OUT=$3; mkdir -p $OUT
-PKG=com.stradaos.launcher.debug
-ACT=$PKG/com.stradaos.launcher.Main
+PKG=com.crux.launcher.debug
+ACT=$PKG/com.crux.launcher.Main
 adb wait-for-device
 for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done
 sleep 15
@@ -99,7 +99,7 @@ go ajustes:1 5; shot x03-ajustes-vehiculo
 go ajustes:3 5; adb shell input swipe 600 500 600 100 400; sleep 1; adb shell input swipe 600 500 600 100 400; sleep 2; shot x04-ajustes-pantalla
 go barra:0 5; go inicio 4; shot x05-barra-de-vuelta
 adb shell "run-as $PKG cat files/fallos.txt" > "$OUT/fallos.txt" 2>/dev/null || true
-adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime: (java|Caused|\tat com.stradaos)" | tail -60 > $OUT/logcat.txt
-if grep -q "com.stradaos" $OUT/logcat.txt; then echo "CIERRE" > $OUT/CIERRES.txt; fi
+adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime: (java|Caused|\tat com.crux)" | tail -60 > $OUT/logcat.txt
+if grep -q "com.crux" $OUT/logcat.txt; then echo "CIERRE" > $OUT/CIERRES.txt; fi
 grep "PRUEBA copia" "$OUT/fallos.txt" || echo "sin resultado de la copia"
 ls -l $OUT

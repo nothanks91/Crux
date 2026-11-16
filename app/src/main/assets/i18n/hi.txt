@@ -1,0 +1,1287 @@
+# Crux · hi translation. Format: english<TAB>translation. See I18n.java.
+Camera	कैमरा
+Files	फ़ाइलें
+Settings	सेटिंग्स
+Music	संगीत
+Navigation	नेविगेशन
+Browser	ब्राउज़र
+Web browser	वेब ब्राउज़र
+Head unit	हेड यूनिट
+First choose the Bluetooth music app	पहले ब्लूटूथ म्यूज़िक ऐप चुनें
+Bluetooth music	ब्लूटूथ संगीत
+Couldn't open the app	ऐप नहीं खुल सका
+My app	मेरा ऐप
+My vehicle	मेरा वाहन
+Tap to add a photo of your vehicle	अपने वाहन की फ़ोटो जोड़ने के लिए टैप करें
+Speed	गति
+Map diagnostics	मानचित्र निदान
+Searching for GPS…	GPS खोजा जा रहा है…
+Searching GPS	GPS खोज जारी
+Live · offline	लाइव · ऑफ़लाइन
+Last position · offline	अंतिम स्थिति · ऑफ़लाइन
+Live map	लाइव मानचित्र
+Last known position	अंतिम ज्ञात स्थिति
+Nothing playing	कुछ नहीं चल रहा
+Radio, Bluetooth or USB	रेडियो, ब्लूटूथ या USB
+Internet on the screen	स्क्रीन पर इंटरनेट
+Couldn't open “{}”. Long-press it to choose another app.	“{}” नहीं खुल सका। दूसरा ऐप चुनने के लिए देर तक दबाएँ।
+Button {} · {}	बटन {} · {}
+Change app or function	ऐप या फ़ंक्शन बदलें
+Rename	नाम बदलें
+Reset ({})	रीसेट ({})
+Button reset	बटन रीसेट हुआ
+Close	बंद करें
+Close  ✕	बंद करें  ✕
+★  Crux functions (Music, Navigation, Android Auto…)	★  Crux फ़ंक्शन (संगीत, नेविगेशन, Android Auto…)
+What does button {} open?	बटन {} क्या खोलता है?
+Button {} function	बटन {} फ़ंक्शन
+Button {} name (empty = the app's name)	बटन {} नाम (खाली = ऐप का नाम)
+Save	सहेजें
+Cancel	रद्द करें
+Saved: {}	सहेजा गया: {}
+Choose your music app	अपना संगीत ऐप चुनें
+Choose your navigation app	अपना नेविगेशन ऐप चुनें
+Automatic · {}	स्वचालित · {}
+Good morning	सुप्रभात
+Good afternoon	नमस्कार
+Good evening	शुभ संध्या
+Player diagnostics	प्लेयर निदान
+Accessibility	एक्सेसिबिलिटी
+Turn on “Android Auto album art” (Crux)	“Android Auto एल्बम आर्ट” (Crux) चालू करें
+Couldn't open Accessibility	एक्सेसिबिलिटी नहीं खुल सकी
+Turn on “AA current track” in Open Headunit	Open Headunit में “AA current track” चालू करें
+“No installed apps work with this USB accessory”	“इस USB एक्सेसरी के साथ कोई इंस्टॉल किया गया ऐप काम नहीं करता”
+That message is caused by a factory mirroring app (EasyConnection/CarbitLink) that grabs the USB before the app you chose.\n\n1. Unplug the phone.\n2. Settings → Apps → EasyConnection → “Clear data”.\n3. Turn the car off and on.\n4. In Open Headunit → USB, if your phone shows as “Ignored”, tap it to allow it.	यह संदेश फ़ैक्टरी मिररिंग ऐप (EasyConnection/CarbitLink) के कारण आता है जो आपके चुने हुए ऐप से पहले USB ले लेता है।\n\n1. फ़ोन निकालें।\n2. Settings → Apps → EasyConnection → “Clear data” करें।\n3. कार बंद करके चालू करें।\n4. Open Headunit → USB में, यदि फ़ोन “Ignored” दिखे तो अनुमति देने के लिए टैप करें।
+Open EasyConnection	EasyConnection खोलें
+No mirroring apps installed	कोई मिररिंग ऐप इंस्टॉल नहीं है
+Exporting… this can take a minute	निर्यात हो रहा है… इसमें एक मिनट लग सकता है
+Diagnostics ready	निदान तैयार है
+Saved to:\n{}\n\nCopy the CruxDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	यहाँ सहेजा गया:\n{}\n\nCruxDiag फ़ोल्डर को USB ड्राइव में कॉपी करें और GitHub पर Crux रिपॉज़िटरी में जोड़ें।
+12 hours	12 घंटे
+24 hours	24 घंटे
+Automatic	स्वचालित
+12 hours (a.m./p.m.)	12 घंटे (AM/PM)
+Time format	समय प्रारूप
+Applies when Crux restarts	Crux पुनः शुरू होने पर लागू होगा
+Red	लाल
+Orange	नारंगी
+Yellow	पीला
+Green	हरा
+Teal	टील
+Blue	नीला
+Purple	बैंगनी
+Pink	गुलाबी
+Silver	सिल्वर
+Welcome to Crux	Crux में आपका स्वागत है
+Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.	आइए लॉन्चर को अपने अनुसार सेट करें: आपका नाम, वाहन, रंग और फ़ोटो। इसमें एक मिनट से कम लगेगा और आप बाद में ⚙ से बदल सकते हैं।
+Start	शुरू करें
+What's your name?	आपका नाम क्या है?
+Vehicle name (e.g. Mazda 2, Spark GT)	वाहन का नाम (जैसे Swift, City)
+Short tag (trim or plate). Leave it empty if you don't want one	संक्षिप्त टैग (मॉडल या नंबर प्लेट)। खाली छोड़ सकते हैं
+Later	बाद में
+Not found	नहीं मिला
+Which app does each button open?	प्रत्येक बटन कौन सा ऐप खोलता है?
+Looks good	अच्छा लग रहा है
+Next	अगला
+Accent color	एक्सेंट रंग
+Choose another photo	दूसरी फ़ोटो चुनें
+Remove the photo	फ़ोटो हटाएँ
+Choose photo	फ़ोटो चुनें
+Vehicle photo	वाहन की फ़ोटो
+Where should we get the photo from?	फ़ोटो कहाँ से लें?
+Tip: use a side or front photo of the car on a plain background (white, gray or sky). The background is removed automatically.	सुझाव: साफ़ पृष्ठभूमि (सफ़ेद, ग्रे, आसमान) में कार की फ़ोटो चुनें। पृष्ठभूमि अपने आप हट जाएगी।
+Storage / USB	स्टोरेज / USB
+Gallery	गैलरी
+Choose the photo	फ़ोटो चुनें
+Looking for photos…	फ़ोटो खोजी जा रही हैं…
+No photos found (.jpg/.png). Copy them to the USB drive or to Download.	कोई फ़ोटो (.jpg/.png) नहीं मिली। USB या Download फ़ोल्डर में कॉपी करें।
+Removing the background…	पृष्ठभूमि हटाई जा रही है…
+Couldn't open the image	छवि नहीं खुल सकी
+Couldn't open the image: {}	छवि नहीं खुल सकी: {}
+The photo already has a transparent background	फ़ोटो की पृष्ठभूमि पहले से पारदर्शी है
+No plain background detected (it will be used as is)	कोई सादा बैकग्राउंड नहीं मिला (ज्यों का त्यों उपयोग होगा)
+Preview · level {} of 4	पूर्वावलोकन · स्तर {} / 4
+Preview · level {} of 4 (also removes the floor reflection)	पूर्वावलोकन · स्तर {} / 4 (फ़र्श की छाया भी हटाता है)
+Use this one	इसे उपयोग करें
+Photo saved	फ़ोटो सहेजी गई
+Couldn't save the photo	फ़ोटो सहेजी नहीं जा सकी
+Remove more background	अधिक पृष्ठभूमि हटाएँ
+Removing more background…	अधिक पृष्ठभूमि हटाई जा रही है…
+Not a valid image	मान्य छवि नहीं है
+Chosen app	चुना गया ऐप
+CarPlay needs an Apple authentication chip inside the head unit, so it can't be enabled with an app alone.\n\n• If your screen has built-in CarPlay, long-press this button and choose its app (ZLink, CarLink, TLink…).\n• If not, you can use a USB CarPlay adapter for Android screens (Carlinkit/AutoKit style): install its app and this button will open it.	CarPlay के लिए हेड यूनिट में Apple चिप आवश्यक है, इसलिए यह केवल ऐप से चालू नहीं हो सकता।\n\n• यदि बिल्ट-इन CarPlay है, तो बटन को देर तक दबाकर ऐप चुनें (ZLink, CarLink, TLink…)।\n• अन्यथा Android के लिए USB CarPlay अडैप्टर उपयोग करें।
+Got it	समझ गया
+Choose app	ऐप चुनें
+Back to home	होम पर लौटें
+Your vehicle	आपका वाहन
+Appearance	दिखावट
+Connection	कनेक्शन
+Shortcuts & apps	शॉर्टकट और ऐप्स
+Map & weather	मानचित्र और मौसम
+System	सिस्टम
+About	परिचय
+Details	विवरण
+Your name	आपका नाम
+Shown in the home screen greeting	होम स्क्रीन अभिवादन में दिखता है
+Vehicle name	वाहन का नाम
+Tag	टैग
+Trim or plate. Leave it empty to hide it	मॉडल या प्लेट। छिपाने के लिए खाली छोड़ें
+Tag (empty to hide it)	टैग (छिपाने हेतु खाली छोड़ें)
+Photo	फ़ोटो
+It's cropped and its background removed automatically	अपने आप क्रॉप होकर पृष्ठभूमि हटती है
+Set	सेट है
+No photo	कोई फ़ोटो नहीं
+Language	भाषा
+Automatic: the system's language	स्वचालित: सिस्टम की भाषा
+Theme	थीम
+Mode	मोड
+Automatic: light from 6 a.m. to 6 p.m.	स्वचालित: सुबह 6 से शाम 6 तक हल्का
+Dark	गहरा (डार्क)
+Light	हल्का (लाइट)
+Buttons, player ring, route and tags	बटन, प्लेयर रिंग, मार्ग और टैग
+Clock	घड़ी
+Phone	फ़ोन
+How to connect the phone	फ़ोन कैसे कनेक्ट करें
+The app that opens when connecting via USB	USB से जुड़ने पर खुलने वाला ऐप
+Ask	पूछें
+Android Auto app	Android Auto ऐप
+Orange button on the center card	मध्य कार्ड पर नारंगी बटन
+CarPlay app	CarPlay ऐप
+Needs a screen with CarPlay or an adapter	CarPlay स्क्रीन या अडैप्टर चाहिए
+None	कोई नहीं
+Help	मदद
+The phone says “No installed apps work…”	फ़ोन कहता है “कोई इंस्टॉल ऐप काम नहीं करता…”
+How to stop EasyConnection from grabbing the USB	EasyConnection को USB लेने से कैसे रोकें
+Bottom bar (long-press them on the home screen to change them)	निचला बार (बदलने के लिए होम स्क्रीन पर देर तक दबाएँ)
+Function: {}	फ़ंक्शन: {}
+Preferred apps	पसंदीदा ऐप्स
+Opens when you tap the player	प्लेयर दबाने पर खुलता है
+Tap to choose	चुनने के लिए टैप करें
+Opens with the map button	मैप बटन से खुलता है
+App for each function	प्रत्येक फ़ंक्शन के लिए ऐप
+The app that plays Bluetooth audio (used to switch the sound)	ब्लूटूथ ऑडियो चलाने वाला ऐप (आवाज़ बदलने हेतु)
+Review all buttons	सभी बटन जाँचें
+Quick list of what each one opens, like in the setup wizard	हर बटन क्या खोलता है, इसकी त्वरित सूची
+Reset	रीसेट
+Reset shortcuts	शॉर्टकट रीसेट करें
+The bar goes back to default and factory apps are searched again	बार डिफ़ॉल्ट पर लौटता है और फ़ैक्टरी ऐप्स फिर खोजे जाते हैं
+Shortcuts reset	शॉर्टकट रीसेट हुए
+Weather	मौसम
+Show the weather	मौसम दिखाएँ
+At the top, next to the greeting (needs internet)	ऊपर अभिवादन के पास (इंटरनेट आवश्यक)
+Unit	इकाई
+City	शहर
+Empty = automatic via GPS	खाली = GPS द्वारा स्वचालित
+City (empty = automatic via GPS)	शहर (खाली = GPS द्वारा स्वचालित)
+Preferred navigation app	पसंदीदा नेविगेशन ऐप
+Opens with the map button (Waze, Maps, OsmAnd…)	मैप बटन से खुलता है (Waze, Maps, OsmAnd…)
+Map	मानचित्र
+Map brightness	मानचित्र चमक
+Dark mode only	केवल डार्क मोड
+Low	कम
+Medium	मध्यम
+High	अधिक
+Sources tried and errors	प्रयास किए गए स्रोत और त्रुटियाँ
+Map unavailable	मानचित्र अनुपलब्ध
+Map source (advanced)	मानचित्र स्रोत (उन्नत)
+Custom URL with {z}/{x}/{y}	{z}/{x}/{y} के साथ कस्टम URL
+Custom	कस्टम
+Tile URL {z}/{x}/{y} (empty = automatic)	टाइल URL {z}/{x}/{y} (खाली = स्वचालित)
+© OpenStreetMap contributors	© OpenStreetMap योगदानकर्ता
+Music app	संगीत ऐप
+Preferred music app	पसंदीदा संगीत ऐप
+Opens when you tap the player on the home screen	होम स्क्रीन पर प्लेयर दबाने पर खुलता है
+Now playing	अभी चल रहा है
+Android Auto album art	Android Auto एल्बम आर्ट
+Reads the Open Headunit notification (accessibility)	Open Headunit अधिसूचना पढ़ता है (एक्सेसिबिलिटी)
+On	चालू
+Off	बंद
+Music from any app	किसी भी ऐप से संगीत
+Android 5+: notification access	Android 5+: अधिसूचना अनुमति
+Couldn't open the setting	सेटिंग नहीं खुल सकी
+Active source, notification reader and Bluetooth	सक्रिय स्रोत, अधिसूचना रीडर और ब्लूटूथ
+Bluetooth audio	ब्लूटूथ ऑडियो
+Back to Bluetooth when Android Auto disconnects	Android Auto डिस्कनेक्ट होने पर वापस ब्लूटूथ
+When the cable is unplugged, briefly opens the Bluetooth music app so the sound keeps playing over Bluetooth	केबल निकालने पर ब्लूटूथ ऐप थोड़ी देर खोलता है ताकि संगीत चलता रहे
+Listen to Bluetooth	ब्लूटूथ सुनें
+On this screen, tap ▶ on the home screen: Crux switches the sound to Bluetooth (for example, coming from the radio)	इस स्क्रीन पर होम ▶ दबाएँ: Crux आवाज़ ब्लूटूथ पर स्विच करता है
+Switch to Bluetooth when you press play on the phone (beta)	फ़ोन पर प्ले दबाने पर ब्लूटूथ पर जाएँ (बीटा)
+Briefly opens “Bluetooth audio” and comes back. Some screens don't detect play from the phone	थोड़ी देर “Bluetooth audio” खोलकर वापस आता है। कुछ स्क्रीन फ़ोन का प्ले नहीं पकड़तीं
+Try now	अभी आज़माएँ
+Briefly opens “Bluetooth audio” and returns home	थोड़ी देर “Bluetooth audio” खोलकर होम पर आता है
+Open the Bluetooth music app when the phone connects	फ़ोन जुड़ने पर ब्लूटूथ संगीत ऐप खोलें
+For screens that only play Bluetooth with their app open: opens it for a moment and returns home	उन स्क्रीन के लिए जहाँ ब्लूटूथ केवल ऐप खुले होने पर चलता है
+Bluetooth music app	ब्लूटूथ संगीत ऐप
+The one that plays Bluetooth on this screen	जो इस स्क्रीन पर ब्लूटूथ चलाता है
+Time before returning home	होम लौटने से पहले समय
+Raise it if the audio cuts out when returning	वापस आते समय आवाज़ कटे तो इसे बढ़ाएँ
+Opens the Bluetooth music app and returns home	ब्लूटूथ संगीत ऐप खोलकर होम लौटता है
+Advanced	उन्नत
+Extra music broadcasts	अतिरिक्त संगीत प्रसारण
+Broadcast names from other head units	अन्य हेड यूनिट से प्रसारण नाम
+Extra broadcast actions (comma separated)	अतिरिक्त ब्रॉडकास्ट क्रियाएँ (कॉमा से अलग)
+Head unit settings	हेड यूनिट सेटिंग्स
+The screen's settings (the brand's own, if any)	स्क्रीन की अपनी सेटिंग्स (यदि हों)
+Setup wizard	सेटअप विज़ार्ड
+Name, vehicle, color and photo	नाम, वाहन, रंग और फ़ोटो
+Compatibility	संगतता
+What works on this screen	इस स्क्रीन पर क्या काम करता है
+Each feature, the Android version it needs and its status here	प्रत्येक सुविधा, आवश्यक Android और यहाँ स्थिति
+Support	सहायता
+Export diagnostics	निदान निर्यात करें
+Saves information about the audio apps to internal storage	ऑडियो ऐप्स की जानकारी आंतरिक स्टोरेज में सहेजता है
+This screen:	यह स्क्रीन:
+Note: the screen says Android {}, but inside it's {}.	नोट: स्क्रीन Android {} कहती है, पर अंदर {} है।
+Requires:	आवश्यकता:
+Here:	यहाँ:
+Home, map, weather, speedometer	होम, मानचित्र, मौसम, स्पीडोमीटर
+Track and album art over Bluetooth	ब्लूटूथ पर ट्रैक और एल्बम आर्ट
+factory Bluetooth app detected	फ़ैक्टरी ब्लूटूथ ऐप मिला
+depends on the brand	ब्रांड पर निर्भर
+Home ▶ button switches the sound to Bluetooth	होम ▶ बटन आवाज़ को ब्लूटूथ पर बदलता है
+Clinkway / Autochips screens	Clinkway / Autochips स्क्रीन
+works even coming from the radio	रेडियो से आने पर भी काम करता है
+on other brands: “Open the Bluetooth music app when the phone connects”	अन्य ब्रांड पर: “फ़ोन जुड़ने पर ब्लूटूथ संगीत ऐप खोलें”
+on	चालू
+off; some screens don't detect play from the phone	बंद; कुछ स्क्रीन फ़ोन का प्ले नहीं पहचानतीं
+Android Auto album art (Open Headunit)	Android Auto एल्बम आर्ट (Open Headunit)
+Android 4.1+ · accessibility	Android 4.1+ · एक्सेसिबिलिटी
+accessibility not turned on yet	एक्सेसिबिलिटी अभी चालू नहीं
+Music from any app (Spotify, YouTube…)	किसी भी ऐप से संगीत (Spotify, YouTube…)
+notification access not granted yet	अधिसूचना अनुमति नहीं दी गई
+not available on {}	{} पर उपलब्ध नहीं
+Android Auto with Open Headunit	Open Headunit के साथ Android Auto
+Android 4.1+ · USB cable	Android 4.1+ · USB केबल
+Open Headunit installed	Open Headunit इंस्टॉल है
+Open Headunit not installed yet	Open Headunit इंस्टॉल नहीं है
+Screen's own Android Auto / CarPlay	स्क्रीन का स्वयं का Android Auto / CarPlay
+If the screen has it	यदि स्क्रीन में हो
+not detected	नहीं मिला
+Screen with CarPlay or USB adapter	CarPlay स्क्रीन या USB अडैप्टर
+Map with secure internet (TLS 1.2)	सुरक्षित इंटरनेट (TLS 1.2) के साथ मानचित्र
+Android 4.1+ (Crux enables it)	Android 4.1+ (Crux इसे सक्षम करता है)
+on Android 4.x only some map servers respond	Android 4.x पर केवल कुछ मानचित्र सर्वर उत्तर देते हैं
+Install updates from the app	ऐप से अपडेट इंस्टॉल करें
+asks for “Install unknown apps” permission	“अज्ञात ऐप्स इंस्टॉल करें” अनुमति मांगता है
+No crashes logged	कोई क्रैश दर्ज नहीं
+Crash log	क्रैश लॉग
+Clear	साफ़ करें
+Log cleared	लॉग साफ़ किया गया
+Free and open source. A new life for Android car screens.	मुफ़्त और ओपन सोर्स। Android कार स्क्रीन के लिए नया जीवन।
+Version	संस्करण
+Screen's Android	स्क्रीन का Android
+Actual: {} · see what works here	वास्तविक: {} · देखें यहाँ क्या चलता है
+Unexpected crashes or freezes of Crux on this screen	इस स्क्रीन पर Crux का अनपेक्षित क्रैश या हैंग होना
+No crashes	कोई क्रैश नहीं
+View	देखें
+Updates	अपडेट
+Installed from {}	{} से इंस्टॉल किया गया
+Updates arrive through that app	अपडेट उसी ऐप के माध्यम से मिलते हैं
+Also notify about versions on GitHub	GitHub संस्करणों की सूचना भी दें
+Check for updates automatically	स्वचालित रूप से अपडेट जांचें
+Optional: GitHub downloads don't go through the store's review	वैकल्पिक: GitHub डाउनलोड स्टोर समीक्षा से नहीं गुज़रते
+When Crux opens with internet, once a day	इंटरनेट के साथ Crux खुलने पर, दिन में एक बार
+Updates from GitHub	GitHub से अपडेट
+You installed Crux from {}. If you turn this on, Crux will check the versions published at github.com/{} once a day and offer to download them from there.\n\nThose downloads don't go through the store's review. GitHub may have a version a little before the store.	आपने Crux को {} से इंस्टॉल किया है। इसे चालू करने पर Crux प्रतिदिन github.com/{} पर नए संस्करण जांचेगा।\n\nये डाउनलोड स्टोर समीक्षा के बिना होते हैं।
+Turn on	चालू करें
+Update channel	अपडेट चैनल
+Check for updates	अपडेट जांचें
+Not checked yet	अभी तक जांचा नहीं गया
+Last checked: {}	अंतिम जांच: {}
+Community	समुदाय
+Star it on GitHub	GitHub पर स्टार दें
+Helps more people find Crux	अधिक लोगों को Crux खोजने में मदद करता है
+Give it a star ⭐	स्टार दें ⭐
+Open the repository and tap “Star”. Thanks!	रिपॉज़िटरी खोलें और “Star” दबाएँ। धन्यवाद!
+Donate	दान करें
+If Crux brought your screen back to life, buy me a coffee	यदि Crux ने आपकी स्क्रीन में नई जान डाली तो एक कॉफ़ी पिलाएँ
+Support the project ☕	प्रोजेक्ट का समर्थन करें ☕
+Crux is free. Donations help maintain it and test it on more screens.	Crux मुफ़्त है। दान इसे बनाए रखने में मदद करता है।
+Report a problem or suggest something	समस्या रिपोर्ट करें या सुझाव दें
+Create an issue on GitHub (attach the diagnostics)	GitHub पर इश्यू बनाएँ (निदान संलग्न करें)
+Report a problem	समस्या रिपोर्ट करें
+Tell us your screen model and its Android version. You can attach the CruxDiag folder (System → Export diagnostics).	अपनी स्क्रीन मॉडल और Android संस्करण बताएँ। CruxDiag फ़ोल्डर संलग्न करें (सिस्टम → निदान निर्यात)।
+Source code	सोर्स कोड
+GPL-3.0 license	GPL-3.0 लाइसेंस
+Credits & licenses	श्रेय और लाइसेंस
+License	लाइसेंस
+Maps	मानचित्र
+© OpenStreetMap contributors, OpenTopoMap, Esri	© OpenStreetMap, OpenTopoMap, Esri योगदानकर्ता
+Open Headunit (GPL-3.0) · Android Auto is a Google trademark	Open Headunit (GPL-3.0) · Android Auto Google का ट्रेडमार्क है
+QR codes	QR कोड
+Icons	आइकन
+Root certificates	रूट प्रमाणपत्र
+Checking for updates…	अपडेट जांचे जा रहे हैं…
+Couldn't check	जांच नहीं हो सकी
+This screen couldn't connect to GitHub ({}). You can check the versions from your phone:	यह स्क्रीन GitHub से नहीं जुड़ सकी ({})। फ़ोन से संस्करण देखें:
+You have the latest version ({})	आपके पास नवीनतम संस्करण है ({})
+Sources checked:\n{}	जांचे गए स्रोत:\n{}
+incompatible encryption	असंगत एन्क्रिप्शन
+no internet	इंटरनेट नहीं है
+no internet / DNS	इंटरनेट / DNS नहीं
+timed out	समय समाप्त
+network error	नेटवर्क त्रुटि
+your app store	आपका ऐप स्टोर
+You have {} · new: {}	आपका संस्करण {} · नया: {}
+Improvements and fixes.	सुधार और बग फ़िक्स।
+New Crux version	Crux का नया संस्करण
+You have {} · on GitHub: {}\nUpdate from {} when it arrives. Downloading from GitHub skips the store's review.	आपका {} · GitHub पर: {}\nउपलब्ध होने पर {} से अपडेट करें। GitHub डाउनलोड स्टोर समीक्षा छोड़ देता है।
+View on GitHub	GitHub पर देखें
+Download from GitHub:	GitHub से डाउनलोड करें:
+Download and install	डाउनलोड और इंस्टॉल करें
+Download the new version from:	नया संस्करण यहाँ से डाउनलोड करें:
+Skip this version	यह संस्करण छोड़ें
+Downloading Crux {}…	Crux {} डाउनलोड हो रहा है…
+Download it from your phone	अपने फ़ोन से डाउनलोड करें
+This screen couldn't download the file. Scan the code, download the APK and copy it via USB.	फ़ाइल डाउनलोड नहीं हो सकी। कोड स्कैन कर APK डाउनलोड करें और USB से कॉपी करें।
+Enjoying Crux?	Crux पसंद आ रहा है?
+If you like using Crux, give it a star on GitHub. And if it brought your screen back to life, consider buying me a coffee ☕	यदि आपको Crux पसंद है, तो GitHub पर स्टार दें और कॉफ़ी पिलाने पर विचार करें ☕
+Give a star	स्टार दें
+Crux is free. Donations help maintain it.	Crux मुफ़्त है। दान इसे बनाए रखने में मदद करता है।
+Scan it with your phone's camera or go to:	फ़ोन के कैमरे से स्कैन करें या यहाँ जाएँ:
+Open here	यहाँ खोलें
+No browser available	कोई ब्राउज़र उपलब्ध नहीं
+Tap to install	इंस्टॉल करने के लिए टैप करें
+Screen or adapter	स्क्रीन या अडैप्टर
+Choose your screen's settings app	स्क्रीन का सेटिंग्स ऐप चुनें
+Couldn't open settings	सेटिंग्स नहीं खुल सकीं
+Couldn't find the {} app. Choose it from the list.	{} ऐप नहीं मिला। सूची से चुनें।
+↺  Automatic (default)	↺  स्वचालित (डिफ़ॉल्ट)
+Which app opens “{}”?	“{}” कौन सा ऐप खोलता है?
+This screen doesn't have built-in Android Auto.\n\nInstall the free app “Open Headunit” (github.com/andreknieriem/headunit-revived): copy its APK to the USB drive or to Download and tap the button again. Then connect the phone with a USB cable.	इस स्क्रीन में अंतर्निहित Android Auto नहीं है।\n\nमुफ़्त “Open Headunit” इंस्टॉल करें (github.com/andreknieriem/headunit-revived): APK को USB या Download में कॉपी कर बटन फिर दबाएँ, फिर USB केबल से फ़ोन जोड़ें।
+Android Auto via USB cable (needs the Android Auto app on the phone)	USB केबल द्वारा Android Auto (फ़ोन में Android Auto ऐप आवश्यक)
+Screen mirroring (needs the CarbitLink app on the phone)	स्क्रीन मिररिंग (फ़ोन में CarbitLink ऐप आवश्यक)
+Android Auto / CarPlay built into the screen	स्क्रीन में अंतर्निहित Android Auto / CarPlay
+Another app…	कोई अन्य ऐप…
+How do you want to connect your phone?	आप फ़ोन कैसे जोड़ना चाहते हैं?
+Connection: {}. Change it by long-pressing the button.	कनेक्शन: {}। बदलने के लिए बटन देर तक दबाएँ।
+the browser	ब्राउज़र
+“{}” needs a newer Android than this screen has. Opening the factory browser.	“{}” को नया Android चाहिए। फ़ैक्टरी ब्राउज़र खोला जा रहा है।
+No browser found. Long-press it to choose one.	कोई ब्राउज़र नहीं मिला। चुनने हेतु देर तक दबाएँ।
+Allow “Install unknown apps” for Crux and tap again.	Crux के लिए “अज्ञात ऐप्स इंस्टॉल करें” की अनुमति दें और फिर दबाएँ।
+Turn on “Unknown sources” and tap again.	“अज्ञात स्रोत” चालू करें और फिर दबाएँ।
+Couldn't prepare {}	{} तैयार नहीं हो सका
+Couldn't open the installer for {}	{} का इंस्टॉलर नहीं खुल सका
+Apps  ·  Android {} (API {})	ऐप्स  ·  Android {} (API {})
+Partly cloudy	आंशिक बादल
+Cloudy	बादल
+Fog	कोहरा
+Drizzle	बूंदाबांदी
+Rain	बारिश
+Snow	बर्फबारी
+Storm	तूफ़ान
+Live map off	लाइव मानचित्र बंद है
+Performance	प्रदर्शन
+Turn it off if the screen is slow: a decorative map stays and the speedometer keeps working	स्क्रीन धीमी हो तो बंद करें: सजावटी मानचित्र और स्पीडोमीटर चलता रहेगा
+Crux isn't your home screen yet	Crux अभी आपकी होम स्क्रीन नहीं है
+That's why the factory menu shows up when you start the car or tap Home.\n\nTap “Set now”, choose Crux and then “Always”.	इसलिए कार शुरू करने या Home दबाने पर फ़ैक्टरी मेनू खुलता है।\n\n“अभी सेट करें” दबाएँ, Crux और “हमेशा” चुनें।
+Set now	अभी सेट करें
+Not now	अभी नहीं
+Don't ask again	दोबारा न पूछें
+Choose Crux and tap “Always”	Crux चुनें और “हमेशा” दबाएँ
+Done: Crux is your home screen	हो गया: Crux आपकी होम स्क्रीन है
+Set Crux manually	Crux मैनुअल रूप से सेट करें
+Some screens don't show the list to choose from. Try this:\n\n1. Tap the screen's Home button (the house). If it asks which app to use, choose Crux → Always.\n2. If it doesn't ask: in the screen's settings look for Apps → Default apps → Home app and choose Crux.\n3. On Android 10 or newer, don't choose it from the screen's factory mode (“Launcher”, “Interface” or “UI”): on some brands that leaves other apps unable to open. On Android 4 to 9 you can use that option.\n\nIf your screen always goes back to its factory menu when it starts, turn on “Open Crux at startup” in Settings → System.	कुछ स्क्रीन सूची नहीं दिखातीं:\n\n1. Home बटन दबाएँ और Crux → हमेशा चुनें।\n2. या Settings → Apps → Default apps → Home app में Crux चुनें।\n3. यदि हर बार फ़ैक्टरी मेनू खुले, तो Settings → System में “स्टार्टअप पर Crux खोलें” चालू करें।
+Home screen	होम स्क्रीन
+The one that shows at startup and when you tap Home	जो स्टार्टअप और Home दबाने पर दिखती है
+Another · tap to change	अन्य · बदलने के लिए दबाएँ
+Open Crux at startup	स्टार्टअप पर Crux खोलें
+For screens that always start on their factory menu (Android 4 to 9)	उन स्क्रीन के लिए जो हमेशा फ़ैक्टरी मेनू पर शुरू होती हैं (Android 4 से 9)
+Bluetooth music cuts out or doesn't show?	ब्लूटूथ संगीत कटता है या नहीं दिखता?
+What to do in each case	प्रत्येक स्थिति में क्या करें
+• It cuts out when you leave the Bluetooth app: leave with the Home button (the house), not Back. Back closes the factory app, and the music with it.\n\n• It doesn't play until you open the Bluetooth app: turn on “Open the Bluetooth music app when the phone connects” (right here). It opens the app for a moment and returns home.\n\n• The song doesn't show on the home screen (Android 5 or newer): turn on “Music from any app” above and give Crux notification access.\n\n• Check in Settings → Shortcuts & apps that “Bluetooth music” is your screen's Bluetooth app.	• बाहर निकलते समय संगीत बंद हो जाए तो Back के बजाय Home बटन दबाएँ।\n• फ़ोन जुड़ते ही न चले तो “फ़ोन जुड़ने पर ब्लूटूथ ऐप खोलें” चालू करें।\n• गीत न दिखे (Android 5+) तो “किसी भी ऐप से संगीत” चालू कर अधिसूचना अनुमति दें।
+No permission	अनुमति नहीं
+GPS off	GPS बंद है
+Units	इकाइयाँ
+Automatic: mph in the US and UK	स्वचालित: US और UK में mph
+Permissions → Location → Allow	अनुमतियाँ → स्थान → अनुमति दें
+Turn on location for Crux in the screen's settings	स्क्रीन सेटिंग्स में Crux के लिए स्थान चालू करें
+Turn on location (GPS)	स्थान (GPS) चालू करें
+Turn on location (GPS) in the screen's settings	स्क्रीन सेटिंग्स में स्थान (GPS) चालू करें
+No location permission · tap here	स्थान अनुमति नहीं · यहाँ दबाएँ
+Location off · tap here	स्थान बंद है · यहाँ दबाएँ
+No GPS signal · tap here	GPS सिग्नल नहीं · यहाँ दबाएँ
+Test version	परीक्षण संस्करण
+Simulate screen	स्क्रीन सिमुलेट करें
+To try other sizes on a tablet or phone	टैबलेट या फ़ोन पर अन्य आकार आज़माने के लिए
+Oil	तेल (ऑयल)
+Set up	सेट करें
+Change it!	बदलें!
+Estimated odometer	अनुमानित ओडोमीटर
+Next change	अगला बदलाव
+{} to go	{} शेष
+It's due!	समय आ गया!
+Oil change	तेल बदलाव
+I've done the oil change	मैंने तेल बदल दिया है
+Correct the current odometer	वर्तमान ओडोमीटर सुधारें
+Change how often it's done	बदलाव अंतराल बदलें
+Turn off the reminder	अनुस्मारक बंद करें
+Oil change reminder	तेल बदलाव अनुस्मारक
+Crux can't read the car's dashboard odometer. Enter it once and Crux will add the distance you drive using GPS, to remind you when the change is due.\n\nNow and then you can correct it with the real dashboard reading.	Crux डैशबोर्ड मीटर नहीं पढ़ सकता। एक बार दर्ज करें और Crux GPS से दूरी जोड़कर समय आने पर याद दिलाएगा।
+Odometer at the last oil change ({})	पिछले तेल बदलाव पर ओडोमीटर ({})
+Current dashboard odometer	वर्तमान डैशबोर्ड ओडोमीटर
+How many {} between oil changes?	कितने {} बाद तेल बदलें?
+Enter a valid number	मान्य संख्या दर्ज करें
+Dashboard odometer at the change	बदलाव के समय डैशबोर्ड ओडोमीटर
+Time for an oil change	तेल बदलने का समय हो गया
+The estimated odometer is ≈ {} and the oil change is due (every {}).	अनुमानित ओडोमीटर ≈ {} है और तेल बदलाव देय है (हर {})।
+Have you done it?	क्या आपने कर लिया?
+Done	हो गया
+Not yet	अभी नहीं
+Shown next to the speed; alerts you when it's due	गति के पास दिखता है; देय होने पर अलर्ट देता है
+Current odometer	वर्तमान ओडोमीटर
+Estimated with GPS. Correct it with the dashboard reading anytime	GPS द्वारा अनुमानित। कभी भी डैशबोर्ड से सुधारें
+How often	कितनी बार
+Map orientation	मानचित्र दिशा
+Map points	मानचित्र रुख
+Direction of travel: turns with the car while you drive	यात्रा की दिशा: कार के साथ घूमता है
+North up	उत्तर ऊपर
+Direction of travel	यात्रा दिशा
+Last change	पिछला बदलाव
+Correct the last change	पिछला बदलाव सुधारें
+Does your dashboard show kilometers or miles?	क्या आपका डैशबोर्ड किलोमीटर या मील दिखाता है?
+Kilometers (km)	किलोमीटर (km)
+Miles (mi)	मील (mi)
+Check the last change	पिछला बदलाव जाँचें
+The last change ({}) is higher than the current odometer ({}). Did you type it in a different unit?	पिछला बदलाव ({}) वर्तमान ओडोमीटर ({}) से अधिक है। क्या इकाई अलग थी?
+Correct	सुधारें
+Save anyway	फिर भी सहेजें
+Dashboard odometer when it was done	किए जाने पर डैशबोर्ड ओडोमीटर
+Hidden: {}	छिपे: {}
+Hide from the drawer	ऐप ड्रॉअर से छिपाएँ
+App info	ऐप जानकारी
+Hidden. To show it again: Settings → Shortcuts & apps → Hidden apps	छिपाया गया। फिर दिखाने हेतु: Settings → Shortcuts & apps → Hidden apps
+App drawer	ऐप ड्रॉअर
+Hidden apps	छिपे ऐप्स
+Not shown in the drawer, but still installed and available for the buttons	ड्रॉअर में नहीं दिखते, पर बटनों के लिए उपलब्ध हैं
+Search apps	ऐप्स खोजें
+Apps hidden from the drawer	ड्रॉअर से छिपाए गए ऐप्स
+All apps are shown	सभी ऐप्स दिखाए गए हैं
+Hidden apps: {}	छिपे ऐप्स: {}
+Uninstall	अनइंस्टॉल करें
+Leave Crux	Crux छोड़ें
+Open the factory launcher	फ़ैक्टरी लॉन्चर खोलें
+Leaves Crux without uninstalling it	अनइंस्टॉल किए बिना Crux से बाहर निकलता है
+Disable Crux	Crux बंद करें
+If the screen got stuck on Crux: it turns itself off, with no Android pop-ups	यदि स्क्रीन Crux पर अटक जाए: बिना पॉप-अप अपने आप बंद हो जाता है
+Uninstall Crux	Crux अनइंस्टॉल करें
+Android asks for confirmation	Android पुष्टि मांगेगा
+I couldn't find another home screen on this device	इस डिवाइस पर कोई अन्य होम स्क्रीन नहीं मिली
+Which one is the factory launcher?	फ़ैक्टरी लॉन्चर कौन सा है?
+Couldn't open it	खुल नहीं सका
+I couldn't find another home screen: Crux can't be disabled on this device	अन्य होम स्क्रीन नहीं मिली: Crux बंद नहीं हो सकता
+Disable Crux?	Crux बंद करें?
+Crux stops being the home screen, no longer opens at startup and the factory launcher comes back. It doesn't need Android confirmations, so it works even if the screen got stuck.\n\nTo use it again later: uninstall it from the screen's settings and install it again.	Crux होम स्क्रीन नहीं रहेगा और फ़ैक्टरी लॉन्चर लौट आएगा। बाद में फिर उपयोग हेतु अनइंस्टॉल कर पुनः इंस्टॉल करें।
+Disable	बंद करें
+Home layout	होम लेआउट
+Music player	संगीत प्लेयर
+Put it on the driver's side to keep it within reach	आसान पहुँच हेतु ड्राइवर की तरफ़ रखें
+Right	दायाँ
+Left	बायाँ
+Vehicle card	वाहन कार्ड
+If you hide it, the speed moves to the top and the map and player get more room	छिपाने पर गति ऊपर चली जाती है और मानचित्र को अधिक स्थान मिलता है
+Button bar	बटन बार
+Side: the buttons go to the side and everything looks bigger on short screens like 1280×480	किनारे: बटन किनारे जाते हैं और छोटी स्क्रीन पर सब बड़ा दिखता है
+Compact	कॉम्पैक्ट
+Side	किनारे
+Oil: set up	तेल: सेट करें
+Change the oil!	तेल बदलें!
+Oil: {}	तेल: {}
+Offline map	ऑफ़लाइन मानचित्र
+Map file	मानचित्र फ़ाइल
+A .map file (e.g. colombia.map) in the screen's storage or on a USB drive: the map works without internet	स्टोरेज या USB में .map फ़ाइल: बिना इंटरनेट मानचित्र काम करेगा
+Couldn't open: {}	खुल नहीं सका: {}
+Tap to stop using it	उपयोग रोकने के लिए दबाएँ
+Offline map removed	ऑफ़लाइन मानचित्र हटाया गया
+Where do I get the map?	मानचित्र कहाँ से मिलेगा?
+Free OpenStreetMap maps by country	देशानुसार मुफ़्त OpenStreetMap मानचित्र
+Looking for maps…	मानचित्र खोजे जा रहे हैं…
+No map found	कोई मानचित्र नहीं मिला
+There are no .map files in the screen's storage or on connected USB drives. Tap “How to get it” to see where to download one.	स्टोरेज या USB में कोई .map फ़ाइल नहीं मिली। डाउनलोड करने हेतु “कैसे प्राप्त करें” दबाएँ।
+How to get it	कैसे प्राप्त करें
+Choose the map	मानचित्र चुनें
+This file can't be used	यह फ़ाइल उपयोग नहीं हो सकती
+It must be a mapsforge map (.map), copied completely.	पूरी कॉपी की गई mapsforge (.map) फ़ाइल होनी चाहिए।
+Offline map ready: {}	ऑफ़लाइन मानचित्र तैयार: {}
+Without storage permission, maps can't be searched	स्टोरेज अनुमति के बिना मानचित्र नहीं खोजे जा सकते
+Last position · offline map	अंतिम स्थिति · ऑफ़लाइन मानचित्र
+file not found	फ़ाइल नहीं मिली
+no permission to read the file	फ़ाइल पढ़ने की अनुमति नहीं
+not a mapsforge map (.map)	mapsforge मानचित्र (.map) नहीं है
+the file is incomplete (was it copied completely?)	फ़ाइल अधूरी है (क्या पूरी कॉपी हुई थी?)
+1. On a computer or phone, download your country's map (mapsforge format, free):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copy it to a USB drive or to the screen's Download folder.\n\n3. In Settings → Map & weather → Offline map, tap “Map file” and choose it.\n\nThe map is used on the home screen even with internet. To update it, download a new one and replace the file.	1. कंप्यूटर या फ़ोन पर मुफ़्त mapsforge मानचित्र डाउनलोड करें:\ndownload.mapsforge.org/maps/v5\n\n2. USB या Download फ़ोल्डर में कॉपी करें।\n\n3. Settings → Map & weather → Offline map में “Map file” से चुनें।
+Tap to stop using or delete it	रोकने या हटाने के लिए दबाएँ
+Download a map	मानचित्र डाउनलोड करें
+Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet	देश चुनें: OpenStreetMap से मुफ़्त डाउनलोड होगा और बिना इंटरनेट चलेगा
+Loading the list of maps…	मानचित्र सूची लोड हो रही है…
+Couldn't load the list of maps	मानचित्र सूची लोड नहीं हो सकी
+Check your internet connection and try again.	इंटरनेट कनेक्शन जांचें और पुनः प्रयास करें।
+by region	क्षेत्र के अनुसार
+Choose the continent	महाद्वीप चुनें
+Size	आकार
+Saved to	यहाँ सहेजा गया
+Free space	खाली स्थान
+storage	स्टोरेज
+Uses data: best on WiFi or a generous plan. You can keep using the screen; if the signal drops or you turn it off, the download resumes later.	डेटा उपयोग होता है: WiFi बेहतर है। सिग्नल जाने पर डाउनलोड बाद में फिर शुरू हो जाएगा।
+There isn't enough free storage.	पर्याप्त खाली स्टोरेज नहीं है।
+Download	डाउनलोड करें
+Downloading the map… you can keep using the screen	मानचित्र डाउनलोड हो रहा है… आप स्क्रीन उपयोग कर सकते हैं
+Download in progress	डाउनलोड जारी है
+Download paused	डाउनलोड रुका हुआ
+Pause	रोकें
+Resume	जारी रखें
+Cancel download	डाउनलोड रद्द करें
+Download canceled	डाउनलोड रद्द हुआ
+Crux downloaded this map. You can stop using it or delete it to free up space.	यह मानचित्र Crux ने डाउनलोड किया है। जगह खाली करने हेतु इसे हटा सकते हैं।
+You can stop using this map (the file isn't deleted).	आप इस मानचित्र का उपयोग रोक सकते हैं (फ़ाइल नहीं हटेगी)।
+Stop using it	उपयोग रोकें
+Delete the file	फ़ाइल हटाएँ
+Map deleted	मानचित्र हटाया गया
+Map downloaded and ready: {}	मानचित्र डाउनलोड होकर तैयार है: {}
+Downloading	डाउनलोड हो रहा है
+Africa	अफ़्रीका
+Australia & Oceania	ऑस्ट्रेलिया और ओशिनिया
+Central America & Caribbean	मध्य अमेरिका और कैरेबियन
+Europe	यूरोप
+North America	उत्तरी अमेरिका
+Russia	रूस
+South America	दक्षिण अमेरिका
+no connection, retrying…	कनेक्शन नहीं, पुनः प्रयास…
+the file is incomplete	फ़ाइल अधूरी है
+couldn't save the file	फ़ाइल सहेजी नहीं जा सकी
+not enough space	पर्याप्त स्थान नहीं
+the download was interrupted	डाउनलोड बाधित हुआ
+No GPS signal · offline map	GPS सिग्नल नहीं · ऑफ़लाइन मानचित्र
+No GPS signal or internet	GPS या इंटरनेट सिग्नल नहीं
+No GPS signal · last position	GPS सिग्नल नहीं · अंतिम स्थिति
+Auto: by schedule. System: follows the screen's dark mode (some switch it when you turn on the headlights)	स्वतः: समय के अनुसार। सिस्टम: स्क्रीन के डार्क मोड के अनुसार
+Dark from	डार्क प्रारंभ
+Light from	लाइट प्रारंभ
+Wi-Fi and Bluetooth icons	वाई-फ़ाई और ब्लूटूथ आइकन
+At the top, next to the weather. Tap to turn on or off; press and hold to open its settings	ऊपर मौसम के पास। चालू/बंद हेतु दबाएँ; सेटिंग्स हेतु देर तक दबाएँ
+Turn off Wi-Fi?	वाई-फ़ाई बंद करें?
+The screen will lose internet (live map, weather and updates).	स्क्रीन का इंटरनेट बंद हो जाएगा (मानचित्र, मौसम और अपडेट)।
+Turn off	बंद करें
+This screen doesn't let other apps change Wi-Fi: opening its settings	यह स्क्रीन वाई-फ़ाई बदलने नहीं देती: सेटिंग्स खुल रही हैं
+Turning on Wi-Fi…	वाई-फ़ाई चालू हो रहा है…
+Wi-Fi off	वाई-फ़ाई बंद है
+Turn off Bluetooth?	ब्लूटूथ बंद करें?
+Your phone will disconnect (music and calls).	आपका फ़ोन डिस्कनेक्ट हो जाएगा (संगीत और कॉल)।
+This screen doesn't let other apps change Bluetooth: opening its settings	यह स्क्रीन ब्लूटूथ बदलने नहीं देती: सेटिंग्स खुल रही हैं
+Turning on Bluetooth…	ब्लूटूथ चालू हो रहा है…
+Bluetooth off	ब्लूटूथ बंद है
+Side bar position	साइड बार स्थिति
+Automatic: on the player's side	स्वचालित: प्लेयर की ओर
+Button names	बटन नाम
+Under each icon in the bar	बार में प्रत्येक आइकन के नीचे
+Location permission: {}	स्थान अनुमति: {}
+NO (tap the map label)	नहीं (मानचित्र लेबल टैप करें)
+yes	हाँ
+Head unit GPS: {} · network location: {}	हेड यूनिट GPS: {} · नेटवर्क स्थान: {}
+not found	नहीं मिला
+off	बंद
+Last signal: {}	अंतिम सिग्नल: {}
+none since Crux opened	Crux खुलने के बाद से कोई नहीं
+{} s ago	{} सेकंड पहले
+{} min ago	{} मिनट पहले
+Searching for {} min	{} मिनट से खोज जारी
+Position: {}	स्थिति: {}
+no GPS	GPS नहीं
+Offline map: {}	ऑफ़लाइन मानचित्र: {}
+none	कोई नहीं
+{} · in use	{} · उपयोग में
+{} · outside the file's area	{} · फ़ाइल क्षेत्र से बाहर
+Tiles drawn from the file: {} · {} ms each	फ़ाइल से टाइल्स: {} · प्रत्येक {} ms
+Provider: {}	प्रदाता: {}
+{} · no source answered ({} rounds)	{} · कोई स्रोत उत्तर नहीं ({} दौर)
+Tiles downloaded: {} · cached: {}	डाउनलोड की गई टाइल्स: {} · कैश: {}
+Errors in a row: {}	लगातार त्रुटियाँ: {}
+Last error: {}	अंतिम त्रुटि: {}
+Sources tried:	प्रयास किए गए स्रोत:
+not tried	प्रयास नहीं किया
+certificate	प्रमाणपत्र
+OSM Germany	OSM जर्मनी
+OSM France	OSM फ़्रांस
+OSM Humanitarian	OSM मानवीय
+Esri dark gray	Esri गहरा ग्रे
+not started	शुरू नहीं हुआ
+TLS ready ({}), {} roots	TLS तैयार ({}), {} रूट्स
+TLS ready ({}), {} roots, {} skipped	TLS तैयार ({}), {} रूट्स, {} छोड़े गए
+TLS not available: {}	TLS उपलब्ध नहीं: {}
+Wi-Fi and Bluetooth icons at the top	शीर्ष पर वाई-फ़ाई और ब्लूटूथ आइकन
+Bluetooth: phone status from the factory app; tap to open it	ब्लूटूथ: फ़ैक्टरी ऐप से फ़ोन स्थिति; खोलने हेतु दबाएँ
+Theme that follows the system dark mode	सिस्टम डार्क मोड के अनुसार थीम
+Screens that switch it (e.g. with the headlights)	वे स्क्रीन जो इसे बदलती हैं (जैसे हेडलाइट के साथ)
+the system is in dark mode	सिस्टम डार्क मोड में है
+the system is in light mode	सिस्टम लाइट मोड में है
+Loading…	लोड हो रहा है…
+Waiting for location…	स्थान की प्रतीक्षा है…
+High {} · Low {}	उच्च {} · निम्न {}
+Feels like {}	अनुभूति {}
+Humidity {}	नमी {}
+Wind {}	हवा {}
+NEXT HOURS	अगले घंटे
+NEXT DAYS	अगले दिन
+Now	अभी
+Today	आज
+Weather is off in Settings → Map & weather	सेटिंग्स → मानचित्र और मौसम में मौसम बंद है
+Waiting for location to get the weather…	मौसम हेतु स्थान की प्रतीक्षा…
+Loading the weather…	मौसम लोड हो रहा है…
+Speed and service	गति और सर्विस
+On the vehicle card (or at the top if you hide it). Turn it off if your car or screen has no GPS: the photo takes that space	वाहन कार्ड पर (या छिपाने पर ऊपर)। बिना GPS वाले वाहन में बंद करें: फ़ोटो यह जगह लेगी
+Oil on the home screen	होम स्क्रीन पर तेल
+Next to the speed. Even if you hide it, the oil change alert still shows up	गति के पास। छिपाने पर भी तेल बदलाव अलर्ट दिखता रहेगा
+Player card	प्लेयर कार्ड
+If you hide it, the map gets more space	इसे छिपाने पर मानचित्र को अधिक स्थान मिलता है
+Connection buttons	कनेक्शन बटन
+With one or none, the weather fills the free space on the map	एक या शून्य बटन पर मौसम मानचित्र की खाली जगह भर देता है
+Android Auto and CarPlay	Android Auto और CarPlay
+Android Auto only	केवल Android Auto
+CarPlay only	केवल CarPlay
+Navigation button	नेविगेशन बटन
+The round map button that opens your navigation app	गोल मैप बटन जो आपका नेविगेशन ऐप खोलता है
+Large	बड़ा
+Extra large	अत्यधिक बड़ा
+Hidden	छिपा हुआ
+Navigation button side	नेविगेशन बटन की तरफ़
+Automatic: on the player's side (the driver's side)	स्वचालित: प्लेयर की तरफ़ (ड्राइवर की ओर)
+Use the original photo, without cropping or removing the background	मूल फ़ोटो उपयोग करें, क्रॉप या बैकग्राउंड हटाए बिना
+The background is removed automatically, or you can use it as is	बैकग्राउंड अपने आप हटता है, या ज्यों का त्यों रख सकते हैं
+Rain {}	बारिश {}
+Opening the photo…	फ़ोटो खोली जा रही है…
+Preview	पूर्वावलोकन
+Background removed · level {} of 4	पृष्ठभूमि हटी · स्तर {} / 4
+Background removed · level {} of 4 (also removes the floor reflection)	पृष्ठभूमि हटी · स्तर {} / 4 (फ़र्श की छाया भी हटी)
+Use the original photo, with background	पृष्ठभूमि सहित मूल फ़ोटो उपयोग करें
+Remove background	पृष्ठभूमि हटाएँ
+No plain background found: the photo is used as is	सादा बैकग्राउंड नहीं मिला: फ़ोटो ज्यों की त्यों उपयोग होगी
+Used as is; you can remove the background if you want	ज्यों का त्यों उपयोग; चाहें तो पृष्ठभूमि हटा सकते हैं
+Number of buttons	बटनों की संख्या
+"Apps" always stays last	“ऐप्स” हमेशा अंत में रहता है
+Icon size	आइकन आकार
+Small	छोटा
+Bar icons	बार आइकन
+Apps: the icon of the app each button opens (radio, camera…)	ऐप्स: प्रत्येक बटन द्वारा खोले जाने वाले ऐप का आइकन
+Icon pack	आइकन पैक
+Install one (Nova or ADW packs work) and pick it here	कोई पैक इंस्टॉल करें (Nova या ADW चलते हैं) और यहाँ चुनें
+Changes the icons of the bar and the app drawer	बार और ऐप ड्रॉअर के आइकन बदलता है
+None (default icons)	कोई नहीं (डिफ़ॉल्ट आइकन)
+No icon packs installed	कोई आइकन पैक इंस्टॉल नहीं
+That pack has no icon list (appfilter)	उस पैक में आइकन सूची (appfilter) नहीं है
+Pack ready: {} icons	पैक तैयार: {} आइकन
+Side: buttons go on the side and everything looks bigger on short screens like 1280×480. Hidden: the Apps button goes at the top	किनारे: बटन किनारे जाते हैं और 1280×480 जैसी स्क्रीन पर सब बड़ा दिखता है
+Text size	टेक्स्ट आकार
+To read better from afar or fit more	दूर से स्पष्ट पढ़ने या अधिक दिखाने हेतु
+Speedometer	स्पीडोमीटर
+On the vehicle card. Uses the accent color	वाहन कार्ड पर। एक्सेंट रंग उपयोग करता है
+Analog	एनालॉग
+Mixed	मिश्रित
+Speedometer on the map	मानचित्र पर स्पीडोमीटर
+Round, in a corner of the map (instead of the speed at the top)	गोल, मानचित्र के कोने में (शीर्ष गति के बदले)
+Maintenance	रखरखाव
+Other maintenance	अन्य रखरखाव
+Add maintenance	रखरखाव जोड़ें
+Filters, spark plugs, brakes, belt, insurance… Reminds you by distance, by time or whichever comes first	फ़िल्टर, स्पार्क प्लग, ब्रेक, बेल्ट, बीमा… दूरी या समय से याद दिलाता है
+Air filter	एयर फ़िल्टर
+Spark plugs	स्पार्क प्लग
+Brake pads	ब्रेक पैड
+Brake fluid	ब्रेक फ़्लूइड
+Coolant	कूलेंट
+Timing belt	टाइमिंग बेल्ट
+Tire rotation	टायर रोटेशन
+Alignment and balancing	अलाइनमेंट और बैलेंसिंग
+Battery check	बैटरी जांच
+Mandatory insurance	अनिवार्य बीमा
+Vehicle inspection	वाहन निरीक्षण
+Other (type the name)	अन्य (नाम लिखें)
+Maintenance name	रखरखाव का नाम
+By distance	दूरी के अनुसार
+By time	समय के अनुसार
+Whichever comes first	जो पहले आए
+Every how many months?	हर कितने महीने?
+Every how many {}?	हर कितने {}?
+At how many {} was the last time?	पिछली बार कितने {} पर था?
+When was the last time?	पिछली बार कब था?
+Dashboard odometer	डैशबोर्ड ओडोमीटर
+Crux can't read the car's odometer. Type it once and Crux adds what you drive using GPS.	Crux कार का ओडोमीटर नहीं पढ़ सकता। एक बार लिखें और Crux GPS से जोड़ता रहेगा।
+Type it	लिखें
+Last time	पिछली बार
+Change how often	अंतराल बदलें
+Fix the last time	पिछला समय सुधारें
+Delete "{}"?	“{}” हटाएँ?
+Dashboard odometer when done	पूरा होने पर डैशबोर्ड ओडोमीटर
+Time for: {}	समय हो गया: {}
+Due: {}!	देय: {}!
+Every {}	हर {}
+every {} month	हर {} माह
+every {} months	हर {} माह
+How often?	कितनी बार?
+Days	दिन
+Weeks	सप्ताह
+Months	महीने
+every day	प्रतिदिन
+every week	हर सप्ताह
+every month	हर महीने
+every {} days	हर {} दिन
+every {} weeks	हर {} सप्ताह
+(whichever first)	(जो पहले हो)
+{} months	{} महीने
+{} day	{} दिन
+{} days	{} दिन
+App bar	ऐप बार
+Cards	कार्ड्स
+Top bar	शीर्ष बार
+Bar layout	बार लेआउट
+Buttons (press and hold them on the home screen to change them)	बटन (बदलने के लिए होम स्क्रीन पर देर तक दबाएँ)
+Text	टेक्स्ट
+Odometer	ओडोमीटर
+Type it once and Crux adds what you drive using GPS	एक बार लिखें और Crux GPS से दूरी जोड़ता है
+Reminds you when the change is due	बदलाव का समय आने पर याद दिलाता है
+On the home screen	होम स्क्रीन पर
+Maintenance on the home screen	होम स्क्रीन पर रखरखाव
+Next to the speed you see the closest one (oil or another). Alerts still show up even if you hide it	गति के पास नज़दीकी कार्य दिखता है। छिपाने पर भी अलर्ट आते हैं
+Shown next to the speed: turn on "Speed and service" in Home screen	गति के पास दिखता है: होम स्क्रीन में “गति और सर्विस” चालू करें
+Oil, filters, insurance and more	तेल, फ़िल्टर, बीमा और अधिक
+They now have their own section	अब इनका अलग अनुभाग है
+At startup	स्टार्टअप पर
+Default launcher	डिफ़ॉल्ट लॉन्चर
+Speedometer corner	स्पीडोमीटर कोना
+Automatic: top, opposite the navigation button	स्वचालित: ऊपर, नेविगेशन बटन के विपरीत
+Top left	ऊपर बाएँ
+Top right	ऊपर दाएँ
+Bottom left	नीचे बाएँ
+Bottom right	नीचे दाएँ
+Speedometer size	स्पीडोमीटर आकार
+On short screens it's limited so it doesn't cover the map	छोटी स्क्रीन पर सीमित रहता है ताकि मानचित्र न ढके
+Choose an icon	आइकन चुनें
+Change the icon	आइकन बदलें
+Fuel filter	ईंधन फ़िल्टर
+Air conditioning	एयर कंडीशनिंग
+Car wash	कार धुलाई
+Source: {}	स्रोत: {}
+Track: {}	ट्रैक: {}
+Album art: {}	एल्बम आर्ट: {}
+Notification reader (accessibility): {}	अधिसूचना रीडर (एक्सेसिबिलिटी): {}
+ACTIVE	सक्रिय
+Last Open Headunit notification: {}	अंतिम Open Headunit अधिसूचना: {}
+{} s, album art {}, texts {}	{} s, एल्बम आर्ट {}, टेक्स्ट {}
+Open Headunit running: {} · phone on USB in Android Auto mode: {}	Open Headunit चल रहा: {} · Android Auto USB पर फ़ोन: {}
+unknown	अज्ञात
+Android Auto connected (for Crux): {}	Android Auto जुड़ा (Crux के लिए): {}
+Bluetooth app connected: {}	ब्लूटूथ ऐप जुड़ा: {}
+Automatic Bluetooth audio: {}	स्वचालित ब्लूटूथ ऑडियो: {}
+not applicable (other brand)	लागू नहीं (अन्य ब्रांड)
+Bluetooth music app: {} · open on connect: {}	ब्लूटूथ संगीत ऐप: {} · जुड़ने पर खोलें: {}
+Sound on Bluetooth (estimated): {} · app in front: {}	ब्लूटूथ पर ध्वनि (अनुमान): {} · सामने का ऐप: {}
+Activations: {}	सक्रियण: {}
+Bluetooth events:	ब्लूटूथ घटनाएँ:
+(no events)	(कोई घटना नहीं)
+connected to the Bluetooth app	ब्लूटूथ ऐप से जुड़ा
+the Bluetooth app closed	ब्लूटूथ ऐप बंद हुआ
+it restarts too often: pausing for 15 min	बहुत बार रीस्टार्ट: 15 मिनट रोक रहे हैं
+enable audio: the phone isn't connected over Bluetooth	ऑडियो चालू करें: फ़ोन ब्लूटूथ से नहीं जुड़ा
+enable audio: the phone is paused	ऑडियो चालू करें: फ़ोन रुका हुआ है
+Bluetooth audio mode requested	ब्लूटूथ ऑडियो मोड का अनुरोध किया गया
+enabling audio failed: {}	ऑडियो चालू करने में विफल: {}
+the phone started playing	फ़ोन ने बजाना शुरू किया
+check failed: {}	जांच विफल: {}
+another source in front: {}	सामने दूसरा स्रोत है: {}
+not switched: Crux has just started	बदला नहीं: Crux अभी शुरू हुआ है
+not switched: call in progress	बदला नहीं: कॉल जारी है
+not switched: Android Auto has the sound	बदला नहीं: Android Auto में आवाज़ है
+the sound is already on Bluetooth	ध्वनि पहले से ब्लूटूथ पर है
+phone connected over Bluetooth	फ़ोन ब्लूटूथ से जुड़ा
+BT app not opened: reverse camera in front	BT ऐप नहीं खुला: रिवर्स कैमरा सामने है
+BT app not opened: can't tell which app is in front	BT ऐप नहीं खुला: सामने का ऐप अज्ञात
+BT app not opened: settings are open	BT ऐप नहीं खुला: सेटिंग्स खुली हैं
+opened {} to take the sound (then back to {})	आवाज़ लेने के लिए {} खोला (फिर {} पर वापसी)
+opened {} to take the sound	आवाज़ लेने के लिए {} खोला
+didn't return: the user opened {}	वापस नहीं लौटा: उपयोगकर्ता ने {} खोला
+Android Auto disconnected	Android Auto डिस्कनेक्ट हुआ
+Preparing {}…	{} तैयार हो रहा है…
+Backup	बैकअप
+Save a backup	बैकअप सहेजें
+Settings, maintenance, odometer and the vehicle photo in one file, on the screen or on a USB drive. Nothing is uploaded to the internet	सेटिंग्स, रखरखाव, ओडोमीटर और फ़ोटो एक फ़ाइल में। इंटरनेट पर कुछ अपलोड नहीं होता
+Restore a backup	बैकअप पुनर्स्थापित करें
+Get everything back after resetting the screen, or move it to another screen	रीसेट के बाद सब वापस लाएँ या दूसरी स्क्रीन पर ले जाएँ
+Automatic backup	स्वचालित बैकअप
+Every time you change something, a backup is updated on the screen and on the connected USB drive	हर बदलाव पर स्क्रीन और USB पर बैकअप अपडेट होता है
+Screen storage	स्क्रीन स्टोरेज
+USB drive	USB ड्राइव
+Choose another folder…	दूसरा फ़ोल्डर चुनें…
+Where should the backup be saved?	बैकअप कहाँ सहेजें?
+Couldn't open the file picker	फ़ाइल पिकर नहीं खुल सका
+Couldn't save the backup	बैकअप सहेजा नहीं जा सका
+That storage didn't allow writing the file. Try another one or “Choose another folder…”.	स्टोरेज में लिखने की अनुमति नहीं। दूसरा स्थान चुनें।
+Backup saved	बैकअप सहेजा गया
+Saved to:	यहाँ सहेजा गया:
+A factory reset of the screen can also erase its storage: keep another backup on a USB drive to be safe.	फ़ैक्टरी रीसेट आंतरिक मेमोरी मिटा सकता है: सुरक्षित रहने को USB पर भी रखें।
+Couldn't read the file	फ़ाइल पढ़ी नहीं जा सकी
+Looking for backups…	बैकअप खोजे जा रहे हैं…
+No backup found	कोई बैकअप नहीं मिला
+There are no Crux backups in the screen's storage or on connected USB drives. The file is called “Crux-backup” and ends in .json.	स्टोरेज या USB में Crux बैकअप नहीं मिला। फ़ाइल का नाम “Crux-backup” (.json) होता है।
+automatic	स्वचालित
+Browse for the file…	फ़ाइल ब्राउज़ करें…
+Choose the backup	बैकअप चुनें
+Couldn't restore	पुनर्स्थापित नहीं हो सका
+This file is not a Crux backup	यह फ़ाइल Crux बैकअप नहीं है
+Backup from	बैकअप दिनांक
+Screen:	स्क्रीन:
+Settings saved:	सहेजी गई सेटिंग्स:
+with the vehicle photo	वाहन की फ़ोटो सहित
+All current Crux settings are replaced with the ones in the backup.	Crux की सभी वर्तमान सेटिंग्स बैकअप से बदल जाएँगी।
+Restore this backup?	यह बैकअप पुनर्स्थापित करें?
+Restore	पुनर्स्थापित करें
+Backup restored	बैकअप पुनर्स्थापित हुआ
+This backup was made with a newer version of Crux. Update Crux and try again	यह बैकअप नए Crux संस्करण से बना है। Crux अपडेट कर फिर प्रयास करें
+Couldn't save the settings	सेटिंग्स सहेजी नहीं जा सकीं
+The backup is damaged or incomplete	बैकअप क्षतिग्रस्त या अधूरा है
+Open an app at startup	स्टार्टअप पर ऐप खोलें
+Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home	शुरू होते ही Crux इसे एक पल खोलकर होम पर लौट आता है
+Backup to a file (screen or USB)	फ़ाइल में बैकअप (स्क्रीन या USB)
+on Android 10+ you choose the folder with the file picker	Android 10+ पर फ़ोल्डर फ़ाइल पिकर से चुना जाता है
+Portrait layout	पोर्ट्रेट लेआउट
+Portrait screens (Tesla style)	पोर्ट्रेट स्क्रीन (टेस्ला स्टाइल)
+in use	उपयोग में
+this screen is landscape	यह स्क्रीन लैंडस्केप है
+Full screen	पूर्ण स्क्रीन
+Hide the system bar	सिस्टम बार छिपाएँ
+Also hides your screen's navigation bar (bottom or side). Swipe from the edge to see it for a moment	नेविगेशन बार भी छिपाता है। देखने को किनारे से स्वाइप करें
+Speedometer correction	स्पीडोमीटर सुधार
+Adds or subtracts from the GPS speed so it matches your car's dashboard	GPS गति में जोड़ता या घटाता है ताकि डैशबोर्ड से मेल खाए
+Go to…	जाएँ…
+Rerouting…	नया मार्ग खोजा जा रहा है…
+You have arrived at your destination	आप अपने गंतव्य पर पहुँच गए हैं
+Turn on Live map in Settings → Map & weather	सेटिंग्स → मानचित्र और मौसम में लाइव मैप चालू करें
+Type an address or place	पता या स्थान लिखें
+RECENTS	हाल के
+Where to?	कहाँ जाना है?
+Search	खोजें
+Searching…	खोजा जा रहा है…
+Couldn't search	खोज नहीं हो सकी
+No results found	कोई परिणाम नहीं मिला
+Results	परिणाम
+Waiting for GPS signal to calculate the route	मार्ग की गणना के लिए GPS सिग्नल की प्रतीक्षा है
+Calculating route…	मार्ग की गणना हो रही है…
+Couldn't calculate route	मार्ग की गणना नहीं हो सकी
+Change destination	गंतव्य बदलें
+Mute voice guidance	आवाज़ मार्गदर्शन बंद करें
+Turn on voice guidance	आवाज़ मार्गदर्शन चालू करें
+North up view	उत्तर ऊपर दृश्य
+Direction of travel view	यात्रा दिशा दृश्य
+Open in another app	अन्य ऐप में खोलें
+Stop navigation	नेविगेशन रोकें
+Map navigation	मानचित्र नेविगेशन
+Voice on	आवाज़ चालू
+Voice muted	आवाज़ बंद
+On Crux map	Crux मानचित्र पर
+Opens with the map button (Waze, Maps, OsmAnd… or built-in on map)	मैप बटन से खुलता है (Waze, Maps, OsmAnd… या अंतर्निहित मानचित्र)
+Navigation voice	नेविगेशन आवाज़
+Spoken turn-by-turn directions during the trip	यात्रा के दौरान बारी-बारी से बोलकर दिशा-निर्देश
+★  On Crux map (built-in)	★  Crux मानचित्र पर (अंतर्निहित)
+Coordinates	निर्देशांक
+No route found	कोई मार्ग नहीं मिला
+Route recalculated	मार्ग फिर से तय हुआ
+Start on {}	{} से शुरू करें
+Start driving	ड्राइविंग शुरू करें
+At the roundabout, take exit {} onto {}	गोलचक्कर पर, निकास {} लेकर {} पर जाएँ
+At the roundabout, take exit {}	गोलचक्कर पर, निकास {} लें
+At the roundabout, continue onto {}	गोलचक्कर पर, {} की ओर बढ़ें
+At the roundabout, take the exit	गोलचक्कर से बाहर निकलें
+Make a U-turn onto {}	{} पर यू-टर्न लें
+Make a U-turn	यू-टर्न लें
+Turn slight right onto {}	{} पर हल्का दाएँ मुड़ें
+Turn slight right	हल्का दाएँ मुड़ें
+Turn right onto {}	{} पर दाएँ मुड़ें
+Turn right	दाएँ मुड़ें
+Turn sharp right onto {}	{} पर तेज़ दाएँ मुड़ें
+Turn sharp right	तेज़ दाएँ मुड़ें
+Turn slight left onto {}	{} पर हल्का बाएँ मुड़ें
+Turn slight left	हल्का बाएँ मुड़ें
+Turn left onto {}	{} पर बाएँ मुड़ें
+Turn left	बाएँ मुड़ें
+Turn sharp left onto {}	{} पर तेज़ बाएँ मुड़ें
+Turn sharp left	तेज़ बाएँ मुड़ें
+Merge onto {}	{} में मिलें
+Take the ramp	रैंप लें
+Continue on {}	{} पर जारी रखें
+Go straight	सीधे चलें
+In 500 meters	500 मीटर में
+In 150 meters	150 मीटर में
+In 500 feet	500 फ़ीट में
+In a quarter mile	एक चौथाई मील में
+In {}	{} में
+Offline · return to route	ऑफ़लाइन · मार्ग पर लौटें
+Home	घर
+Work	कार्यस्थल
+Tap to save current GPS	वर्तमान GPS सहेजने के लिए टैप करें
+Go now	अभी जाएँ
+Update with current GPS	वर्तमान GPS से अपडेट करें
+Removed	हटाया गया
+Waiting for GPS signal to save location	स्थान सहेजने के लिए GPS सिग्नल की प्रतीक्षा है
+Saved as Home	घर के रूप में सहेजा गया
+Saved as Work	कार्यस्थल के रूप में सहेजा गया
+Fuel	ईंधन
+Health	स्वास्थ्य
+Parking	पार्किंग
+Food	भोजन
+FAVORITES	पसंदीदा
+Remove from favorites	पसंदीदा से हटाएँ
+Add to favorites	पसंदीदा में जोड़ें
+Save as Home	घर के रूप में सहेजें
+Save as Work	कार्यस्थल के रूप में सहेजें
+Added to favorites	पसंदीदा में जोड़ा गया
+Approximate route (local offline map)	अनुमानित मार्ग (स्थानीय ऑफ़लाइन मानचित्र)
+Saved route (offline)	सहेजा गया मार्ग (ऑफ़लाइन)
+Recalculate route	मार्ग पुनः गणना करें
+saved route	सहेजा गया मार्ग
+offline · approximate	ऑफ़लाइन · अनुमानित
+approximate	अनुमानित
+Internet is required for long routes or without a local map	लंबे मार्गों या स्थानीय मानचित्र के बिना इंटरनेट आवश्यक है
+Local map	स्थानीय मानचित्र
+Town	कस्बा
+Neighborhood	इलाका
+Street	सड़क
+Gas station	पेट्रोल पंप
+Clinic	क्लिनिक
+Pharmacy	दवाखाना
+Restaurant	रेस्तरां
+Cafe	कैफ़े
+Supermarket	सुपरमार्केट
+Airport	हवाई अड्डा
+Station	स्टेशन
+Place	स्थान
+with traffic	ट्रैफ़िक सहित
+Live traffic enabled	लाइव ट्रैफ़िक सक्षम
+Live traffic	लाइव ट्रैफ़िक
+Shows road congestion on the map and avoids jams (uses free TomTom key)	मानचित्र पर भीड़ दिखाता है और जाम से बचाता है (मुफ़्त TomTom कुंजी का उपयोग करता है)
+Free TomTom key	मुफ़्त TomTom कुंजी
+For live traffic layers and traffic-aware routes (free sign-up at developer.tomtom.com)	लाइव ट्रैफ़िक लेयर और रूट के लिए (developer.tomtom.com पर मुफ़्त साइन-अप)
+Free TomTom API key	मुफ़्त TomTom API कुंजी
+Custom traffic layer (advanced)	कस्टम ट्रैफ़िक लेयर (उन्नत)
+Transparent traffic tile URL with {z}/{x}/{y}	{z}/{x}/{y} के साथ पारदर्शी ट्रैफ़िक टाइल URL
+Traffic layer URL {z}/{x}/{y} (empty = automatic)	ट्रैफ़िक लेयर URL {z}/{x}/{y} (खाली = स्वचालित)
+OSRM routing server (advanced)	OSRM रूटिंग सर्वर (उन्नत)
+Custom OSRM-compatible URL (empty = automatic)	कस्टम OSRM-संगत URL (खाली = स्वचालित)
+OSRM server URL (empty = automatic)	OSRM सर्वर URL (खाली = स्वचालित)
+TLS compatibility for routing	रूटिंग के लिए TLS संगतता
+For older head units where HTTPS routing or search fails	पुराने हेड यूनिट के लिए जहाँ HTTPS रूटिंग या खोज विफल होती है
+Showing arrival time	आगमन समय दिखाया जा रहा है
+Showing remaining time	शेष समय दिखाया जा रहा है
+Speed camera	स्पीड कैमरा
+Navigate Home	घर नेविगेट करें
+Navigate Work	कार्यस्थल नेविगेट करें
+Volume	वॉल्यूम
+Set up “{}” first in Navigation	पहले नेविगेशन में "{}" सेट करें
+Audio unavailable	ऑडियो अनुपलब्ध
+Media volume	मीडिया वॉल्यूम
+Muted	म्यूट
+Unmute	अनम्यूट करें
+Mute	म्यूट करें
+Trip distance	यात्रा दूरी
+Driving time	ड्राइविंग समय
+Average speed	औसत गति
+Top speed	शीर्ष गति
+Total distance	कुल दूरी
+Trip computer	ट्रिप कंप्यूटर
+GPS trip distance, driving time, and speeds	GPS यात्रा दूरी, ड्राइविंग समय और गति
+Trip	यात्रा
+Reset trip	यात्रा रीसेट करें
+Trip reset	यात्रा रीसेट हुई
+STOPS	पड़ाव
++ Add stop along route	+ मार्ग में पड़ाव जोड़ें
+Stop mode active: pick a stop	पड़ाव मोड सक्रिय: कोई पड़ाव चुनें
+Search stop along route	मार्ग में पड़ाव खोजें
+Add stop along route	मार्ग में पड़ाव जोड़ें
+Choose final destination	अंतिम गंतव्य चुनें
+Parked car	पार्क की गई कार
+Saved at	सहेजा गया
+Add as stop	पड़ाव के रूप में जोड़ें
+Stop added	पड़ाव जोड़ा गया
+Pick a stop	पड़ाव चुनें
+Choose route	मार्ग चुनें
+Route	मार्ग
+Fastest	सबसे तेज़
+incident	घटना
+incidents	घटनाएँ
+incident on route	मार्ग पर घटना
+incidents on route	मार्ग पर घटनाएँ
+Route incidents	मार्ग घटनाएँ
+Sun	सूर्य
+Auto: fixed schedule. Sun: sunrise/sunset from GPS. System: follows headlights or display theme	स्वतः: निश्चित समय। सूर्य: GPS से सूर्योदय/सूर्यास्त। सिस्टम: हेडलाइट या थीम अनुसार
+Sunrise	सूर्योदय
+Sunset	सूर्यास्त
+No GPS fix yet (using fixed hours until signal)	अभी तक GPS सिग्नल नहीं (सिग्नल तक निश्चित समय लागू)
+Today's solar schedule	आज का सूर्य समय
+Map card	मानचित्र कार्ड
+When hidden, next turn appears in top bar and other cards expand	छिपाने पर अगला मोड़ शीर्ष बार में दिखता है और अन्य कार्ड फैलते हैं
+Navigation & alerts	नेविगेशन और अलर्ट
+Avoid tolls	टोल से बचें
+Try to avoid toll roads when routing	रूट बनाते समय टोल सड़कों से बचने का प्रयास करें
+Avoid highways	हाईवे से बचें
+Try to avoid motorways or freeways	मोटरवे या फ्रीवे से बचने का प्रयास करें
+Alternative routes	वैकल्पिक मार्ग
+Show 2 or 3 route options before starting	शुरू करने से पहले 2 या 3 मार्ग विकल्प दिखाएं
+Show estimated arrival clock time instead of remaining duration	शेष अवधि के बजाय अनुमानित आगमन समय दिखाएं
+Check closures or accidents once when routing (TomTom)	रूटिंग के समय एक बार बंदी या दुर्घटना जांचें (TomTom)
+Speed limit & alert	गति सीमा और अलर्ट
+Show speed limit sign on the map and alert when exceeding it	मानचित्र पर गति सीमा चिह्न दिखाएं और पार करने पर चेतावनी दें
+Overspeed threshold	अतिगति सीमा अंतर
+Margin above speed limit before triggering alert	चेतावनी बजने से पहले गति सीमा से ऊपर का अंतर
+Speeding alert sound	तेज़ गति चेतावनी ध्वनि
+Play a beep when exceeding the threshold	सीमा पार करने पर बीप बजाएं
+Offline speed camera alerts	ऑफ़लाइन स्पीड कैमरा अलर्ट
+Alert when approaching speed cameras in the local .map file	स्थानीय .map फ़ाइल के स्पीड कैमरा पास आने पर चेतावनी
+Road closed	सड़क बंद है
+Lane closed	लेन बंद है
+Accident	दुर्घटना
+Roadworks	सड़क निर्माण कार्य
+Stopped traffic	यातायात रुका हुआ है
+Road incident	सड़क पर बाधा
+Speed camera ahead	आगे स्पीड कैमरा है
+Afnon (Islamic)	अफ़नोन (इस्लामी)
+Afnon (Islamic Dashboard)	अफ़नोन (इस्लामी डैशबोर्ड)
+Afnon (Emerald)	अफ़नोन (पन्ना)
+Afnon Gold	अफ़नोन गोल्ड
+Emerald	पन्ना
+Countdown in top bar or card, calculation, Qibla, and Quran Radio	ऊपर या कार्ड में उल्टी गिनती, गणना, क़िबला और क़ुरआन रेडियो
+Top bar only	केवल शीर्ष बार
+Hijri date in top bar	शीर्ष बार में हिजरी तारीख
+Hijri date adjustment	हिजरी तारीख समायोजन
+-2 days	-2 दिन
+-1 day	-1 दिन
+0 (Standard)	0 (मानक)
++1 day	+1 दिन
++2 days	+2 दिन
+Ramadan & Jumu'ah badges	रमज़ान और जुमा बैज
+Calculation method	गणना विधि
+100% offline astronomical calculation	100% ऑफ़लाइन खगोलीय गणना
+Muslim World League (MWL)	मुस्लिम वर्ल्ड लीग (MWL)
+ISNA (North America)	ISNA (उत्तरी अमेरिका)
+Egyptian General Authority	मिस्र सामान्य प्राधिकरण
+Umm al-Qura (Makkah)	उम्म अल-क़ुरा (मक्का)
+Karachi (Univ. of Islamic Sciences)	कराची (इस्लामी विज्ञान विवि)
+Gulf / UAE / Qatar	खाड़ी / यूएई / क़तर
+Tehran	तेहरान
+Standard	मानक
+Tone	ध्वनि
+Voice	आवाज़
+Minutes before each prayer	प्रत्येक प्रार्थना से पहले मिनट
+Traveler mode (Qasr > 80 km)	यात्री मोड (क़स्र > 80 किमी)
+Travel prayer (Du'a al-Safar)	सफ़र की दुआ (दुआ अल-सफ़र)
+Prayer · GPS…	नमाज़ · GPS…
+Waiting for GPS signal	GPS सिग्नल की प्रतीक्षा
+N	उ
+NE	ईशान
+E	पू
+SE	आग्नेय
+S	द
+SW	नैऋत्य
+W	प
+NW	वायव्य
+Companion	साथी
+Faith Companion	धार्मिक साथी
+Schedule & Compass	समय और दिशासूचक
+Schedule & compass	समय और दिशासूचक
+Devotional Radio	भक्ति रेडियो
+Nearest Worship	नज़दीकी पूजा स्थल
+Nearest Place of Worship	नज़दीकी पूजा स्थल
+Worship	पूजा स्थल
+Crux · Auto Head Unit UI	Crux · कार हेड यूनिट इंटरफ़ेस
+Free and open source. A new life for Android car head units.	मुफ़्त और ओपन सोर्स। Android कार हेड यूनिट्स के लिए एक नया जीवन।
+Based on StradaOS	StradaOS पर आधारित
+Upstream project by lordnordic-debug (GPL-3.0)	मूल प्रोजेक्ट: lordnordic-debug (GPL-3.0)
+StradaOS by lordnordic-debug (GPL-3.0)	StradaOS — lordnordic-debug (GPL-3.0)
+Crux builds on StradaOS by lordnordic-debug, licensed under GNU GPL-3.0.	Crux, lordnordic-debug के StradaOS पर आधारित है (GNU GPL-3.0 लाइसेंस)।
+Upstream	मूल प्रोजेक्ट
+Head unit Android version	हेड यूनिट Android संस्करण
+Technical log to send to the developer (saved in English).	डेवलपर को भेजने के लिए तकनीकी लॉग (अंग्रेज़ी में सहेजा गया)।
+Exit Crux	Crux से बाहर निकलें
+Also notify about GitHub releases	GitHub रिलीज़ की सूचना भी दें
+Optional: GitHub downloads do not go through store review	वैकल्पिक: GitHub डाउनलोड स्टोर समीक्षा से नहीं गुज़रते
+You installed Crux from {}. If you turn this on, Crux will check releases at github.com/{} once a day and offer to download them directly.\n\nThose downloads bypass store review and may be available earlier than the store.	आपने Crux को {} से इंस्टॉल किया है। इसे चालू करने पर, Crux दिन में एक बार github.com/{} पर रिलीज़ जांचेगा और सीधे डाउनलोड का विकल्प देगा।\n\nये डाउनलोड स्टोर समीक्षा के बिना होते हैं और स्टोर से पहले उपलब्ध हो सकते हैं।
+Enable	सक्षम करें
+Star on GitHub	GitHub पर स्टार दें
+Help more drivers discover Crux	अधिक ड्राइवरों को Crux खोजने में मदद करें
+Star on GitHub ⭐	GitHub पर स्टार दें ⭐
+Open the repository and tap Star. Thank you!	रिपॉज़िटरी खोलें और Star पर टैप करें। धन्यवाद!
+Report a bug or suggest a feature	बग रिपोर्ट करें या सुविधा सुझाएं
+Open a GitHub issue (attach diagnostics)	GitHub इश्यू खोलें (डायग्नोस्टिक्स संलग्न करें)
+Report an issue	समस्या रिपोर्ट करें
+Share your head unit model and Android version. You can attach the CruxDiag folder (System → Export diagnostics).	अपने हेड यूनिट का मॉडल और Android संस्करण बताएं। आप CruxDiag फ़ोल्डर संलग्न कर सकते हैं (सिस्टम → डायग्नोस्टिक्स निर्यात करें)।
+Asia	एशिया
+empty index	खाली सूची
+offline, retrying…	ऑफ़लाइन, पुनः प्रयास…
+file is incomplete	फ़ाइल अधूरी है
+could not save file	फ़ाइल सहेजी नहीं जा सकी
+not enough storage space	पर्याप्त स्टोरेज स्थान नहीं है
+download interrupted	डाउनलोड बाधित हुआ
+Prayer/devotion schedules, sacred calendars, direction compass, travel prayer, and live radio	प्रार्थना/भक्ति समय, पवित्र कैलेंडर, दिशासूचक, यात्रा प्रार्थना और लाइव रेडियो
+Companion settings	साथी सेटिंग्स
+Countdown placement, calculation options, compass, and radio	काउंटडाउन स्थान, गणना विकल्प, दिशासूचक और रेडियो
+Active tradition	सक्रिय परंपरा
+Schedule countdown	समय उल्टी गिनती
+Show in the top bar, on the home card, or both	शीर्ष बार, होम कार्ड या दोनों में दिखाएं
+Top bar and home card	शीर्ष बार और होम कार्ड
+Home card only	केवल होम कार्ड
+Travel prayer on departure	यात्रा शुरू होने पर यात्रा प्रार्थना
+Announces the travel prayer when driving faster than 15 km/h	15 किमी/घंटा से अधिक गति पर यात्रा प्रार्थना सुनाता है
+Displays the Islamic calendar beside the date	तारीख के साथ इस्लामी कैलेंडर दिखाता है
+Match your local lunar sighting	स्थानीय चांद देखने के अनुसार समायोजित करें
+Shows Iftar/Suhoor during Ramadan and Friday reminder	रमज़ान में इफ़्तार/सहरी और शुक्रवार अनुस्मारक दिखाता है
+Prayer calculation & alerts	प्रार्थना गणना और अलर्ट
+Asr juristic school	अस्र न्यायिक मत
+Alert at prayer time	प्रार्थना के समय अलर्ट
+Briefly ducks music for the chime or voice	ध्वनि या आवाज़ के लिए संगीत को थोड़ा धीमा करता है
+Advance reminder	अग्रिम अनुस्मारक
+Travel (Safar)	यात्रा (सफ़र)
+Detects long routes or distance from Home	लंबे मार्ग या घर से दूरी का पता लगाता है
+Active	सक्रिय
+Tools	उपकरण
+Daily schedule	दैनिक समय-सारिणी
+View times and direction to {}	समय और {} की दिशा देखें
+View daily schedule and sacred calendar	दैनिक समय और पवित्र कैलेंडर देखें
+Sacred text, translation, and voice playback	पवित्र पाठ, अनुवाद और आवाज़ प्लेबैक
+{} live devotional stations	{} लाइव भक्ति स्टेशन
+Offline (.map) or online search	ऑफ़लाइन (.map) या ऑनलाइन खोज
+Islam	इस्लाम
+Christianity	ईसाई धर्म
+Judaism	यहूदी धर्म
+Hinduism	हिंदू धर्म
+Sikhism	सिख धर्म
+Christian Radio	ईसाई रेडियो
+Jewish Radio	यहूदी रेडियो
+Gurbani Radio	गुरबाणी रेडियो
+Prayer	प्रार्थना
+Tap for details	विवरण के लिए टैप करें
+Waiting for GPS signal to calculate local times.	स्थानीय समय की गणना के लिए GPS सिग्नल की प्रतीक्षा है।
+Arrow points relative to the vehicle heading	तीर वाहन के अगले हिस्से के सापेक्ष दिशा दिखाता है
+Arrow points relative to North (drive to calibrate heading)	तीर उत्तर दिशा के सापेक्ष है (दिशा कैलिब्रेट करने के लिए ड्राइव करें)
+Listen (Voice)	सुनें (आवाज़)
+Kaaba	काबा
+Church	चर्च
+Synagogue	सिनागॉग
+Temple	मंदिर
+Gurdwara	गुरुद्वारा
+Nearest Church	नज़दीकी चर्च
+Nearest Synagogue	नज़दीकी सिनागॉग
+Nearest Temple	नज़दीकी मंदिर
+Nearest Gurdwara	नज़दीकी गुरुद्वारा
+Nearest {}	नज़दीकी {}
+Sunday Worship	रविवार आराधना
+Devotion · GPS…	प्रार्थना · GPS…
+Morning Prayer	प्रातः प्रार्थना
+Midday Prayer	मध्याह्न प्रार्थना
+Evening Vespers	संध्या वंदना
+Night Compline	रात्रि प्रार्थना
+Traveler's Safe Driving Prayer	यात्री सुरक्षित वाहन प्रार्थना
+Christmas Day	क्रिसमस
+Easter Sunday	ईस्टर रविवार
+Good Friday	गुड फ्राइडे
+Lent	लेंट
+Advent	एडवेंट
+Mizrach (Jerusalem)	मिज़राख (यरूशलम)
+Jerusalem	यरूशलम
+Wayfarer's Prayer (Tefilat HaDerech)	यात्री प्रार्थना (तेफिलात हदेरेख)
+Zmanim · GPS…	ज़्मानिम · GPS…
+Shabbat	शब्बात
+Safe Journey Mantra (Shubh Yatra)	शुभ यात्रा मंत्र
+Panchang · GPS…	पंचांग · GPS…
+Travel Prayer (Ardas Shabad)	यात्रा अरदास (अरदास शबद)
+Nitnem · GPS…	नितनेम · GPS…
+Stop	रोकें
+Safar	सफ़र
+Quran	क़ुरआन
+Radio	रेडियो
+Masjid	मस्जिद
+Nearest Masjid	नज़दीकी मस्जिद
+Iftar	इफ़्तार
+Suhoor	सहरी
+Qasr	क़स्र
+Travel (Qasr)	यात्रा (क़स्र)
+Prayer time	प्रार्थना का समय
+in %d min	%d मिनट में
+Quran Radio	क़ुरआन रेडियो
+Qibla	क़िबला
+Qibla direction	क़िबला दिशा
+Distance to Kaaba	काबा की दूरी
+Connecting…	कनेक्ट हो रहा है…
+LIVE	लाइव
+Paused	रुका हुआ
+2 rak'ahs (Qasr)	2 रकअत (क़स्र)
+3 rak'ahs	3 रकअत
+2 rak'ahs	2 रकअत
+Ramadan	रमज़ान
+Jumu'ah	जुमा
+Day of Arafah	अरफ़ाह का दिन
+White Days	सफ़ेद दिन (अय्यामुल बीज़)
+Eid al-Fitr	ईद उल-फ़ित्र
+Eid al-Adha	ईद उल-अज़हा
+Ashura	आशूरा
+Tefilah	तेफिला
+Yatra	यात्रा
+Bhajans	भजन
+Ardas	अरदास
+Gurbani	गुरबाणी
+Panchang	पंचांग
+Nitnem	नितनेम
+Safar active (>80 km): Dhuhr + Asr and Maghrib + Isha may be combined (Jam').	सफ़र सक्रिय (>80 किमी): ज़ुहर + अस्र और मग़रिब + इशा को जमा किया जा सकता है।
+Christmastide	क्रिसमस काल
+Epiphany	एपिफनी
+Palm Sunday	पाम संडे
+Eastertide	ईस्टर काल
+Pentecost	पेंटेकॉस्ट
+Ordinary Time	सामान्य काल
+Rosh Hashanah	रोश हशानाह
+Yom Kippur	योम किप्पुर
+Hanukkah	हनुक्का
+Passover	पासओवर
+Ekadashi	एकादशी
+Purnima	पूर्णिमा
+Amavasya	अमावस्या
+Rahu Kaal	राहु काल
+Daily window	दैनिक अवधि
+Tithi	तिथि
+Shukla Paksha	शुक्ल पक्ष
+Krishna Paksha	कृष्ण पक्ष
+Vaisakhi	बैसाखी
+Erev Shabbat	शब्बात पूर्वसंध्या
+Sukkot	सुक्कोत
+Purim	पुरीम
+Alot HaShachar	अलोत हशखर (भोर)
+Netz HaHamah (Sunrise)	नेत्ज़ हहमाह (सूर्योदय)
+Sof Zman Shema	सोफ़ ज़मान शेमा
+Chatzot	खत्ज़ोत (दोपहर)
+Mincha Gedolah	मिन्खा गदोला
+Plag HaMincha	प्लाग हमिन्खा
+Candle Lighting	मोमबत्ती प्रज्वलन
+Shkiah (Sunset)	श्किया (सूर्यास्त)
+Havdalah (Tzeit)	हवदलाह (त्ज़ीत)
+Tzeit HaKochavim	त्ज़ीत हकोखविम
+Brahma Muhurta	ब्रह्म मुहूर्त
+Suryodaya (Sunrise)	सूर्योदय
+Abhijit Muhurta	अभिजीत मुहूर्त
+Sandhya (Sunset)	संध्या (सूर्यास्त)
+Amrit Vela	अमृत वेला
+Sunrise (Asa Di Var)	सूर्योदय (आसा दी वार)
+Rehras Sahib	रहरास साहिब
+Kirtan Sohila	कीर्तन सोहिला
+The Lord will watch over your coming and going both now and forevermore.	प्रभु अब से सदा के लिए तुम्हारे आने-जाने की रक्षा करेगा।
+Heavenly Father, grant me wisdom, alertness, and patience on the road. Watch over every passenger and fellow traveler, and bring us safely to our destination. Amen.	हे स्वर्गीय पिता, मुझे सड़क पर बुद्धि, सतर्कता और धैर्य प्रदान करें। हर यात्री की रक्षा करें और हमें सुरक्षित हमारे गंतव्य तक पहुंचाएं। आमीन।
+Travel prayer	यात्रा प्रार्थना
+Nearest	नज़दीकी
+Saved: Map navigation	सहेजा गया: मानचित्र नेविगेशन
+Removed from favorites	पसंदीदा से हटाया गया
+Show remaining time	शेष समय दिखाएं
+Show arrival time	आगमन समय दिखाएं
+Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display	अफ़नोन: पन्ना रात। स्वतः: निश्चित समय। सूर्य: GPS सूर्योदय/सूर्यास्त। सिस्टम: हेडलाइट या डिस्प्ले
+Digital	डिजिटल
+Normal	सामान्य
+Color	रंग
+Auto	स्वतः
+Zoom: {}	ज़ूम: {}
+error: {}	त्रुटि: {}
+no	नहीं
+Hospital	अस्पताल
+Hotel	होटल
+Error	त्रुटि

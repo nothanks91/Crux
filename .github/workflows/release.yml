@@ -76,7 +76,7 @@ jobs:
           {
             echo ""
             echo "---"
-            echo "**Cómo instalar:** descarga \`StradaOS-$VERSION.apk\`, cópialo a una memoria USB, pásalo a la memoria interna de la pantalla e instálalo. Guía completa: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY#-instalación"
+            echo "**Cómo instalar:** descarga \`Crux-$VERSION.apk\`, cópialo a una memoria USB, pásalo a la memoria interna de la pantalla e instálalo. Guía completa: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY#-instalación"
           } >> "$RUNNER_TEMP/notes.md"
 
       - name: Crear el Release
@@ -87,7 +87,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: StradaOS ${{ env.VERSION }}
           body_path: ${{ runner.temp }}/notes.md
-          files: app/build/outputs/apk/release/StradaOS-*.apk
+          files: app/build/outputs/apk/release/Crux-*.apk
 
       - name: Actualizar update.json (aviso dentro de la app)
         if: steps.check.outputs.skip != 'true'
@@ -95,10 +95,10 @@ jobs:
           REPO_URL="https://github.com/${GITHUB_REPOSITORY}"
           jq -n --arg v "$VERSION" --rawfile n "changelogs/$VERSION.md" \
                 --arg url "$REPO_URL/releases/tag/$TAG" \
-                --arg apk "$REPO_URL/releases/download/$TAG/StradaOS-$VERSION.apk" \
+                --arg apk "$REPO_URL/releases/download/$TAG/Crux-$VERSION.apk" \
                 --arg donate "$(jq -r '.donate_url // empty' update.json 2>/dev/null)" \
                 '{version:$v, notes:$n, url:$url, apk:$apk} + (if $donate != "" then {donate_url:$donate} else {} end)' > "$RUNNER_TEMP/update.json" \
-            || jq -n --arg v "$VERSION" --arg url "$REPO_URL/releases/tag/$TAG" --arg apk "$REPO_URL/releases/download/$TAG/StradaOS-$VERSION.apk" \
+            || jq -n --arg v "$VERSION" --arg url "$REPO_URL/releases/tag/$TAG" --arg apk "$REPO_URL/releases/download/$TAG/Crux-$VERSION.apk" \
                 '{version:$v, notes:"", url:$url, apk:$apk}' > "$RUNNER_TEMP/update.json"
           git fetch origin main
           git checkout -B main origin/main

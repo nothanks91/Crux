@@ -1,5 +1,5 @@
 name: "💡 Suggest an enhancement"
-description: An idea or feature request for Strada-Reloaded
+description: An idea or feature request for Crux
 labels: [enhancement]
 body:
   - type: textarea

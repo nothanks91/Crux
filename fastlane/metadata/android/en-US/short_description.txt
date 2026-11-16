@@ -1,1 +1,1 @@
-Head unit launcher based on StradaOS with live navigation & traffic
+Head unit launcher based on StradaOS with navigation, traffic & faith companion
