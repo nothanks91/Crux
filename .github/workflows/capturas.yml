@@ -1,60 +1,60 @@
-name: Capturas para redes
+name: Promo & Store Screenshots
 
-# Manual: saca capturas de StradaOS Prueba a 2048x1200 (español/inglés, claro/oscuro, diseños del inicio) y las sube
-# a la rama «capturas-<modo>» para armar las imágenes de Facebook, Reddit, X y la página.
+# Manual: captures Crux Beta screenshots at 2048x1200 (Spanish/English, light/dark, home layouts)
+# and pushes them to the "screenshots-<mode>" branch for store listings, social posts, and docs.
 on:
   workflow_dispatch:
     inputs:
-      modo:
-        description: "redes (diseños del inicio), proyecto (una captura por función, con mapa sin conexión) o promo (imágenes promocionales de la 2.21)"
-        default: redes
+      mode:
+        description: "social (home layouts), project (one screenshot per feature, offline map), promo (2.21 promo images), or promo-v (vertical promo)"
+        default: social
 
 permissions:
   contents: write
 
 jobs:
-  capturas:
+  screenshots:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descargar StradaOS Prueba
-        run: curl -fsSL --retry 5 -o prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/prueba/Crux-beta.apk"
-      - name: Mapa de Colombia (con caché)
-        if: inputs.modo == 'proyecto' || inputs.modo == 'promo' || inputs.modo == 'promo-v'
+      - name: Download Crux Beta
+        run: curl -fsSL --retry 5 -o beta.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/beta/Crux-beta.apk"
+      - name: Colombia map cache
+        if: inputs.mode == 'project' || inputs.mode == 'promo' || inputs.mode == 'promo-v'
         uses: actions/cache@v4
         with:
           path: colombia.map
           key: mapsforge-colombia-${{ github.run_id }}
           restore-keys: mapsforge-colombia-
-      - name: Descargar colombia.map
-        if: inputs.modo == 'proyecto' || inputs.modo == 'promo' || inputs.modo == 'promo-v'
+      - name: Download colombia.map
+        if: inputs.mode == 'project' || inputs.mode == 'promo' || inputs.mode == 'promo-v'
         run: '[ -s colombia.map ] || curl -fL --retry 5 -o colombia.map https://download.mapsforge.org/maps/v5/south-america/colombia.map'
-      - name: Activar KVM
+      - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Emulador
+      - name: Emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          MODO: ${{ inputs.modo }}
+          MODE: ${{ inputs.mode }}
         with:
-          # promo-v (pantallas verticales) en Android 14: el emulador de Android 11 no pasa de 1200 px de alto
-          api-level: ${{ inputs.modo == 'promo-v' && 34 || 30 }}
+          # promo-v (portrait screens) uses Android 14: Android 11 emulator height caps at 1200 px
+          api-level: ${{ inputs.mode == 'promo-v' && 34 || 30 }}
           arch: x86_64
           target: default
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
           emulator-boot-timeout: 900
           script: bash .github/scripts/capturas.sh
-      - name: Subir a la rama «capturas-<modo>»
+      - name: Push to screenshots-<mode> branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd capturas
-          git init -q -b capturas
+          git init -q -b screenshots
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Capturas (${{ inputs.modo }}) de ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:capturas-${{ inputs.modo }}
+          git commit -q -m "Screenshots (${{ inputs.mode }}) from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:screenshots-${{ inputs.mode }}

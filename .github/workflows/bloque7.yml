@@ -1,6 +1,6 @@
-name: Bloque 7 (capturas)
+name: Milestone 7 Screenshots (v2.19)
 
-# Manual: capturas de las opciones nuevas de la 2.19 en emuladores. Quedan en la rama «bloque7-capturas».
+# Manual: captures screenshots of v2.19 options + Arcticons icon pack in emulators and pushes to "milestone7-screenshots".
 on:
   workflow_dispatch:
 
@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 jobs:
-  emulador:
+  emulator:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -20,19 +20,19 @@ jobs:
           - { api: 34, arch: x86_64 }
     steps:
       - uses: actions/checkout@v4
-      - name: Descargar StradaOS Prueba
-        run: curl -fsSL --retry 5 -o prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/prueba/Crux-beta.apk"
-      - name: Descargar un pack de íconos (Arcticons, F-Droid)
+      - name: Download Crux Beta
+        run: curl -fsSL --retry 5 -o beta.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/beta/Crux-beta.apk"
+      - name: Download icon pack (Arcticons, F-Droid)
         run: |
           VC=$(curl -fsSL --retry 3 https://f-droid.org/api/v1/packages/com.donnnno.arcticons | python3 -c "import sys,json; print(json.load(sys.stdin)['suggestedVersionCode'])") || true
-          [ -n "$VC" ] && curl -fsSL --retry 3 -o pack.apk "https://f-droid.org/repo/com.donnnno.arcticons_${VC}.apk" || echo "sin pack"
+          [ -n "$VC" ] && curl -fsSL --retry 3 -o pack.apk "https://f-droid.org/repo/com.donnnno.arcticons_${VC}.apk" || echo "no icon pack"
           ls -la pack.apk || true
-      - name: Activar KVM
+      - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Emulador Android API ${{ matrix.api }}
+      - name: Android Emulator API ${{ matrix.api }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -45,28 +45,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bloque7-api${{ matrix.api }}
+          name: milestone7-api${{ matrix.api }}
           path: capturas/
 
-  publicar:
-    needs: emulador
+  publish:
+    needs: emulator
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: bloque7-*
+          pattern: milestone7-*
           path: out
           merge-multiple: true
-      - name: Subir capturas
+      - name: Push screenshots
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd out
-          echo "# Bloque 7 · ${GITHUB_SHA::7}" > README.md
-          git init -q -b bloque7-capturas
+          echo "# Milestone 7 · ${GITHUB_SHA::7}" > README.md
+          git init -q -b milestone7-screenshots
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Capturas bloque 7 (${GITHUB_SHA::7})"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bloque7-capturas
+          git commit -q -m "Milestone 7 screenshots (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" milestone7-screenshots

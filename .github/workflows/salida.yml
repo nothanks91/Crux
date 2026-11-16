@@ -1,7 +1,7 @@
-name: Prueba de «Desactivar StradaOS»
+name: Disable Crux Test
 
-# Manual (issue #9). Instala StradaOS Prueba, lo deja como pantalla de inicio, toca «Desactivar StradaOS» y revisa que
-# Android vuelva al launcher de fábrica y que StradaOS ya no se pueda abrir. No se corre en cada cambio porque apaga la app.
+# Manual (issue #9). Installs Crux Beta, sets it as the Home launcher, triggers "Disable Crux",
+# and verifies Android restores the stock launcher and Crux can no longer be launched.
 on:
   workflow_dispatch:
 
@@ -9,24 +9,24 @@ permissions:
   contents: read
 
 jobs:
-  salida:
+  disable-test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { api: 30, arch: x86_64 }   # Android 11, como la pantalla del issue #9
-          - { api: 19, arch: x86 }   # Android 4.4
+          - { api: 30, arch: x86_64 }   # Android 11
+          - { api: 19, arch: x86 }      # Android 4.4
     steps:
       - uses: actions/checkout@v4
-      - name: Descargar StradaOS Prueba
-        run: curl -fsSL --retry 5 -o prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/prueba/Crux-beta.apk"
-      - name: Activar KVM
+      - name: Download Crux Beta
+        run: curl -fsSL --retry 5 -o beta.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/beta/Crux-beta.apk"
+      - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Emulador Android API ${{ matrix.api }}
+      - name: Android Emulator API ${{ matrix.api }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}

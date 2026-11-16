@@ -1,7 +1,7 @@
-name: Bloque 9 (capturas)
+name: Milestone 9 Screenshots (v2.21)
 
-# Compila la rama y toma capturas de la 2.21 en emuladores: ventanas propias, diagnósticos traducidos, copia de
-# seguridad, francés y diseño vertical (768x1024 y 1080x1920). Quedan en la rama «bloque9-capturas».
+# Builds the branch and captures v2.21 screenshots in emulators: custom dialogs, translated diagnostics,
+# backup/restore, French, and portrait layouts (768x1024 & 1080x1920). Pushed to "milestone9-screenshots".
 on:
   workflow_dispatch:
   push:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bloque9
+  group: milestone9
   cancel-in-progress: true
 
 jobs:
@@ -26,13 +26,13 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew --no-daemon assembleDebug
-      - run: cp app/build/outputs/apk/debug/*.apk app-prueba.apk
+      - run: cp app/build/outputs/apk/debug/*.apk app-test.apk
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app-prueba.apk
+          path: app-test.apk
 
-  emulador:
+  emulator:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -49,12 +49,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: apk
-      - name: Activar KVM
+      - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Emulador Android API ${{ matrix.api }}
+      - name: Android Emulator API ${{ matrix.api }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -63,32 +63,32 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
           emulator-boot-timeout: 900
-          script: bash .github/scripts/bloque9.sh ${{ matrix.api }} app-prueba.apk capturas/api${{ matrix.api }}
+          script: bash .github/scripts/bloque9.sh ${{ matrix.api }} app-test.apk capturas/api${{ matrix.api }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bloque9-api${{ matrix.api }}
+          name: milestone9-api${{ matrix.api }}
           path: capturas/
 
-  publicar:
-    needs: emulador
+  publish:
+    needs: emulator
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: bloque9-*
+          pattern: milestone9-*
           path: out
           merge-multiple: true
-      - name: Subir capturas
+      - name: Push screenshots
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd out
-          echo "# Bloque 9 · ${GITHUB_SHA::7}" > README.md
-          git init -q -b bloque9-capturas
+          echo "# Milestone 9 · ${GITHUB_SHA::7}" > README.md
+          git init -q -b milestone9-screenshots
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Capturas bloque 9 (${GITHUB_SHA::7})"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bloque9-capturas
+          git commit -q -m "Milestone 9 screenshots (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" milestone9-screenshots

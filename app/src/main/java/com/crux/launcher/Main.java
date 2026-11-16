@@ -717,7 +717,7 @@ public class Main extends Activity {
                     boolean own = verifyApk(new File(getPackageCodePath()));
                     boolean other = false;
                     try { other = verifyApk(new File(getPackageManager().getApplicationInfo("com.android.settings", 0).sourceDir)); } catch (Throwable ignored) { }
-                    Guard.log("TEST verify-apk: own=" + own + " otro=" + other);
+                    Guard.log("TEST verify-apk: own=" + own + " other=" + other);
                 }
                 else if ("aviso-inicio".equals(v)) askDefaultHome(null);
                 // 2.21: ventanas propias, copia de seguridad

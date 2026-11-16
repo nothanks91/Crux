@@ -1,6 +1,6 @@
-name: Bloque 8 (capturas)
+name: Milestone 8 Screenshots (v2.20)
 
-# Manual: capturas de las opciones nuevas de la 2.20 en emuladores. Quedan en la rama «bloque8-capturas».
+# Manual: captures screenshots of v2.20 options in emulators and pushes to "milestone8-screenshots".
 on:
   workflow_dispatch:
 
@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 jobs:
-  emulador:
+  emulator:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -20,14 +20,14 @@ jobs:
           - { api: 34, arch: x86_64 }
     steps:
       - uses: actions/checkout@v4
-      - name: Descargar StradaOS Prueba
-        run: curl -fsSL --retry 5 -o prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/prueba/Crux-beta.apk"
-      - name: Activar KVM
+      - name: Download Crux Beta
+        run: curl -fsSL --retry 5 -o beta.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/beta/Crux-beta.apk"
+      - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Emulador Android API ${{ matrix.api }}
+      - name: Android Emulator API ${{ matrix.api }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -40,28 +40,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bloque8-api${{ matrix.api }}
+          name: milestone8-api${{ matrix.api }}
           path: capturas/
 
-  publicar:
-    needs: emulador
+  publish:
+    needs: emulator
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: bloque8-*
+          pattern: milestone8-*
           path: out
           merge-multiple: true
-      - name: Subir capturas
+      - name: Push screenshots
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd out
-          echo "# Bloque 8 · ${GITHUB_SHA::7}" > README.md
-          git init -q -b bloque8-capturas
+          echo "# Milestone 8 · ${GITHUB_SHA::7}" > README.md
+          git init -q -b milestone8-screenshots
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Capturas bloque 8 (${GITHUB_SHA::7})"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bloque8-capturas
+          git commit -q -m "Milestone 8 screenshots (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" milestone8-screenshots
