@@ -1,18 +1,18 @@
-name: Emulator Smoke Tests
+name: Milestone 9 Screenshots (v2.21)
 
-# Installs the debug build on emulators across Android API 16-34 (1024x600 head-unit screen), exercises core dialogs
-# and layout modes, takes screenshots, and fails on crashes/ANRs. Screenshots are pushed to the "pruebas" branch.
+# Builds the branch and captures v2.21 screenshots in emulators: custom dialogs, translated diagnostics,
+# backup/restore, French, and portrait layouts (768x1024 & 1080x1920). Pushed to "milestone9-screenshots".
 on:
-  push:
-    branches: [ main ]
-    paths: [ 'app/**', '.github/workflows/pruebas.yml', '.github/scripts/smoke.sh' ]
   workflow_dispatch:
+  push:
+    branches: [ 'wip-**' ]
+    paths: [ 'app/**', '.github/workflows/milestone-9-screenshots.yml', '.github/scripts/bloque9.sh' ]
 
 permissions:
   contents: write
 
 concurrency:
-  group: smoke-tests
+  group: milestone9
   cancel-in-progress: true
 
 jobs:
@@ -26,25 +26,22 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew --no-daemon assembleDebug
-      - run: cp app/build/outputs/apk/debug/*.apk app-beta.apk
+      - run: cp app/build/outputs/apk/debug/*.apk app-test.apk
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app-beta.apk
+          path: app-test.apk
 
   emulator:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
           - { api: 16, arch: x86 }
-          - { api: 19, arch: x86 }
-          - { api: 21, arch: x86 }
-          - { api: 23, arch: x86 }   # Android 6 hardware-like profile (AC8227L head units)
-          - { api: 24, arch: x86 }
-          - { api: 28, arch: x86 }
+          - { api: 23, arch: x86 }
           - { api: 30, arch: x86_64 }
           - { api: 34, arch: x86_64 }
     steps:
@@ -57,7 +54,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Run Android Emulator API ${{ matrix.api }}
+      - name: Android Emulator API ${{ matrix.api }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -66,42 +63,32 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
           emulator-boot-timeout: 900
-          script: bash .github/scripts/smoke.sh ${{ matrix.api }} app-beta.apk shots/api${{ matrix.api }}
+          script: bash .github/scripts/bloque9.sh ${{ matrix.api }} app-test.apk capturas/api${{ matrix.api }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots-api${{ matrix.api }}
-          path: shots/
+          name: milestone9-api${{ matrix.api }}
+          path: capturas/
 
   publish:
     needs: emulator
-    if: always() && needs.build.result == 'success'
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: shots-*
+          pattern: milestone9-*
           path: out
           merge-multiple: true
-      - name: Push screenshots to "pruebas" branch
+      - name: Push screenshots
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd out
-          {
-            echo "# Emulator Smoke Tests"
-            echo
-            echo "Commit: ${GITHUB_SHA::7} · $(date -u '+%Y-%m-%d %H:%M UTC')"
-            echo
-            for d in api*; do
-              n=$(ls "$d"/*.png 2>/dev/null | wc -l)
-              if [ -f "$d/CRASHES.txt" ]; then st="❌ crash (see CRASHES.txt)"; elif [ "$n" -gt 0 ]; then st="✅ no crashes"; else st="⚠️ no screenshots (emulator failed to start)"; fi
-              echo "- **$d**: $st · $n screenshots"
-            done
-          } > README.md
-          git init -q -b pruebas
+          echo "# Milestone 9 · ${GITHUB_SHA::7}" > README.md
+          git init -q -b milestone9-screenshots
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Screenshots for ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pruebas
+          git commit -q -m "Milestone 9 screenshots (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" milestone9-screenshots
