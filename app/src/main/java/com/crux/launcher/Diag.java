@@ -74,6 +74,7 @@ public class Diag {
         try {
             bw = new PrintWriter(new FileOutputStream(new File(out, "bluetooth.txt")));
             bw.println("Clinkway Bluetooth app: " + (BtBridge.available(c) ? "yes" : "no") + " · activations: " + BtBridge.activations);
+            bw.println("FYT head unit: " + (Fyt.detect(c) ? "yes (platform " + Fyt.platform() + ")" : "no") + " · lights (car_mode): " + Fyt.lights(c));
             bw.println();
             bw.println("Running services (export diagnostics while phone audio is playing over Bluetooth):");
             android.app.ActivityManager am = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
@@ -84,6 +85,9 @@ public class Diag {
             bw.println();
             bw.println("Crux Bluetooth events:");
             bw.println(BtBridge.logText());
+            bw.println();
+            bw.println(Hcn.report());
+            bw.println("Bluetooth del sistema (AVRCP): " + NowPlaying.avrcpCount + " avisos · último: " + NowPlaying.avrcpLast);
         } catch (Throwable e) {
             if (bw != null) bw.println("ERROR: " + e);
         } finally {

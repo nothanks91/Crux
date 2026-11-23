@@ -592,7 +592,6 @@ public class Nav {
                     .remove("parked_lat").remove("parked_lon").remove("parked_at").apply();
         } catch (Throwable ignored) { }
     }
-
     // ───────────────────────── cálculo y activación de ruta ─────────────────────────
 
     public static void startRoute(final Context c, double fromLat, double fromLon, final Place dest, final RouteCb cb) {
@@ -773,8 +772,8 @@ public class Nav {
                 boolean avoidTolls = sp != null && sp.getBoolean("nav_avoid_tolls", false);
                 boolean avoidHighways = sp != null && sp.getBoolean("nav_avoid_motorways", false);
                 boolean useTraffic = sp != null && sp.getBoolean("map_traffic", false);
-                boolean checkIncidents = sp == null || sp.getBoolean("nav_incidents", true);
-                boolean checkCameras = sp == null || sp.getBoolean("nav_speed_cams", true);
+                boolean checkIncidents = sp != null && sp.getBoolean("nav_incidents", false);
+                boolean checkCameras = sp != null && sp.getBoolean("nav_speed_cams", false);
                 String ttKey = sp != null ? sp.getString("tomtom_key", "").trim() : "";
                 String customOsrm = sp != null ? normalizeOsrmBase(sp.getString("nav_route_url", "")) : null;
 
@@ -883,6 +882,8 @@ public class Nav {
         if ("fr".equals(lang)) return "fr-FR";
         if ("de".equals(lang)) return "de-DE";
         if ("it".equals(lang)) return "it-IT";
+        if ("hu".equals(lang)) return "hu-HU";
+        if ("pl".equals(lang)) return "pl-PL";
         return "en-US";
     }
 
@@ -940,6 +941,7 @@ public class Nav {
                 List<Route> rs = parseOsrmList(raw, stops);
                 if (rs != null && !rs.isEmpty()) return rs;
             } catch (Throwable e) {
+                android.util.Log.w("StradaNav", "ruta " + host + " → " + e + (e.getCause() != null ? " ← " + e.getCause() : ""));
                 if (sslOut != null && isSsl(e)) sslOut[0] = true;
                 String em = String.valueOf(e.getMessage());
                 if (http400Out != null && (em.indexOf("400") >= 0 || em.indexOf("InvalidValue") >= 0)) http400Out[0] = true;
@@ -1163,7 +1165,7 @@ public class Nav {
         depart.lon = rr.startLon;
         depart.street = firstSt;
         depart.icon = 0;
-        depart.instruction = firstSt.length() > 0 ? "Sal por " + firstSt : "Inicia el recorrido";
+        depart.instruction = firstSt.length() > 0 ? "Sal por " + firstSt : "Start driving";
         r.steps.add(depart);
         ptIndices.add(0);
 
@@ -2223,14 +2225,14 @@ public class Nav {
         // límite de velocidad y radar de velocidad cercano
         SharedPreferences sp = c != null ? c.getSharedPreferences("launcher", 0) : null;
         curSpeedLimitKmh = r.segMaxSpeedKmh != null && segIdx < r.segMaxSpeedKmh.length ? r.segMaxSpeedKmh[segIdx] : 0;
-        boolean spAlertOn = sp == null || sp.getBoolean("nav_speed_alert", true);
+        boolean spAlertOn = sp != null && sp.getBoolean("nav_speed_alert", false);
         if (spAlertOn && curSpeedLimitKmh > 0 && l.hasSpeed()) {
             int tolKmh = sp != null ? sp.getInt("nav_speed_tol", 8) : 8;
             double curKmh = l.getSpeed() * 3.6;
             boolean over = curKmh >= curSpeedLimitKmh + tolKmh;
             if (over && (!speedingAlert || nowSp - lastSpeedChimeAt > 18000L)) {
                 lastSpeedChimeAt = nowSp;
-                if (sp == null || sp.getBoolean("nav_speed_sound", true)) {
+                if (sp != null && sp.getBoolean("nav_speed_sound", false)) {
                     playAlertTone(ToneGenerator.TONE_PROP_BEEP2, 240);
                 }
             }
@@ -2242,7 +2244,7 @@ public class Nav {
         Camera foundCam = null;
         int foundCamIdx = -1;
         double foundCamDist = 0;
-        boolean camOn = sp == null || sp.getBoolean("nav_speed_cams", true);
+        boolean camOn = sp != null && sp.getBoolean("nav_speed_cams", false);
         if (camOn && !r.cameras.isEmpty()) {
             for (int ci = 0; ci < r.cameras.size(); ci++) {
                 Camera cam = r.cameras.get(ci);

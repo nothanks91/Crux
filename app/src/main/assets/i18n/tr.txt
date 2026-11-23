@@ -1,4 +1,4 @@
-# Crux · tr translation. Format: english<TAB>translation. See I18n.java.
+﻿# Crux · tr translation. Format: english<TAB>translation. See I18n.java.
 Radio	Radyo
 Camera	Kamera
 Files	Dosyalar
@@ -1292,3 +1292,764 @@ Show arrival time	Varış saatini göster
 Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display	Afnon: zümrüt gece. Oto: sabit saatler. Güneş: GPS. Sistem: farlar veya ekran
 Hospital	Hastane
 Hotel	Otel
+Saved to:\n{}\n\nCopy the StradaDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	Şuraya kaydedildi:\n{}\n\nStradaDiag klasörünü bir USB belleğe kopyalayın ve GitHub'daki Crux deposunda bir «issue»ya ekleyin.
+Tell us your screen model and its Android version. You can attach the StradaDiag folder (System → Export diagnostics).	Ekran modelinizi ve Android sürümünü yazın. StradaDiag klasörünü ekleyebilirsiniz (Sistem → Teşhisi dışa aktar).
+Technical log to send to the developer (it is kept in Spanish).	Geliştiriciye gönderilecek teknik kayıt (İspanyolca tutulur).
+Layout	Düzen
+Screen layout	Ekran düzeni
+Automatic: based on the screen's shape. Choose Vertical if your screen is vertical and looks small in the middle	Otomatik: ekranın şekline göre. Ekranınız dikeyse ve ortada küçük görünüyorsa Dikey'i seçin
+Horizontal	Yatay
+Vertical	Dikey
+you can choose it in Settings → Home screen → Layout	Ayarlar → Ana ekran → Düzen'den seçilebilir
+Usable screen area:	Kullanılabilir ekran alanı:
+Schedule	Zamanlama
+Sunrise and sunset: calculated with GPS, no internet	Gün doğumu ve batımı: GPS ile, internetsiz hesaplanır
+Fixed hours	Sabit saatler
+Sunrise and sunset	Gün doğumu ve batımı
+dark from sunset to sunrise	gün batımından gün doğumuna kadar koyu
+Waiting for GPS location	GPS konumu bekleniyor
+Uses the fixed hours in the meantime	Bu arada sabit saatler kullanılır
+Order	Sıralama
+Recently used	Son kullanılanlar
+Recently installed	Son yüklenenler
+Manual	Elle
+App order	Uygulama sırası
+Long-press an app and choose “Move” to change its place	Yerini değiştirmek için bir uygulamaya basılı tutun ve «Taşı»yı seçin
+Move	Taşı
+Tap the spot where you want to put “{}”	«{}» uygulamasını koymak istediğiniz yere dokunun
+Idle screen	Bekleme ekranı
+If you don't touch the screen for a while, it turns black with the time, date and speed. One tap brings it back	Ekrana bir süre dokunmazsanız saat, tarih ve hızla siyah olur. Bir dokunuş kapatır
+1 minute	1 dakika
+{} minutes	{} dakika
+After	Şu süreden sonra
+Time without touching the screen	Ekrana dokunulmayan süre
+With the speedometer style you prefer	Tercih ettiğiniz hız göstergesi stiliyle
+No speed	Hız yok
+Text color	Yazı rengi
+White	Beyaz
+Soft gray	Yumuşak gri
+Amber	Kehribar
+Preview now	Şimdi göster
+Tap the screen to go back	Geri dönmek için ekrana dokunun
+Stopover	Ara durak
+Personalization	Kişiselleştirme
+Change the look of the home screen with one tap. You can still fine-tune every detail in the other sections.	Ana ekranın görünümünü tek dokunuşla değiştirin. Her ayrıntıyı diğer bölümlerde ayarlamaya devam edebilirsiniz.
+Free themes	Ücretsiz temalar
+Premium themes	Premium temalar
+Coming soon	Yakında
+Exclusive themes for those who support Crux with a donation. Every feature stays free.	Crux'u bağışla destekleyenlere özel temalar. Tüm özellikler ücretsiz kalır.
+In use	Kullanımda
+Theme applied:	Tema uygulandı:
+Classic	Klasik
+Music on the left	Müzik solda
+Wide map	Geniş harita
+Minimal	Sade
+Vehicle on the left, map in the middle and music on the right	Araç solda, harita ortada ve müzik sağda
+Map on top; below, vehicle on the left and music on the right	Harita üstte; altta araç solda ve müzik sağda
+Music on the left, map in the middle and vehicle on the right	Müzik solda, harita ortada ve araç sağda
+Map on top; below, music on the left and vehicle on the right	Harita üstte; altta müzik solda ve araç sağda
+No vehicle card: wider map, speedometer bottom left and music on the right	Araç kartı yok: daha geniş harita, hız göstergesi sol altta ve müzik sağda
+No vehicle card: taller map with the speedometer bottom left and full-width music	Araç kartı yok: hız göstergesi sol altta olan daha uzun harita ve tam genişlikte müzik
+Music on the left, speedometer bottom right, connection panel folded and compact bar	Müzik solda, hız göstergesi sağ altta, bağlantı paneli kapalı ve kompakt çubuk
+Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar	Neredeyse tam harita: hız göstergesi sağ altta, bağlantı paneli kapalı, tam genişlikte müzik ve kompakt çubuk
+Each theme adapts on its own to the screen orientation.	Her tema ekran yönüne kendiliğinden uyum sağlar.
+Premium theme	Premium tema
+Aurora in use	Aurora kullanımda
+The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.	Tema ana ekranı düzenler. Buradaki kartlar, çubuk ve hız göstergesi, Kişiselleştirme'den kaldırınca yeniden kullanılır.
+Premium theme removed	Premium tema kaldırıldı
+Premium	Premium
+Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.	Yumuşak ve grenli renk yayı olan arka plan, yarı saydam kartlar, üstte müzik, araç ve hava durumuyla büyük saat, tam genişlikte harita ve hap şeklinde çubuk. «Yalnızca harita» düğmesi haritayı büyütür.
+Follows the light or dark mode from Appearance.	Görünüm'deki açık veya koyu modu izler.
+Remove the premium theme	Premium temayı kaldır
+Apply	Uygula
+Test version: can be applied without a code.	Test sürümü: kod olmadan uygulanabilir.
+Coming soon with a donation. All features stay free.	Yakında bağışla. Tüm özellikler ücretsiz kalır.
+Cobalt	Kobalt
+Night blue in three columns: the map fades into the player with a round cover, and your vehicle shows the speedometer on top, its photo in the middle and maintenance below. The temperature sits above the map.	Üç sütunda gece mavisi: harita yuvarlak kapaklı oynatıcıya doğru solar; aracın üstte hız göstergesini, ortada fotoğrafını ve altta bakımı gösterir. Sıcaklık haritanın üstündedir.
+Free	Ücretsiz
+Free for everyone. Upcoming premium themes will be unlocked with a donation.	Herkes için ücretsiz. Sonraki premium temaların kilidi bağışla açılacak.
+Screen brightness	Ekran parlaklığı
+Sunrise and sunset: calculated with GPS, no internet. Brightness: for screens that dim when you turn on the lights	Gün doğumu ve batımı: GPS ile, internetsiz hesaplanır. Parlaklık: farlar açılınca kararan ekranlar için
+Current brightness	Mevcut parlaklık
+Turn the car lights on and off to see how much it changes	Ne kadar değiştiğini görmek için aracın farlarını açıp kapatın
+Dark when brightness is below	Parlaklık şunun altındaysa koyu
+Pick a level between your daytime and nighttime brightness	Gündüz ve gece parlaklığı arasında bir seviye seçin
+This screen doesn't report its brightness	Bu ekran parlaklığını bildirmiyor
+Gulf countries	Körfez ülkeleri
+Northern Ireland	Kuzey İrlanda
+Canary Islands	Kanarya Adaları
+Time in Crux: {}	Crux'taki süre: {}
+Last time from Bluetooth: {}	Bluetooth'tan son süre: {}
+Charcoal background (pearl in light mode) with a diagonal beam of light. On the left, the speedometer and a top-down car that turns its headlights on at night; in the center, the map blended into the background; on the right, the hourly weather and your upcoming maintenance, with the player and the app bar below.	Diyagonal bir ışık huzmesiyle kömür rengi arka plan (açık modda inci). Solda hız göstergesi ve gece farlarını yakan, yukarıdan görülen bir araba; ortada arka plana kaynaşan harita; sağda saatlik hava durumu ve yaklaşan bakımların, altında da oynatıcı ve uygulama çubuğu.
+Car color	Araba rengi
+The car in the Faro theme, seen from above. You can also change it by long-pressing the car.	Faro temasındaki araba, yukarıdan görünüm. Arabaya uzun basarak da değiştirebilirsin.
+Map intensity	Harita yoğunluğu
+How visible the map is over the background. Auto makes it stronger on the simple screens of car radios and softer on high-end screens. Turn it up if it's hard to see in the sun.	Haritanın arka plan üzerinde ne kadar görüneceği. Otomatik, araç radyolarının basit ekranlarında daha belirgin, üst seviye ekranlarda daha yumuşak yapar. Güneşte zor görünüyorsa artır.
+Black	Siyah
+No maintenance scheduled	Planlanmış bakım yok
+Tap to add one	Eklemek için dokun
+Navigate	Yol tarifi
+Music playing	Müzik çalıyor
+Tap to see the song	Şarkıyı görmek için dokun
+See the song from your apps	Uygulamalarının şarkısını gör
+To show the song, artist and cover from Spotify, YouTube Music and other apps, Crux needs “Notification access”. It only uses it to read what's playing: nothing is stored or sent.	Spotify, YouTube Music ve diğer uygulamaların şarkı, sanatçı ve kapağını göstermek için Crux'un «Bildirim erişimi»ne ihtiyacı var. Sadece çalanı okumak için kullanır: hiçbir şey kaydetmez veya göndermez.
+Don't show again	Bir daha gösterme
+This screen doesn't have the “Notification access” setting. You can turn it on once from a computer with ADB:	Bu ekranda «Bildirim erişimi» ayarı yok. ADB'li bir bilgisayardan bir kez açılabilir:
+Spotify, YouTube Music and other apps on the screen (notification access)	Ekrandaki Spotify, YouTube Music ve diğer uygulamalar (bildirim erişimi)
+Delay before switching to dark	Koyuya geçmeden önce bekleme
+How long the change (lights on, low brightness…) must last before going dark	Koyulaşmadan önce değişikliğin (farlar açık, düşük parlaklık…) ne kadar sürmesi gerektiği
+Delay before switching to light	Açığa geçmeden önce bekleme
+Useful if, when you turn off the car at night, the lights go off and the screen suddenly turns light	Gece arabayı kapatınca farlar sönüp ekran birden açık temaya geçiyorsa işe yarar
+No delay	Beklemesiz
+Head unit brand	Ekran markası
+Generic	Genel
+Detected:	Algılandı:
+No brand with its own features was detected	Kendi işlevleri olan bir marka algılanmadı
+Car data	Araç verileri
+Current reading	Güncel okuma
+com.syu.ms service:	com.syu.ms hizmeti:
+no CAN box	CAN kutusu yok
+Waiting for data	Veri bekleniyor
+Car lights	Araç farları
+No data	Veri yok
+not connected	bağlı değil
+connecting	bağlanıyor
+connected	bağlı
+disconnected	bağlantı kesildi
+com.syu.ms not found	com.syu.ms bulunamadı
+com.syu.ms didn't respond	com.syu.ms yanıt vermedi
+com.syu.ms restarted	com.syu.ms yeniden başladı
+Theme by the lights, battery and outside temperature	Farlara göre tema, akü ve dış sıcaklık
+FYT head units (com.syu.ms)	FYT ekranlar (com.syu.ms)
+lights detected	farlar algılandı
+Auto: by schedule. System: follows the car's lights (FYT head unit)	Otomatik: zamanlamaya göre. Sistem: araç farlarını izler (FYT ekran)
+Delay theme changes	Tema değişiminde bekleme
+Avoids sudden changes, e.g. when turning off the car at night	Ani değişiklikleri önler, ör. gece arabayı kapatırken
+To follow them, choose Appearance → Theme → Mode → System	İzlemek için Görünüm → Tema → Mod → Sistem seçin
+Choose which car data appears at the top, next to Wi-Fi	Üstte, Wi-Fi'nin yanında hangi araç verilerinin görüneceğini seçin
+Battery voltage	Akü voltajı
+Measured by the head unit; doesn't need the CAN box	Ekran ölçer; CAN kutusu gerekmez
+Outside temperature	Dış sıcaklık
+From the car's sensor; needs the CAN box	Araç sensöründen; CAN kutusu gerekir
+FYT screen detected: choose it in Your vehicle → Head unit	FYT ekran algılandı: Aracınız → Ünite bölümünden seçin
+this screen doesn't report the lights	bu ekran far bilgisini vermiyor
+OBD-II scanner	OBD-II tarayıcı
+Turn on the engine monitor in “OBD-II scanner”	«OBD-II tarayıcı» bölümünde motor monitörünü açın
+Engine monitor	Motor monitörü
+It's off: turn it on to connect the scanner	Kapalı: tarayıcıyı bağlamak için açın
+Status	Durum
+Open the vehicle panel	Araç panelini aç
+Gauges, alerts and codes on top of your theme	Temanızın üzerinde göstergeler, uyarılar ve kodlar
+Diagnostics	Teşhis
+What Crux watches and when it speaks up	Crux neyi izler ve ne zaman sesli uyarır
+All normal	Her şey normal
+What they mean and what to do; clear them with the engine off	Anlamları ve yapılacaklar; motor kapalıyken silin
+Every value your car provides, with charts	Aracınızın verdiği her veri, grafiklerle
+More	Daha fazla
+Optional: explains codes for your specific car	İsteğe bağlı: kodları aracınıza göre açıklar
+Engine, protocol, panel and full scan	Motor, protokol, panel ve tam tarama
+Paired Bluetooth, Wi-Fi (IP and port) or a simulated car for testing	Eşleşmiş Bluetooth, Wi-Fi (IP ve port) veya denemek için sanal araç
+Pair the scanner without leaving Crux (PIN 1234 or 0000)	Tarayıcıyı Crux'tan çıkmadan eşleştirin (PIN 1234 veya 0000)
+Reconnect	Yeniden bağlan
+Connect when Crux starts	Crux başlarken bağlan
+Alerts work even while you're in another app (with a persistent notification)	Uyarılar başka bir uygulamadayken de çalışır (kalıcı bildirimle)
+How to connect the scanner	Tarayıcı nasıl bağlanır
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000).\n3. Choose it above in “Scanner”.	1. ELM327 tarayıcıyı OBD soketine (direksiyonun altında) takın ve kontağı açın.\n2. Bluetooth: 1234 veya 0000 PIN ile eşleştirin. Wi-Fi: üniteyi tarayıcının ağına bağlayın ve IP ile portu yazın (neredeyse her zaman 192.168.0.10:35000).\n3. Yukarıda «Tarayıcı» bölümünden seçin.
+What the scanner replied (to report a problem)	Tarayıcının verdiği yanıt (sorun bildirmek için)
+All normal for now	Şimdilik her şey normal
+Alert	Alarm
+Warning	Uyarı
+Notices	Uyarılar
+Speaks even while you're in Waze or playing music	Waze'deyken veya müzik çalarken de konuşur
+Open the panel on a serious alert	Ciddi bir alarmda paneli aç
+For example, the engine very hot or the battery not charging	Örneğin motor çok sıcak veya akü şarj olmuyor
+More than 4 °C per minute with the engine warm	Motor sıcakken dakikada 4 °C'den fazla
+When each value alerts	Her veri ne zaman uyarır
+Codes stored in the car	Araçta kayıtlı kodlar
+The car has no stored codes	Araçta kayıtlı kod yok
+Checked when connecting and every 30 seconds	Bağlanırken ve her 30 saniyede bir kontrol edilir
+Check engine light on	Motor arıza lambası yanıyor
+The engine computer confirmed a fault	Motor beyni bir arızayı doğruladı
+With the engine off and the ignition on. Write the codes down first: it can't be undone	Motor kapalı ve kontak açıkken. Önce kodları not edin: geri alınamaz
+Connect the scanner to see the data	Verileri görmek için tarayıcıyı bağlayın
+Charts	Grafikler
+Up to 3 values at a time, from 1 to 30 minutes	Aynı anda en fazla 3 veri, 1 ile 30 dakika arası
+Your own: each request is billed by your provider	Sizin anahtarınız: her sorgu sağlayıcınız tarafından ücretlendirilir
+Privacy	Gizlilik
+What is sent	Ne gönderilir
+Only the code, the vehicle you enter and the engine data at that moment; never your location. Answers are saved on the head unit	Yalnızca kod, yazdığınız araç ve o andaki motor verileri; asla konumunuz değil. Yanıtlar ünitede saklanır
+Your vehicle (for the AI)	Aracınız (yapay zekâ için)
+Make, model, year, engine and transmission	Marka, model, yıl, motor ve şanzıman
+Uniquely identifies your car. Off by default	Aracınızı benzersiz şekilde tanımlar. Varsayılan olarak kapalı
+Test	Dene
+Asks about a sample code	Örnek bir kodu sorar
+Engine	Motor
+To calculate fuel consumption on engines without a MAF sensor	MAF sensörü olmayan motorlarda tüketimi hesaplamak için
+Automatic almost always; force one if the scanner doesn't detect it	Neredeyse her zaman otomatik; tarayıcı algılamazsa birini zorlayın
+Vehicle panel	Araç paneli
+Panel side	Panelin tarafı
+Edge tab	Kenardaki sekme
+Tap or swipe the tab to open the panel. Without it, open it with a bar button	Paneli açmak için sekmeye dokunun veya kaydırın. Sekme olmadan çubuktaki bir düğmeyle açın
+Report of every standard value and the manufacturer's own. Read-only	Her standart verinin ve markaya özel verilerin raporu. Yalnızca okur
+View the last report	Son raporu gör
+With an ELM327 scanner over Wi-Fi or Bluetooth: temperature, battery, voice alerts and trouble codes	Wi-Fi veya Bluetooth ELM327 tarayıcıyla: sıcaklık, akü, sesli uyarılar ve arıza kodları
+Also with the edge tab or a bar button	Kenardaki sekmeyle veya çubuktaki bir düğmeyle de
+Vehicle (OBD-II)	Araç (OBD-II)
+Not chosen	Seçilmedi
+Alert above	Şunun üstünde alarm
+Alert below	Şunun altında alarm
+Alert above ±	Şunun üstünde alarm ±
+No	Hayır
+For an AI to explain the codes, enter your API key (Claude, Groq, Gemini or another) in Settings → Your vehicle → OBD-II scanner → Artificial intelligence. Explanations are saved on the device and then work offline.	Yapay zekânın kodları açıklaması için API anahtarınızı (Claude, Groq, Gemini veya başka) Ayarlar → Aracınız → OBD-II tarayıcı → Yapay zekâ bölümüne girin. Açıklamalar cihazda saklanır ve sonra internetsiz çalışır.
+The check engine light turns off and the data the garage uses for diagnosis is erased; emission monitors are reset too. It can't be undone and, if the fault persists, the code will come back. Write the codes down first.	Motor arıza lambası söner ve servisin teşhis için kullandığı veriler silinir; emisyon monitörleri de sıfırlanır. Geri alınamaz ve arıza sürerse kod yeniden çıkar. Önce kodları not edin.
+E.g.: Kia Picanto 2019 1.2 petrol manual	Örn.: Kia Picanto 2019 1.2 benzinli manuel
+Not set	Ayarlanmadı
+Scanning… progress shows in the scanner status	Taranıyor… ilerleme tarayıcı durumunda görünür
+There's no report yet	Henüz rapor yok
+No active monitor	Etkin monitör yok
+No stored codes	Kayıtlı kod yok
+Checked when connecting	Bağlanırken kontrol edilir
+See all	Tümünü gör
+1 active	1 etkin
+{} active	{} etkin
+Vehicle	Araç
+Vehicle monitor	Araç monitörü
+Battery	Akü
+Engine load	Motor yükü
+Throttle	Gaz kelebeği
+Intake air	Emme havası
+Short fuel trim	Kısa yakıt düzeltmesi
+Long fuel trim	Uzun yakıt düzeltmesi
+Air flow	Hava akışı
+Manifold pressure	Manifold basıncı
+Engine fuel rate	Motor tüketimi
+Fuel rate	Saatlik tüketim
+Engine oil	Motor yağı
+Engine data	Motor verileri
+Engine displacement	Motor hacmi
+Engine displacement (liters)	Motor hacmi (litre)
+Protocol	Protokol
+CAN 11-bit · 500 kbps	CAN 11 bit · 500 kbps
+CAN 29-bit · 500 kbps	CAN 29 bit · 500 kbps
+CAN 11-bit · 250 kbps	CAN 11 bit · 250 kbps
+CAN 29-bit · 250 kbps	CAN 29 bit · 250 kbps
+Enter a number between 0.5 and 8	0,5 ile 8 arasında bir sayı yazın
+Connecting to the scanner…	Tarayıcıya bağlanıyor…
+Connected	Bağlandı
+Waiting for the car (ignition off?)	Araç bekleniyor (kontak kapalı mı?)
+Scanner connected. Watching the engine.	Tarayıcı bağlandı. Motor izleniyor.
+Lost connection to the scanner.	Tarayıcıyla bağlantı kesildi.
+Codes cleared.	Kodlar silindi.
+The car didn't accept clearing the codes.	Araç kodların silinmesini kabul etmedi.
+The scanner can't talk to the car. Is the ignition on?	Tarayıcı araçla konuşamıyor. Kontak açık mı?
+The scanner isn't responding	Tarayıcı yanıt vermiyor
+The scanner closed the connection	Tarayıcı bağlantıyı kapattı
+Bluetooth is off	Bluetooth kapalı
+This device has no Bluetooth	Bu cihazda Bluetooth yok
+Couldn't connect	Bağlanılamadı
+Engine overheating: {}	Motor aşırı ısındı: {}
+Coolant high: {}	Soğutma suyu yüksek: {}
+Coolant rising fast: {} °C	Soğutma suyu hızla yükseliyor: {} °C
+Voltage high: {}	Voltaj yüksek: {}
+Voltage low: {}	Voltaj düşük: {}
+RPM very high: {}	Devir çok yüksek: {}
+Engine working very hard: {}	Motor çok zorlanıyor: {}
+Intake air very hot: {}	Emme havası çok sıcak: {}
+Low fuel: {}	Yakıt az: {}
+Engine oil very hot: {}	Motor yağı çok sıcak: {}
+Trouble code {}	Arıza kodu {}
+Pending code {}	Bekleyen kod {}
+check the details on the screen	ekrandaki ayrıntılara bakın
+Stop somewhere safe and turn off the engine. Don't open the radiator cap while hot. Let it cool, then check the coolant level, the radiator fan and the belt.	Güvenli bir yerde durun ve motoru kapatın. Sıcakken radyatör kapağını açmayın. Soğumasını bekleyin, sonra soğutma suyu seviyesini, fanı ve kayışı kontrol edin.
+Ease off: use a lower gear, turn off the A/C and, if it keeps rising, set the heater to maximum and find a place to stop.	Yükü azaltın: daha düşük vites kullanın, klimayı kapatın ve yükselmeye devam ederse kaloriferi sonuna açıp duracak yer arayın.
+Ease off: use a lower gear, turn off the A/C and check that the radiator fan turns on.	Yükü azaltın: daha düşük vites kullanın, klimayı kapatın ve radyatör fanının çalıştığını kontrol edin.
+The alternator is overcharging and may damage the battery. Have it checked soon.	Alternatör fazla şarj ediyor ve aküye zarar verebilir. Yakında kontrol ettirin.
+The alternator isn't charging properly: turn off what you don't need (A/C, extra lights) and get to a garage before the battery runs flat. Check the belt.	Alternatör düzgün şarj etmiyor: gereksiz olanları kapatın (klima, ek farlar) ve akü bitmeden servise gidin. Kayışı kontrol edin.
+Slow down or use a higher gear. On descents, engine-brake without entering the red zone.	Yavaşlayın veya daha yüksek vites kullanın. Yokuş aşağı kırmızı bölgeye girmeden motor freni yapın.
+The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.	Motor bir süredir tam yükte. Uzun yokuşlarda daha düşük vites kullanın ve motorla şanzımanı dinlendirin.
+The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.	Motora giren hava çok sıcak, bu yüzden güç kaybediyor. Duruyorsanız havanın dolaştığı bir yere geçin.
+Refuel at the next station. In the mountains there may be none further on.	Bir sonraki istasyonda yakıt alın. Dağlık bölgede başka istasyon olmayabilir.
+The engine is getting less fuel than it needs: it could be a vacuum leak, the fuel filter or the MAF sensor. It may lose power on climbs.	Motor gerekenden az yakıt alıyor: vakum kaçağı, yakıt filtresi veya MAF sensörü olabilir. Yokuşlarda güç kaybedebilir.
+The engine is getting more fuel than it needs: check the air filter, the MAF sensor or a leaking injector.	Motor gerekenden fazla yakıt alıyor: hava filtresini, MAF sensörünü veya kaçıran bir enjektörü kontrol edin.
+Ease off and check the oil level when you can stop.	Yükü azaltın ve durabildiğinizde yağ seviyesini kontrol edin.
+code	kod
+codes	kod
+Body (airbag, seat belts, lights, locks…)	Gövde (hava yastığı, emniyet kemerleri, farlar, kilitler…)
+Chassis (ABS brakes, steering, suspension, 4x4)	Şasi (ABS frenler, direksiyon, süspansiyon, 4x4)
+Communication between the car's computers	Araç beyinleri arasındaki iletişim
+Engine: air and fuel mixture	Motor: hava ve yakıt karışımı
+Engine: ignition and misfires	Motor: ateşleme ve tekleme
+Emission control	Emisyon kontrolü
+Speed, idle and auxiliary inputs	Hız, rölanti ve yardımcı girişler
+Engine computer and its outputs	Motor beyni ve çıkışları
+Transmission	Şanzıman
+Engine or transmission (hybrid or other)	Motor veya şanzıman (hibrit veya diğer)
+manufacturer-specific code	üreticiye özel kod
+The API key isn't valid	API anahtarı geçerli değil
+The AI is busy or out of credit. Try again later.	Yapay zekâ meşgul veya kredisi yok. Daha sonra tekrar deneyin.
+The AI declined to answer	Yapay zekâ yanıt vermeyi reddetti
+The AI returned an empty answer	Yapay zekâ boş yanıt döndürdü
+Check engine	Motor arıza lambası
+Connect	Bağlan
+Simulated car	Sanal araç
+Live	Canlı
+Alerts	Uyarılar
+Trouble codes	Arıza kodları
+Pending	Bekleyen
+Serious	Ciddi
+Minor	Hafif
+Check	Kontrol et
+Clear codes	Kodları sil
+What to do	Ne yapmalı
+AI explanation	Yapay zekâ açıklaması
+This code isn't in the offline table: it's usually a manufacturer-specific code. The AI can explain it.	Bu kod çevrimdışı tabloda yok: genellikle üreticiye özel bir koddur. Yapay zekâ açıklayabilir.
+Note: airbag, ABS and body codes usually can't be read with generic OBD-II; if it shows here, the car reports it to the engine computer.	Not: hava yastığı, ABS ve gövde kodları genel OBD-II ile genellikle okunamaz; burada görünüyorsa araç bunu motor beynine bildiriyordur.
+Ask the AI again	Yapay zekâya tekrar sor
+Explain with AI	Yapay zekâ ile açıkla
+Asking the AI…	Yapay zekâya soruluyor…
+Couldn't reach the AI	Yapay zekâya ulaşılamadı
+Turn off the engine and leave only the ignition on to clear the codes.	Kodları silmek için motoru kapatın ve yalnızca kontağı açık bırakın.
+Clear the trouble codes?	Arıza kodları silinsin mi?
+Scanner	Tarayıcı
+Artificial intelligence	Yapay zekâ
+Not set up	Ayarlanmadı
+Voice alerts	Sesli uyarılar
+Yes	Evet
+Connection log	Bağlantı günlüğü
+Vehicle settings	Araç ayarları
+Your vehicle: make, model, year, engine and transmission	Aracınız: marka, model, yıl, motor ve şanzıman
+Wi-Fi scanner (enter IP and port)	Wi-Fi tarayıcı (IP ve port yazın)
+Simulated car (for testing)	Sanal araç (denemek için)
+No paired Bluetooth scanners: pair it in the head unit's settings	Eşleşmiş Bluetooth tarayıcı yok: ünitenin ayarlarından eşleştirin
+Choose your scanner	Tarayıcınızı seçin
+Wi-Fi scanner IP and port	Wi-Fi tarayıcının IP ve portu
+Enter IP:port, for example 192.168.0.10:35000	IP:port yazın, örneğin 192.168.0.10:35000
+Provider	Sağlayıcı
+Model	Model
+API address	API adresi
+Delete the API key	API anahtarını sil
+Warning above	Şunun üstünde uyarı
+Warning below	Şunun altında uyarı
+Warning above ±	Şunun üstünde uyarı ±
+Other OpenAI-compatible	OpenAI uyumlu başka
+choose…	seç…
+Test the AI	Yapay zekâyı dene
+Enter the API key first	Önce API anahtarını yazın
+Fetching the provider's models…	Sağlayıcının modelleri aranıyor…
+recommended	önerilen
+Type another…	Başka yaz…
+Asking about sample code P0711…	Örnek kod P0711 soruluyor…
+The AI works · sample P0711	Yapay zekâ çalışıyor · örnek P0711
+Back	Geri
+Choose the AI model in the settings	Yapay zekâ modelini ayarlardan seçin
+Enter the API address in the settings	API adresini ayarlara yazın
+Scanning	Taranıyor
+Scan finished.	Tarama bitti.
+The scan was interrupted	Tarama yarıda kesildi
+Scan everything the car provides	Aracın verdiği her şeyi tara
+Connect the scanner with the ignition on (ideally with the engine running) and try again.	Tarayıcıyı kontak açıkken bağlayın (tercihen motor çalışırken) ve tekrar deneyin.
+Asks the car for every standard value and for the manufacturer's own engine and transmission data. Takes up to 2 minutes and alerts pause meanwhile, so do it while stopped. It only reads; it changes nothing in the car.	Araca her standart veriyi ve markaya özel motor ve şanzıman verilerini sorar. 2 dakikaya kadar sürer ve bu sırada uyarılar duraklar: dururken yapın. Yalnızca okur, araçta hiçbir şeyi değiştirmez.
+Scan	Tara
+What your car provides	Aracınızın verdikleri
+Fuel consumption	Yakıt tüketimi
+calculated	hesaplanan
+Dashboard	Gösterge paneli
+All data	Tüm veriler
+Live data	Canlı veriler
+Emission monitors	Emisyon monitörleri
+✓ ready · ✗ test not finished yet (normal after clearing codes or disconnecting the battery).	✓ hazır · ✗ test henüz bitmedi (kodları sildikten veya aküyü söktükten sonra normaldir).
+Catalyst	Katalizör
+Ask the AI	Yapay zekâya sor
+Adjust this alert	Bu uyarıyı ayarla
+Alerts to watch	İzlenecek uyarılar
+Fast coolant rise	Soğutma suyunun hızlı yükselmesi
+New trouble codes (voice alert)	Yeni arıza kodları (sesli uyarı)
+warning	uyarı
+alert	alarm
+low	düşük
+Watch	İzle
+Factory values	Fabrika değerleri
+Enter a number	Bir sayı yazın
+Engine data when the fault was recorded	Arıza kaydedildiğindeki motor verileri
+Search for nearby Bluetooth scanners	Yakındaki Bluetooth tarayıcıları ara
+Paired	Eşleşti
+paired	eşleşmiş
+Couldn't pair. Try PIN 1234 or 0000.	Eşleştirilemedi. 1234 veya 0000 PIN'ini deneyin.
+Without location permission Android won't allow searching for Bluetooth devices	Konum izni olmadan Android Bluetooth cihazı aramaya izin vermez
+No devices found. Is the scanner plugged in and the ignition on?	Cihaz bulunamadı. Tarayıcı takılı ve kontak açık mı?
+Searching… (plug in the scanner and turn the ignition on)	Aranıyor… (tarayıcıyı takın ve kontağı açın)
+Pairing… if asked for a PIN, enter 1234 or 0000	Eşleştiriliyor… PIN isterse 1234 veya 0000 yazın
+Pair it in the head unit's Bluetooth settings	Ünitenin Bluetooth ayarlarından eşleştirin
+Scanners are usually called OBDII, OBD2, V-LINK or Vgate.	Tarayıcıların adı genellikle OBDII, OBD2, V-LINK veya Vgate'tir.
+Search again	Tekrar ara
+Live charts	Canlı grafikler
+Slide your finger over a chart to see the value at each moment. Tap the items above to compare up to 3.	Her anın değerini görmek için parmağınızı grafiğin üzerinde kaydırın. 3'e kadar karşılaştırmak için yukarıdaki verilere dokunun.
+min	min
+max	maks
+avg	ort
+now	şimdi
+ago	önce
+Waiting for data…	Veri bekleniyor…
+Monitor off · tap to connect	Monitör kapalı · bağlanmak için dokunun
+monitor off	monitör kapalı
+Monitor off	Monitör kapalı
+limit	sınır
+width	genişlik
+APPS	UYGULAMALAR
+normal	normal
+Ignition timing	Ateşleme avansı
+O2 sensor bank 1	O2 sensörü sıra 1
+O2 sensor bank 1 sensor 2	O2 sensörü sıra 1 sensör 2
+Run time	Çalışma süresi
+Distance with check engine light	Arıza lambasıyla mesafe
+Commanded EGR	Komut edilen EGR
+Warm-ups since codes cleared	Silmeden beri ısınma sayısı
+Distance since codes cleared	Silmeden beri mesafe
+Barometric pressure	Barometrik basınç
+Catalyst bank 1	Katalizör sıra 1
+Catalyst bank 1 sensor 2	Katalizör sıra 1 sensör 2
+Absolute load	Mutlak yük
+Commanded equivalence ratio	Komut edilen eşdeğerlik oranı
+Relative throttle	Bağıl gaz kelebeği
+Throttle B	Gaz kelebeği B
+Pedal D	Pedal D
+Pedal E	Pedal E
+Commanded throttle	Komut edilen gaz kelebeği
+Time with check engine light	Arıza lambasıyla süre
+Time since codes cleared	Silmeden beri süre
+O2 trim bank 1	O2 düzeltmesi sıra 1
+O2 trim bank 1 sensor 2	O2 düzeltmesi sıra 1 sensör 2
+API key	API anahtarı
+Send the VIN to the AI	VIN'i yapay zekâya gönder
+RPM	Devir
+Lean mixture ({}): {}	Fakir karışım ({}): {}
+Rich mixture ({}): {}	Zengin karışım ({}): {}
+Intake camshaft more advanced than expected (CVVT phaser).	Emme eksantrik mili beklenenden fazla avansta (CVVT değişkeni).
+Check the oil level and condition: the phaser works on oil pressure. If the oil is fine, check the OCV solenoid valve.	Yağ seviyesini ve durumunu kontrol edin: değişken yağ basıncıyla çalışır. Yağ iyiyse OCV solenoid valfini kontrol edin.
+Intake camshaft more retarded than expected (CVVT phaser).	Emme eksantrik mili beklenenden fazla rötarda (CVVT değişkeni).
+Check the oil level and condition. If it persists, check the OCV valve and the timing chain.	Yağ seviyesini ve durumunu kontrol edin. Devam ederse OCV valfini ve triger zincirini kontrol edin.
+Exhaust camshaft more advanced than expected.	Egzoz eksantrik mili beklenenden fazla avansta.
+Check the oil level and condition. If it persists, check the exhaust OCV valve.	Yağ seviyesini ve durumunu kontrol edin. Devam ederse egzoz OCV valfini kontrol edin.
+Crankshaft and camshaft positions don't match.	Krank mili ve eksantrik mili konumları uyuşmuyor.
+The timing chain may be stretched or have jumped a tooth. Avoid pushing the engine and take it to a shop soon.	Triger zinciri uzamış veya diş atlamış olabilir. Motoru zorlamayın ve kısa sürede servise götürün.
+The mass air flow sensor (MAF) reads out of range.	Hava akış sensörü (MAF) beklenmeyen değer gösteriyor.
+Check the air filter and look for loose hoses after the sensor. Clean the MAF with a dedicated cleaner.	Hava filtresini ve sensörden sonra gevşek hortum olmadığını kontrol edin. MAF'ı özel temizleyiciyle temizleyin.
+Mass air flow sensor (MAF) signal low.	Hava akış sensörü (MAF) sinyali düşük.
+Check the MAF connector and wiring.	MAF soketini ve kablolarını kontrol edin.
+Mass air flow sensor (MAF) signal high.	Hava akış sensörü (MAF) sinyali yüksek.
+The manifold pressure sensor (MAP) reads out of range.	Manifold basınç sensörü (MAP) beklenmeyen değer gösteriyor.
+Check the vacuum hoses and the MAP sensor connector.	Vakum hortumlarını ve MAP sensörü soketini kontrol edin.
+The intake air temperature sensor reads out of range.	Emme havası sıcaklık sensörü beklenmeyen değer gösteriyor.
+Check the sensor connector. It rarely leaves you stranded.	Sensör soketini kontrol edin. Genelde yolda bırakmaz.
+Intake air temperature sensor signal low.	Emme havası sıcaklık sensörü sinyali düşük.
+Check the sensor connector and wiring.	Sensörün soketini ve kablolarını kontrol edin.
+Intake air temperature sensor signal high.	Emme havası sıcaklık sensörü sinyali yüksek.
+The coolant temperature sensor reads out of range.	Soğutma suyu sıcaklık sensörü beklenmeyen değer gösteriyor.
+Don't trust the temperature gauge until it's checked. Make sure the radiator fan turns on.	Kontrol edilene kadar sıcaklık göstergesine güvenmeyin. Radyatör fanının çalıştığından emin olun.
+Coolant temperature sensor signal low.	Soğutma suyu sıcaklık sensörü sinyali düşük.
+Without this reading the engine can overheat without warning. Check the coolant level and the sensor connector.	Bu veri olmadan motor uyarı vermeden hararet yapabilir. Antifriz seviyesini ve sensör soketini kontrol edin.
+Coolant temperature sensor signal high.	Soğutma suyu sıcaklık sensörü sinyali yüksek.
+The throttle position sensor reads out of range.	Gaz kelebeği konum sensörü beklenmeyen değer gösteriyor.
+The engine may go into limp mode (low power). Check the throttle body and its connector.	Motor acil durum moduna geçebilir (düşük güç). Gaz kelebeği gövdesini ve soketini kontrol edin.
+Throttle position sensor signal low.	Gaz kelebeği konum sensörü sinyali düşük.
+It may go into limp mode. Check the throttle body connector.	Acil durum moduna geçebilir. Gaz kelebeği gövdesinin soketini kontrol edin.
+Throttle position sensor signal high.	Gaz kelebeği konum sensörü sinyali yüksek.
+The engine takes too long to warm up for fuel control.	Motor karışım kontrolü için gereken sıcaklığa çok geç ulaşıyor.
+Usually a thermostat stuck open or the temperature sensor. Have it checked at a shop.	Genelde açık kalmış termostat veya sıcaklık sensörüdür. Serviste kontrol ettirin.
+The coolant doesn't reach thermostat temperature.	Soğutma suyu termostat sıcaklığına ulaşmıyor.
+Almost always a thermostat stuck open. It uses more fuel and heats the cabin poorly; replace it when you can.	Neredeyse her zaman açık kalmış termostattır. Daha çok yakıt harcar ve kabini az ısıtır; fırsat bulunca değiştirin.
+Front oxygen sensor circuit fault (bank 1).	Ön oksijen sensörü devresinde arıza (1. sıra).
+Check the sensor connector. Fuel use will be a bit higher.	Sensör soketini kontrol edin. Yakıt tüketimi biraz artar.
+The front oxygen sensor responds slowly.	Ön oksijen sensörü yavaş tepki veriyor.
+The sensor is worn out. Replace it when you can.	Sensör eskimiş. Fırsat bulunca değiştirin.
+Front oxygen sensor heater fault.	Ön oksijen sensörü ısıtıcısında arıza.
+Check the fuse and the sensor connector. You can keep driving.	Sigortayı ve sensör soketini kontrol edin. Yola devam edebilirsiniz.
+Rear oxygen sensor heater fault.	Arka oksijen sensörü ısıtıcısında arıza.
+Lean mixture: more air is getting in or less fuel is arriving than it should.	Fakir karışım: olması gerekenden fazla hava giriyor veya az yakıt geliyor.
+Look for vacuum leaks (hoses, intake gasket), check the MAF, fuel pressure and filter. It may lose power on long climbs.	Vakum kaçağı arayın (hortumlar, emme contası), MAF'ı, yakıt basıncını ve filtreyi kontrol edin. Uzun yokuşlarda güç kaybedebilir.
+Rich mixture: more fuel is arriving than it should.	Zengin karışım: olması gerekenden fazla yakıt geliyor.
+Check the air filter, the MAF, leaking injectors and the pressure regulator.	Hava filtresini, MAF'ı, damlatan enjektörleri ve basınç regülatörünü kontrol edin.
+Engine temperature too high.	Motor sıcaklığı aşırı yüksek.
+Stop in a safe place and turn off the engine. Don't open the radiator cap while hot. Check the coolant, fan and belt.	Güvenli bir yerde durun ve motoru kapatın. Sıcakken radyatör kapağını açmayın. Antifrizi, fanı ve kayışı kontrol edin.
+Fuel pump relay circuit fault.	Yakıt pompası rölesi devresinde arıza.
+The engine may stall without warning. Check the pump relay and fuse.	Motor uyarı vermeden stop edebilir. Pompa rölesini ve sigortasını kontrol edin.
+Cylinder {} injector fault.	{}. silindir enjektöründe arıza.
+Cylinder {} may misfire. Check the injector connector.	{}. silindir tekleyebilir. Enjektör soketini kontrol edin.
+Misfires in several cylinders.	Birden fazla silindirde ateşleme hatası.
+If the engine light is flashing, slow down and don't push the engine: the catalytic converter can be damaged. Check spark plugs, coils, fuel and vacuum leaks.	Motor lambası yanıp sönüyorsa yavaşlayın ve motoru zorlamayın: katalitik konvertör zarar görebilir. Bujileri, bobinleri, yakıtı ve vakum kaçaklarını kontrol edin.
+Misfire in cylinder {}.	{}. silindirde ateşleme hatası.
+If the light is flashing, don't push the engine. Swap the cylinder {} coil with another to see if the misfire moves; check the spark plug.	Lamba yanıp sönüyorsa motoru zorlamayın. Arızanın yer değiştirip değiştirmediğini görmek için {}. silindirin bobinini başka biriyle değiştirin; bujiyi kontrol edin.
+Knock sensor circuit fault.	Vuruntu sensörü devresinde arıza.
+The engine protects itself by retarding ignition: it will have less power. Use the recommended fuel and check the sensor connector.	Motor ateşlemeyi geciktirerek kendini korur: gücü azalır. Önerilen yakıtı kullanın ve sensör soketini kontrol edin.
+Crankshaft position sensor fault.	Krank mili konum sensöründe arıza.
+The engine may stall or not restart. Avoid isolated places and check the sensor and its connector.	Motor stop edebilir veya tekrar çalışmayabilir. Issız yerlerden kaçının ve sensörü ve soketini kontrol edin.
+The crankshaft position sensor reads out of range.	Krank mili konum sensörü beklenmeyen değer gösteriyor.
+The engine may stall or not restart. Check the sensor and its connector.	Motor stop edebilir veya tekrar çalışmayabilir. Sensörü ve soketini kontrol edin.
+Camshaft position sensor fault.	Eksantrik mili konum sensöründe arıza.
+It may be hard to start or may stall. Check the sensor and its connector.	Zor çalışabilir veya stop edebilir. Sensörü ve soketini kontrol edin.
+The camshaft sensor reads out of range.	Eksantrik mili sensörü beklenmeyen değer gösteriyor.
+Check the sensor, its connector and the timing.	Sensörü, soketini ve trigeri kontrol edin.
+Cylinder {} ignition coil circuit fault.	{}. silindir bobini devresinde arıza.
+Cylinder {} may misfire. Check the coil and its connector.	{}. silindir tekleyebilir. Bobini ve soketini kontrol edin.
+The catalytic converter (bank 1) no longer cleans the exhaust as it should.	Katalitik konvertör (1. sıra) gazları artık olması gerektiği gibi temizlemiyor.
+You can keep driving. Before replacing it, rule out misfires, exhaust leaks and oxygen sensors.	Sürmeye devam edebilirsiniz. Değiştirmeden önce ateşleme hatalarını, egzoz kaçaklarını ve oksijen sensörlerini eleyin.
+Incorrect flow in the fuel vapor system (EVAP).	Yakıt buharı sisteminde (EVAP) hatalı akış.
+It doesn't affect how the car drives. Check the purge valve.	Sürüşü etkilemez. Tahliye valfini kontrol edin.
+Small leak in the fuel vapor system (EVAP).	Yakıt buharı sisteminde (EVAP) küçük kaçak.
+Make sure the fuel cap closes properly. It doesn't affect how the car drives.	Depo kapağının iyi kapandığını kontrol edin. Sürüşü etkilemez.
+Large leak in the fuel vapor system (EVAP).	Yakıt buharı sisteminde (EVAP) büyük kaçak.
+Make sure the fuel cap is on and properly closed.	Depo kapağının takılı ve iyice kapalı olduğunu kontrol edin.
+Very small leak in the fuel vapor system (EVAP).	Yakıt buharı sisteminde (EVAP) çok küçük kaçak.
+Check the fuel cap. It doesn't affect how the car drives.	Depo kapağını kontrol edin. Sürüşü etkilemez.
+Vehicle speed sensor fault.	Araç hız sensöründe arıza.
+The automatic transmission may shift badly and the speedometer may fail. Check the sensor and its connector.	Otomatik şanzıman kötü vites değiştirebilir ve hız göstergesi çalışmayabilir. Sensörü ve soketini kontrol edin.
+Idle control fault.	Rölanti kontrolünde arıza.
+The engine may idle high or stall at idle. Clean the throttle body.	Motor rölantide yüksek devirde kalabilir veya stop edebilir. Gaz kelebeği gövdesini temizleyin.
+Idle lower than expected.	Rölanti beklenenden düşük.
+Clean the throttle body and check for vacuum leaks.	Gaz kelebeği gövdesini temizleyin ve vakum kaçaklarını kontrol edin.
+Idle higher than expected.	Rölanti beklenenden yüksek.
+Usually a vacuum leak or a dirty throttle body.	Genelde vakum kaçağı veya kirli gaz kelebeği gövdesidir.
+System voltage low.	Sistem voltajı düşük.
+The alternator may not be charging. Check the belt, the battery terminals and the alternator before a long trip.	Alternatör şarj etmiyor olabilir. Uzun bir yolculuktan önce kayışı, akü kutup başlarını ve alternatörü kontrol edin.
+System voltage high.	Sistem voltajı yüksek.
+The alternator regulator may be failing and could damage the battery. Have it checked soon.	Alternatör regülatörü arızalanıyor ve aküye zarar verebilir. Kısa sürede kontrol ettirin.
+Engine computer internal communication fault.	Motor beyninde dahili iletişim arızası.
+Check the computer grounds and connectors.	Beynin şase bağlantılarını ve soketlerini kontrol edin.
+Engine computer memory fault.	Motor beyninde bellek arızası.
+Take it to a shop.	Servise götürün.
+The automatic transmission logged a fault (read the transmission computer).	Otomatik şanzıman bir arıza kaydetti (şanzıman beynini okutun).
+There is another code stored in the transmission computer. If it stays in one gear (limp mode), drive gently to a shop.	Şanzıman beyninde kayıtlı başka bir kod var. Şanzıman tek viteste kalırsa (acil durum modu) servise kadar yavaş sürün.
+Gear selector position sensor fault.	Vites kolu konum sensöründe arıza.
+It may not start in P or N or may show the wrong gear. Check the range switch.	P veya N'de çalışmayabilir veya yanlış vites gösterebilir. Vites konum anahtarını kontrol edin.
+Automatic transmission fluid temperature sensor circuit fault.	Otomatik şanzıman yağ sıcaklık sensörü devresinde arıza.
+Shifts may be harsh. Check the transmission fluid level and color and the sensor connector. Avoid towing or long steep climbs that strain the transmission.	Şanzıman sert vites değiştirebilir. Şanzıman yağının seviyesini ve rengini ve sensör soketini kontrol edin. Römork çekmekten veya şanzımanı zorlayarak uzun yokuş çıkmaktan kaçının.
+The automatic transmission fluid temperature sensor reads out of range.	Otomatik şanzıman yağ sıcaklık sensörü beklenmeyen değer gösteriyor.
+Shifts may be harsh or it may go into limp mode. Check the transmission fluid level and color (dark or a burnt smell is a bad sign) and the sensor connector. On long climbs use a low gear and let the transmission rest.	Şanzıman sert vites değiştirebilir veya acil durum moduna geçebilir. Şanzıman yağının seviyesini ve rengini (koyu renk veya yanık kokusu kötüye işarettir) ve sensör soketini kontrol edin. Uzun yokuşlarda düşük vites kullanın ve şanzımanı dinlendirin.
+Automatic transmission fluid temperature sensor signal low.	Otomatik şanzıman yağ sıcaklık sensörü sinyali düşük.
+Check the sensor connector and wiring. Shifts may be harsh.	Sensörün soketini ve kablolarını kontrol edin. Şanzıman sert vites değiştirebilir.
+Automatic transmission fluid temperature sensor signal high.	Otomatik şanzıman yağ sıcaklık sensörü sinyali yüksek.
+Transmission input speed sensor fault.	Şanzıman giriş hız sensöründe arıza.
+Shifts may be harsh or it may go into limp mode. Check the sensor and its connector.	Şanzıman sert vites değiştirebilir veya acil durum moduna geçebilir. Sensörü ve soketini kontrol edin.
+Transmission output speed sensor fault.	Şanzıman çıkış hız sensöründe arıza.
+Shifts may be harsh and the speedometer may fail. Check the sensor and its connector.	Şanzıman sert vites değiştirebilir ve hız göstergesi çalışmayabilir. Sensörü ve soketini kontrol edin.
+Incorrect gear ratio (the transmission is slipping).	Vites oranı doğru değil (şanzıman kaçırıyor).
+Check the transmission fluid level right away. Drive gently: pushing it further can damage it.	Şanzıman yağ seviyesini hemen kontrol edin. Yavaş sürün: zorlamaya devam etmek zarar verebilir.
+Incorrect ratio in 1st gear: the transmission slips in first.	1. viteste hatalı oran: şanzıman birinci viteste kaçırıyor.
+Check the transmission fluid level. Drive gently to a shop.	Şanzıman yağ seviyesini kontrol edin. Servise kadar yavaş sürün.
+Incorrect ratio in 2nd gear: the transmission slips in second.	2. viteste hatalı oran: şanzıman ikinci viteste kaçırıyor.
+Incorrect ratio in 3rd gear: the transmission slips in third.	3. viteste hatalı oran: şanzıman üçüncü viteste kaçırıyor.
+Incorrect ratio in 4th gear: the transmission slips in fourth.	4. viteste hatalı oran: şanzıman dördüncü viteste kaçırıyor.
+Torque converter clutch circuit fault.	Tork konvertörü kavraması devresinde arıza.
+It will use more fuel and the transmission will run hotter. Check the transmission fluid.	Daha çok yakıt harcar ve şanzıman daha çok ısınır. Şanzıman yağını kontrol edin.
+The torque converter clutch doesn't engage or slips.	Tork konvertörü kavraması kilitlemiyor veya kaçırıyor.
+The transmission runs hotter: avoid long demanding climbs and check the transmission fluid.	Şanzıman daha çok ısınır: uzun ve zorlu yokuşlardan kaçının ve şanzıman yağını kontrol edin.
+Torque converter clutch electrical fault.	Tork konvertörü kavramasında elektrik arızası.
+Check the transmission connector. It will use more fuel.	Şanzıman soketini kontrol edin. Daha çok yakıt harcar.
+Shift solenoid {} fault.	{} vites solenoidinde arıza.
+The transmission may stay in one gear. Drive gently to a shop.	Şanzıman tek viteste kalabilir. Servise kadar yavaş sürün.
+The rear oxygen sensor sees a lean mixture after the catalytic converter.	Arka oksijen sensörü katalitik konvertörden sonra fakir karışım görüyor.
+Check for exhaust leaks before the sensor.	Sensörden önce egzoz kaçağı arayın.
+The rear oxygen sensor sees a rich mixture after the catalytic converter.	Arka oksijen sensörü katalitik konvertörden sonra zengin karışım görüyor.
+Check the oxygen sensors and the catalytic converter.	Oksijen sensörlerini ve katalitik konvertörü kontrol edin.
+Lean mixture at idle.	Rölantide fakir karışım.
+Usually a vacuum leak. Check the hoses and the PCV valve.	Genelde vakum kaçağıdır. Hortumları ve PCV valfini kontrol edin.
+Rich mixture at idle.	Rölantide zengin karışım.
+Check the injectors and the EVAP purge valve.	Enjektörleri ve EVAP tahliye valfini kontrol edin.
+Misfire	Ateşleme hatası
+Fuel system	Yakıt sistemi
+Components	Bileşenler
+Heated catalyst	Isıtmalı katalizör
+Fuel vapor (EVAP)	Yakıt buharı (EVAP)
+Secondary air	İkincil hava
+Oxygen sensors	Oksijen sensörleri
+Oxygen sensor heater	Oksijen sensörü ısıtıcısı
+Exhaust gas recirculation (EGR)	Egzoz gazı geri dönüşümü (EGR)
+Scanning: {}	Taranıyor: {}
+Standard data (mode 01)…	Standart veriler (mod 01)…
+Vehicle information (mode 09)…	Araç bilgileri (mod 09)…
+Mode 01 · PID {}	Mod 01 · PID {}
+Not connected	Bağlantı yok
+Interrupted	Kesildi
+Invalid address: {}	Geçersiz adres: {}
+Apps	Uygulamalar
+Scanner guide	Tarayıcı rehberi
+Guide	Rehber
+What to buy, how to connect it and what everything means · works offline	Ne alınmalı, nasıl bağlanır ve her şey ne anlama gelir · internetsiz
+Unlock	Kilidi aç
+Unlocks with a donation. Every Crux feature stays free.	Bağışla açılır. Crux'un tüm özellikleri ücretsiz kalır.
+Unlocked on this screen. Thanks for your donation!	Bu ekranda açıldı. Bağışınız için teşekkürler!
+Test: apply without a code again	Test: yeniden kodsuz uygula
+Test: unlock like the regular version	Test: normal sürümdeki gibi kilidi aç
+1. Donate 5 USD on Ko-fi: scan the code with your phone or go to {}.	1. Ko-fi'de 5 USD bağışlayın: kodu telefonunuzla tarayın veya {} adresine gidin.
+2. In the donation message, write this screen's ID:	2. Bağış mesajına bu ekranın kimliğini yazın:
+3. We'll send you a code STRD-XXXX-XXXX, usually the same day. Enter it under “I have a code”.	3. Size genellikle aynı gün bir STRD-XXXX-XXXX kodu göndeririz. Bunu «Kodum var» bölümüne yazın.
+The theme stays on this screen. If you change head units or reset it, write to us with the new ID and we'll send you another code at no cost.	Tema bu ekranda kalır. Radyoyu değiştirir veya sıfırlarsanız, yeni kimlikle bize yazın, size ücretsiz yeni bir kod gönderelim.
+Unlock {}	{} kilidini aç
+I have a code	Kodum var
+File via USB	USB ile dosya
+This screen's ID: {}. You only need internet this once.	Bu ekranın kimliği: {}. İnternet yalnızca bu seferlik gerekir.
+Enter your code	Kodunuzu yazın
+The code has 8 letters or numbers after STRD, for example STRD-7KQ2-M9XA.	Kodda STRD'den sonra 8 harf veya rakam vardır, örneğin STRD-7KQ2-M9XA.
+Checking the code…	Kod kontrol ediliyor…
+No internet. Connect for a moment (for example, using your phone as a hotspot) and try again, or ask for the license file and copy it via USB.	İnternet yok. Kısa bir süre bağlanın (örneğin telefonunuzu erişim noktası yaparak) ve yeniden deneyin ya da lisans dosyasını isteyip USB ile kopyalayın.
+We couldn't find that code for this screen. Check that it's typed correctly and that the ID you sent is {}.	Bu ekran için bu kodu bulamadık. Doğru yazıldığını ve gönderdiğiniz kimliğin {} olduğunu kontrol edin.
+Couldn't unlock	Kilit açılamadı
+Try again	Yeniden dene
+Looking for the license on the screen and on USB drives…	Lisans ekranda ve USB belleklerde aranıyor…
+License not found	Lisans bulunamadı
+Copy the file we sent you (stradaos-licencia.txt) to the root of a USB drive, plug it in and try again. It has to be for the ID {}.	Gönderdiğimiz dosyayı (stradaos-licencia.txt) bir USB belleğin kök dizinine kopyalayın, takın ve yeniden deneyin. Dosya {} kimliği için olmalıdır.
+Done!	Tamam!
+{} is now unlocked on this screen. Thanks for supporting Crux.	{} bu ekranda açıldı. Crux'u desteklediğiniz için teşekkürler.
+Apply now	Şimdi uygula
+1. Donate on Ko-fi, 5 USD for one theme or 8 USD for two: scan the code with your phone or go to {}.	1. Ko-fi'de bir tema için 5 USD veya iki tema için 8 USD bağışlayın: kodu telefonunuzla tarayın veya {} adresine gidin.
+2. In the donation message, write this screen's ID and which themes you want:	2. Bağış mesajına bu ekranın kimliğini ve istediğiniz temaları yazın:
+Unlocks with a 5 USD donation, or 8 USD for two themes. Every Crux feature stays free.	5 USD bağışla açılır, iki tema için 8 USD. Crux'un tüm özellikleri ücretsiz kalır.
+Use the scanner's speed	Tarayıcının hızını kullan
+With the scanner connected, the home screen shows the car's speed instead of GPS speed: more accurate, no lag	Tarayıcı bağlıyken ana ekran GPS hızı yerine aracın hızını gösterir: daha doğru, gecikmesiz
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000). USB cable: plug it into the screen and accept the permission Android asks for.\n3. Choose it above in “Scanner”.	1. ELM327 tarayıcıyı OBD soketine (direksiyonun altında) takın ve kontağı açın.\n2. Bluetooth: 1234 veya 0000 PIN ile eşleştirin. Wi-Fi: üniteyi tarayıcının ağına bağlayın ve IP ile portu yazın (neredeyse her zaman 192.168.0.10:35000). USB kablo: ekrana takın ve Android'in istediği izni onaylayın.\n3. Yukarıda «Tarayıcı» bölümünden seçin.
+USB cable scanner	USB kablolu tarayıcı
+ELM327 USB cable (CH340, FTDI, PL2303 or CP2102 chips)	ELM327 USB kablo (CH340, FTDI, PL2303 veya CP2102 çipli)
+Paired Bluetooth, Wi-Fi (IP and port), USB cable or a simulated car for testing	Eşleşmiş Bluetooth, Wi-Fi (IP ve port), USB kablo veya denemek için sanal araç
+I can't see any USB scanner connected. Plug the ELM327 USB cable into the screen (with an OTG adapter if needed), plug it into the OBD port with the ignition on and try again. Cables with a CH340, FTDI, PL2303 or CP2102 chip work.	Bağlı bir USB tarayıcı göremiyorum. ELM327 USB kabloyu ekrana takın (gerekirse OTG adaptörüyle), kontak açıkken OBD soketine takın ve tekrar deneyin. CH340, FTDI, PL2303 veya CP2102 çipli kablolar çalışır.
+I can't see the scanner's USB cable: check that it's plugged in	Tarayıcının USB kablosunu göremiyorum: takılı olduğunu kontrol edin
+Permission to use the USB cable is missing: accept it on the screen	USB kabloyu kullanma izni yok: ekranda onaylayın
+The USB cable doesn't respond like an ELM327 scanner	USB kablo bir ELM327 tarayıcı gibi yanıt vermiyor
+This USB cable doesn't look like a scanner	Bu USB kablo bir tarayıcıya benzemiyor
+Android didn't allow opening the USB cable	Android USB kablonun açılmasına izin vermedi
+This device has no USB for accessories	Bu cihazda aksesuarlar için USB yok
+Couldn't set up the USB cable	USB kablo hazırlanamadı
+The USB cable has no data channel	USB kablonun veri kanalı yok
+Another app is using the USB cable	Başka bir uygulama USB kabloyu kullanıyor
+The USB cable didn't accept the speed	USB kablo hızı kabul etmedi
+The USB cable was disconnected	USB kablonun bağlantısı kesildi
+Data panel	Veri paneli
+Panel data	Panel verileri
+Maximum 6 values	En fazla 6 veri
+Up to 6 scanner values, for example RPM, speed, coolant and fuel consumption	RPM, hız, soğutma sıvısı ve yakıt tüketimi gibi en fazla 6 tarayıcı verisi
+Connect your OBD-II scanner	OBD-II tarayıcınızı bağlayın
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. If it's Bluetooth, pair it first in the head unit's Bluetooth settings (PIN 1234 or 0000).\n3. Tap ⚙ to choose it, then Connect.\n\nCrux watches temperature, voltage, fuel mixture and trouble codes, and warns you by voice even while you use another app.	1. ELM327 tarayıcıyı OBD soketine (direksiyonun altında) takın ve kontağı açın.\n2. Bluetooth ise önce cihazın Bluetooth ayarlarından eşleştirin (PIN 1234 veya 0000).\n3. Seçmek için ⚙ simgesine, sonra Bağlan'a dokunun.\n\nCrux sıcaklığı, voltajı, karışımı ve arıza kodlarını izler; başka bir uygulamada olsanız bile sizi sesli uyarır.
+Choose scanner	Tarayıcı seç
+Try with a simulated car	Simüle edilmiş araçla dene
+All normal for now.	Şimdilik her şey normal.
+Monitor not running.	Etkin monitör yok.
+The car has no stored codes.	Araçta kayıtlı arıza kodu yok.
+Checked on connect and every 30 seconds.	Bağlanınca ve her 30 saniyede kontrol edilir.
+Tap to see what to do	Ne yapılacağını görmek için dokunun
+To have an AI explain the codes, add your API key (Claude, Groq, Gemini or another) in ⚙ → Artificial intelligence. Explanations are saved on the device and then work offline.	Kodları bir yapay zekanın açıklaması için ⚙ → Yapay zeka bölümüne API anahtarınızı (Claude, Groq, Gemini veya başka) girin. Açıklamalar cihazda saklanır ve sonra internetsiz çalışır.
+The check-engine light turns off and the data the garage uses for diagnosis is erased. If the fault persists, the code will come back. Write the codes down first.	Motor arıza lambası söner ve servisin tanı için kullandığı veriler silinir. Arıza devam ederse kod yeniden görünür. Kodları önce not alın.
+My vehicle (for the AI)	Aracım (yapay zeka için)
+Start the monitor when Crux starts	Crux açılınca monitörü başlat
+E.g.: Kia Sorento 2010 2.4 petrol 4x4 automatic	Ör.: Kia Sorento 2010 2.4 benzinli 4x4 otomatik
+The AI only receives the code, the vehicle you entered and the engine data; never your location. Each request is billed by your provider to your API key.	Yapay zeka yalnızca kodu, girdiğiniz aracı ve motor verilerini alır; konumunuzu asla almaz. Her sorgu sağlayıcınız tarafından API anahtarınızla ücretlendirilir.
+alert above	üst sınır uyarısı
+alert below	alt sınır uyarısı
+alert above ±	± üst sınır uyarısı
+With the engine running it should be 13.5 to 14.8 V. With the engine off, 12.4 to 12.8 V is normal.	Motor çalışırken 13,5 ile 14,8 V arasında olmalıdır. Motor kapalıyken 12,4–12,8 V normaldir.
+Normal when running: 85 to 98 °C. It also warns if it rises more than 4 °C per minute above 95 °C.	Çalışırken normal: 85–98 °C. Ayrıca 95 °C üzerinde dakikada 4 °C'den fazla yükselirse uyarır.
+How much the computer corrects the mixture. Positive = short of fuel (air leak); negative = too much fuel.	Bilgisayarın karışımı ne kadar düzelttiği. Pozitif = yakıt eksik (hava kaçağı); negatif = fazla.
+Information only: this value doesn't trigger alerts.	Yalnızca bilgi amaçlı: bu veri uyarı üretmez.
+VEHICLE	ARAÇ
+What each card shows	Her kart ne gösterir
+Music, the vehicle monitor (temperature, voltage, RPM and alerts) or a live chart	Müzik, araç monitörü (sıcaklık, voltaj, RPM ve uyarılar) veya canlı grafik
+Live chart	Canlı grafik
+Player card chart	Oynatıcı grafiği
+Scanner value to chart (last 5 minutes)	Grafikte gösterilen tarayıcı verisi (son 5 dakika)
+Center card	Orta kart
+The map, the vehicle monitor or a live chart. Without the map, Android Auto and CarPlay open from the button bar	Harita, araç monitörü veya canlı grafik. Harita yoksa Android Auto ve CarPlay düğme çubuğundan açılır
+Center card chart	Orta kart grafiği
+Speed (GPS)	Hız (GPS)
+Speed box	Hız kutusu
+GPS speed or, in large type, another scanner value (for example coolant temperature)	GPS hızı veya büyük olarak başka bir tarayıcı verisi (örneğin soğutma sıvısı sıcaklığı)
+This card	Bu kart
+Change this card…	Bu kartı değiştir…
+Which value to chart?	Hangi veri grafikte gösterilsin?
+Change what it shows…	Neyi gösterdiğini değiştir…
+◀  Move left	◀  Sola taşı
+Move right  ▶	Sağa taşı  ▶
+Card width…	Kart genişliği…
+Card width	Kart genişliği
+Back to the default order and size	Varsayılan sıraya ve boyuta dön
+It's already on the left	Zaten solda
+It's already on the right	Zaten sağda
+Wide	Geniş
+Extra wide	Çok geniş
+✋  Adjust by touch (move and resize)	✋  Parmakla ayarla (taşı ve boyutlandır)
+Drag the handle between two cards to resize · drag a card to move it	İki kart arasındaki tutamacı sürükleyerek genişliği değiştir · taşımak için kartı sürükle
+adjusts itself	kendiliğinden ayarlanır
+TRIP	YOLCULUK
+ALTITUDE	İRTİFA
+grade —	eğim —
+Long-press to reset the trip or change the widgets	Yolculuğu sıfırlamak veya widget'ları değiştirmek için basılı tutun
+Remove this shortcut	Bu kısayolu kaldır
+Shortcut {}	Kısayol {}
+Altitude, grade and heading	İrtifa, eğim ve yön
+Trip (km, time, consumption)	Yolculuk (km, süre, tüketim)
+Vehicle value…	Araç verisi…
+Shortcuts (3 apps)	Kısayollar (3 uygulama)
+Vehicle value	Araç verisi
+Widget	Widget
+Remove the strip	Şeridi kaldır
+Widget strip	Widget şeridi
+Which value to show?	Hangi veri gösterilsin?
+Remove the widget strip below	Alttaki widget şeridini kaldır
+Widget strip below (altitude, trip, apps…)	Altta widget şeridi (irtifa, yolculuk, uygulamalar…)
+Drag the handles to resize · drag a card to move it · tap a widget to change it	Boyutları değiştirmek için tutamaçları sürükleyin · taşımak için kartı sürükleyin · değiştirmek için widget'a dokunun
+Add widget strip	Widget şeridi ekle
+Add a widget	Widget ekle
+Adjust sizes by touch	Boyutları parmakla ayarla
+Remove this widget	Bu widget'ı kaldır
+Shortcuts (apps)	Kısayollar (uygulamalar)
+MUSIC	MÜZİK
+Music (song and controls)	Müzik (şarkı ve kontroller)
+Drag the handles to resize · drag a card to move it · tap a widget to change it · ✕ hides a card	Boyutları değiştirmek için tutamaçları sürükleyin · taşımak için kartı sürükleyin · değiştirmek için widget'a dokunun · ✕ bir kartı gizler
+Hide the vehicle card	Araç kartını gizle
+Hide the music card	Müzik kartını gizle
+Show the vehicle card	Araç kartını göster
+Show the music card	Müzik kartını göster
+The AI receives only the code, the vehicle you typed and the engine data; never your location. The VIN is sent only if you enable it here. Each query is charged by your provider with your API key.	Yapay zeka yalnızca kodu, girdiğiniz aracı ve motor verilerini alır; konumunuzu asla almaz. VIN yalnızca burada etkinleştirirseniz gönderilir. Her sorgu sağlayıcınız tarafından API anahtarınızla ücretlendirilir.
+Android Auto / CarPlay apps with a notification: {} · media: {}	Bildirimi olan Android Auto / CarPlay uygulamaları: {} · medya: {}
+▶ with nothing playing opens your music app: {}	▶ hiçbir şey çalmıyorken müzik uygulamanızı açar: {}
+no (Android Auto / CarPlay connected)	hayır (Android Auto / CarPlay bağlı)
+Music from any app (Android 5+): {}	Herhangi bir uygulamadan müzik (Android 5+): {}
+not available on this Android	bu Android sürümünde kullanılamaz
+notification access {} · reader connected {}	bildirim erişimi {} · okuyucu bağlı {}
+YES	EVET
+NO	HAYIR
+Music audio in the system: {}	Sistemde müzik sesi: {}
+Media sessions: {}	Medya oturumları: {}
+none (no app publishes what's playing)	yok (çalanı yayınlayan uygulama yok)
+the reader didn't start	okuyucu başlamadı
+no access ({})	erişim yok ({})
+HCN screen (sourceinfo service): {}	HCN ekranı (sourceinfo hizmeti): {}
+not applicable (this screen isn't HCN)	geçerli değil (bu ekran HCN değil)
+not tested	denenmedi
+connected, polled every 2 s (no events)	bağlı, 2 sn'de bir sorgulanıyor (bildirim yok)
+connected, with service events	bağlı, hizmet bildirimleriyle
+System Bluetooth (AVRCP): {}	Sistem Bluetooth'u (AVRCP): {}
+no events	bildirim yok
+{} events, the last one {} s ago: {}	{} bildirim, sonuncusu {} sn önce: {}
+Live traffic: {}	Canlı trafik: {}
+active	etkin
+inactive	etkin değil
+unit source: {}	cihaz kaynağı: {}
+last reading: {}	son okuma: {}
+events received: {}	alınan bildirimler: {}
+file tags: {}	dosya etiketleri: {}
+{} s, {} s ago	{} sn, {} sn önce
+simulated (test hook)	simüle (test kancası)
+read: «{}» — {} · {}/{} s · {}	okunan: «{}» — {} · {}/{} sn · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} sn
+playing	çalıyor
+paused	duraklatıldı
+state ?	durum ?
+Magnetic gray	Manyetik gri
+Pearl white	İnci beyazı
+Deep black	Derin siyah
+Platinum gray	Platin gri
+Graphite	Grafit
+Racing red	Yarış kırmızısı
+Arctic blue	Arktik mavi
+Modern beige	Modern bej
+Next service	Sonraki bakım
+The Carbono theme car, seen from above. You can also change it with a long press on the car.	Carbono temasının aracı, yukarıdan görünüm. Araca uzun basarak da değiştirebilirsiniz.
+Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	Dokulu karbon zemin üzerinde aşağıdan gelen yumuşak bir ışıkla sade kartlar (açık modda inci grisi). Hız göstergesi ve en yakın iki bakımla büyük araç görünümü, üzerinde müzik çalar ve hava durumu olan harita ve hap şeklinde uygulama çubuğu.

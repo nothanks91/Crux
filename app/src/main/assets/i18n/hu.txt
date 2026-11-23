@@ -1,0 +1,1801 @@
+# Crux i18n (hu) â€” English -> hu
+Radio	Rádió
+Camera	Kamera
+Files	Fájlok
+Settings	Beállítások
+Music	Zene
+Navigation	Navigáció
+Browser	Böngésző
+Web browser	Webböngésző
+Head unit	Fejegység
+First choose the Bluetooth music app	Először válaszd ki a Bluetooth-zene alkalmazást
+Bluetooth music	Bluetooth-zene
+Couldn't open the app	Nem sikerült megnyitni az alkalmazást
+My app	Saját alkalmazás
+My vehicle	Járművem
+Tap to add a photo of your vehicle	Koppints, és adj hozzá egy fotót a járművedről
+Speed	Sebesség
+Map diagnostics	Térkép-diagnosztika
+Searching for GPS…	GPS keresése…
+Searching GPS	GPS keresése
+Live · offline	Élő · offline
+Last position · offline	Utolsó pozíció · offline
+Live map	Élő térkép
+Last known position	Utolsó ismert pozíció
+Nothing playing	Nincs lejátszás
+Radio, Bluetooth or USB	Rádió, Bluetooth vagy USB
+Internet on the screen	Internet a kijelzőn
+Couldn't open “{}”. Long-press it to choose another app.	Nem sikerült megnyitni: „{}”. Tartsd lenyomva, és válassz másik alkalmazást.
+Button {} · {}	{}. gomb · {}
+Change app or function	Alkalmazás vagy funkció módosítása
+Rename	Átnevezés
+Reset ({})	Visszaállítás ({})
+Button reset	Gomb visszaállítva
+Close	Bezárás
+Close  ✕	Bezárás  ✕
+★  Crux functions (Music, Navigation, Android Auto…)	★  Crux-funkciók (Zene, Navigáció, Android Auto…)
+What does button {} open?	Mit nyisson meg a(z) {}. gomb?
+Button {} function	{}. gomb funkciója
+Button {} name (empty = the app's name)	{}. gomb neve (üres = az alkalmazás neve)
+Save	Mentés
+Cancel	Mégse
+Saved: {}	Mentve: {}
+Choose your music app	Válaszd ki a zenelejátszó alkalmazást
+Choose your navigation app	Válaszd ki a navigációs alkalmazást
+Automatic · {}	Automatikus · {}
+{}\n    → {}	{}\n    → {}
+Good morning	Jó reggelt
+Good afternoon	Szép napot
+Good evening	Szép estét
+Player diagnostics	Lejátszó-diagnosztika
+Accessibility	Kisegítő lehetőségek
+Turn on “Android Auto album art” (Crux)	Kapcsold be az „Android Auto albumborító” (Crux) lehetőséget
+Couldn't open Accessibility	Nem sikerült megnyitni a Kisegítő lehetőségeket
+Turn on “AA current track” in Open Headunit	Kapcsold be az „AA current track” opciót az Open Headunitban
+“No installed apps work with this USB accessory”	„Egyik telepített alkalmazás sem működik ezzel az USB-tartozékkal”
+That message is caused by a factory mirroring app (EasyConnection/CarbitLink) that grabs the USB before the app you chose.\n\n1. Unplug the phone.\n2. Settings → Apps → EasyConnection → “Clear data”.\n3. Turn the car off and on.\n4. In Open Headunit → USB, if your phone shows as “Ignored”, tap it to allow it.	Ezt az üzenetet egy gyári tükrözőalkalmazás (EasyConnection/CarbitLink) okozza, amely a választott alkalmazás előtt lefoglalja az USB-t.\n\n1. Húzd ki a telefont.\n2. Beállítások → Alkalmazások → EasyConnection → „Adatok törlése”.\n3. Kapcsold ki, majd be az autót.\n4. Az Open Headunit → USB menüben, ha a telefonod „Ignored” (figyelmen kívül hagyva) állapotú, koppints rá az engedélyezéshez.
+Open EasyConnection	EasyConnection megnyitása
+No mirroring apps installed	Nincs telepített tükrözőalkalmazás
+Exporting… this can take a minute	Exportálás… ez egy percig is eltarthat
+Diagnostics ready	A diagnosztika elkészült
+Saved to:\n{}\n\nCopy the StradaDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	Mentve ide:\n{}\n\nMásold a StradaDiag mappát egy pendrive-ra, és csatold egy hibajegyhez (issue) a Crux GitHub-tárolójában.
+12 hours	12 órás
+24 hours	24 órás
+Automatic	Automatikus
+Auto	Auto
+12 hours (a.m./p.m.)	12 órás (de./du.)
+Time format	Időformátum
+Applies when Crux restarts	A Crux újraindításakor lép életbe
+Red	Piros
+Orange	Narancs
+Yellow	Sárga
+Green	Zöld
+Teal	Türkiz
+Blue	Kék
+Purple	Lila
+Pink	Rózsaszín
+Silver	Ezüst
+Welcome to Crux	Üdvözöl a Crux
+Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.	Állítsuk be a launchert ízlésed szerint: a neved, a járműved, a szín és a fotó. Kevesebb mint egy perc, és később a fogaskerékkel ⚙ bármikor módosíthatod.
+Start	Kezdés
+What's your name?	Mi a neved?
+Vehicle name (e.g. Mazda 2, Spark GT)	Jármű neve (pl. Mazda 2, Spark GT)
+Short tag (trim or plate). Leave it empty if you don't want one	Rövid címke (felszereltség vagy rendszám). Hagyd üresen, ha nem kell
+Later	Később
+Not found	Nem található
+Which app does each button open?	Melyik gomb melyik alkalmazást nyissa meg?
+Looks good	Rendben
+Next	Tovább
+Accent color	Kiemelőszín
+Choose another photo	Másik fotó választása
+Remove the photo	Fotó eltávolítása
+Choose photo	Fotó választása
+Vehicle photo	Jármű fotója
+Where should we get the photo from?	Honnan vegyük a fotót?
+Tip: use a side or front photo of the car on a plain background (white, gray or sky). The background is removed automatically.	Tipp: használj oldalról vagy elölről készült fotót az autóról, egyszínű háttérrel (fehér, szürke vagy ég). A háttér automatikusan eltávolításra kerül.
+Storage / USB	Tárhely / USB
+Gallery	Galéria
+Choose the photo	Válaszd ki a fotót
+Looking for photos…	Fotók keresése…
+No photos found (.jpg/.png). Copy them to the USB drive or to Download.	Nem található fotó (.jpg/.png). Másold őket a pendrive-ra vagy a Download mappába.
+Removing the background…	Háttér eltávolítása…
+Couldn't open the image	Nem sikerült megnyitni a képet
+Couldn't open the image: {}	Nem sikerült megnyitni a képet: {}
+The photo already has a transparent background	A fotó háttere már átlátszó
+No plain background detected (it will be used as is)	Nem található egyszínű háttér (változatlanul lesz használva)
+Preview · level {} of 4	Előnézet · {}/4. szint
+Preview · level {} of 4 (also removes the floor reflection)	Előnézet · {}/4. szint (a padló tükröződését is eltávolítja)
+Use this one	Ezt használom
+Photo saved	Fotó elmentve
+Couldn't save the photo	Nem sikerült elmenteni a fotót
+Remove more background	Több háttér eltávolítása
+Removing more background…	Több háttér eltávolítása…
+Not a valid image	Nem érvényes kép
+Chosen app	Választott alkalmazás
+CarPlay needs an Apple authentication chip inside the head unit, so it can't be enabled with an app alone.\n\n• If your screen has built-in CarPlay, long-press this button and choose its app (ZLink, CarLink, TLink…).\n• If not, you can use a USB CarPlay adapter for Android screens (Carlinkit/AutoKit style): install its app and this button will open it.	A CarPlay-hez egy Apple hitelesítő chip kell a fejegységben, ezért pusztán egy alkalmazással nem kapcsolható be.\n\n• Ha a kijelződ beépített CarPlay-jel rendelkezik, tartsd lenyomva ezt a gombot, és válaszd ki az alkalmazását (ZLink, CarLink, TLink…).\n• Ha nem, használhatsz Android-kijelzőkhöz készült USB-s CarPlay-adaptert (Carlinkit/AutoKit típusút): telepítsd az alkalmazását, és ez a gomb azt fogja megnyitni.
+Got it	Értem
+Choose app	Alkalmazás választása
+Back to home	Vissza a kezdőképernyőre
+Your vehicle	Járműved
+Appearance	Megjelenés
+Connection	Kapcsolat
+Shortcuts & apps	Parancsikonok és alkalmazások
+Map & weather	Térkép és időjárás
+System	Rendszer
+About	Névjegy
+Details	Adatok
+Your name	A neved
+Shown in the home screen greeting	A kezdőképernyő üdvözlésében jelenik meg
+Vehicle name	Jármű neve
+Tag	Címke
+Trim or plate. Leave it empty to hide it	Felszereltség vagy rendszám. Hagyd üresen az elrejtéshez
+Tag (empty to hide it)	Címke (üresen elrejtve)
+Photo	Fotó
+It's cropped and its background removed automatically	Automatikusan levágva és háttér nélkül
+Set	Beállítva
+No photo	Nincs fotó
+Language	Nyelv
+Automatic: the system's language	Automatikus: a rendszer nyelve
+Theme	Téma
+Mode	Mód
+Automatic: light from 6 a.m. to 6 p.m.	Automatikus: világos reggel 6-tól este 6-ig
+Dark	Sötét
+Light	Világos
+Color	Szín
+Buttons, player ring, route and tags	Gombok, lejátszógyűrű, útvonal és címkék
+Clock	Óra
+Phone	Telefon
+How to connect the phone	A telefon csatlakoztatása
+The app that opens when connecting via USB	Az USB-s csatlakozáskor megnyíló alkalmazás
+Ask	Kérdezzen
+Android Auto app	Android Auto alkalmazás
+Orange button on the center card	Narancssárga gomb a középső kártyán
+CarPlay app	CarPlay alkalmazás
+Needs a screen with CarPlay or an adapter	CarPlay-es kijelző vagy adapter kell hozzá
+None	Nincs
+Help	Súgó
+The phone says “No installed apps work…”	A telefon azt írja: „Egyik telepített alkalmazás sem működik…”
+How to stop EasyConnection from grabbing the USB	Hogyan akadályozd meg, hogy az EasyConnection lefoglalja az USB-t
+Bottom bar (long-press them on the home screen to change them)	Alsó sáv (a kezdőképernyőn lenyomva tartva módosíthatod őket)
+App: {}	Alkalmazás: {}
+Function: {}	Funkció: {}
+Preferred apps	Kedvenc alkalmazások
+Opens when you tap the player	A lejátszóra koppintva nyílik meg
+Tap to choose	Koppints a választáshoz
+Opens with the map button	A térkép gombjával nyílik meg
+App for each function	Alkalmazás funkciónként
+The app that plays Bluetooth audio (used to switch the sound)	A Bluetooth-hangot lejátszó alkalmazás (a hang átváltásához)
+Review all buttons	Összes gomb áttekintése
+Quick list of what each one opens, like in the setup wizard	Gyors lista arról, mit nyit meg mindegyik, mint a beállítóvarázslóban
+Reset	Visszaállítás
+Reset shortcuts	Parancsikonok visszaállítása
+The bar goes back to default and factory apps are searched again	A sáv visszaáll alapállapotba, és újra megkeresi a gyári alkalmazásokat
+Shortcuts reset	Parancsikonok visszaállítva
+Weather	Időjárás
+Show the weather	Időjárás megjelenítése
+At the top, next to the greeting (needs internet)	Fent, az üdvözlés mellett (internet kell hozzá)
+Unit	Mértékegység
+City	Város
+Empty = automatic via GPS	Üres = automatikus GPS alapján
+{} (GPS)	{} (GPS)
+City (empty = automatic via GPS)	Város (üres = automatikus GPS alapján)
+Preferred navigation app	Kedvenc navigációs alkalmazás
+Opens with the map button (Waze, Maps, OsmAnd…)	A térkép gombjával nyílik meg (Waze, Maps, OsmAnd…)
+Map	Térkép
+Map brightness	Térkép fényereje
+Dark mode only	Csak sötét módban
+Low	Alacsony
+Medium	Közepes
+High	Magas
+Sources tried and errors	Kipróbált források és hibák
+Map unavailable	A térkép nem érhető el
+Map source (advanced)	Térképforrás (haladó)
+Custom URL with {z}/{x}/{y}	Egyéni URL {z}/{x}/{y} formában
+Custom	Egyéni
+Tile URL {z}/{x}/{y} (empty = automatic)	Csempe-URL {z}/{x}/{y} (üres = automatikus)
+© OpenStreetMap contributors	© OpenStreetMap közreműködők
+Music app	Zenei alkalmazás
+Preferred music app	Kedvenc zenei alkalmazás
+Opens when you tap the player on the home screen	A kezdőképernyő lejátszójára koppintva nyílik meg
+Now playing	Most szól
+Android Auto album art	Android Auto albumborító
+Reads the Open Headunit notification (accessibility)	Az Open Headunit értesítését olvassa (kisegítő lehetőségek)
+On	Be
+Off	Ki
+Music from any app	Zene bármely alkalmazásból
+Android 5+: notification access	Android 5+: hozzáférés az értesítésekhez
+Couldn't open the setting	Nem sikerült megnyitni a beállítást
+Active source, notification reader and Bluetooth	Aktív forrás, értesítésolvasó és Bluetooth
+Bluetooth audio	Bluetooth-hang
+Back to Bluetooth when Android Auto disconnects	Vissza a Bluetooth-ra, amikor az Android Auto leválik
+When the cable is unplugged, briefly opens the Bluetooth music app so the sound keeps playing over Bluetooth	A kábel kihúzásakor rövid időre megnyitja a Bluetooth-zene alkalmazást, hogy a hang tovább szóljon Bluetooth-on
+Listen to Bluetooth	Bluetooth hallgatása
+On this screen, tap ▶ on the home screen: Crux switches the sound to Bluetooth (for example, coming from the radio)	Ezen a kijelzőn koppints a ▶ gombra a kezdőképernyőn: a Crux Bluetooth-ra váltja a hangot (például a rádióról)
+Switch to Bluetooth when you press play on the phone (beta)	Váltás Bluetooth-ra, ha a telefonon elindítod a lejátszást (béta)
+Briefly opens “Bluetooth audio” and comes back. Some screens don't detect play from the phone	Rövid időre megnyitja a „Bluetooth audio” alkalmazást, majd visszatér. Egyes kijelzők nem érzékelik a telefonon indított lejátszást
+Try now	Kipróbálás most
+Briefly opens “Bluetooth audio” and returns home	Rövid időre megnyitja a „Bluetooth audio” alkalmazást, majd visszatér a kezdőképernyőre
+Open the Bluetooth music app when the phone connects	A Bluetooth-zene alkalmazás megnyitása a telefon csatlakozásakor
+For screens that only play Bluetooth with their app open: opens it for a moment and returns home	Olyan kijelzőkhöz, amelyek csak nyitott alkalmazással játszanak le Bluetooth-t: egy pillanatra megnyitja, majd visszatér a kezdőképernyőre
+Bluetooth music app	Bluetooth-zene alkalmazás
+The one that plays Bluetooth on this screen	Amelyik ezen a kijelzőn a Bluetooth-t lejátssza
+Time before returning home	Idő a kezdőképernyőre való visszatérés előtt
+Raise it if the audio cuts out when returning	Növeld, ha a hang visszatéréskor megszakad
+Opens the Bluetooth music app and returns home	Megnyitja a Bluetooth-zene alkalmazást, és visszatér a kezdőképernyőre
+Advanced	Haladó
+Extra music broadcasts	További zenei broadcastok
+Broadcast names from other head units	Más fejegységek broadcast-nevei
+Extra broadcast actions (comma separated)	További broadcast-műveletek (vesszővel elválasztva)
+Head unit settings	Fejegység beállításai
+The screen's settings (the brand's own, if any)	A kijelző beállításai (a márka sajátja, ha van)
+Setup wizard	Beállítóvarázsló
+Name, vehicle, color and photo	Név, jármű, szín és fotó
+Compatibility	Kompatibilitás
+What works on this screen	Mi működik ezen a kijelzőn
+Each feature, the Android version it needs and its status here	Minden funkció, a szükséges Android-verzió és az itteni állapota
+Support	Támogatás
+Export diagnostics	Diagnosztika exportálása
+Saves information about the audio apps to internal storage	Az audioalkalmazások adatait a belső tárhelyre menti
+This screen:	Ez a kijelző:
+Note: the screen says Android {}, but inside it's {}.	Megjegyzés: a kijelző Android {} verziót ír, de valójában {} fut rajta.
+Requires:	Követelmény:
+Here:	Itt:
+Home, map, weather, speedometer	Kezdőképernyő, térkép, időjárás, sebességmérő
+Track and album art over Bluetooth	Szám és albumborító Bluetooth-on
+factory Bluetooth app detected	gyári Bluetooth-alkalmazás észlelve
+depends on the brand	márkától függ
+Home ▶ button switches the sound to Bluetooth	A kezdőképernyő ▶ gombja Bluetooth-ra váltja a hangot
+Clinkway / Autochips screens	Clinkway / Autochips kijelzők
+works even coming from the radio	a rádióról is működik
+on other brands: “Open the Bluetooth music app when the phone connects”	más márkáknál: „A Bluetooth-zene alkalmazás megnyitása a telefon csatlakozásakor”
+on	be
+off; some screens don't detect play from the phone	ki; egyes kijelzők nem érzékelik a telefonon indított lejátszást
+Android Auto album art (Open Headunit)	Android Auto albumborító (Open Headunit)
+Android 4.1+ · accessibility	Android 4.1+ · kisegítő lehetőségek
+accessibility not turned on yet	a kisegítő lehetőség még nincs bekapcsolva
+Music from any app (Spotify, YouTube…)	Zene bármely alkalmazásból (Spotify, YouTube…)
+notification access not granted yet	az értesítési hozzáférés még nincs megadva
+not available on {}	nem érhető el ezen: {}
+Android Auto with Open Headunit	Android Auto Open Headunittal
+Android 4.1+ · USB cable	Android 4.1+ · USB-kábel
+Open Headunit installed	Open Headunit telepítve
+Open Headunit not installed yet	Open Headunit még nincs telepítve
+Screen's own Android Auto / CarPlay	A kijelző saját Android Auto / CarPlay rendszere
+If the screen has it	Ha a kijelzőn van
+not detected	nem észlelhető
+Screen with CarPlay or USB adapter	CarPlay-es kijelző vagy USB-adapter
+Map with secure internet (TLS 1.2)	Térkép biztonságos internettel (TLS 1.2)
+Android 4.1+ (Crux enables it)	Android 4.1+ (a Crux bekapcsolja)
+on Android 4.x only some map servers respond	Android 4.x-en csak néhány térképszerver válaszol
+Install updates from the app	Frissítések telepítése az alkalmazásból
+asks for “Install unknown apps” permission	„Ismeretlen alkalmazások telepítése” engedélyt kér
+No crashes logged	Nincs naplózott összeomlás
+Crash log	Összeomlásnapló
+Clear	Törlés
+Log cleared	Napló törölve
+Free and open source. A new life for Android car screens.	Ingyenes és nyílt forráskódú. Új élet az autók Android-kijelzőinek.
+Version	Verzió
+Screen's Android	A kijelző Android-verziója
+Actual: {} · see what works here	Valójában: {} · nézd meg, mi működik itt
+Unexpected crashes or freezes of Crux on this screen	A Crux váratlan összeomlásai vagy lefagyásai ezen a kijelzőn
+No crashes	Nincs összeomlás
+View	Megtekintés
+Updates	Frissítések
+Installed from {}	Telepítve innen: {}
+Updates arrive through that app	A frissítések azon az alkalmazáson keresztül érkeznek
+Also notify about versions on GitHub	A GitHubon megjelent verziókról is értesítsen
+Check for updates automatically	Frissítések automatikus keresése
+Optional: GitHub downloads don't go through the store's review	Opcionális: a GitHubról letöltött fájlok nem mennek át az áruház ellenőrzésén
+When Crux opens with internet, once a day	Amikor a Crux internettel nyílik meg, naponta egyszer
+Updates from GitHub	Frissítések a GitHubról
+You installed Crux from {}. If you turn this on, Crux will check the versions published at github.com/{} once a day and offer to download them from there.\n\nThose downloads don't go through the store's review. GitHub may have a version a little before the store.	A Crux-t innen telepítetted: {}. Ha ezt bekapcsolod, a Crux naponta egyszer megnézi a github.com/{} oldalon közzétett verziókat, és felajánlja a letöltésüket onnan.\n\nEzek a letöltések nem mennek át az áruház ellenőrzésén. A GitHubon egy verzió valamivel az áruház előtt is megjelenhet.
+Turn on	Bekapcsolás
+Update channel	Frissítési csatorna
+Check for updates	Frissítések keresése
+Not checked yet	Még nem volt ellenőrizve
+Last checked: {}	Utolsó ellenőrzés: {}
+Community	Közösség
+Star it on GitHub	Adj csillagot a GitHubon
+Helps more people find Crux	Segít, hogy többen megtalálják a Crux-t
+Give it a star ⭐	Adj egy csillagot ⭐
+Open the repository and tap “Star”. Thanks!	Nyisd meg a tárolót, és koppints a „Star” gombra. Köszönjük!
+Donate	Adományozás
+If Crux brought your screen back to life, buy me a coffee	Ha a Crux új életet adott a kijelződnek, hívj meg egy kávéra
+Support the project ☕	A projekt támogatása ☕
+Crux is free. Donations help maintain it and test it on more screens.	A Crux ingyenes. Az adományok segítenek a karbantartásában és a további kijelzőkön való tesztelésében.
+Report a problem or suggest something	Hiba bejelentése vagy javaslat
+Create an issue on GitHub (attach the diagnostics)	Hozz létre egy hibajegyet (issue) a GitHubon (csatold a diagnosztikát)
+Report a problem	Hiba bejelentése
+Tell us your screen model and its Android version. You can attach the StradaDiag folder (System → Export diagnostics).	Add meg a kijelződ típusát és az Android-verzióját. Csatolhatod a StradaDiag mappát is (Rendszer → Diagnosztika exportálása).
+Source code	Forráskód
+GPL-3.0 license	GPL-3.0 licenc
+Credits & licenses	Köszönet és licencek
+License	Licenc
+Maps	Térképek
+© OpenStreetMap contributors, OpenTopoMap, Esri	© OpenStreetMap közreműködők, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto is a Google trademark	Open Headunit (GPL-3.0) · Az Android Auto a Google védjegye
+QR codes	QR-kódok
+Icons	Ikonok
+Root certificates	Gyökértanúsítványok
+Checking for updates…	Frissítések keresése…
+Couldn't check	Nem sikerült ellenőrizni
+This screen couldn't connect to GitHub ({}). You can check the versions from your phone:	Ez a kijelző nem tudott csatlakozni a GitHubhoz ({}). A verziókat a telefonodról is megnézheted:
+You have the latest version ({})	A legújabb verzió van telepítve ({})
+Sources checked:\n{}	Ellenőrzött források:\n{}
+incompatible encryption	nem kompatibilis titkosítás
+no internet	nincs internet
+no internet / DNS	nincs internet / DNS
+timed out	időtúllépés
+network error	hálózati hiba
+your app store	az alkalmazásáruházad
+You have {} · new: {}	Telepítve: {} · új: {}
+Improvements and fixes.	Fejlesztések és javítások.
+New Crux version	Új Crux-verzió
+You have {} · on GitHub: {}\nUpdate from {} when it arrives. Downloading from GitHub skips the store's review.	Telepítve: {} · a GitHubon: {}\nFrissíts innen: {}, amikor megérkezik. A GitHubról letöltve kimarad az áruház ellenőrzése.
+View on GitHub	Megtekintés a GitHubon
+Download from GitHub:	Letöltés a GitHubról:
+Download and install	Letöltés és telepítés
+Download the new version from:	Töltsd le az új verziót innen:
+Skip this version	Ezt a verziót kihagyom
+Downloading Crux {}…	Crux {} letöltése…
+Download it from your phone	Töltsd le a telefonodról
+This screen couldn't download the file. Scan the code, download the APK and copy it via USB.	Ez a kijelző nem tudta letölteni a fájlt. Olvasd be a kódot, töltsd le az APK-t, és másold át USB-n.
+Enjoying Crux?	Tetszik a Crux?
+If you like using Crux, give it a star on GitHub. And if it brought your screen back to life, consider buying me a coffee ☕	Ha szívesen használod a Crux-t, adj neki egy csillagot a GitHubon. És ha új életet adott a kijelződnek, hívj meg egy kávéra ☕
+Give a star	Csillag adása
+Crux is free. Donations help maintain it.	A Crux ingyenes. Az adományok segítenek a karbantartásában.
+Scan it with your phone's camera or go to:	Olvasd be a telefonod kamerájával, vagy nyisd meg:
+Open here	Megnyitás itt
+No browser available	Nincs elérhető böngésző
+Open Headunit · USB	Open Headunit · USB
+Tap to install	Koppints a telepítéshez
+Screen or adapter	Kijelző vagy adapter
+Choose your screen's settings app	Válaszd ki a kijelződ beállítási alkalmazását
+Couldn't open settings	Nem sikerült megnyitni a beállításokat
+Couldn't find the {} app. Choose it from the list.	Nem található a(z) {} alkalmazás. Válaszd ki a listából.
+↺  Automatic (default)	↺  Automatikus (alapértelmezett)
+Which app opens “{}”?	Melyik alkalmazás nyissa meg ezt: „{}”?
+This screen doesn't have built-in Android Auto.\n\nInstall the free app “Open Headunit” (github.com/andreknieriem/headunit-revived): copy its APK to the USB drive or to Download and tap the button again. Then connect the phone with a USB cable.	Ennek a kijelzőnek nincs beépített Android Autója.\n\nTelepítsd az ingyenes „Open Headunit” alkalmazást (github.com/andreknieriem/headunit-revived): másold az APK-ját a pendrive-ra vagy a Download mappába, és koppints újra a gombra. Ezután csatlakoztasd a telefont USB-kábellel.
+Android Auto via USB cable (needs the Android Auto app on the phone)	Android Auto USB-kábellel (a telefonon kell az Android Auto alkalmazás)
+Screen mirroring (needs the CarbitLink app on the phone)	Képernyőtükrözés (a telefonon kell a CarbitLink alkalmazás)
+Android Auto / CarPlay built into the screen	A kijelzőbe épített Android Auto / CarPlay
+Another app…	Másik alkalmazás…
+How do you want to connect your phone?	Hogyan szeretnéd csatlakoztatni a telefonodat?
+Connection: {}. Change it by long-pressing the button.	Kapcsolat: {}. A gomb lenyomva tartásával módosíthatod.
+the browser	a böngésző
+“{}” needs a newer Android than this screen has. Opening the factory browser.	A(z) „{}” újabb Androidot igényel, mint ami ezen a kijelzőn van. A gyári böngésző nyílik meg.
+No browser found. Long-press it to choose one.	Nem található böngésző. Tartsd lenyomva, és válassz egyet.
+Allow “Install unknown apps” for Crux and tap again.	Engedélyezd az „Ismeretlen alkalmazások telepítése” lehetőséget a Crux-nek, és koppints újra.
+Turn on “Unknown sources” and tap again.	Kapcsold be az „Ismeretlen források” lehetőséget, és koppints újra.
+Couldn't prepare {}	Nem sikerült előkészíteni: {}
+Couldn't open the installer for {}	Nem sikerült megnyitni a telepítőt ehhez: {}
+Apps  ·  Android {} (API {})	Alkalmazások  ·  Android {} (API {})
+Partly cloudy	Részben felhős
+Cloudy	Felhős
+Fog	Köd
+Drizzle	Szitálás
+Rain	Eső
+Snow	Hó
+Storm	Vihar
+Live map off	Élő térkép kikapcsolva
+Performance	Teljesítmény
+Turn it off if the screen is slow: a decorative map stays and the speedometer keeps working	Kapcsold ki, ha a kijelző lassú: egy díszítő térkép marad, és a sebességmérő tovább működik
+Crux isn't your home screen yet	A Crux még nem a kezdőképernyőd
+That's why the factory menu shows up when you start the car or tap Home.\n\nTap “Set now”, choose Crux and then “Always”.	Ezért jelenik meg a gyári menü, amikor beindítod az autót vagy megnyomod a Kezdőlap gombot.\n\nKoppints a „Beállítás most” gombra, válaszd a Crux-t, majd a „Mindig” lehetőséget.
+Set now	Beállítás most
+Not now	Most nem
+Don't ask again	Ne kérdezze újra
+Choose Crux and tap “Always”	Válaszd a Crux-t, és koppints a „Mindig” gombra
+Done: Crux is your home screen	Kész: a Crux a kezdőképernyőd
+Set Crux manually	A Crux kézi beállítása
+Some screens don't show the list to choose from. Try this:\n\n1. Tap the screen's Home button (the house). If it asks which app to use, choose Crux → Always.\n2. If it doesn't ask: in the screen's settings look for Apps → Default apps → Home app and choose Crux.\n3. On Android 10 or newer, don't choose it from the screen's factory mode (“Launcher”, “Interface” or “UI”): on some brands that leaves other apps unable to open. On Android 4 to 9 you can use that option.\n\nIf your screen always goes back to its factory menu when it starts, turn on “Open Crux at startup” in Settings → System.	Egyes kijelzők nem mutatják a választólistát. Próbáld így:\n\n1. Nyomd meg a kijelző Kezdőlap gombját (a házikót). Ha megkérdezi, melyik alkalmazást használja, válaszd: Crux → Mindig.\n2. Ha nem kérdezi: a kijelző beállításaiban keresd meg az Alkalmazások → Alapértelmezett alkalmazások → Kezdőalkalmazás menüt, és válaszd a Crux-t.\n3. Android 10-en vagy újabban ne a kijelző gyári módjából válaszd („Launcher”, „Interface” vagy „UI”): egyes márkáknál emiatt más alkalmazások nem nyílnak meg. Android 4–9-en használhatod ezt a lehetőséget.\n\nHa a kijelződ indításkor mindig a gyári menüjére tér vissza, kapcsold be a „Crux megnyitása indításkor” lehetőséget a Beállítások → Rendszer menüben.
+Home screen	Kezdőképernyő
+The one that shows at startup and when you tap Home	Ami indításkor és a Kezdőlap gomb megnyomásakor megjelenik
+Crux ✓	Crux ✓
+Another · tap to change	Másik · koppints a módosításhoz
+Open Crux at startup	Crux megnyitása indításkor
+For screens that always start on their factory menu (Android 4 to 9)	Olyan kijelzőkhöz, amelyek mindig a gyári menüvel indulnak (Android 4–9)
+Bluetooth music cuts out or doesn't show?	Akadozik vagy nem látszik a Bluetooth-zene?
+What to do in each case	Mit tegyél az egyes esetekben
+• It cuts out when you leave the Bluetooth app: leave with the Home button (the house), not Back. Back closes the factory app, and the music with it.\n\n• It doesn't play until you open the Bluetooth app: turn on “Open the Bluetooth music app when the phone connects” (right here). It opens the app for a moment and returns home.\n\n• The song doesn't show on the home screen (Android 5 or newer): turn on “Music from any app” above and give Crux notification access.\n\n• Check in Settings → Shortcuts & apps that “Bluetooth music” is your screen's Bluetooth app.	• Megszakad, amikor kilépsz a Bluetooth-alkalmazásból: a Kezdőlap gombbal (a házikó) lépj ki, ne a Vissza gombbal. A Vissza bezárja a gyári alkalmazást, és vele a zenét is.\n\n• Nem szól, amíg meg nem nyitod a Bluetooth-alkalmazást: kapcsold be „A Bluetooth-zene alkalmazás megnyitása a telefon csatlakozásakor” lehetőséget (itt). Egy pillanatra megnyitja az alkalmazást, majd visszatér a kezdőképernyőre.\n\n• A dal nem látszik a kezdőképernyőn (Android 5 vagy újabb): kapcsold be fent a „Zene bármely alkalmazásból” lehetőséget, és adj a Crux-nek értesítési hozzáférést.\n\n• Ellenőrizd a Beállítások → Parancsikonok és alkalmazások menüben, hogy a „Bluetooth-zene” a kijelződ Bluetooth-alkalmazása legyen.
+No permission	Nincs engedély
+GPS off	GPS kikapcsolva
+Units	Mértékegységek
+Automatic: mph in the US and UK	Automatikus: mph az USA-ban és az Egyesült Királyságban
+Permissions → Location → Allow	Engedélyek → Helymeghatározás → Engedélyezés
+Turn on location for Crux in the screen's settings	Kapcsold be a helymeghatározást a Crux-nek a kijelző beállításaiban
+Turn on location (GPS)	Kapcsold be a helymeghatározást (GPS)
+Turn on location (GPS) in the screen's settings	Kapcsold be a helymeghatározást (GPS) a kijelző beállításaiban
+No location permission · tap here	Nincs helymeghatározási engedély · koppints ide
+Location off · tap here	Helymeghatározás kikapcsolva · koppints ide
+No GPS signal · tap here	Nincs GPS-jel · koppints ide
+Test version	Tesztverzió
+Simulate screen	Kijelző szimulálása
+To try other sizes on a tablet or phone	Ha más méreteket is kipróbálnál tableten vagy telefonon
+Real	Valós
+Oil	Olaj
+Set up	Beállítás
+Change it!	Cseréld!
+Estimated odometer	Becsült kilométeróra-állás
+Next change	Következő csere
+{} to go	Még {}
+It's due!	Esedékes!
+Oil change	Olajcsere
+I've done the oil change	Elvégeztem az olajcserét
+Correct the current odometer	Az aktuális kilométeróra-állás javítása
+Change how often it's done	A csere gyakoriságának módosítása
+Turn off the reminder	Emlékeztető kikapcsolása
+Oil change reminder	Olajcsere-emlékeztető
+Crux can't read the car's dashboard odometer. Enter it once and Crux will add the distance you drive using GPS, to remind you when the change is due.\n\nNow and then you can correct it with the real dashboard reading.	A Crux nem tudja kiolvasni az autó műszerfalán lévő kilométeróra-állást. Add meg egyszer, és a Crux a GPS alapján hozzáadja a megtett távolságot, hogy szóljon, amikor esedékes a csere.\n\nIdőnként javíthatod a műszerfal valós értékével.
+Odometer at the last oil change ({})	Kilométeróra-állás az utolsó olajcserekor ({})
+Current dashboard odometer	Aktuális kilométeróra-állás a műszerfalon
+How many {} between oil changes?	Hány {} legyen két olajcsere között?
+Enter a valid number	Adj meg egy érvényes számot
+Dashboard odometer at the change	Kilométeróra-állás a cserekor
+Time for an oil change	Ideje olajat cserélni
+The estimated odometer is ≈ {} and the oil change is due (every {}).	A becsült kilométeróra-állás ≈ {}, és esedékes az olajcsere ({} gyakorisággal).
+Have you done it?	Elvégezted?
+Done	Kész
+Not yet	Még nem
+Shown next to the speed; alerts you when it's due	A sebesség mellett jelenik meg; szól, ha esedékes
+Current odometer	Aktuális kilométeróra-állás
+Estimated with GPS. Correct it with the dashboard reading anytime	GPS alapján becsülve. Bármikor javíthatod a műszerfal értékével
+How often	Gyakoriság
+Map orientation	Térkép tájolása
+Map points	A térkép iránya
+Direction of travel: turns with the car while you drive	Haladási irány: vezetés közben az autóval együtt fordul
+North up	Észak felfelé
+Direction of travel	Haladási irány
+Last change	Utolsó csere
+Correct the last change	Az utolsó csere javítása
+Does your dashboard show kilometers or miles?	A műszerfalad kilométert vagy mérföldet mutat?
+Kilometers (km)	Kilométer (km)
+Miles (mi)	Mérföld (mi)
+Check the last change	Ellenőrizd az utolsó cserét
+The last change ({}) is higher than the current odometer ({}). Did you type it in a different unit?	Az utolsó csere ({}) nagyobb, mint az aktuális kilométeróra-állás ({}). Esetleg más mértékegységben adtad meg?
+Correct	Javítás
+Save anyway	Mentés így is
+Dashboard odometer when it was done	Kilométeróra-állás a műszerfalon a csere időpontjában
+Hidden: {}	Elrejtve: {}
+Hide from the drawer	Elrejtés a fiókból
+App info	Alkalmazásinfó
+Hidden. To show it again: Settings → Shortcuts & apps → Hidden apps	Elrejtve. Újbóli megjelenítéshez: Beállítások → Parancsikonok és alkalmazások → Rejtett alkalmazások
+App drawer	Alkalmazásfiók
+Hidden apps	Rejtett alkalmazások
+Not shown in the drawer, but still installed and available for the buttons	Nem jelennek meg a fiókban, de telepítve maradnak, és a gombokhoz is választhatók
+Search apps	Alkalmazások keresése
+Apps hidden from the drawer	A fiókból elrejtett alkalmazások
+All apps are shown	Minden alkalmazás látható
+Hidden apps: {}	Rejtett alkalmazások: {}
+Uninstall	Eltávolítás
+Leave Crux	Kilépés a Crux-ből
+Open the factory launcher	A gyári launcher megnyitása
+Leaves Crux without uninstalling it	Kilép a Crux-ből anélkül, hogy eltávolítaná
+Disable Crux	A Crux letiltása
+If the screen got stuck on Crux: it turns itself off, with no Android pop-ups	Ha a kijelző beragadt a Crux-be: kikapcsolja magát, Android-felugró ablakok nélkül
+Uninstall Crux	A Crux eltávolítása
+Android asks for confirmation	Az Android megerősítést kér
+I couldn't find another home screen on this device	Nem találtam másik kezdőképernyőt ezen az eszközön
+Which one is the factory launcher?	Melyik a gyári launcher?
+Couldn't open it	Nem sikerült megnyitni
+I couldn't find another home screen: Crux can't be disabled on this device	Nem találtam másik kezdőképernyőt: a Crux nem tiltható le ezen az eszközön
+Disable Crux?	Letiltod a Crux-t?
+Crux stops being the home screen, no longer opens at startup and the factory launcher comes back. It doesn't need Android confirmations, so it works even if the screen got stuck.\n\nTo use it again later: uninstall it from the screen's settings and install it again.	A Crux többé nem a kezdőképernyő, nem nyílik meg indításkor, és visszatér a gyári launcher. Nincs szüksége Android-megerősítésre, ezért akkor is működik, ha a kijelző beragadt.\n\nHa később újra használnád: távolítsd el a kijelző beállításaiból, és telepítsd újra.
+Disable	Letiltás
+Home layout	Kezdőképernyő elrendezése
+Music player	Zenelejátszó
+Put it on the driver's side to keep it within reach	Tedd a vezető oldalára, hogy kézre essen
+Right	Jobbra
+Left	Balra
+Vehicle card	Járműkártya
+If you hide it, the speed moves to the top and the map and player get more room	Ha elrejted, a sebesség felülre kerül, és a térkép meg a lejátszó több helyet kap
+Button bar	Gombsáv
+Side: the buttons go to the side and everything looks bigger on short screens like 1280×480	Oldalt: a gombok oldalra kerülnek, és alacsony kijelzőkön (pl. 1280×480) minden nagyobbnak látszik
+Normal	Normál
+Compact	Kompakt
+Side	Oldalt
+Oil: set up	Olaj: beállítás
+Change the oil!	Cseréld az olajat!
+Oil: {}	Olaj: {}
+Offline map	Offline térkép
+Map file	Térképfájl
+A .map file (e.g. colombia.map) in the screen's storage or on a USB drive: the map works without internet	Egy .map fájl (pl. hungary.map) a kijelző tárhelyén vagy pendrive-on: a térkép internet nélkül is működik
+Error	Hiba
+Couldn't open: {}	Nem sikerült megnyitni: {}
+Tap to stop using it	Koppints, ha már nem akarod használni
+Offline map removed	Offline térkép eltávolítva
+Where do I get the map?	Honnan szerezzem be a térképet?
+Free OpenStreetMap maps by country	Ingyenes OpenStreetMap-térképek országonként
+Looking for maps…	Térképek keresése…
+No map found	Nem található térkép
+There are no .map files in the screen's storage or on connected USB drives. Tap “How to get it” to see where to download one.	Nincsenek .map fájlok a kijelző tárhelyén vagy a csatlakoztatott pendrive-okon. Koppints a „Hogyan szerezhetem be” gombra, és megnézheted, honnan tölthetsz le egyet.
+How to get it	Hogyan szerezhetem be
+Choose the map	Válaszd ki a térképet
+This file can't be used	Ez a fájl nem használható
+It must be a mapsforge map (.map), copied completely.	Mapsforge-térképnek (.map) kell lennie, teljesen átmásolva.
+Offline map ready: {}	Az offline térkép kész: {}
+Without storage permission, maps can't be searched	Tárhely-engedély nélkül nem lehet térképeket keresni
+Last position · offline map	Utolsó pozíció · offline térkép
+file not found	a fájl nem található
+no permission to read the file	nincs engedély a fájl olvasásához
+not a mapsforge map (.map)	nem mapsforge-térkép (.map)
+the file is incomplete (was it copied completely?)	a fájl hiányos (teljesen átmásoltad?)
+1. On a computer or phone, download your country's map (mapsforge format, free):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copy it to a USB drive or to the screen's Download folder.\n\n3. In Settings → Map & weather → Offline map, tap “Map file” and choose it.\n\nThe map is used on the home screen even with internet. To update it, download a new one and replace the file.	1. Számítógépen vagy telefonon töltsd le az országod térképét (mapsforge formátum, ingyenes):\ndownload.mapsforge.org/maps/v5\n\nMagyarország:\ndownload.mapsforge.org/maps/v5/europe/hungary.map\n\n2. Másold pendrive-ra vagy a kijelző Download mappájába.\n\n3. A Beállítások → Térkép és időjárás → Offline térkép menüben koppints a „Térképfájl” elemre, és válaszd ki.\n\nA térkép internet mellett is ezt használja a kezdőképernyőn. A frissítéshez tölts le egy újat, és cseréld le a fájlt.
+Tap to stop using or delete it	Koppints, ha már nem akarod használni, vagy törölni szeretnéd
+Download a map	Térkép letöltése
+Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet	Válaszd ki az országodat: ingyenesen letöltődik az OpenStreetMapről (mapsforge), és internet nélkül is működik
+Loading the list of maps…	Térképlista betöltése…
+Couldn't load the list of maps	Nem sikerült betölteni a térképlistát
+Check your internet connection and try again.	Ellenőrizd az internetkapcsolatot, és próbáld újra.
+by region	régiónként
+Choose the continent	Válaszd ki a kontinenst
+Size	Méret
+Saved to	Mentés helye
+Free space	Szabad hely
+storage	tárhely
+Uses data: best on WiFi or a generous plan. You can keep using the screen; if the signal drops or you turn it off, the download resumes later.	Adatforgalommal jár: legjobb Wi-Fin vagy bőséges adatcsomaggal. Közben használhatod a kijelzőt; ha megszakad a jel vagy kikapcsolod, a letöltés később folytatódik.
+There isn't enough free storage.	Nincs elég szabad tárhely.
+Download	Letöltés
+Downloading the map… you can keep using the screen	Térkép letöltése… közben használhatod a kijelzőt
+Download in progress	Letöltés folyamatban
+Download paused	Letöltés szüneteltetve
+Pause	Szünet
+Resume	Folytatás
+Cancel download	Letöltés megszakítása
+Download canceled	Letöltés megszakítva
+Crux downloaded this map. You can stop using it or delete it to free up space.	Ezt a térképet a Crux töltötte le. Abbahagyhatod a használatát, vagy törölheted, hogy helyet szabadíts fel.
+You can stop using this map (the file isn't deleted).	Abbahagyhatod a térkép használatát (a fájl nem törlődik).
+Stop using it	Használat befejezése
+Delete the file	Fájl törlése
+Map deleted	Térkép törölve
+Map downloaded and ready: {}	A térkép letöltve és kész: {}
+Downloading	Letöltés
+Africa	Afrika
+Australia & Oceania	Ausztrália és Óceánia
+Central America & Caribbean	Közép-Amerika és a Karib-térség
+Europe	Európa
+North America	Észak-Amerika
+Russia	Oroszország
+South America	Dél-Amerika
+no connection, retrying…	nincs kapcsolat, újrapróbálás…
+the file is incomplete	a fájl hiányos
+couldn't save the file	nem sikerült menteni a fájlt
+not enough space	nincs elég hely
+the download was interrupted	a letöltés megszakadt
+No GPS signal · offline map	Nincs GPS-jel · offline térkép
+No GPS signal or internet	Nincs GPS-jel és internet
+No GPS signal · last position	Nincs GPS-jel · utolsó pozíció
+Auto: by schedule. System: follows the screen's dark mode (some switch it when you turn on the headlights)	Auto: időbeosztás szerint. Rendszer: a kijelző sötét módját követi (egyesek a fényszóró bekapcsolásakor váltanak)
+Dark from	Sötét ettől:
+Light from	Világos ettől:
+Wi-Fi and Bluetooth icons	Wi-Fi és Bluetooth ikonok
+At the top, next to the weather. Tap to turn on or off; press and hold to open its settings	Fent, az időjárás mellett. Koppintással be- vagy kikapcsolod; lenyomva tartva megnyílnak a beállításai
+Turn off Wi-Fi?	Kikapcsolod a Wi-Fit?
+The screen will lose internet (live map, weather and updates).	A kijelző elveszíti az internetet (élő térkép, időjárás és frissítések).
+Turn off	Kikapcsolás
+This screen doesn't let other apps change Wi-Fi: opening its settings	Ez a kijelző nem engedi, hogy más alkalmazások módosítsák a Wi-Fit: megnyílnak a beállításai
+Turning on Wi-Fi…	Wi-Fi bekapcsolása…
+Wi-Fi off	Wi-Fi kikapcsolva
+Turn off Bluetooth?	Kikapcsolod a Bluetooth-t?
+Your phone will disconnect (music and calls).	A telefonod leválik (zene és hívások).
+This screen doesn't let other apps change Bluetooth: opening its settings	Ez a kijelző nem engedi, hogy más alkalmazások módosítsák a Bluetooth-t: megnyílnak a beállításai
+Turning on Bluetooth…	Bluetooth bekapcsolása…
+Bluetooth off	Bluetooth kikapcsolva
+Side bar position	Az oldalsáv helyzete
+Automatic: on the player's side	Automatikus: a lejátszó oldalán
+Button names	Gombnevek
+Under each icon in the bar	Az egyes ikonok alatt a sávban
+Location permission: {}	Helymeghatározási engedély: {}
+NO (tap the map label)	NINCS (koppints a térkép feliratára)
+yes	igen
+Head unit GPS: {} · network location: {}	Fejegység GPS: {} · hálózati hely: {}
+not found	nem található
+off	ki
+Last signal: {}	Utolsó jel: {}
+none since Crux opened	nincs a Crux megnyitása óta
+{} s ago	{} mp-e
+{} min ago	{} perce
+Searching for {} min	{} perce keres
+Position: {}	Pozíció: {}
+no GPS	nincs GPS
+Zoom: {}	Nagyítás: {}
+Offline map: {}	Offline térkép: {}
+none	nincs
+error: {}	hiba: {}
+{} · in use	{} · használatban
+{} · outside the file's area	{} · a fájl területén kívül
+Tiles drawn from the file: {} · {} ms each	A fájlból rajzolt csempék: {} · {} ms/db
+Provider: {}	Szolgáltató: {}
+{} · no source answered ({} rounds)	{} · egyik forrás sem válaszolt ({} kör)
+Tiles downloaded: {} · cached: {}	Letöltött csempék: {} · gyorsítótárban: {}
+Errors in a row: {}	Egymás utáni hibák: {}
+Last error: {}	Utolsó hiba: {}
+Sources tried:	Kipróbált források:
+• {}: {}	• {}: {}
+not tried	nem kipróbált
+certificate	tanúsítvány
+OSM Germany	OSM Németország
+OSM France	OSM Franciaország
+OSM Humanitarian	OSM Humanitárius
+Esri dark gray	Esri sötétszürke
+not started	nem indult el
+TLS ready ({}), {} roots	TLS kész ({}), {} gyökér
+TLS ready ({}), {} roots, {} skipped	TLS kész ({}), {} gyökér, {} kihagyva
+TLS not available: {}	TLS nem érhető el: {}
+Wi-Fi and Bluetooth icons at the top	Wi-Fi és Bluetooth ikonok fent
+Bluetooth: phone status from the factory app; tap to open it	Bluetooth: a telefon állapota a gyári alkalmazásból; koppints a megnyitásához
+Theme that follows the system dark mode	A rendszer sötét módját követő téma
+Screens that switch it (e.g. with the headlights)	Az ezt váltó kijelzők (pl. a fényszóróval)
+the system is in dark mode	a rendszer sötét módban van
+the system is in light mode	a rendszer világos módban van
+Loading…	Betöltés…
+Waiting for location…	Várakozás a helyre…
+High {} · Low {}	Max. {} · Min. {}
+Feels like {}	Hőérzet {}
+Humidity {}	Páratartalom {}
+Wind {}	Szél {}
+NEXT HOURS	KÖVETKEZŐ ÓRÁK
+NEXT DAYS	KÖVETKEZŐ NAPOK
+Now	Most
+Today	Ma
+Weather is off in Settings → Map & weather	Az időjárás ki van kapcsolva a Beállítások → Térkép és időjárás menüben
+Waiting for location to get the weather…	Várakozás a helyre az időjáráshoz…
+Loading the weather…	Időjárás betöltése…
+Speed and service	Sebesség és szerviz
+On the vehicle card (or at the top if you hide it). Turn it off if your car or screen has no GPS: the photo takes that space	A járműkártyán (vagy fent, ha elrejted). Kapcsold ki, ha az autódban vagy a kijelződön nincs GPS: a fotó veszi át a helyét
+Oil on the home screen	Olaj a kezdőképernyőn
+Next to the speed. Even if you hide it, the oil change alert still shows up	A sebesség mellett. Ha elrejted, az olajcsere-figyelmeztetés akkor is megjelenik
+Player card	Lejátszókártya
+If you hide it, the map gets more space	Ha elrejted, a térkép több helyet kap
+Connection buttons	Csatlakozási gombok
+With one or none, the weather fills the free space on the map	Eggyel vagy egy nélkül az időjárás kitölti a szabad helyet a térképen
+Android Auto and CarPlay	Android Auto és CarPlay
+Android Auto only	Csak Android Auto
+CarPlay only	Csak CarPlay
+Navigation button	Navigációs gomb
+The round map button that opens your navigation app	A kerek térképgomb, amely a navigációs alkalmazásodat nyitja meg
+Large	Nagy
+Extra large	Extra nagy
+Hidden	Rejtett
+Navigation button side	A navigációs gomb oldala
+Automatic: on the player's side (the driver's side)	Automatikus: a lejátszó oldalán (a vezető oldalán)
+Use the original photo, without cropping or removing the background	Az eredeti fotó használata vágás és háttéreltávolítás nélkül
+The background is removed automatically, or you can use it as is	A háttér automatikusan eltűnik, vagy változatlanul is használhatod
+Rain {}	Eső {}
+Opening the photo…	Fotó megnyitása…
+Preview	Előnézet
+Background removed · level {} of 4	Háttér eltávolítva · {}/4. szint
+Background removed · level {} of 4 (also removes the floor reflection)	Háttér eltávolítva · {}/4. szint (a padló tükröződését is eltávolítja)
+Use the original photo, with background	Az eredeti fotó használata háttérrel együtt
+Remove background	Háttér eltávolítása
+No plain background found: the photo is used as is	Nem található egyszínű háttér: a fotó változatlanul lesz használva
+Used as is; you can remove the background if you want	Változatlanul használva; ha szeretnéd, eltávolíthatod a hátteret
+Number of buttons	Gombok száma
+"Apps" always stays last	Az „Alkalmazások” mindig az utolsók maradnak
+Icon size	Ikonméret
+Small	Kicsi
+Bar icons	Sávikonok
+Apps: the icon of the app each button opens (radio, camera…)	Alkalmazások: annak az alkalmazásnak az ikonja, amelyet a gomb megnyit (rádió, kamera…)
+Icon pack	Ikoncsomag
+Install one (Nova or ADW packs work) and pick it here	Telepíts egyet (a Nova vagy ADW csomagok működnek), és válaszd ki itt
+Changes the icons of the bar and the app drawer	A sáv és az alkalmazásfiók ikonjait cseréli le
+None (default icons)	Nincs (alapértelmezett ikonok)
+No icon packs installed	Nincs telepített ikoncsomag
+That pack has no icon list (appfilter)	Ennek a csomagnak nincs ikonlistája (appfilter)
+Pack ready: {} icons	A csomag kész: {} ikon
+Side: buttons go on the side and everything looks bigger on short screens like 1280×480. Hidden: the Apps button goes at the top	Oldalt: a gombok oldalra kerülnek, és alacsony kijelzőkön (pl. 1280×480) minden nagyobbnak látszik. Rejtett: az Alkalmazások gomb felülre kerül
+Text size	Szövegméret
+To read better from afar or fit more	Hogy messziről is jól olvasható legyen, vagy több férjen el
+Speedometer	Sebességmérő
+On the vehicle card. Uses the accent color	A járműkártyán. A kiemelőszínt használja
+Digital	Digitális
+Analog	Analóg
+Mixed	Vegyes
+Speedometer on the map	Sebességmérő a térképen
+Round, in a corner of the map (instead of the speed at the top)	Kerek, a térkép egyik sarkában (a fenti sebesség helyett)
+Maintenance	Karbantartás
+Other maintenance	Egyéb karbantartás
+Add maintenance	Karbantartás hozzáadása
+Filters, spark plugs, brakes, belt, insurance… Reminds you by distance, by time or whichever comes first	Szűrők, gyújtógyertyák, fékek, szíj, biztosítás… Távolság, idő vagy amelyik előbb jön alapján emlékeztet
+Air filter	Levegőszűrő
+Spark plugs	Gyújtógyertyák
+Brake pads	Fékbetétek
+Brake fluid	Fékfolyadék
+Coolant	Hűtőfolyadék
+Timing belt	Vezérműszíj
+Tire rotation	Gumiforgatás
+Alignment and balancing	Futómű-beállítás és kiegyensúlyozás
+Battery check	Akkumulátor-ellenőrzés
+Mandatory insurance	Kötelező biztosítás
+Vehicle inspection	Műszaki vizsga
+Other (type the name)	Egyéb (írd be a nevét)
+Maintenance name	Karbantartás neve
+By distance	Távolság szerint
+By time	Idő szerint
+Whichever comes first	Amelyik előbb jön
+Every how many months?	Hány havonta?
+Every how many {}?	Hány {} után?
+At how many {} was the last time?	Hány {}-nél volt utoljára?
+When was the last time?	Mikor volt utoljára?
+Dashboard odometer	Kilométeróra-állás a műszerfalon
+Crux can't read the car's odometer. Type it once and Crux adds what you drive using GPS.	A Crux nem tudja kiolvasni az autó kilométeróra-állását. Írd be egyszer, és a Crux a GPS alapján hozzáadja, amennyit vezetsz.
+Type it	Beírás
+Last time	Utoljára
+Change how often	Gyakoriság módosítása
+Fix the last time	Az utolsó alkalom javítása
+Delete "{}"?	Törlöd: „{}”?
+Dashboard odometer when done	Kilométeróra-állás a műszerfalon, amikor kész
+Time for: {}	Ideje elvégezni: {}
+Due: {}!	Esedékes: {}!
+Every {}	{} gyakorisággal
+every {} month	{} havonta
+every {} months	{} havonta
+How often?	Milyen gyakran?
+Days	Nap
+Weeks	Hét
+Months	Hónap
+every day	naponta
+every week	hetente
+every month	havonta
+every {} days	{} naponta
+every {} weeks	{} hetente
+(whichever first)	(amelyik előbb)
+{} months	{} hónap
+{} day	{} nap
+{} days	{} nap
+App bar	Alkalmazássáv
+Cards	Kártyák
+Top bar	Felső sáv
+Bar layout	Sáv elrendezése
+Buttons (press and hold them on the home screen to change them)	Gombok (a kezdőképernyőn lenyomva tartva módosíthatod őket)
+Text	Szöveg
+Odometer	Kilométeróra
+Type it once and Crux adds what you drive using GPS	Írd be egyszer, és a Crux a GPS alapján hozzáadja, amennyit vezetsz
+Reminds you when the change is due	Szól, amikor esedékes a csere
+On the home screen	A kezdőképernyőn
+Maintenance on the home screen	Karbantartás a kezdőképernyőn
+Next to the speed you see the closest one (oil or another). Alerts still show up even if you hide it	A sebesség mellett a legközelebbi látszik (olaj vagy más). A figyelmeztetések akkor is megjelennek, ha elrejted
+Shown next to the speed: turn on "Speed and service" in Home screen	A sebesség mellett jelenik meg: kapcsold be a „Sebesség és szerviz” lehetőséget a Kezdőképernyő menüben
+Oil, filters, insurance and more	Olaj, szűrők, biztosítás és egyebek
+They now have their own section	Mostantól saját menüpontjuk van
+At startup	Indításkor
+Default launcher	Alapértelmezett launcher
+Speedometer corner	A sebességmérő sarka
+Automatic: top, opposite the navigation button	Automatikus: fent, a navigációs gombbal szemközt
+Top left	Bal felső
+Top right	Jobb felső
+Bottom left	Bal alsó
+Bottom right	Jobb alsó
+Speedometer size	Sebességmérő mérete
+On short screens it's limited so it doesn't cover the map	Alacsony kijelzőkön korlátozott, hogy ne takarja el a térképet
+Choose an icon	Válassz ikont
+Change the icon	Ikon cseréje
+Fuel filter	Üzemanyagszűrő
+Air conditioning	Klíma
+Car wash	Autómosás
+Source: {}	Forrás: {}
+Track: {}	Szám: {}
+Album art: {}	Albumborító: {}
+Notification reader (accessibility): {}	Értesítésolvasó (kisegítő lehetőségek): {}
+ACTIVE	AKTÍV
+Last Open Headunit notification: {}	Utolsó Open Headunit-értesítés: {}
+{} s, album art {}, texts {}	{} mp, albumborító {}, szövegek {}
+Open Headunit running: {} · phone on USB in Android Auto mode: {}	Open Headunit fut: {} · telefon USB-n Android Auto módban: {}
+unknown	ismeretlen
+Android Auto connected (for Crux): {}	Android Auto csatlakoztatva (a Crux szerint): {}
+Bluetooth app connected: {}	Bluetooth-alkalmazás csatlakoztatva: {}
+Automatic Bluetooth audio: {}	Automatikus Bluetooth-hang: {}
+not applicable (other brand)	nem alkalmazható (más márka)
+Bluetooth music app: {} · open on connect: {}	Bluetooth-zene alkalmazás: {} · megnyitás csatlakozáskor: {}
+Sound on Bluetooth (estimated): {} · app in front: {}	Hang Bluetooth-on (becsült): {} · előtérben lévő alkalmazás: {}
+Activations: {}	Aktiválások: {}
+Bluetooth events:	Bluetooth-események:
+(no events)	(nincs esemény)
+no	nem
+connected to the Bluetooth app	csatlakozva a Bluetooth-alkalmazáshoz
+the Bluetooth app closed	a Bluetooth-alkalmazás bezárult
+it restarts too often: pausing for 15 min	túl gyakran indul újra: 15 perc szünet
+enable audio: the phone isn't connected over Bluetooth	hang engedélyezése: a telefon nem csatlakozik Bluetooth-on
+enable audio: the phone is paused	hang engedélyezése: a telefon szünetel
+Bluetooth audio mode requested	Bluetooth-hang mód kérve
+enabling audio failed: {}	a hang engedélyezése sikertelen: {}
+the phone started playing	a telefon elindította a lejátszást
+check failed: {}	az ellenőrzés sikertelen: {}
+another source in front: {}	másik forrás van előtérben: {}
+not switched: Crux has just started	nincs váltás: a Crux épp most indult el
+not switched: call in progress	nincs váltás: hívás folyamatban
+not switched: Android Auto has the sound	nincs váltás: az Android Autónál van a hang
+the sound is already on Bluetooth	a hang már Bluetooth-on szól
+phone connected over Bluetooth	telefon csatlakoztatva Bluetooth-on
+BT app not opened: reverse camera in front	a BT-alkalmazás nem nyílt meg: a tolatókamera van előtérben
+BT app not opened: can't tell which app is in front	a BT-alkalmazás nem nyílt meg: nem állapítható meg, melyik alkalmazás van előtérben
+BT app not opened: settings are open	a BT-alkalmazás nem nyílt meg: a beállítások vannak megnyitva
+opened {} to take the sound (then back to {})	megnyitva: {} a hang átvételéhez (utána vissza ide: {})
+opened {} to take the sound	megnyitva: {} a hang átvételéhez
+didn't return: the user opened {}	nem tért vissza: a felhasználó megnyitotta ezt: {}
+Android Auto disconnected	Android Auto leválasztva
+Technical log to send to the developer (it is kept in Spanish).	Műszaki napló a fejlesztőnek (spanyolul marad).
+Preparing {}…	{} előkészítése…
+Backup	Biztonsági mentés
+Save a backup	Biztonsági mentés készítése
+Settings, maintenance, odometer and the vehicle photo in one file, on the screen or on a USB drive. Nothing is uploaded to the internet	Beállítások, karbantartások, kilométeróra-állás és a jármű fotója egy fájlban, a kijelzőn vagy pendrive-on. Semmi nem kerül fel az internetre
+Restore a backup	Biztonsági mentés visszaállítása
+Get everything back after resetting the screen, or move it to another screen	Mindent visszakapsz a kijelző alaphelyzetbe állítása után, vagy átviheted egy másik kijelzőre
+Automatic backup	Automatikus biztonsági mentés
+Every time you change something, a backup is updated on the screen and on the connected USB drive	Minden módosításkor frissül egy mentés a kijelzőn és a csatlakoztatott pendrive-on
+Screen storage	A kijelző tárhelye
+USB drive	Pendrive
+Choose another folder…	Másik mappa választása…
+Where should the backup be saved?	Hová kerüljön a biztonsági mentés?
+Couldn't open the file picker	Nem sikerült megnyitni a fájlválasztót
+Couldn't save the backup	Nem sikerült elmenteni a biztonsági mentést
+That storage didn't allow writing the file. Try another one or “Choose another folder…”.	Ez a tárhely nem engedte a fájl írását. Próbálj egy másikat, vagy válaszd a „Másik mappa választása…” lehetőséget.
+Backup saved	Biztonsági mentés elmentve
+Saved to:	Mentve ide:
+A factory reset of the screen can also erase its storage: keep another backup on a USB drive to be safe.	A kijelző gyári visszaállítása a tárhelyét is törölheti: a biztonság kedvéért tarts egy másik mentést pendrive-on.
+Couldn't read the file	Nem sikerült olvasni a fájlt
+Looking for backups…	Biztonsági mentések keresése…
+No backup found	Nem található biztonsági mentés
+There are no Crux backups in the screen's storage or on connected USB drives. The file is called “Crux-backup” and ends in .json.	Nincs Crux biztonsági mentés a kijelző tárhelyén vagy a csatlakoztatott pendrive-okon. A fájl neve „Crux-backup”, és .json-ra végződik.
+automatic	automatikus
+Browse for the file…	Fájl tallózása…
+Choose the backup	Válaszd ki a biztonsági mentést
+Couldn't restore	Nem sikerült visszaállítani
+This file is not a Crux backup	Ez a fájl nem Crux biztonsági mentés
+Backup from	Mentés dátuma
+Screen:	Kijelző:
+Settings saved:	Mentett beállítások:
+with the vehicle photo	a jármű fotójával
+All current Crux settings are replaced with the ones in the backup.	A Crux összes jelenlegi beállítását felülírják a mentésben lévők.
+Restore this backup?	Visszaállítod ezt a biztonsági mentést?
+Restore	Visszaállítás
+Backup restored	Biztonsági mentés visszaállítva
+This backup was made with a newer version of Crux. Update Crux and try again	Ez a mentés a Crux egy újabb verziójával készült. Frissítsd a Crux-t, és próbáld újra
+Couldn't save the settings	Nem sikerült menteni a beállításokat
+The backup is damaged or incomplete	A biztonsági mentés sérült vagy hiányos
+Open an app at startup	Alkalmazás megnyitása indításkor
+Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home	A Crux indításkor egy pillanatra megnyitja (például a rádiót, hogy elinduljon a lejátszás), majd visszatér a kezdőképernyőre
+Backup to a file (screen or USB)	Biztonsági mentés fájlba (kijelző vagy USB)
+on Android 10+ you choose the folder with the file picker	Android 10+ esetén a mappát a fájlválasztóval választod ki
+Portrait layout	Álló elrendezés
+Portrait screens (Tesla style)	Álló kijelzők (Tesla-stílus)
+in use	használatban
+this screen is landscape	ez a kijelző fekvő
+Full screen	Teljes képernyő
+Hide the system bar	A rendszersáv elrejtése
+Also hides your screen's navigation bar (bottom or side). Swipe from the edge to see it for a moment	A kijelződ navigációs sávját is elrejti (alul vagy oldalt). Húzz a szélétől, hogy egy pillanatra lásd
+Speedometer correction	Sebességmérő-korrekció
+Adds or subtracts from the GPS speed so it matches your car's dashboard	Hozzáad vagy levon a GPS-sebességből, hogy egyezzen az autód műszerfalával
+Layout	Elrendezés
+Screen layout	Képernyő-elrendezés
+Automatic: based on the screen's shape. Choose Vertical if your screen is vertical and looks small in the middle	Automatikus: a kijelző alakja alapján. Válaszd a Függőlegest, ha a kijelződ álló, és középen kicsinek látszik
+Horizontal	Vízszintes
+Vertical	Függőleges
+you can choose it in Settings → Home screen → Layout	a Beállítások → Kezdőképernyő → Elrendezés menüben választhatod ki
+Usable screen area:	Használható képernyőterület:
+Schedule	Időbeosztás
+Sunrise and sunset: calculated with GPS, no internet	Napkelte és napnyugta: GPS alapján számolva, internet nélkül
+Fixed hours	Rögzített időpontok
+Sunrise and sunset	Napkelte és napnyugta
+Sunrise	Napkelte
+Sunset	Napnyugta
+dark from sunset to sunrise	sötét napnyugtától napkeltéig
+Waiting for GPS location	Várakozás a GPS-helyre
+Uses the fixed hours in the meantime	Addig a rögzített időpontokat használja
+Order	Sorrend
+Recently used	Legutóbb használt
+Recently installed	Legutóbb telepített
+Manual	Kézi
+App order	Alkalmazások sorrendje
+Long-press an app and choose “Move” to change its place	Tarts lenyomva egy alkalmazást, és válaszd az „Áthelyezés” lehetőséget a helye módosításához
+Move	Áthelyezés
+Tap the spot where you want to put “{}”	Koppints arra a helyre, ahová a(z) „{}” kerüljön
+Idle screen	Készenléti képernyő
+If you don't touch the screen for a while, it turns black with the time, date and speed. One tap brings it back	Ha egy ideig nem érinted meg a kijelzőt, elsötétül, és csak az idő, a dátum és a sebesség látszik. Egy érintés visszahozza
+1 minute	1 perc
+{} minutes	{} perc
+After	Ennyi idő után
+Time without touching the screen	Idő a kijelző érintése nélkül
+With the speedometer style you prefer	A kedvenc sebességmérő-stílusoddal
+No speed	Sebesség nélkül
+Text color	Szövegszín
+White	Fehér
+Soft gray	Halványszürke
+Amber	Borostyán
+Preview now	Előnézet most
+Tap the screen to go back	Koppints a kijelzőre a visszatéréshez
+Go to…	Úti cél…
+Rerouting…	Útvonal újratervezése…
+You have arrived at your destination	Megérkeztél az úti célhoz
+Turn on Live map in Settings → Map & weather	Kapcsold be az Élő térképet a Beállítások → Térkép és időjárás menüben
+Type an address or place	Írj be egy címet vagy helyet
+RECENTS	LEGUTÓBBIAK
+Where to?	Hová mész?
+Search	Keresés
+Stop	Leállítás
+Searching…	Keresés…
+Couldn't search	Nem sikerült keresni
+No results found	Nincs találat
+Results	Találatok
+Waiting for GPS signal to calculate the route	Várakozás a GPS-jelre az útvonal kiszámításához
+Calculating route…	Útvonal kiszámítása…
+Couldn't calculate route	Nem sikerült kiszámítani az útvonalat
+Change destination	Úti cél módosítása
+Mute voice guidance	Hangnavigáció némítása
+Turn on voice guidance	Hangnavigáció bekapcsolása
+North up view	Észak felfelé nézet
+Direction of travel view	Haladási irány nézet
+Open in another app	Megnyitás másik alkalmazásban
+Stop navigation	Navigáció leállítása
+Map navigation	Navigáció a térképen
+Voice on	Hang bekapcsolva
+Voice muted	Hang némítva
+On Crux map	A Crux térképén
+Opens with the map button (Waze, Maps, OsmAnd… or built-in on map)	A térkép gombjával nyílik meg (Waze, Maps, OsmAnd… vagy a beépített térkép)
+Navigation voice	Navigációs hang
+Spoken turn-by-turn directions during the trip	Hangos, lépésenkénti útbaigazítás az út során
+★  On Crux map (built-in)	★  A Crux térképén (beépített)
+Saved: Map navigation	Mentve: Navigáció a térképen
+Coordinates	Koordináták
+No route found	Nem található útvonal
+Route recalculated	Útvonal újratervezve
+Start on {}	Indulj el ezen: {}
+Start driving	Indulj el
+At the roundabout, take exit {} onto {}	A körforgalomban hajts ki itt: {}. kijárat, {} felé
+At the roundabout, take exit {}	A körforgalomban hajts ki itt: {}. kijárat
+At the roundabout, continue onto {}	A körforgalomban haladj tovább, {} felé
+At the roundabout, take the exit	A körforgalomban hajts ki
+Make a U-turn onto {}	Fordulj vissza, {} felé
+Make a U-turn	Fordulj vissza
+Turn slight right onto {}	Fordulj enyhén jobbra, {} felé
+Turn slight right	Fordulj enyhén jobbra
+Turn right onto {}	Fordulj jobbra, {} felé
+Turn right	Fordulj jobbra
+Turn sharp right onto {}	Fordulj élesen jobbra, {} felé
+Turn sharp right	Fordulj élesen jobbra
+Turn slight left onto {}	Fordulj enyhén balra, {} felé
+Turn slight left	Fordulj enyhén balra
+Turn left onto {}	Fordulj balra, {} felé
+Turn left	Fordulj balra
+Turn sharp left onto {}	Fordulj élesen balra, {} felé
+Turn sharp left	Fordulj élesen balra
+Merge onto {}	Sorolj be, {} felé
+Take the ramp	Hajts fel a rámpára
+Continue on {}	Haladj tovább ezen: {}
+Go straight	Haladj egyenesen
+In 500 meters	500 méter múlva
+In 150 meters	150 méter múlva
+In 500 feet	500 láb múlva
+In a quarter mile	Negyed mérföld múlva
+In {}	{} múlva
+Offline · return to route	Offline · térj vissza az útvonalra
+Home	Otthon
+Work	Munkahely
+Tap to save current GPS	Koppints az aktuális GPS-hely mentéséhez
+Go now	Indulás most
+Update with current GPS	Frissítés az aktuális GPS-hellyel
+Removed	Eltávolítva
+Waiting for GPS signal to save location	Várakozás a GPS-jelre a hely mentéséhez
+Saved as Home	Mentve Otthonként
+Saved as Work	Mentve Munkahelyként
+Fuel	Üzemanyag
+Health	Egészség
+Parking	Parkolás
+Food	Étel
+FAVORITES	KEDVENCEK
+Remove from favorites	Eltávolítás a kedvencek közül
+Add to favorites	Hozzáadás a kedvencekhez
+Save as Home	Mentés Otthonként
+Save as Work	Mentés Munkahelyként
+Added to favorites	Hozzáadva a kedvencekhez
+Removed from favorites	Eltávolítva a kedvencek közül
+Approximate route (local offline map)	Hozzávetőleges útvonal (helyi offline térkép)
+Saved route (offline)	Mentett útvonal (offline)
+Recalculate route	Útvonal újratervezése
+saved route	mentett útvonal
+offline · approximate	offline · hozzávetőleges
+approximate	hozzávetőleges
+Internet is required for long routes or without a local map	Hosszú útvonalakhoz, illetve helyi térkép hiányában internetkapcsolat szükséges
+Local map	Helyi térkép
+Town	Település
+Neighborhood	Városrész
+Street	Utca
+Gas station	Benzinkút
+Hospital	Kórház
+Clinic	Rendelő
+Pharmacy	Gyógyszertár
+Restaurant	Étterem
+Cafe	Kávézó
+Supermarket	Szupermarket
+Hotel	Szálloda
+Airport	Repülőtér
+Station	Állomás
+Place	Hely
+with traffic	forgalommal
+Live traffic enabled	Élő forgalom bekapcsolva
+Live traffic	Élő forgalom
+Shows road congestion on the map and avoids jams (uses free TomTom key)	Megjeleníti a torlódásokat a térképen, és elkerüli a dugókat (ingyenes TomTom-kulcsot használ)
+Free TomTom key	Ingyenes TomTom-kulcs
+For live traffic layers and traffic-aware routes (free sign-up at developer.tomtom.com)	Élő forgalmi rétegekhez és a forgalmat figyelembe vevő útvonalakhoz (ingyenes regisztráció: developer.tomtom.com)
+Free TomTom API key	Ingyenes TomTom API-kulcs
+Custom traffic layer (advanced)	Egyéni forgalmi réteg (haladó)
+Transparent traffic tile URL with {z}/{x}/{y}	Átlátszó forgalmi csempe-URL {z}/{x}/{y} formában
+Traffic layer URL {z}/{x}/{y} (empty = automatic)	Forgalmi réteg URL-je {z}/{x}/{y} (üres = automatikus)
+OSRM routing server (advanced)	OSRM útvonaltervező szerver (haladó)
+Custom OSRM-compatible URL (empty = automatic)	Egyéni OSRM-kompatibilis URL (üres = automatikus)
+OSRM server URL (empty = automatic)	OSRM-szerver URL-je (üres = automatikus)
+TLS compatibility for routing	TLS-kompatibilitás az útvonaltervezéshez
+For older head units where HTTPS routing or search fails	Régebbi fejegységekhez, ahol a HTTPS-es útvonaltervezés vagy keresés nem működik
+Showing arrival time	Érkezési idő megjelenítve
+Showing remaining time	Hátralévő idő megjelenítve
+Speed camera	Traffipax
+Navigate Home	Navigálás haza
+Navigate Work	Navigálás a munkahelyre
+Set up “{}” first in Navigation	Előbb állítsd be a(z) „{}” helyet a Navigációban
+STOPS	MEGÁLLÓK
++ Add stop along route	+ Megálló hozzáadása az útvonal mentén
+Stop mode active: pick a stop	Megállómód aktív: válassz megállót
+Search stop along route	Megálló keresése az útvonal mentén
+Add stop along route	Megálló hozzáadása az útvonal mentén
+Choose final destination	Végső úti cél kiválasztása
+Add as stop	Hozzáadás megállóként
+Stop added	Megálló hozzáadva
+Pick a stop	Válassz megállót
+Choose route	Válassz útvonalat
+Route	Útvonal
+Fastest	Leggyorsabb
+incident	esemény
+incidents	események
+incident on route	esemény az útvonalon
+incidents on route	esemény az útvonalon
+Route incidents	Események az útvonalon
+Show remaining time	Hátralévő idő megjelenítése
+Show arrival time	Érkezési idő megjelenítése
+Avoid tolls	Fizetős utak elkerülése
+Try to avoid toll roads when routing	Útvonaltervezéskor próbálja elkerülni a fizetős utakat
+Avoid highways	Autópályák elkerülése
+Try to avoid motorways or freeways	Próbálja elkerülni az autópályákat és gyorsforgalmi utakat
+Alternative routes	Alternatív útvonalak
+Show 2 or 3 route options before starting	Indulás előtt 2-3 útvonal-lehetőség megjelenítése
+Show estimated arrival clock time instead of remaining duration	A hátralévő idő helyett a becsült érkezési időpont megjelenítése
+Check closures or accidents once when routing (TomTom)	Lezárások és balesetek ellenőrzése egyszer, útvonaltervezéskor (TomTom)
+Speed limit & alert	Sebességkorlátozás és figyelmeztetés
+Show speed limit sign on the map and alert when exceeding it	Megjeleníti a sebességkorlátozó táblát a térképen, és figyelmeztet, ha túlléped
+Overspeed threshold	Gyorshajtási küszöb
+Margin above speed limit before triggering alert	Ennyivel lépheted túl a korlátozást, mielőtt figyelmeztet
+Speeding alert sound	Gyorshajtás-figyelmeztető hang
+Play a beep when exceeding the threshold	Sípolás a küszöb túllépésekor
+Offline speed camera alerts	Offline traffipax-figyelmeztetések
+Alert when approaching speed cameras in the local .map file	Figyelmeztet, ha a helyi .map fájlban szereplő traffipaxhoz közeledsz
+Road closed	Út lezárva
+Lane closed	Sáv lezárva
+Accident	Baleset
+Roadworks	Útépítés
+Stopped traffic	Álló forgalom
+Road incident	Közúti esemény
+Speed camera ahead	Traffipax előttünk
+Personalization	Személyre szabás
+Change the look of the home screen with one tap. You can still fine-tune every detail in the other sections.	Egy koppintással megváltoztathatod a kezdőképernyő kinézetét. A többi menüben továbbra is minden részletet finomhangolhatsz.
+Free themes	Ingyenes témák
+Premium themes	Prémium témák
+Coming soon	Hamarosan
+Exclusive themes for those who support Crux with a donation. Every feature stays free.	Exkluzív témák azoknak, akik adománnyal támogatják a Crux-t. Minden funkció ingyenes marad.
+In use	Használatban
+Theme applied:	Alkalmazott téma:
+Classic	Klasszikus
+Music on the left	Zene balra
+Wide map	Széles térkép
+Minimal	Minimál
+Vehicle on the left, map in the middle and music on the right	Jármű balra, térkép középen és zene jobbra
+Map on top; below, vehicle on the left and music on the right	Térkép felül; alatta jármű balra és zene jobbra
+Music on the left, map in the middle and vehicle on the right	Zene balra, térkép középen és jármű jobbra
+Map on top; below, music on the left and vehicle on the right	Térkép felül; alatta zene balra és jármű jobbra
+No vehicle card: wider map, speedometer bottom left and music on the right	Járműkártya nélkül: szélesebb térkép, sebességmérő bal alul és zene jobbra
+No vehicle card: taller map with the speedometer bottom left and full-width music	Járműkártya nélkül: magasabb térkép a sebességmérővel bal alul és teljes szélességű zene
+Music on the left, speedometer bottom right, connection panel folded and compact bar	Zene balra, sebességmérő jobb alul, összecsukott csatlakozási panel és kompakt sáv
+Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar	Majdnem teljes térkép: sebességmérő jobb alul, összecsukott csatlakozási panel, teljes szélességű zene és kompakt sáv
+Each theme adapts on its own to the screen orientation.	Minden téma magától alkalmazkodik a kijelző tájolásához.
+Premium theme	Prémium téma
+Aurora in use	Aurora használatban
+The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.	A téma rendezi el a kezdőképernyőt. Az itteni kártyák, sáv és sebességmérő akkor lépnek újra életbe, amikor a Személyre szabás menüben eltávolítod.
+Premium theme removed	Prémium téma eltávolítva
+Premium	Prémium
+Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.	Lágy, szemcsés, íves színhatású háttér áttetsző kártyákkal, nagy órával a tetején – amelyen zene-, jármű- és időjárás-adatok is megjelennek –, teljes szélességű térképpel és kapszula alakú sávval. A „Csak térkép” gomb felnagyítja a térképet.
+Follows the light or dark mode from Appearance.	A Megjelenés menüben beállított világos vagy sötét módot követi.
+Remove the premium theme	A prémium téma eltávolítása
+Apply	Alkalmazás
+Test version: can be applied without a code.	Tesztverzió: kód nélkül is alkalmazható.
+Coming soon with a donation. All features stay free.	Hamarosan, adomány ellenében. Minden funkció ingyenes marad.
+Cobalt	Kobalt
+Night blue in three columns: the map fades into the player with a round cover, and your vehicle shows the speedometer on top, its photo in the middle and maintenance below. The temperature sits above the map.	Éjkék, három oszlopban: a térkép beleolvad a kerek borítós lejátszóba, a járműved felül a sebességmérőt, középen a fotóját, alul a karbantartásokat mutatja. A hőmérséklet a térkép fölött látható.
+Free	Ingyenes
+Free for everyone. Upcoming premium themes will be unlocked with a donation.	Mindenkinek ingyenes. A következő prémium témák adomány ellenében lesznek elérhetők.
+Screen brightness	Kijelző fényereje
+Sunrise and sunset: calculated with GPS, no internet. Brightness: for screens that dim when you turn on the lights	Napkelte és napnyugta: GPS alapján számolva, internet nélkül. Fényerő: olyan kijelzőkhöz, amelyek a lámpák bekapcsolásakor elsötétülnek
+Current brightness	Aktuális fényerő
+Turn the car lights on and off to see how much it changes	Kapcsold be és ki az autó lámpáit, és nézd meg, mennyit változik
+Dark when brightness is below	Sötét, ha a fényerő ez alatt van
+Pick a level between your daytime and nighttime brightness	Válassz egy szintet a nappali és az éjszakai fényerő között
+This screen doesn't report its brightness	Ez a kijelző nem jelzi a fényerejét
+Gulf countries	Öböl-menti országok
+Northern Ireland	Észak-Írország
+Canary Islands	Kanári-szigetek
+Time in Crux: {}	Idő a Crux-ben: {}
+Last time from Bluetooth: {}	Utolsó idő a Bluetooth-ról: {}
+Charcoal background (pearl in light mode) with a diagonal beam of light. On the left, the speedometer and a top-down car that turns its headlights on at night; in the center, the map blended into the background; on the right, the hourly weather and your upcoming maintenance, with the player and the app bar below.	Szénszürke háttér (világos módban gyöngyház) átlós fénysugárral. Balra a sebességmérő és egy felülnézeti autó, amely éjszaka felkapcsolja a fényszóróit; középen a háttérbe olvadó térkép; jobbra az óránkénti időjárás és a közelgő karbantartások, alul a lejátszó és az alkalmazássáv.
+Car color	Autó színe
+The car in the Faro theme, seen from above. You can also change it by long-pressing the car.	Az autó a Faro témában, felülnézetből. Az autót lenyomva tartva is módosíthatod.
+Map intensity	Térkép intenzitása
+How visible the map is over the background. Auto makes it stronger on the simple screens of car radios and softer on high-end screens. Turn it up if it's hard to see in the sun.	Mennyire látszik a térkép a háttér előtt. Az Auto az autórádiók egyszerű kijelzőin erősebbé, a csúcskategóriás kijelzőkön lágyabbá teszi. Növeld, ha napfényben nehezen látható.
+Black	Fekete
+No maintenance scheduled	Nincs ütemezett karbantartás
+Tap to add one	Koppints egy hozzáadásához
+Navigate	Navigálás
+Music playing	Zene szól
+Tap to see the song	Koppints a dal megtekintéséhez
+See the song from your apps	A dal megjelenítése az alkalmazásaidból
+To show the song, artist and cover from Spotify, YouTube Music and other apps, Crux needs “Notification access”. It only uses it to read what's playing: nothing is stored or sent.	Ahhoz, hogy a Spotify, a YouTube Music és más alkalmazások dalát, előadóját és borítóját megjelenítse, a Crux-nek „Hozzáférés az értesítésekhez” engedély kell. Csak arra használja, hogy kiolvassa, mi szól: semmit nem tárol és nem küld el.
+Don't show again	Ne jelenjen meg újra
+This screen doesn't have the “Notification access” setting. You can turn it on once from a computer with ADB:	Ezen a kijelzőn nincs „Hozzáférés az értesítésekhez” beállítás. Egyszer bekapcsolhatod számítógépről, ADB-vel:
+Spotify, YouTube Music and other apps on the screen (notification access)	Spotify, YouTube Music és más alkalmazások a kijelzőn (értesítési hozzáférés)
+Delay before switching to dark	Várakozás a sötétre váltás előtt
+How long the change (lights on, low brightness…) must last before going dark	Mennyi ideig kell tartania a változásnak (lámpák bekapcsolva, alacsony fényerő…), mielőtt sötétre vált
+Delay before switching to light	Várakozás a világosra váltás előtt
+Useful if, when you turn off the car at night, the lights go off and the screen suddenly turns light	Hasznos, ha éjszaka az autó leállításakor kialszanak a lámpák, és a kijelző hirtelen világosra vált
+No delay	Nincs várakozás
+Head unit brand	A fejegység márkája
+Generic	Általános
+Detected:	Észlelve:
+No brand with its own features was detected	Nem észlelhető saját funkciókkal rendelkező márka
+Car data	Autóadatok
+Current reading	Aktuális érték
+com.syu.ms service:	com.syu.ms szolgáltatás:
+no CAN box	nincs CAN-doboz
+Waiting for data	Várakozás az adatokra
+Car lights	Autó lámpái
+No data	Nincs adat
+not connected	nincs csatlakoztatva
+connecting	csatlakozás
+connected	csatlakoztatva
+disconnected	leválasztva
+com.syu.ms not found	com.syu.ms nem található
+com.syu.ms didn't respond	com.syu.ms nem válaszolt
+com.syu.ms restarted	com.syu.ms újraindult
+Theme by the lights, battery and outside temperature	Téma a lámpák szerint, akkufeszültség és külső hőmérséklet
+FYT head units (com.syu.ms)	FYT fejegységek (com.syu.ms)
+lights detected	lámpák észlelve
+Auto: by schedule. System: follows the car's lights (FYT head unit)	Auto: időbeosztás szerint. Rendszer: az autó lámpáit követi (FYT fejegység)
+Delay theme changes	Várakozás témaváltáskor
+Avoids sudden changes, e.g. when turning off the car at night	Megelőzi a hirtelen váltásokat, pl. amikor éjszaka leállítod az autót
+To follow them, choose Appearance → Theme → Mode → System	A követésükhöz válaszd: Megjelenés → Téma → Mód → Rendszer
+Choose which car data appears at the top, next to Wi-Fi	Válaszd ki, mely autóadatok jelenjenek meg fent, a Wi-Fi mellett
+Battery voltage	Akkumulátorfeszültség
+Measured by the head unit; doesn't need the CAN box	A fejegység méri; nem kell hozzá CAN-doboz
+Outside temperature	Külső hőmérséklet
+From the car's sensor; needs the CAN box	Az autó érzékelőjéből; CAN-doboz kell hozzá
+FYT screen detected: choose it in Your vehicle → Head unit	FYT kijelző észlelve: válaszd ki a Járműved → Fejegység menüben
+this screen doesn't report the lights	ez a kijelző nem jelzi a lámpák állapotát
+Apps	Appok
+OBD-II scanner	OBD-II szkenner
+Turn on the engine monitor in “OBD-II scanner”	Kapcsold be a motorfigyelőt az „OBD-II szkenner” menüben
+Connecting…	Csatlakozás…
+Engine monitor	Motorfigyelő
+It's off: turn it on to connect the scanner	Ki van kapcsolva: kapcsold be a szkenner csatlakoztatásához
+Status	Állapot
+Open the vehicle panel	A járműpanel megnyitása
+Gauges, alerts and codes on top of your theme	Műszerek, riasztások és kódok a témád felett
+Diagnostics	Diagnosztika
+What Crux watches and when it speaks up	Mit figyel a Crux, és mikor szól hangosan
+All normal	Minden rendben
+What they mean and what to do; clear them with the engine off	Mit jelentenek és mit tegyél; leállított motornál töröld őket
+Every value your car provides, with charts	Minden adat, amit az autód ad, grafikonokkal
+More	Továbbiak
+Optional: explains codes for your specific car	Opcionális: a kódokat a te autódra szabva magyarázza
+Engine, protocol, panel and full scan	Motor, protokoll, panel és teljes vizsgálat
+Paired Bluetooth, Wi-Fi (IP and port) or a simulated car for testing	Párosított Bluetooth, Wi-Fi (IP és port) vagy egy szimulált autó kipróbáláshoz
+Pair the scanner without leaving Crux (PIN 1234 or 0000)	Párosítsd a szkennert a Crux elhagyása nélkül (PIN: 1234 vagy 0000)
+Reconnect	Újracsatlakozás
+Connect when Crux starts	Csatlakozás a Crux indulásakor
+Alerts work even while you're in another app (with a persistent notification)	A riasztások más alkalmazásban is működnek (állandó értesítéssel)
+How to connect the scanner	A szkenner csatlakoztatása
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000).\n3. Choose it above in “Scanner”.	1. Dugd a ELM327 szkennert az OBD-aljzatba (a kormány alatt), és kapcsold rá a gyújtást.\n2. Bluetooth: párosítsd 1234 vagy 0000 PIN-nel. Wi-Fi: csatlakoztasd a fejegységet a szkenner hálózatához, és add meg az IP-t és a portot (szinte mindig 192.168.0.10:35000).\n3. Válaszd ki fent a „Szkenner” menüben.
+What the scanner replied (to report a problem)	Mit válaszolt a szkenner (hiba bejelentéséhez)
+All normal for now	Egyelőre minden rendben
+Alert	Riasztás
+Warning	Figyelmeztetés
+Notices	Figyelmeztetések
+Speaks even while you're in Waze or playing music	Akkor is beszél, ha Waze-t használsz vagy zenét hallgatsz
+Open the panel on a serious alert	A panel megnyitása súlyos riasztáskor
+For example, the engine very hot or the battery not charging	Például nagyon forró motor vagy nem töltő akkumulátor
+More than 4 °C per minute with the engine warm	Meleg motornál percenként több mint 4 °C
+When each value alerts	Mikor riaszt az egyes adat
+Codes stored in the car	Az autóban tárolt kódok
+The car has no stored codes	Az autóban nincs tárolt kód
+Checked when connecting and every 30 seconds	Csatlakozáskor és 30 másodpercenként ellenőrizve
+Check engine light on	Motorhiba-jelzőlámpa ég
+The engine computer confirmed a fault	A motorvezérlő hibát erősített meg
+With the engine off and the ignition on. Write the codes down first: it can't be undone	Leállított motornál, ráadott gyújtással. Előbb írd fel a kódokat: nem vonható vissza
+Connect the scanner to see the data	Csatlakoztasd a szkennert az adatok megtekintéséhez
+Charts	Grafikonok
+Up to 3 values at a time, from 1 to 30 minutes	Egyszerre legfeljebb 3 adat, 1–30 perc
+Your own: each request is billed by your provider	A sajátod: minden lekérdezést a szolgáltatód számláz
+Privacy	Adatvédelem
+What is sent	Mit küld el
+Only the code, the vehicle you enter and the engine data at that moment; never your location. Answers are saved on the head unit	Csak a kódot, az általad megadott járművet és a motor akkori adatait; a helyzetedet soha. A válaszok a fejegységen tárolódnak
+Your vehicle (for the AI)	Járműved (az MI-nek)
+Make, model, year, engine and transmission	Márka, típus, évjárat, motor és váltó
+Uniquely identifies your car. Off by default	Egyedileg azonosítja az autódat. Alapból kikapcsolva
+Test	Kipróbálás
+Asks about a sample code	Egy példakódról kérdez
+Engine	Motor
+To calculate fuel consumption on engines without a MAF sensor	MAF-szenzor nélküli motoroknál a fogyasztás kiszámításához
+Automatic almost always; force one if the scanner doesn't detect it	Szinte mindig automatikus; kényszeríts egyet, ha a szkenner nem ismeri fel
+Vehicle panel	Járműpanel
+Panel side	A panel oldala
+Edge tab	Fül a szélén
+Tap or swipe the tab to open the panel. Without it, open it with a bar button	Koppints vagy húzd a fület a panel megnyitásához. Nélküle egy sávgombbal nyithatod meg
+Report of every standard value and the manufacturer's own. Read-only	Jelentés minden szabványos és márkaspecifikus adatról. Csak olvas
+View the last report	Az utolsó jelentés megtekintése
+With an ELM327 scanner over Wi-Fi or Bluetooth: temperature, battery, voice alerts and trouble codes	Wi-Fi-s vagy Bluetooth-os ELM327 szkennerrel: hőmérséklet, akkumulátor, hangos riasztások és hibakódok
+Also with the edge tab or a bar button	A szélén lévő füllel vagy egy sávgombbal is
+Vehicle (OBD-II)	Jármű (OBD-II)
+Not chosen	Nincs kiválasztva
+Alert above	Riasztás e felett
+Alert below	Riasztás e alatt
+Alert above ±	Riasztás e felett ±
+No	Nem
+For an AI to explain the codes, enter your API key (Claude, Groq, Gemini or another) in Settings → Your vehicle → OBD-II scanner → Artificial intelligence. Explanations are saved on the device and then work offline.	Ahhoz, hogy egy MI elmagyarázza a kódokat, add meg az API-kulcsodat (Claude, Groq, Gemini vagy más) a Beállítások → Járműved → OBD-II szkenner → Mesterséges intelligencia menüben. A magyarázatok az eszközön tárolódnak, és utána internet nélkül is működnek.
+The check engine light turns off and the data the garage uses for diagnosis is erased; emission monitors are reset too. It can't be undone and, if the fault persists, the code will come back. Write the codes down first.	Kialszik a motorhiba-jelzőlámpa, és törlődnek a szerviz által a diagnózishoz használt adatok; a kibocsátásfigyelők is nullázódnak. Nem vonható vissza, és ha a hiba megmarad, a kód visszajön. Előbb írd fel a kódokat.
+E.g.: Kia Picanto 2019 1.2 petrol manual	Pl.: Kia Picanto 2019 1.2 benzines kézi váltós
+Not set	Nincs megadva
+Scanning… progress shows in the scanner status	Vizsgálat… az előrehaladás a szkenner állapotában látszik
+There's no report yet	Még nincs jelentés
+No active monitor	Nincs aktív figyelő
+No stored codes	Nincs tárolt kód
+Checked when connecting	Csatlakozáskor ellenőrizve
+See all	Összes
+1 active	1 aktív
+{} active	{} aktív
+Vehicle	Jármű
+Vehicle monitor	Járműfigyelő
+Battery	Akkumulátor
+Engine load	Motorterhelés
+Throttle	Fojtószelep
+Intake air	Beszívott levegő
+Short fuel trim	Rövid távú keverékkorrekció
+Long fuel trim	Hosszú távú keverékkorrekció
+Air flow	Légtömegáram
+Manifold pressure	Szívócsőnyomás
+Engine fuel rate	Motor fogyasztása
+Fuel rate	Óránkénti fogyasztás
+Engine oil	Motorolaj
+Engine data	Motoradatok
+Engine displacement	Hengerűrtartalom
+Engine displacement (liters)	Hengerűrtartalom (liter)
+Protocol	Protokoll
+CAN 11-bit · 500 kbps	CAN 11 bit · 500 kbps
+CAN 29-bit · 500 kbps	CAN 29 bit · 500 kbps
+CAN 11-bit · 250 kbps	CAN 11 bit · 250 kbps
+CAN 29-bit · 250 kbps	CAN 29 bit · 250 kbps
+Enter a number between 0.5 and 8	Adj meg egy számot 0,5 és 8 között
+Connecting to the scanner…	Csatlakozás a szkennerhez…
+Connected	Csatlakoztatva
+Waiting for the car (ignition off?)	Várakozás az autóra (le van véve a gyújtás?)
+Scanner connected. Watching the engine.	A szkenner csatlakoztatva. A motor figyelése folyamatban.
+Lost connection to the scanner.	Megszakadt a kapcsolat a szkennerrel.
+Codes cleared.	Kódok törölve.
+The car didn't accept clearing the codes.	Az autó nem fogadta el a kódok törlését.
+The scanner can't talk to the car. Is the ignition on?	A szkenner nem tud kommunikálni az autóval. Rá van adva a gyújtás?
+The scanner isn't responding	A szkenner nem válaszol
+The scanner closed the connection	A szkenner bontotta a kapcsolatot
+Bluetooth is off	A Bluetooth ki van kapcsolva
+This device has no Bluetooth	Ennek az eszköznek nincs Bluetooth-a
+Couldn't connect	Nem sikerült csatlakozni
+Engine overheating: {}	A motor túlmelegedett: {}
+Coolant high: {}	Magas hűtőfolyadék-hőmérséklet: {}
+Coolant rising fast: {} °C	A hűtőfolyadék gyorsan melegszik: {} °C
+Voltage high: {}	Magas feszültség: {}
+Voltage low: {}	Alacsony feszültség: {}
+RPM very high: {}	Nagyon magas fordulatszám: {}
+Engine working very hard: {}	A motor nagyon meg van terhelve: {}
+Intake air very hot: {}	Nagyon forró beszívott levegő: {}
+Low fuel: {}	Kevés üzemanyag: {}
+Engine oil very hot: {}	Nagyon forró motorolaj: {}
+Trouble code {}	Hibakód: {}
+Pending code {}	Függő kód: {}
+check the details on the screen	nézd meg a részleteket a képernyőn
+Stop somewhere safe and turn off the engine. Don't open the radiator cap while hot. Let it cool, then check the coolant level, the radiator fan and the belt.	Állj meg biztonságos helyen, és állítsd le a motort. Forrón ne nyisd ki a hűtősapkát. Hagyd lehűlni, majd ellenőrizd a hűtőfolyadék szintjét, a ventilátort és a szíjat.
+Ease off: use a lower gear, turn off the A/C and, if it keeps rising, set the heater to maximum and find a place to stop.	Csökkentsd a terhelést: kapcsolj vissza, kapcsold ki a klímát, és ha tovább emelkedik, tedd maximumra a fűtést, és keress helyet a megálláshoz.
+Ease off: use a lower gear, turn off the A/C and check that the radiator fan turns on.	Csökkentsd a terhelést: kapcsolj vissza, kapcsold ki a klímát, és ellenőrizd, hogy bekapcsol-e a hűtőventilátor.
+The alternator is overcharging and may damage the battery. Have it checked soon.	A generátor túltölt, és károsíthatja az akkumulátort. Hamarosan ellenőriztesd.
+The alternator isn't charging properly: turn off what you don't need (A/C, extra lights) and get to a garage before the battery runs flat. Check the belt.	A generátor nem tölt rendesen: kapcsold ki, ami nem kell (klíma, extra lámpák), és menj szervizbe, mielőtt lemerül az akkumulátor. Ellenőrizd a szíjat.
+Slow down or use a higher gear. On descents, engine-brake without entering the red zone.	Lassíts vagy kapcsolj feljebb. Lejtőn motorféket használj a piros tartomány elérése nélkül.
+The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.	A motor egy ideje teljes terhelésen jár. Hosszú emelkedőn kapcsolj vissza, és pihentesd a motort és a váltót.
+The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.	A motorba jutó levegő nagyon forró, ezért veszít a teljesítményéből. Ha állsz, állj olyan helyre, ahol jár a levegő.
+Refuel at the next station. In the mountains there may be none further on.	Tankolj a következő kútnál. Hegyekben lehet, hogy nem lesz több.
+The engine is getting less fuel than it needs: it could be a vacuum leak, the fuel filter or the MAF sensor. It may lose power on climbs.	A motor kevesebb üzemanyagot kap a szükségesnél: vákuumszivárgás, üzemanyagszűrő vagy MAF-szenzor lehet. Emelkedőn veszíthet a teljesítményéből.
+The engine is getting more fuel than it needs: check the air filter, the MAF sensor or a leaking injector.	A motor több üzemanyagot kap a szükségesnél: ellenőrizd a légszűrőt, a MAF-szenzort vagy egy szivárgó befecskendezőt.
+Ease off and check the oil level when you can stop.	Csökkentsd a terhelést, és amint megállhatsz, ellenőrizd az olajszintet.
+code	kód
+codes	kód
+Body (airbag, seat belts, lights, locks…)	Karosszéria (légzsák, biztonsági öv, lámpák, zárak…)
+Chassis (ABS brakes, steering, suspension, 4x4)	Futómű (ABS-fék, kormány, felfüggesztés, 4x4)
+Communication between the car's computers	Kommunikáció az autó vezérlőegységei között
+Engine: air and fuel mixture	Motor: levegő–üzemanyag keverék
+Engine: ignition and misfires	Motor: gyújtás és gyújtáskimaradás
+Emission control	Kibocsátás-szabályozás
+Speed, idle and auxiliary inputs	Sebesség, alapjárat és segédbemenetek
+Engine computer and its outputs	A motorvezérlő és kimenetei
+Transmission	Sebességváltó
+Engine or transmission (hybrid or other)	Motor vagy váltó (hibrid vagy egyéb)
+manufacturer-specific code	gyártóspecifikus kód
+The API key isn't valid	Az API-kulcs érvénytelen
+The AI is busy or out of credit. Try again later.	Az MI foglalt vagy elfogyott a kreditje. Próbáld újra később.
+The AI declined to answer	Az MI megtagadta a választ
+The AI returned an empty answer	Az MI üres választ adott
+Check engine	Motorhiba-jelzés
+Connect	Csatlakozás
+Simulated car	Szimulált autó
+Live	Élő
+Alerts	Riasztások
+Trouble codes	Hibakódok
+Pending	Függő
+Serious	Súlyos
+Minor	Enyhe
+Check	Ellenőrizendő
+Clear codes	Kódok törlése
+What to do	Mit tegyél
+AI explanation	Az MI magyarázata
+This code isn't in the offline table: it's usually a manufacturer-specific code. The AI can explain it.	Ez a kód nincs az offline táblázatban: általában gyártóspecifikus kód. Az MI el tudja magyarázni.
+Note: airbag, ABS and body codes usually can't be read with generic OBD-II; if it shows here, the car reports it to the engine computer.	Figyelem: a légzsák-, ABS- és karosszériakódok általános OBD-II-vel többnyire nem olvashatók; ha itt megjelenik, az autó a motorvezérlőnek jelenti.
+Ask the AI again	Kérdezd újra az MI-t
+Explain with AI	Magyarázat MI-vel
+Asking the AI…	Kérdés az MI-nek…
+Couldn't reach the AI	Nem sikerült elérni az MI-t
+Turn off the engine and leave only the ignition on to clear the codes.	A kódok törléséhez állítsd le a motort, és csak a gyújtást hagyd ráadva.
+Clear the trouble codes?	Törlöd a hibakódokat?
+Scanner	Szkenner
+Artificial intelligence	Mesterséges intelligencia
+Not set up	Nincs beállítva
+Voice alerts	Hangos riasztások
+Yes	Igen
+Connection log	Kapcsolatnapló
+Vehicle settings	Jármű beállításai
+Your vehicle: make, model, year, engine and transmission	Járműved: márka, típus, évjárat, motor és váltó
+Wi-Fi scanner (enter IP and port)	Wi-Fi-s szkenner (IP és port megadása)
+Simulated car (for testing)	Szimulált autó (kipróbáláshoz)
+No paired Bluetooth scanners: pair it in the head unit's settings	Nincs párosított Bluetooth-szkenner: párosítsd a fejegység beállításaiban
+Choose your scanner	Válaszd ki a szkennered
+Wi-Fi scanner IP and port	A Wi-Fi-s szkenner IP-címe és portja
+Enter IP:port, for example 192.168.0.10:35000	Add meg IP:port formában, például 192.168.0.10:35000
+Provider	Szolgáltató
+Model	Modell
+API address	API-cím
+Delete the API key	Az API-kulcs törlése
+Warning above	Figyelmeztetés e felett
+Warning below	Figyelmeztetés e alatt
+Warning above ±	Figyelmeztetés e felett ±
+Other OpenAI-compatible	Más OpenAI-kompatibilis
+choose…	válassz…
+Test the AI	Az MI kipróbálása
+Enter the API key first	Előbb add meg az API-kulcsot
+Fetching the provider's models…	A szolgáltató modelljeinek lekérése…
+recommended	ajánlott
+Type another…	Másik megadása…
+Asking about sample code P0711…	Kérdés a P0711 példakódról…
+The AI works · sample P0711	Az MI működik · P0711 példa
+Back	Vissza
+Choose the AI model in the settings	Válaszd ki az MI-modellt a beállításokban
+Enter the API address in the settings	Add meg az API-címet a beállításokban
+Scanning	Vizsgálat
+Scan finished.	A vizsgálat kész.
+The scan was interrupted	A vizsgálat megszakadt
+Scan everything the car provides	Minden adat vizsgálata, amit az autó ad
+Connect the scanner with the ignition on (ideally with the engine running) and try again.	Csatlakoztasd a szkennert ráadott gyújtással (inkább járó motornál), és próbáld újra.
+Asks the car for every standard value and for the manufacturer's own engine and transmission data. Takes up to 2 minutes and alerts pause meanwhile, so do it while stopped. It only reads; it changes nothing in the car.	Megkérdezi az autótól az összes szabványos adatot, valamint a motor és a váltó márkaspecifikus adatait. Legfeljebb 2 percig tart, közben a riasztások szünetelnek: állva csináld. Csak olvas, semmit nem változtat az autón.
+Scan	Vizsgálat
+What your car provides	Amit az autód ad
+Fuel consumption	Fogyasztás
+calculated	számított
+Dashboard	Műszerfal
+All data	Összes adat
+Live data	Élő adatok
+Emission monitors	Kibocsátásfigyelők
+✓ ready · ✗ test not finished yet (normal after clearing codes or disconnecting the battery).	✓ kész · ✗ a teszt még nem fejeződött be (normális a kódok törlése vagy az akkumulátor lekötése után).
+Catalyst	Katalizátor
+Ask the AI	Kérdezd az MI-t
+Adjust this alert	A riasztás beállítása
+Alerts to watch	Figyelendő riasztások
+Fast coolant rise	A hűtőfolyadék gyors melegedése
+New trouble codes (voice alert)	Új hibakódok (hangos figyelmeztetés)
+warning	figyelmeztetés
+alert	riasztás
+low	alacsony
+Watch	Figyelés
+Factory values	Gyári értékek
+Enter a number	Adj meg egy számot
+Engine data when the fault was recorded	Motoradatok a hiba rögzítésekor
+Search for nearby Bluetooth scanners	Közeli Bluetooth-szkennerek keresése
+Paired	Párosítva
+paired	párosítva
+Couldn't pair. Try PIN 1234 or 0000.	Nem sikerült párosítani. Próbáld az 1234 vagy 0000 PIN-t.
+Without location permission Android won't allow searching for Bluetooth devices	Helyhozzáférési engedély nélkül az Android nem engedi a Bluetooth-eszközök keresését
+No devices found. Is the scanner plugged in and the ignition on?	Nem található eszköz. Be van dugva a szkenner, és rá van adva a gyújtás?
+Searching… (plug in the scanner and turn the ignition on)	Keresés… (dugd be a szkennert, és add rá a gyújtást)
+Pairing… if asked for a PIN, enter 1234 or 0000	Párosítás… ha PIN-t kér, írd be: 1234 vagy 0000
+Pair it in the head unit's Bluetooth settings	Párosítsd a fejegység Bluetooth-beállításaiban
+Scanners are usually called OBDII, OBD2, V-LINK or Vgate.	A szkennerek neve általában OBDII, OBD2, V-LINK vagy Vgate.
+Search again	Keresés újra
+Live charts	Élő grafikonok
+Slide your finger over a chart to see the value at each moment. Tap the items above to compare up to 3.	Húzd az ujjad a grafikonon, hogy lásd az egyes pillanatok értékét. Fent koppints az adatokra, és legfeljebb 3-at összehasonlíthatsz.
+min	min.
+max	max.
+avg	átl.
+now	most
+ago	ezelőtt
+Waiting for data…	Várakozás az adatokra…
+Monitor off · tap to connect	Figyelő kikapcsolva · koppints a csatlakozáshoz
+monitor off	figyelő kikapcsolva
+Monitor off	Figyelő kikapcsolva
+limit	határ
+width	szélesség
+APPS	APPOK
+normal	normál
+Ignition timing	Gyújtási előgyújtás
+O2 sensor bank 1	O2-szenzor 1. hengersor
+O2 sensor bank 1 sensor 2	O2-szenzor 1. hengersor 2. szenzor
+Run time	Üzemidő
+Distance with check engine light	Megtett út égő hibalámpával
+Commanded EGR	EGR-parancs
+Warm-ups since codes cleared	Bemelegedések a törlés óta
+Distance since codes cleared	Megtett út a törlés óta
+Barometric pressure	Légköri nyomás
+Catalyst bank 1	Katalizátor 1. hengersor
+Catalyst bank 1 sensor 2	Katalizátor 1. hengersor 2. szenzor
+Absolute load	Abszolút terhelés
+Commanded equivalence ratio	Parancsolt légviszony
+Relative throttle	Relatív fojtószelep
+Throttle B	Fojtószelep B
+Pedal D	Pedál D
+Pedal E	Pedál E
+Commanded throttle	Parancsolt fojtószelep
+Time with check engine light	Idő égő hibalámpával
+Time since codes cleared	Idő a törlés óta
+O2 trim bank 1	O2-korrekció 1. hengersor
+O2 trim bank 1 sensor 2	O2-korrekció 1. hengersor 2. szenzor
+API key	API-kulcs
+Send the VIN to the AI	A VIN elküldése az MI-nek
+RPM	Fordulatszám
+Stopover	Köztes megálló
+Lean mixture ({}): {}	Szegény keverék ({}): {}
+Rich mixture ({}): {}	Dús keverék ({}): {}
+Intake camshaft more advanced than expected (CVVT phaser).	A szívóoldali vezérműtengely a vártnál jobban előre állított (CVVT-állító).
+Check the oil level and condition: the phaser works on oil pressure. If the oil is fine, check the OCV solenoid valve.	Ellenőrizd az olajszintet és az olaj állapotát: az állító olajnyomással működik. Ha az olaj rendben van, ellenőrizd az OCV mágnesszelepet.
+Intake camshaft more retarded than expected (CVVT phaser).	A szívóoldali vezérműtengely a vártnál jobban késleltetett (CVVT-állító).
+Check the oil level and condition. If it persists, check the OCV valve and the timing chain.	Ellenőrizd az olajszintet és az olaj állapotát. Ha megmarad, ellenőrizd az OCV szelepet és a vezérműláncot.
+Exhaust camshaft more advanced than expected.	A kipufogóoldali vezérműtengely a vártnál jobban előre állított.
+Check the oil level and condition. If it persists, check the exhaust OCV valve.	Ellenőrizd az olajszintet és az olaj állapotát. Ha megmarad, ellenőrizd a kipufogóoldali OCV szelepet.
+Crankshaft and camshaft positions don't match.	A főtengely és a vezérműtengely helyzete nem egyezik.
+The timing chain may be stretched or have jumped a tooth. Avoid pushing the engine and take it to a shop soon.	Megnyúlhatott vagy átugorhatott a vezérműlánc. Ne terheld a motort, és vidd hamar szervizbe.
+The mass air flow sensor (MAF) reads out of range.	A légtömegmérő (MAF) a vártól eltérő értéket mutat.
+Check the air filter and look for loose hoses after the sensor. Clean the MAF with a dedicated cleaner.	Ellenőrizd a légszűrőt, és hogy nincs-e laza cső a szenzor után. Tisztítsd meg a MAF-ot speciális tisztítóval.
+Mass air flow sensor (MAF) signal low.	A légtömegmérő (MAF) jele alacsony.
+Check the MAF connector and wiring.	Ellenőrizd a MAF csatlakozóját és vezetékeit.
+Mass air flow sensor (MAF) signal high.	A légtömegmérő (MAF) jele magas.
+The manifold pressure sensor (MAP) reads out of range.	A szívócső-nyomás érzékelő (MAP) a vártól eltérő értéket mutat.
+Check the vacuum hoses and the MAP sensor connector.	Ellenőrizd a vákuumcsöveket és a MAP érzékelő csatlakozóját.
+The intake air temperature sensor reads out of range.	A beszívott levegő hőmérséklet-érzékelője a vártól eltérő értéket mutat.
+Check the sensor connector. It rarely leaves you stranded.	Ellenőrizd az érzékelő csatlakozóját. Ritkán miatta áll meg az autó.
+Intake air temperature sensor signal low.	A beszívott levegő hőmérséklet-érzékelőjének jele alacsony.
+Check the sensor connector and wiring.	Ellenőrizd az érzékelő csatlakozóját és vezetékeit.
+Intake air temperature sensor signal high.	A beszívott levegő hőmérséklet-érzékelőjének jele magas.
+The coolant temperature sensor reads out of range.	A hűtőfolyadék-hőmérséklet érzékelő a vártól eltérő értéket mutat.
+Don't trust the temperature gauge until it's checked. Make sure the radiator fan turns on.	Amíg nincs ellenőrizve, ne bízz a hőmérséklet-kijelzőben. Figyeld, hogy bekapcsol-e a hűtőventilátor.
+Coolant temperature sensor signal low.	A hűtőfolyadék-hőmérséklet érzékelő jele alacsony.
+Without this reading the engine can overheat without warning. Check the coolant level and the sensor connector.	Enélkül az adat nélkül a motor figyelmeztetés nélkül túlmelegedhet. Ellenőrizd a hűtőfolyadék szintjét és az érzékelő csatlakozóját.
+Coolant temperature sensor signal high.	A hűtőfolyadék-hőmérséklet érzékelő jele magas.
+The throttle position sensor reads out of range.	A fojtószelep-helyzet érzékelő a vártól eltérő értéket mutat.
+The engine may go into limp mode (low power). Check the throttle body and its connector.	A motor vészüzemmódba kapcsolhat (kevés teljesítmény). Ellenőrizd a fojtószeleptestet és a csatlakozóját.
+Throttle position sensor signal low.	A fojtószelep-helyzet érzékelő jele alacsony.
+It may go into limp mode. Check the throttle body connector.	Vészüzemmódba kapcsolhat. Ellenőrizd a fojtószeleptest csatlakozóját.
+Throttle position sensor signal high.	A fojtószelep-helyzet érzékelő jele magas.
+The engine takes too long to warm up for fuel control.	A motor túl lassan éri el a keverékszabályozáshoz szükséges hőmérsékletet.
+Usually a thermostat stuck open or the temperature sensor. Have it checked at a shop.	Általában nyitva ragadt termosztát vagy a hőmérséklet-érzékelő. Nézesd meg szervizben.
+The coolant doesn't reach thermostat temperature.	A hűtőfolyadék nem éri el a termosztát hőmérsékletét.
+Almost always a thermostat stuck open. It uses more fuel and heats the cabin poorly; replace it when you can.	Szinte mindig nyitva ragadt termosztát. Többet fogyaszt és alig fűt az utastérben; cseréld, amikor tudod.
+Front oxygen sensor circuit fault (bank 1).	Az első oxigénérzékelő áramkörének hibája (1. hengersor).
+Check the sensor connector. Fuel use will be a bit higher.	Ellenőrizd az érzékelő csatlakozóját. Kicsit nőni fog a fogyasztás.
+The front oxygen sensor responds slowly.	Az első oxigénérzékelő lassan reagál.
+The sensor is worn out. Replace it when you can.	Az érzékelő elöregedett. Cseréld, amikor tudod.
+Front oxygen sensor heater fault.	Az első oxigénérzékelő fűtésének hibája.
+Check the fuse and the sensor connector. You can keep driving.	Ellenőrizd a biztosítékot és az érzékelő csatlakozóját. Lehet tovább menni.
+Rear oxygen sensor heater fault.	A hátsó oxigénérzékelő fűtésének hibája.
+Lean mixture: more air is getting in or less fuel is arriving than it should.	Szegény keverék: több levegő jut be vagy kevesebb üzemanyag érkezik a kelleténél.
+Look for vacuum leaks (hoses, intake gasket), check the MAF, fuel pressure and filter. It may lose power on long climbs.	Keress vákuumszivárgást (csövek, szívócső-tömítés), ellenőrizd a MAF-ot, az üzemanyagnyomást és a szűrőt. Hosszú emelkedőn veszíthet a teljesítményéből.
+Rich mixture: more fuel is arriving than it should.	Dús keverék: több üzemanyag érkezik a kelleténél.
+Check the air filter, the MAF, leaking injectors and the pressure regulator.	Ellenőrizd a légszűrőt, a MAF-ot, a csepegő befecskendezőket és a nyomásszabályozót.
+Engine temperature too high.	Túl magas motorhőmérséklet.
+Stop in a safe place and turn off the engine. Don't open the radiator cap while hot. Check the coolant, fan and belt.	Állj meg biztonságos helyen, és állítsd le a motort. Melegen ne nyisd ki a hűtősapkát. Ellenőrizd a hűtőfolyadékot, a ventilátort és a szíjat.
+Fuel pump relay circuit fault.	Az üzemanyag-szivattyú relé áramkörének hibája.
+The engine may stall without warning. Check the pump relay and fuse.	A motor figyelmeztetés nélkül leállhat. Ellenőrizd a szivattyú reléjét és biztosítékát.
+Cylinder {} injector fault.	A(z) {}. henger befecskendezőjének hibája.
+Cylinder {} may misfire. Check the injector connector.	A(z) {}. henger kihagyhat. Ellenőrizd a befecskendező csatlakozóját.
+Misfires in several cylinders.	Gyújtáskimaradás több hengerben.
+If the engine light is flashing, slow down and don't push the engine: the catalytic converter can be damaged. Check spark plugs, coils, fuel and vacuum leaks.	Ha villog a motorhiba-jelző, lassíts, és ne terheld a motort: megsérülhet a katalizátor. Ellenőrizd a gyújtógyertyákat, a gyújtótekercseket, az üzemanyagot és a vákuumszivárgást.
+Misfire in cylinder {}.	Gyújtáskimaradás a(z) {}. hengerben.
+If the light is flashing, don't push the engine. Swap the cylinder {} coil with another to see if the misfire moves; check the spark plug.	Ha villog a jelző, ne terheld a motort. Cseréld fel a(z) {}. henger gyújtótekercsét egy másikkal, és nézd meg, vándorol-e a hiba; ellenőrizd a gyertyát.
+Knock sensor circuit fault.	A kopogásérzékelő áramkörének hibája.
+The engine protects itself by retarding ignition: it will have less power. Use the recommended fuel and check the sensor connector.	A motor késleltetett gyújtással védi magát: kisebb lesz a teljesítménye. Az ajánlott üzemanyagot tankold, és ellenőrizd az érzékelő csatlakozóját.
+Crankshaft position sensor fault.	A főtengely-helyzet érzékelő hibája.
+The engine may stall or not restart. Avoid isolated places and check the sensor and its connector.	A motor leállhat vagy nem indul újra. Kerüld az elhagyatott helyeket, és ellenőrizd az érzékelőt és a csatlakozóját.
+The crankshaft position sensor reads out of range.	A főtengely-helyzet érzékelő a vártól eltérő értéket mutat.
+The engine may stall or not restart. Check the sensor and its connector.	A motor leállhat vagy nem indul újra. Ellenőrizd az érzékelőt és a csatlakozóját.
+Camshaft position sensor fault.	A vezérműtengely-helyzet érzékelő hibája.
+It may be hard to start or may stall. Check the sensor and its connector.	Nehezen indulhat vagy leállhat. Ellenőrizd az érzékelőt és a csatlakozóját.
+The camshaft sensor reads out of range.	A vezérműtengely-érzékelő a vártól eltérő értéket mutat.
+Check the sensor, its connector and the timing.	Ellenőrizd az érzékelőt, a csatlakozóját és a vezérlést.
+Cylinder {} ignition coil circuit fault.	A(z) {}. henger gyújtótekercs-áramkörének hibája.
+Cylinder {} may misfire. Check the coil and its connector.	A(z) {}. henger kihagyhat. Ellenőrizd a gyújtótekercset és a csatlakozóját.
+The catalytic converter (bank 1) no longer cleans the exhaust as it should.	A katalizátor (1. hengersor) már nem tisztítja úgy a kipufogógázt, ahogy kellene.
+You can keep driving. Before replacing it, rule out misfires, exhaust leaks and oxygen sensors.	Lehet tovább vezetni. Cseréje előtt zárd ki a gyújtáskimaradást, a kipufogószivárgást és az oxigénérzékelőket.
+Incorrect flow in the fuel vapor system (EVAP).	Hibás áramlás az üzemanyaggőz-rendszerben (EVAP).
+It doesn't affect how the car drives. Check the purge valve.	Nem befolyásolja a vezetést. Ellenőrizd az öblítőszelepet.
+Small leak in the fuel vapor system (EVAP).	Kis szivárgás az üzemanyaggőz-rendszerben (EVAP).
+Make sure the fuel cap closes properly. It doesn't affect how the car drives.	Ellenőrizd, hogy jól zár-e a tanksapka. Nem befolyásolja a vezetést.
+Large leak in the fuel vapor system (EVAP).	Nagy szivárgás az üzemanyaggőz-rendszerben (EVAP).
+Make sure the fuel cap is on and properly closed.	Ellenőrizd, hogy a tanksapka a helyén van-e és jól be van-e zárva.
+Very small leak in the fuel vapor system (EVAP).	Nagyon kis szivárgás az üzemanyaggőz-rendszerben (EVAP).
+Check the fuel cap. It doesn't affect how the car drives.	Ellenőrizd a tanksapkát. Nem befolyásolja a vezetést.
+Vehicle speed sensor fault.	A járműsebesség-érzékelő hibája.
+The automatic transmission may shift badly and the speedometer may fail. Check the sensor and its connector.	Az automata váltó rosszul válthat, és a sebességmérő is kieshet. Ellenőrizd az érzékelőt és a csatlakozóját.
+Idle control fault.	Az alapjárat-szabályozás hibája.
+The engine may idle high or stall at idle. Clean the throttle body.	A motor magas fordulaton maradhat vagy alapjáraton leállhat. Tisztítsd meg a fojtószeleptestet.
+Idle lower than expected.	A vártnál alacsonyabb alapjárat.
+Clean the throttle body and check for vacuum leaks.	Tisztítsd meg a fojtószeleptestet, és keress vákuumszivárgást.
+Idle higher than expected.	A vártnál magasabb alapjárat.
+Usually a vacuum leak or a dirty throttle body.	Általában vákuumszivárgás vagy szennyezett fojtószeleptest.
+System voltage low.	Alacsony rendszerfeszültség.
+The alternator may not be charging. Check the belt, the battery terminals and the alternator before a long trip.	Lehet, hogy nem tölt a generátor. Hosszabb út előtt ellenőrizd a szíjat, az akkumulátor saruit és a generátort.
+System voltage high.	Magas rendszerfeszültség.
+The alternator regulator may be failing and could damage the battery. Have it checked soon.	A generátor feszültségszabályozója hibás lehet, és károsíthatja az akkumulátort. Nézesd meg hamar.
+Engine computer internal communication fault.	A motorvezérlő belső kommunikációs hibája.
+Check the computer grounds and connectors.	Ellenőrizd a vezérlő testkötéseit és csatlakozóit.
+Engine computer memory fault.	A motorvezérlő memóriahibája.
+Take it to a shop.	Vidd szervizbe.
+The automatic transmission logged a fault (read the transmission computer).	Az automata váltó hibát rögzített (olvasd ki a váltóvezérlőt).
+There is another code stored in the transmission computer. If it stays in one gear (limp mode), drive gently to a shop.	A váltóvezérlőben egy másik kód is el van tárolva. Ha a váltó egy fokozatban marad (vészüzem), finoman vezess a szervizig.
+Gear selector position sensor fault.	A váltókar-helyzet érzékelő hibája.
+It may not start in P or N or may show the wrong gear. Check the range switch.	Lehet, hogy P vagy N állásban nem indul, vagy rossz fokozatot mutat. Ellenőrizd a fokozatkapcsolót.
+Automatic transmission fluid temperature sensor circuit fault.	Az automata váltó olajhőmérséklet-érzékelő áramkörének hibája.
+Shifts may be harsh. Check the transmission fluid level and color and the sensor connector. Avoid towing or long steep climbs that strain the transmission.	A váltó rántva válthat. Ellenőrizd a váltóolaj szintjét és színét, valamint az érzékelő csatlakozóját. Kerüld az utánfutózást és a váltót terhelő hosszú emelkedőket.
+The automatic transmission fluid temperature sensor reads out of range.	Az automata váltó olajhőmérséklet-érzékelője a vártól eltérő értéket mutat.
+Shifts may be harsh or it may go into limp mode. Check the transmission fluid level and color (dark or a burnt smell is a bad sign) and the sensor connector. On long climbs use a low gear and let the transmission rest.	A váltó rántva válthat vagy vészüzembe kapcsolhat. Ellenőrizd a váltóolaj szintjét és színét (a sötét szín vagy az égett szag rossz jel), valamint az érzékelő csatlakozóját. Hosszú emelkedőn használj alacsony fokozatot, és pihentesd a váltót.
+Automatic transmission fluid temperature sensor signal low.	Az automata váltó olajhőmérséklet-érzékelőjének jele alacsony.
+Check the sensor connector and wiring. Shifts may be harsh.	Ellenőrizd az érzékelő csatlakozóját és vezetékeit. A váltó rántva válthat.
+Automatic transmission fluid temperature sensor signal high.	Az automata váltó olajhőmérséklet-érzékelőjének jele magas.
+Transmission input speed sensor fault.	A váltó bemenő fordulatszám-érzékelőjének hibája.
+Shifts may be harsh or it may go into limp mode. Check the sensor and its connector.	A váltó rántva válthat vagy vészüzembe kapcsolhat. Ellenőrizd az érzékelőt és a csatlakozóját.
+Transmission output speed sensor fault.	A váltó kimenő fordulatszám-érzékelőjének hibája.
+Shifts may be harsh and the speedometer may fail. Check the sensor and its connector.	A váltó rántva válthat, és a sebességmérő is kieshet. Ellenőrizd az érzékelőt és a csatlakozóját.
+Incorrect gear ratio (the transmission is slipping).	Nem megfelelő az áttétel (a váltó csúszik).
+Check the transmission fluid level right away. Drive gently: pushing it further can damage it.	Azonnal ellenőrizd a váltóolaj szintjét. Vezess finoman: a további terhelés tönkreteheti.
+Incorrect ratio in 1st gear: the transmission slips in first.	Hibás áttétel 1. fokozatban: a váltó egyesben csúszik.
+Check the transmission fluid level. Drive gently to a shop.	Ellenőrizd a váltóolaj szintjét. Finoman vezess a szervizig.
+Incorrect ratio in 2nd gear: the transmission slips in second.	Hibás áttétel 2. fokozatban: a váltó kettesben csúszik.
+Incorrect ratio in 3rd gear: the transmission slips in third.	Hibás áttétel 3. fokozatban: a váltó hármasban csúszik.
+Incorrect ratio in 4th gear: the transmission slips in fourth.	Hibás áttétel 4. fokozatban: a váltó négyesben csúszik.
+Torque converter clutch circuit fault.	A nyomatékváltó áthidaló tengelykapcsoló-áramkörének hibája.
+It will use more fuel and the transmission will run hotter. Check the transmission fluid.	Többet fog fogyasztani, és a váltó jobban melegszik. Ellenőrizd a váltóolajat.
+The torque converter clutch doesn't engage or slips.	A nyomatékváltó áthidaló tengelykapcsolója nem zár vagy csúszik.
+The transmission runs hotter: avoid long demanding climbs and check the transmission fluid.	A váltó jobban melegszik: kerüld a hosszú, megterhelő emelkedőket, és ellenőrizd a váltóolajat.
+Torque converter clutch electrical fault.	A nyomatékváltó áthidaló tengelykapcsolójának elektromos hibája.
+Check the transmission connector. It will use more fuel.	Ellenőrizd a váltó csatlakozóját. Többet fog fogyasztani.
+Shift solenoid {} fault.	A(z) {} váltószelep hibája.
+The transmission may stay in one gear. Drive gently to a shop.	A váltó egy fokozatban maradhat. Finoman vezess a szervizig.
+The rear oxygen sensor sees a lean mixture after the catalytic converter.	A hátsó oxigénérzékelő szegény keveréket lát a katalizátor után.
+Check for exhaust leaks before the sensor.	Keress kipufogószivárgást az érzékelő előtt.
+The rear oxygen sensor sees a rich mixture after the catalytic converter.	A hátsó oxigénérzékelő dús keveréket lát a katalizátor után.
+Check the oxygen sensors and the catalytic converter.	Ellenőrizd az oxigénérzékelőket és a katalizátort.
+Lean mixture at idle.	Szegény keverék alapjáraton.
+Usually a vacuum leak. Check the hoses and the PCV valve.	Általában vákuumszivárgás. Ellenőrizd a csöveket és a PCV szelepet.
+Rich mixture at idle.	Dús keverék alapjáraton.
+Check the injectors and the EVAP purge valve.	Ellenőrizd a befecskendezőket és az EVAP öblítőszelepet.
+Misfire	Gyújtáskimaradás
+Fuel system	Üzemanyagrendszer
+Components	Alkatrészek
+Heated catalyst	Fűtött katalizátor
+Fuel vapor (EVAP)	Üzemanyaggőz (EVAP)
+Secondary air	Szekunder levegő
+Oxygen sensors	Oxigénérzékelők
+Oxygen sensor heater	Oxigénérzékelő-fűtés
+Exhaust gas recirculation (EGR)	Kipufogógáz-visszavezetés (EGR)
+Scanning: {}	Szkennelés: {}
+Standard data (mode 01)…	Szabványos adatok (01-es mód)…
+Vehicle information (mode 09)…	Járműadatok (09-es mód)…
+Mode 01 · PID {}	01-es mód · PID {}
+Not connected	Nincs kapcsolat
+Interrupted	Megszakítva
+Invalid address: {}	Érvénytelen cím: {}
+Scanner guide	Szkenner útmutató
+Guide	Útmutató
+What to buy, how to connect it and what everything means · works offline	Mit vegyél, hogyan csatlakoztasd, és mit jelent minden · internet nélkül
+Unlock	Feloldás
+Unlocks with a donation. Every Crux feature stays free.	Adománnyal oldható fel. A Crux minden funkciója ingyenes marad.
+Unlocked on this screen. Thanks for your donation!	Ezen a kijelzőn feloldva. Köszönjük az adományodat!
+Test: apply without a code again	Teszt: újra kód nélkül alkalmaz
+Test: unlock like the regular version	Teszt: feloldás úgy, mint a normál verzióban
+1. Donate 5 USD on Ko-fi: scan the code with your phone or go to {}.	1. Adományozz 5 USD-t a Ko-fin: olvasd be a kódot a telefonoddal, vagy nyisd meg: {}.
+2. In the donation message, write this screen's ID:	2. Az adomány üzenetébe írd be ennek a kijelzőnek az azonosítóját:
+3. We'll send you a code STRD-XXXX-XXXX, usually the same day. Enter it under “I have a code”.	3. Küldünk egy STRD-XXXX-XXXX kódot, többnyire még aznap. Írd be a „Van kódom” résznél.
+The theme stays on this screen. If you change head units or reset it, write to us with the new ID and we'll send you another code at no cost.	A téma ezen a kijelzőn marad. Ha fejegységet cserélsz vagy visszaállítod, írj nekünk az új azonosítóval, és ingyen küldünk egy másik kódot.
+Unlock {}	{} feloldása
+I have a code	Van kódom
+File via USB	Fájl USB-ről
+This screen's ID: {}. You only need internet this once.	A kijelző azonosítója: {}. Csak most az egyszer kell internet.
+Enter your code	Írd be a kódodat
+The code has 8 letters or numbers after STRD, for example STRD-7KQ2-M9XA.	A kódban az STRD után 8 betű vagy szám van, például STRD-7KQ2-M9XA.
+Checking the code…	A kód ellenőrzése…
+No internet. Connect for a moment (for example, using your phone as a hotspot) and try again, or ask for the license file and copy it via USB.	Nincs internet. Csatlakozz egy pillanatra (például a telefonod hotspotjával), és próbáld újra, vagy kérd el a licencfájlt, és másold át USB-ről.
+We couldn't find that code for this screen. Check that it's typed correctly and that the ID you sent is {}.	Ehhez a kijelzőhöz nem találjuk ezt a kódot. Ellenőrizd, hogy jól írtad-e be, és hogy a küldött azonosító {}.
+Couldn't unlock	Nem sikerült a feloldás
+Try again	Újrapróbálás
+Looking for the license on the screen and on USB drives…	A licenc keresése a kijelzőn és az USB-meghajtókon…
+License not found	A licenc nem található
+Copy the file we sent you (stradaos-licencia.txt) to the root of a USB drive, plug it in and try again. It has to be for the ID {}.	Másold a küldött fájlt (stradaos-licencia.txt) egy USB-meghajtó gyökerébe, csatlakoztasd, és próbáld újra. A(z) {} azonosítóhoz kell tartoznia.
+Done!	Kész!
+{} is now unlocked on this screen. Thanks for supporting Crux.	A(z) {} feloldva ezen a kijelzőn. Köszönjük, hogy támogatod a Crux-t.
+Apply now	Alkalmazás most
+1. Donate on Ko-fi, 5 USD for one theme or 8 USD for two: scan the code with your phone or go to {}.	1. Adományozz a Ko-fin 5 USD-t egy témáért vagy 8 USD-t kettőért: olvasd be a kódot a telefonoddal, vagy nyisd meg: {}.
+2. In the donation message, write this screen's ID and which themes you want:	2. Az adomány üzenetébe írd be ennek a kijelzőnek az azonosítóját és azt, hogy mely témákat szeretnéd:
+Unlocks with a 5 USD donation, or 8 USD for two themes. Every Crux feature stays free.	5 USD-s adománnyal oldható fel, két téma 8 USD. A Crux minden funkciója ingyenes marad.
+Use the scanner's speed	A szkenner sebességének használata
+With the scanner connected, the home screen shows the car's speed instead of GPS speed: more accurate, no lag	Csatlakoztatott szkennerrel a kezdőképernyő az autó sebességét mutatja a GPS-sebesség helyett: pontosabb, késés nélkül
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000). USB cable: plug it into the screen and accept the permission Android asks for.\n3. Choose it above in “Scanner”.	1. Dugd a ELM327 szkennert az OBD-aljzatba (a kormány alatt), és kapcsold rá a gyújtást.\n2. Bluetooth: párosítsd 1234 vagy 0000 PIN-nel. Wi-Fi: csatlakoztasd a fejegységet a szkenner hálózatához, és add meg az IP-t és a portot (szinte mindig 192.168.0.10:35000). USB-kábel: csatlakoztasd a kijelzőhöz, és engedélyezd, amit az Android kér.\n3. Válaszd ki fent a „Szkenner” menüben.
+USB cable scanner	Szkenner USB-kábellel
+ELM327 USB cable (CH340, FTDI, PL2303 or CP2102 chips)	ELM327 USB-kábel (CH340, FTDI, PL2303 vagy CP2102 chip)
+Paired Bluetooth, Wi-Fi (IP and port), USB cable or a simulated car for testing	Párosított Bluetooth, Wi-Fi (IP és port), USB-kábel vagy egy szimulált autó kipróbáláshoz
+I can't see any USB scanner connected. Plug the ELM327 USB cable into the screen (with an OTG adapter if needed), plug it into the OBD port with the ignition on and try again. Cables with a CH340, FTDI, PL2303 or CP2102 chip work.	Nem látok csatlakoztatott USB-szkennert. Csatlakoztasd az ELM327 USB-kábelt a kijelzőhöz (ha kell, OTG-adapterrel), dugd be az OBD-csatlakozóba bekapcsolt gyújtásnál, és próbáld újra. A CH340, FTDI, PL2303 vagy CP2102 chipes kábelek működnek.
+I can't see the scanner's USB cable: check that it's plugged in	Nem látom a szkenner USB-kábelét: ellenőrizd, hogy csatlakoztatva van-e
+Permission to use the USB cable is missing: accept it on the screen	Hiányzik az USB-kábel használatának engedélye: fogadd el a képernyőn
+The USB cable doesn't respond like an ELM327 scanner	Az USB-kábel nem úgy válaszol, mint egy ELM327-szkenner
+This USB cable doesn't look like a scanner	Ez az USB-kábel nem tűnik szkennernek
+Android didn't allow opening the USB cable	Az Android nem engedte megnyitni az USB-kábelt
+This device has no USB for accessories	Ennek az eszköznek nincs USB-je kiegészítőkhöz
+Couldn't set up the USB cable	Nem sikerült előkészíteni az USB-kábelt
+The USB cable has no data channel	Az USB-kábelnek nincs adatcsatornája
+Another app is using the USB cable	Egy másik alkalmazás használja az USB-kábelt
+The USB cable didn't accept the speed	Az USB-kábel nem fogadta el a sebességet
+The USB cable was disconnected	Az USB-kábel lecsatlakozott
+Data panel	Adatpanel
+Panel data	A panel adatai
+Maximum 6 values	Legfeljebb 6 adat
+Up to 6 scanner values, for example RPM, speed, coolant and fuel consumption	Legfeljebb 6 szkenneradat, például fordulatszám, sebesség, hűtőfolyadék és fogyasztás
+Connect your OBD-II scanner	Csatlakoztasd az OBD-II szkennert
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. If it's Bluetooth, pair it first in the head unit's Bluetooth settings (PIN 1234 or 0000).\n3. Tap ⚙ to choose it, then Connect.\n\nCrux watches temperature, voltage, fuel mixture and trouble codes, and warns you by voice even while you use another app.	1. Dugd be az ELM327 szkennert az OBD-csatlakozóba (a kormány alatt), és kapcsold rá a gyújtást.\n2. Ha Bluetoothos, előbb párosítsd a készülék Bluetooth-beállításaiban (PIN: 1234 vagy 0000).\n3. Koppints a ⚙ ikonra a kiválasztásához, majd a Csatlakozásra.\n\nA Crux figyeli a hőmérsékletet, a feszültséget, a keveréket és a hibakódokat, és hanggal figyelmeztet akkor is, ha másik alkalmazásban vagy.
+Choose scanner	Szkenner választása
+Try with a simulated car	Kipróbálás szimulált autóval
+All normal for now.	Egyelőre minden rendben.
+Monitor not running.	Nincs aktív figyelő.
+The car has no stored codes.	Az autóban nincs tárolt hibakód.
+Checked on connect and every 30 seconds.	Csatlakozáskor és 30 másodpercenként ellenőrzi.
+Tap to see what to do	Koppints, hogy lásd, mi a teendő
+To have an AI explain the codes, add your API key (Claude, Groq, Gemini or another) in ⚙ → Artificial intelligence. Explanations are saved on the device and then work offline.	Ha azt szeretnéd, hogy egy MI elmagyarázza a kódokat, add meg az API-kulcsodat (Claude, Groq, Gemini vagy más) itt: ⚙ → Mesterséges intelligencia. A magyarázatok a készüléken tárolódnak, és utána internet nélkül is működnek.
+The check-engine light turns off and the data the garage uses for diagnosis is erased. If the fault persists, the code will come back. Write the codes down first.	Kialszik a motorhiba-jelző, és törlődnek az adatok, amelyeket a szerviz a diagnózishoz használ. Ha a hiba megmarad, a kód újra megjelenik. Előtte jegyezd fel a kódokat.
+My vehicle (for the AI)	Járművem (az MI-nek)
+Start the monitor when Crux starts	Figyelő bekapcsolása a Crux indulásakor
+E.g.: Kia Sorento 2010 2.4 petrol 4x4 automatic	Pl.: Kia Sorento 2010 2.4 benzines 4x4 automata
+The AI only receives the code, the vehicle you entered and the engine data; never your location. Each request is billed by your provider to your API key.	Az MI csak a kódot, a megadott járművet és a motoradatokat kapja meg, a helyzetedet soha. Minden lekérdezést a szolgáltatód számláz az API-kulcsodra.
+alert above	riasztás felett
+alert below	riasztás alatt
+alert above ±	riasztás ± felett
+With the engine running it should be 13.5 to 14.8 V. With the engine off, 12.4 to 12.8 V is normal.	Járó motornál 13,5 és 14,8 V között kell lennie. Álló motornál 12,4–12,8 V a normális.
+Normal when running: 85 to 98 °C. It also warns if it rises more than 4 °C per minute above 95 °C.	Normális menet közben: 85–98 °C. Akkor is figyelmeztet, ha 95 °C felett percenként több mint 4 °C-ot emelkedik.
+How much the computer corrects the mixture. Positive = short of fuel (air leak); negative = too much fuel.	Mennyit korrigál a motorvezérlő a keveréken. Pozitív = kevés az üzemanyag (fals levegő); negatív = túl sok.
+Information only: this value doesn't trigger alerts.	Csak tájékoztató: ez az adat nem ad riasztást.
+VEHICLE	JÁRMŰ
+What each card shows	Mit mutatnak a kártyák
+Music, the vehicle monitor (temperature, voltage, RPM and alerts) or a live chart	Zene, a járműfigyelő (hőmérséklet, feszültség, fordulatszám és riasztások) vagy élő grafikon
+Live chart	Élő grafikon
+Player card chart	A lejátszókártya grafikonja
+Scanner value to chart (last 5 minutes)	A grafikonon mutatott szkenneradat (utolsó 5 perc)
+Center card	Középső kártya
+The map, the vehicle monitor or a live chart. Without the map, Android Auto and CarPlay open from the button bar	A térkép, a járműfigyelő vagy élő grafikon. Térkép nélkül az Android Auto és a CarPlay a gombsorról nyílik
+Center card chart	A középső kártya grafikonja
+Speed (GPS)	Sebesség (GPS)
+Speed box	Sebességmező
+GPS speed or, in large type, another scanner value (for example coolant temperature)	A GPS-sebesség vagy nagyban egy másik szkenneradat (például a hűtőfolyadék hőmérséklete)
+This card	Ez a kártya
+Change this card…	Kártya cseréje…
+Which value to chart?	Melyik adat legyen a grafikonon?
+Change what it shows…	Mit mutasson…
+◀  Move left	◀  Mozgatás balra
+Move right  ▶	Mozgatás jobbra  ▶
+Card width…	Kártya szélessége…
+Card width	Kártya szélessége
+Back to the default order and size	Vissza a szokásos sorrendhez és mérethez
+It's already on the left	Már a bal szélen van
+It's already on the right	Már a jobb szélen van
+Wide	Széles
+Extra wide	Nagyon széles
+✋  Adjust by touch (move and resize)	✋  Igazítás ujjal (mozgatás és átméretezés)
+Drag the handle between two cards to resize · drag a card to move it	Húzd a két kártya közötti fogantyút a szélesség módosításához · húzz egy kártyát az áthelyezéséhez
+adjusts itself	magától igazodik
+TRIP	ÚT
+ALTITUDE	MAGASSÁG
+grade —	emelkedő —
+Long-press to reset the trip or change the widgets	Tartsd lenyomva az út nullázásához vagy a widgetek cseréjéhez
+Remove this shortcut	Parancsikon eltávolítása
+Shortcut {}	{}. parancsikon
+Altitude, grade and heading	Magasság, emelkedő és irány
+Trip (km, time, consumption)	Út (km, idő, fogyasztás)
+Vehicle value…	Járműadat…
+Shortcuts (3 apps)	Parancsikonok (3 alkalmazás)
+Vehicle value	Járműadat
+Widget	Widget
+Reset trip	Út nullázása
+Remove the strip	Sáv eltávolítása
+Widget strip	Widgetsáv
+Which value to show?	Melyik adat jelenjen meg?
+Trip reset	Út nullázva
+Remove the widget strip below	Az alsó widgetsáv eltávolítása
+Widget strip below (altitude, trip, apps…)	Widgetsáv alul (magasság, út, alkalmazások…)
+Drag the handles to resize · drag a card to move it · tap a widget to change it	Húzd a fogantyúkat a méretek módosításához · húzz egy kártyát az áthelyezéséhez · koppints egy widgetre a cseréjéhez
+Add widget strip	Widgetsáv hozzáadása
+Add a widget	Widget hozzáadása
+Adjust sizes by touch	Méretek igazítása ujjal
+Remove this widget	Widget eltávolítása
+Shortcuts (apps)	Parancsikonok (alkalmazások)
+MUSIC	ZENE
+Music (song and controls)	Zene (dal és vezérlők)
+Drag the handles to resize · drag a card to move it · tap a widget to change it · ✕ hides a card	Húzd a fogantyúkat a méretek módosításához · húzz egy kártyát az áthelyezéséhez · koppints egy widgetre a cseréjéhez · a ✕ elrejt egy kártyát
+Hide the vehicle card	Járműkártya elrejtése
+Hide the music card	Zenekártya elrejtése
+Show the vehicle card	Járműkártya megjelenítése
+Show the music card	Zenekártya megjelenítése
+The AI receives only the code, the vehicle you typed and the engine data; never your location. The VIN is sent only if you enable it here. Each query is charged by your provider with your API key.	Az MI csak a kódot, a megadott járművet és a motoradatokat kapja meg, a helyzetedet soha. Az alvázszám csak akkor kerül elküldésre, ha itt bekapcsolod. Minden lekérdezést a szolgáltatód számláz az API-kulcsodra.
+Android Auto / CarPlay apps with a notification: {} · media: {}	Értesítéssel rendelkező Android Auto / CarPlay alkalmazások: {} · média: {}
+▶ with nothing playing opens your music app: {}	▶ ha semmi sem szól, megnyitja a zenealkalmazásodat: {}
+no (Android Auto / CarPlay connected)	nem (Android Auto / CarPlay csatlakoztatva)
+Music from any app (Android 5+): {}	Zene bármely alkalmazásból (Android 5+): {}
+not available on this Android	ezen az Androidon nem érhető el
+notification access {} · reader connected {}	értesítési hozzáférés {} · olvasó csatlakozva {}
+YES	IGEN
+NO	NEM
+Music audio in the system: {}	Zenei hang a rendszerben: {}
+Media sessions: {}	Médiamunkamenetek: {}
+none (no app publishes what's playing)	nincs (egy alkalmazás sem teszi közzé, mi szól)
+the reader didn't start	az olvasó nem indult el
+no access ({})	nincs hozzáférés ({})
+HCN screen (sourceinfo service): {}	HCN képernyő (sourceinfo szolgáltatás): {}
+not applicable (this screen isn't HCN)	nem alkalmazható (ez a képernyő nem HCN)
+not tested	nincs kipróbálva
+connected, polled every 2 s (no events)	csatlakozva, 2 másodpercenként lekérdezve (értesítések nélkül)
+connected, with service events	csatlakozva, a szolgáltatás értesítéseivel
+System Bluetooth (AVRCP): {}	Rendszer-Bluetooth (AVRCP): {}
+no events	nincs értesítés
+{} events, the last one {} s ago: {}	{} értesítés, az utolsó {} mp-e: {}
+Live traffic: {}	Élő forgalom: {}
+active	aktív
+inactive	inaktív
+unit source: {}	a készülék forrása: {}
+last reading: {}	utolsó olvasás: {}
+events received: {}	fogadott értesítések: {}
+file tags: {}	a fájl címkéi: {}
+{} s, {} s ago	{} mp, {} mp-e
+simulated (test hook)	szimulált (teszthorog)
+read: «{}» — {} · {}/{} s · {}	beolvasva: «{}» — {} · {}/{} mp · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} mp
+playing	szól
+paused	szünetel
+state ?	állapot ?
+Magnetic gray	Mágneses szürke
+Pearl white	Gyöngyház fehér
+Deep black	Mélyfekete
+Platinum gray	Platinaszürke
+Graphite	Grafit
+Racing red	Versenypiros
+Arctic blue	Sarkvidéki kék
+Modern beige	Modern bézs
+Next service	Következő karbantartás
+The Carbono theme car, seen from above. You can also change it with a long press on the car.	A Carbono téma autója felülnézetből. Az autón hosszan nyomva is megváltoztathatod.
+Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	Letisztult kártyák texturált karbon háttéren, alulról jövő lágy fénnyel (világos módban gyöngyszürke). A járműved nagyban a sebességmérővel és a két legközelebbi karbantartással, a térkép a lejátszóval és az időjárással felette, és egy kapszula alakú alkalmazássáv.

@@ -2,4 +2,5 @@
 <resources>
     <string name="acc_desc">允许 Crux 读取 Open Headunit 通知以显示 Android Auto 专辑封面和曲目，不会读取任何其他内容。</string>
     <string name="acc_label">Android Auto 专辑封面</string>
+    <string name="obd_label">车辆</string>
 </resources>

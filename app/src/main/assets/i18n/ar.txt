@@ -1,4 +1,4 @@
-# Crux · ar translation. Format: english<TAB>translation. See I18n.java.
+﻿# Crux · ar translation. Format: english<TAB>translation. See I18n.java.
 Radio	راديو
 Camera	الكاميرا
 Files	الملفات
@@ -1292,3 +1292,764 @@ Show arrival time	عرض وقت الوصول
 Afnon: emerald night. Auto: fixed hours. Sun: sunrise/sunset from GPS. System: headlights or display	أفنون: ليل زمردي. تلقائي: ساعات ثابتة. الشمس: الشروق/الغروب عبر GPS. النظام: الأضواء أو الشاشة
 Hospital	مستشفى
 Hotel	فندق
+Saved to:\n{}\n\nCopy the StradaDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	تم الحفظ في:\n{}\n\nانسخ مجلد StradaDiag إلى ذاكرة USB وأرفقه في بلاغ (issue) في مستودع Crux على GitHub.
+Tell us your screen model and its Android version. You can attach the StradaDiag folder (System → Export diagnostics).	اذكر طراز شاشتك وإصدار Android فيها. يمكنك إرفاق مجلد StradaDiag (النظام ← تصدير التشخيص).
+Technical log to send to the developer (it is kept in Spanish).	سجل تقني لإرساله إلى المطوّر (يُحفظ بالإسبانية).
+Layout	التخطيط
+Screen layout	تخطيط الشاشة
+Automatic: based on the screen's shape. Choose Vertical if your screen is vertical and looks small in the middle	تلقائي: حسب شكل الشاشة. اختر عمودي إذا كانت شاشتك عمودية وتظهر صغيرة في الوسط
+Horizontal	أفقي
+Vertical	عمودي
+you can choose it in Settings → Home screen → Layout	يمكن اختياره من الإعدادات ← الشاشة الرئيسية ← التخطيط
+Usable screen area:	المساحة الصالحة للشاشة:
+Schedule	الجدول
+Sunrise and sunset: calculated with GPS, no internet	الشروق والغروب: يُحسب بالـ GPS دون إنترنت
+Fixed hours	ساعات ثابتة
+Sunrise and sunset	الشروق والغروب
+dark from sunset to sunrise	داكن من الغروب حتى الشروق
+Waiting for GPS location	في انتظار موقع GPS
+Uses the fixed hours in the meantime	يستخدم الساعات الثابتة في هذه الأثناء
+Order	الترتيب
+Recently used	المستخدمة مؤخرًا
+Recently installed	المثبتة مؤخرًا
+Manual	يدوي
+App order	ترتيب التطبيقات
+Long-press an app and choose “Move” to change its place	اضغط مطولًا على تطبيق واختر «نقل» لتغيير مكانه
+Move	نقل
+Tap the spot where you want to put “{}”	المس المكان الذي تريد وضع «{}» فيه
+Idle screen	شاشة السكون
+If you don't touch the screen for a while, it turns black with the time, date and speed. One tap brings it back	إذا لم تلمس الشاشة لفترة، تصبح سوداء مع الوقت والتاريخ والسرعة. لمسة واحدة تزيلها
+1 minute	دقيقة واحدة
+{} minutes	{} دقائق
+After	بعد
+Time without touching the screen	مدة عدم لمس الشاشة
+With the speedometer style you prefer	بنمط عداد السرعة الذي تفضله
+No speed	بدون سرعة
+Text color	لون الخط
+White	أبيض
+Soft gray	رمادي هادئ
+Amber	كهرماني
+Preview now	عرض الآن
+Tap the screen to go back	المس الشاشة للعودة
+Stopover	محطة على الطريق
+Personalization	التخصيص
+Change the look of the home screen with one tap. You can still fine-tune every detail in the other sections.	غيّر مظهر الشاشة الرئيسية بلمسة واحدة. يمكنك ضبط كل تفصيل في الأقسام الأخرى.
+Free themes	سمات مجانية
+Premium themes	سمات مميزة
+Coming soon	قريبًا
+Exclusive themes for those who support Crux with a donation. Every feature stays free.	سمات حصرية لمن يدعم Crux بتبرع. كل الميزات تبقى مجانية.
+In use	مستخدم
+Theme applied:	تم تطبيق السمة:
+Classic	كلاسيكي
+Music on the left	الموسيقى على اليسار
+Wide map	خريطة واسعة
+Minimal	بسيط
+Vehicle on the left, map in the middle and music on the right	المركبة على اليسار والخريطة في الوسط والموسيقى على اليمين
+Map on top; below, vehicle on the left and music on the right	الخريطة في الأعلى؛ وفي الأسفل المركبة على اليسار والموسيقى على اليمين
+Music on the left, map in the middle and vehicle on the right	الموسيقى على اليسار والخريطة في الوسط والمركبة على اليمين
+Map on top; below, music on the left and vehicle on the right	الخريطة في الأعلى؛ وفي الأسفل الموسيقى على اليسار والمركبة على اليمين
+No vehicle card: wider map, speedometer bottom left and music on the right	بدون بطاقة المركبة: خريطة أعرض وعداد السرعة أسفل اليسار والموسيقى على اليمين
+No vehicle card: taller map with the speedometer bottom left and full-width music	بدون بطاقة المركبة: خريطة أطول مع عداد السرعة أسفل اليسار والموسيقى بعرض الشاشة
+Music on the left, speedometer bottom right, connection panel folded and compact bar	الموسيقى على اليسار وعداد السرعة أسفل اليمين ولوحة الاتصال مطوية وشريط مضغوط
+Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar	خريطة شبه كاملة: عداد السرعة أسفل اليمين ولوحة الاتصال مطوية والموسيقى بعرض الشاشة وشريط مضغوط
+Each theme adapts on its own to the screen orientation.	يتكيف كل مظهر تلقائيًا مع اتجاه الشاشة.
+Premium theme	سمة مميزة
+Aurora in use	Aurora قيد الاستخدام
+The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.	السمة ترتب الشاشة الرئيسية. تُستخدم البطاقات والشريط وعداد السرعة هنا مجددًا عند إزالتها من التخصيص.
+Premium theme removed	تمت إزالة السمة المميزة
+Premium	مميز
+Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.	خلفية بقوس لوني ناعم ومحبب، وبطاقات شفافة، والساعة كبيرة مع الموسيقى والمركبة والطقس في الأعلى، والخريطة بعرض الشاشة وشريط على شكل كبسولة. زر «الخريطة فقط» يكبّر الخريطة.
+Follows the light or dark mode from Appearance.	تتبع الوضع الفاتح أو الداكن من المظهر.
+Remove the premium theme	إزالة السمة المميزة
+Apply	تطبيق
+Test version: can be applied without a code.	نسخة تجريبية: يمكن تطبيقها دون رمز.
+Coming soon with a donation. All features stay free.	قريبًا مع تبرع. تبقى كل الميزات مجانية.
+Cobalt	كوبالت
+Night blue in three columns: the map fades into the player with a round cover, and your vehicle shows the speedometer on top, its photo in the middle and maintenance below. The temperature sits above the map.	أزرق ليلي في ثلاثة أعمدة: تتلاشى الخريطة حتى مشغّل الموسيقى ذي الغلاف الدائري، وتعرض مركبتك عداد السرعة في الأعلى وصورتها في الوسط والصيانة في الأسفل. درجة الحرارة فوق الخريطة.
+Free	مجاني
+Free for everyone. Upcoming premium themes will be unlocked with a donation.	مجاني للجميع. ستُفتح السمات المميزة القادمة بتبرع.
+Screen brightness	سطوع الشاشة
+Sunrise and sunset: calculated with GPS, no internet. Brightness: for screens that dim when you turn on the lights	الشروق والغروب: يُحسب بالـ GPS دون إنترنت. السطوع: للشاشات التي يقل سطوعها عند تشغيل الأضواء
+Current brightness	السطوع الحالي
+Turn the car lights on and off to see how much it changes	شغّل أضواء السيارة وأطفئها لترى مقدار التغيّر
+Dark when brightness is below	داكن عندما يكون السطوع أقل من
+Pick a level between your daytime and nighttime brightness	اختر مستوى بين سطوع النهار وسطوع الليل
+This screen doesn't report its brightness	هذه الشاشة لا تُبلغ عن سطوعها
+Gulf countries	دول الخليج
+Northern Ireland	أيرلندا الشمالية
+Canary Islands	جزر الكناري
+Time in Crux: {}	الوقت في Crux: {}
+Last time from Bluetooth: {}	آخر وقت عبر البلوتوث: {}
+Charcoal background (pearl in light mode) with a diagonal beam of light. On the left, the speedometer and a top-down car that turns its headlights on at night; in the center, the map blended into the background; on the right, the hourly weather and your upcoming maintenance, with the player and the app bar below.	خلفية فحمية (أو لؤلؤية في الوضع الفاتح) مع شعاع ضوء قطري. على اليسار عدّاد السرعة وسيارة من الأعلى تُشعل مصابيحها الأمامية ليلاً؛ في الوسط الخريطة مندمجة مع الخلفية؛ وعلى اليمين الطقس بالساعة وصياناتك القادمة، مع المشغّل وشريط التطبيقات في الأسفل.
+Car color	لون السيارة
+The car in the Faro theme, seen from above. You can also change it by long-pressing the car.	سيارة سمة Faro، من الأعلى. يمكنك تغييرها أيضًا بالضغط المطوّل على السيارة.
+Map intensity	شدة الخريطة
+How visible the map is over the background. Auto makes it stronger on the simple screens of car radios and softer on high-end screens. Turn it up if it's hard to see in the sun.	مدى وضوح الخريطة فوق الخلفية. «تلقائي» يجعلها أقوى على الشاشات البسيطة لأجهزة راديو السيارات وأنعم على الشاشات الراقية. ارفعها إذا لم تكن واضحة تحت الشمس.
+Black	أسود
+No maintenance scheduled	لا توجد صيانة مجدولة
+Tap to add one	اضغط لإضافة واحدة
+Navigate	تنقّل
+Music playing	موسيقى قيد التشغيل
+Tap to see the song	اضغط لرؤية الأغنية
+See the song from your apps	عرض أغنية تطبيقاتك
+To show the song, artist and cover from Spotify, YouTube Music and other apps, Crux needs “Notification access”. It only uses it to read what's playing: nothing is stored or sent.	لعرض الأغنية والفنان والغلاف من Spotify وYouTube Music وتطبيقات أخرى، يحتاج Crux إلى «الوصول إلى الإشعارات». يستخدمه فقط لقراءة ما يتم تشغيله: لا يحفظ أو يرسل أي شيء.
+Don't show again	عدم الإظهار مرة أخرى
+This screen doesn't have the “Notification access” setting. You can turn it on once from a computer with ADB:	هذه الشاشة لا تحتوي على إعداد «الوصول إلى الإشعارات». يمكن تفعيله مرة واحدة من كمبيوتر باستخدام ADB:
+Spotify, YouTube Music and other apps on the screen (notification access)	Spotify وYouTube Music وتطبيقات أخرى على الشاشة (الوصول إلى الإشعارات)
+Delay before switching to dark	مهلة قبل التحويل إلى الداكن
+How long the change (lights on, low brightness…) must last before going dark	المدة التي يجب أن يستمر فيها التغيير (الأضواء مضاءة، سطوع منخفض…) قبل التحويل إلى الداكن
+Delay before switching to light	مهلة قبل التحويل إلى الفاتح
+Useful if, when you turn off the car at night, the lights go off and the screen suddenly turns light	مفيد إذا انطفأت الأضواء عند إطفاء السيارة ليلاً وتحولت الشاشة فجأة إلى الفاتح
+No delay	بدون مهلة
+Head unit brand	علامة الشاشة
+Generic	عامة
+Detected:	تم الكشف:
+No brand with its own features was detected	لم يتم الكشف عن علامة لها وظائف خاصة
+Car data	بيانات السيارة
+Current reading	القراءة الحالية
+com.syu.ms service:	خدمة com.syu.ms:
+no CAN box	بدون صندوق CAN
+Waiting for data	في انتظار البيانات
+Car lights	أضواء السيارة
+No data	لا توجد بيانات
+not connected	غير متصل
+connecting	جارٍ الاتصال
+connected	متصل
+disconnected	انقطع الاتصال
+com.syu.ms not found	لم يتم العثور على com.syu.ms
+com.syu.ms didn't respond	لم يستجب com.syu.ms
+com.syu.ms restarted	أُعيد تشغيل com.syu.ms
+Theme by the lights, battery and outside temperature	السمة حسب الأضواء، والبطارية ودرجة الحرارة الخارجية
+FYT head units (com.syu.ms)	شاشات FYT (com.syu.ms)
+lights detected	تم الكشف عن الأضواء
+Auto: by schedule. System: follows the car's lights (FYT head unit)	تلقائي: حسب الجدول. النظام: يتبع أضواء السيارة (شاشة FYT)
+Delay theme changes	مهلة لتغيير السمة
+Avoids sudden changes, e.g. when turning off the car at night	يتجنب التغييرات المفاجئة، مثلاً عند إطفاء السيارة ليلاً
+To follow them, choose Appearance → Theme → Mode → System	لاتباعها، اختر المظهر ← السمة ← الوضع ← النظام
+Choose which car data appears at the top, next to Wi-Fi	اختر بيانات السيارة التي تظهر في الأعلى بجانب Wi-Fi
+Battery voltage	جهد البطارية
+Measured by the head unit; doesn't need the CAN box	تقيسه الشاشة؛ لا يحتاج إلى صندوق CAN
+Outside temperature	درجة الحرارة الخارجية
+From the car's sensor; needs the CAN box	من حساس السيارة؛ يحتاج إلى صندوق CAN
+FYT screen detected: choose it in Your vehicle → Head unit	تم الكشف عن شاشة FYT: اخترها في مركبتك ← جهاز السيارة
+this screen doesn't report the lights	هذه الشاشة لا تُبلغ عن الأضواء
+OBD-II scanner	ماسح OBD-II
+Turn on the engine monitor in “OBD-II scanner”	شغّل مراقب المحرك في «ماسح OBD-II»
+Engine monitor	مراقب المحرك
+It's off: turn it on to connect the scanner	إنه متوقف: شغّله لتوصيل الماسح
+Status	الحالة
+Open the vehicle panel	فتح لوحة المركبة
+Gauges, alerts and codes on top of your theme	مؤشرات وتنبيهات ورموز فوق السمة التي تستخدمها
+Diagnostics	التشخيص
+What Crux watches and when it speaks up	ما يراقبه Crux ومتى ينبّه بالصوت
+All normal	كل شيء طبيعي
+What they mean and what to do; clear them with the engine off	ما معناها وما العمل؛ امسحها والمحرك مطفأ
+Every value your car provides, with charts	كل قيمة تقدمها سيارتك، مع الرسوم البيانية
+More	المزيد
+Optional: explains codes for your specific car	اختياري: يشرح الرموز لسيارتك تحديدًا
+Engine, protocol, panel and full scan	المحرك والبروتوكول واللوحة والفحص الكامل
+Paired Bluetooth, Wi-Fi (IP and port) or a simulated car for testing	بلوتوث مقترن أو Wi-Fi (IP والمنفذ) أو سيارة محاكاة للتجربة
+Pair the scanner without leaving Crux (PIN 1234 or 0000)	اقرن الماسح دون مغادرة Crux (الرمز 1234 أو 0000)
+Reconnect	إعادة الاتصال
+Connect when Crux starts	الاتصال عند بدء Crux
+Alerts work even while you're in another app (with a persistent notification)	تعمل التنبيهات حتى وأنت في تطبيق آخر (مع إشعار دائم)
+How to connect the scanner	كيفية توصيل الماسح
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000).\n3. Choose it above in “Scanner”.	1. صِل ماسح ELM327 بمنفذ OBD (تحت المقود) وشغّل الإشعال.\n2. بلوتوث: اقرنه بالرمز 1234 أو 0000. Wi-Fi: صِل جهاز السيارة بشبكة الماسح واكتب عنوان IP والمنفذ (غالبًا 192.168.0.10:35000).\n3. اختره أعلاه في «الماسح».
+What the scanner replied (to report a problem)	ما ردّ به الماسح (للإبلاغ عن مشكلة)
+All normal for now	كل شيء طبيعي حتى الآن
+Alert	تنبيه
+Warning	تحذير
+Notices	تحذيرات
+Speaks even while you're in Waze or playing music	يتحدث حتى وأنت في Waze أو تستمع إلى الموسيقى
+Open the panel on a serious alert	فتح اللوحة عند تنبيه خطير
+For example, the engine very hot or the battery not charging	مثلًا، المحرك ساخن جدًا أو البطارية لا تشحن
+More than 4 °C per minute with the engine warm	أكثر من 4 °م في الدقيقة والمحرك ساخن
+When each value alerts	متى تنبّه كل قيمة
+Codes stored in the car	الرموز المخزنة في السيارة
+The car has no stored codes	لا توجد رموز مخزنة في السيارة
+Checked when connecting and every 30 seconds	تُفحص عند الاتصال وكل 30 ثانية
+Check engine light on	لمبة المحرك مضاءة
+The engine computer confirmed a fault	أكد حاسوب المحرك وجود عطل
+With the engine off and the ignition on. Write the codes down first: it can't be undone	والمحرك مطفأ والإشعال مشغّل. دوّن الرموز أولًا: لا يمكن التراجع
+Connect the scanner to see the data	صِل الماسح لرؤية البيانات
+Charts	الرسوم البيانية
+Up to 3 values at a time, from 1 to 30 minutes	حتى 3 قيم في آن واحد، من 1 إلى 30 دقيقة
+Your own: each request is billed by your provider	مفتاحك الخاص: يحاسبك مزودك على كل استعلام
+Privacy	الخصوصية
+What is sent	ما الذي يُرسل
+Only the code, the vehicle you enter and the engine data at that moment; never your location. Answers are saved on the head unit	الرمز والمركبة التي تكتبها وبيانات المحرك في تلك اللحظة فقط؛ لا يُرسل موقعك أبدًا. تُحفظ الإجابات في جهاز السيارة
+Your vehicle (for the AI)	مركبتك (للذكاء الاصطناعي)
+Make, model, year, engine and transmission	العلامة والطراز والسنة والمحرك وناقل الحركة
+Uniquely identifies your car. Off by default	يحدد سيارتك بشكل فريد. متوقف افتراضيًا
+Test	تجربة
+Asks about a sample code	يسأل عن رمز مثال
+Engine	المحرك
+To calculate fuel consumption on engines without a MAF sensor	لحساب الاستهلاك في المحركات التي لا تحتوي على حساس MAF
+Automatic almost always; force one if the scanner doesn't detect it	تلقائي في الغالب؛ اختر واحدًا إذا لم يكتشفه الماسح
+Vehicle panel	لوحة المركبة
+Panel side	جهة اللوحة
+Edge tab	لسان على الحافة
+Tap or swipe the tab to open the panel. Without it, open it with a bar button	المس اللسان أو اسحبه لفتح اللوحة. بدونه، افتحها بزر في الشريط
+Report of every standard value and the manufacturer's own. Read-only	تقرير بكل قيمة قياسية وبقيم العلامة الخاصة. قراءة فقط
+View the last report	عرض آخر تقرير
+With an ELM327 scanner over Wi-Fi or Bluetooth: temperature, battery, voice alerts and trouble codes	بماسح ELM327 عبر Wi-Fi أو بلوتوث: الحرارة والبطارية والتنبيهات الصوتية ورموز الأعطال
+Also with the edge tab or a bar button	وأيضًا باللسان على الحافة أو بزر في الشريط
+Vehicle (OBD-II)	المركبة (OBD-II)
+Not chosen	غير محدد
+Alert above	تنبيه فوق
+Alert below	تنبيه تحت
+Alert above ±	تنبيه فوق ±
+No	لا
+For an AI to explain the codes, enter your API key (Claude, Groq, Gemini or another) in Settings → Your vehicle → OBD-II scanner → Artificial intelligence. Explanations are saved on the device and then work offline.	لكي يشرح الذكاء الاصطناعي الرموز، أدخل مفتاح API الخاص بك (Claude أو Groq أو Gemini أو غيرها) في الإعدادات ← مركبتك ← ماسح OBD-II ← الذكاء الاصطناعي. تُحفظ الشروح في الجهاز وتعمل بعدها دون إنترنت.
+The check engine light turns off and the data the garage uses for diagnosis is erased; emission monitors are reset too. It can't be undone and, if the fault persists, the code will come back. Write the codes down first.	تنطفئ لمبة المحرك وتُمحى البيانات التي يستخدمها الورشة للتشخيص؛ كما يُعاد ضبط مراقبات الانبعاثات. لا يمكن التراجع، وإذا استمر العطل سيعود الرمز. دوّن الرموز أولًا.
+E.g.: Kia Picanto 2019 1.2 petrol manual	مثال: Kia Picanto 2019 1.2 بنزين يدوي
+Not set	غير محدد
+Scanning… progress shows in the scanner status	جارٍ الفحص… يظهر التقدم في حالة الماسح
+There's no report yet	لا يوجد تقرير بعد
+No active monitor	لا يوجد مراقب نشط
+No stored codes	لا توجد رموز مخزنة
+Checked when connecting	تُفحص عند الاتصال
+See all	عرض الكل
+1 active	1 نشط
+{} active	{} نشطة
+Vehicle	المركبة
+Vehicle monitor	مراقب المركبة
+Battery	البطارية
+Engine load	حمل المحرك
+Throttle	دواسة الوقود
+Intake air	هواء السحب
+Short fuel trim	تصحيح الخليط القصير
+Long fuel trim	تصحيح الخليط الطويل
+Air flow	تدفق الهواء
+Manifold pressure	ضغط مجمع السحب
+Engine fuel rate	استهلاك المحرك
+Fuel rate	الاستهلاك في الساعة
+Engine oil	زيت المحرك
+Engine data	بيانات المحرك
+Engine displacement	سعة المحرك
+Engine displacement (liters)	سعة المحرك (لتر)
+Protocol	البروتوكول
+CAN 11-bit · 500 kbps	CAN 11 بت · 500 كيلوبت/ث
+CAN 29-bit · 500 kbps	CAN 29 بت · 500 كيلوبت/ث
+CAN 11-bit · 250 kbps	CAN 11 بت · 250 كيلوبت/ث
+CAN 29-bit · 250 kbps	CAN 29 بت · 250 كيلوبت/ث
+Enter a number between 0.5 and 8	اكتب رقمًا بين 0.5 و8
+Connecting to the scanner…	جارٍ الاتصال بالماسح…
+Connected	متصل
+Waiting for the car (ignition off?)	في انتظار السيارة (هل الإشعال مطفأ؟)
+Scanner connected. Watching the engine.	الماسح متصل. جارٍ مراقبة المحرك.
+Lost connection to the scanner.	انقطع الاتصال بالماسح.
+Codes cleared.	تم مسح الرموز.
+The car didn't accept clearing the codes.	لم تقبل السيارة مسح الرموز.
+The scanner can't talk to the car. Is the ignition on?	لا يستطيع الماسح التواصل مع السيارة. هل الإشعال مشغّل؟
+The scanner isn't responding	الماسح لا يستجيب
+The scanner closed the connection	أغلق الماسح الاتصال
+Bluetooth is off	البلوتوث متوقف
+This device has no Bluetooth	هذا الجهاز لا يحتوي على بلوتوث
+Couldn't connect	تعذر الاتصال
+Engine overheating: {}	ارتفاع حرارة المحرك: {}
+Coolant high: {}	سائل التبريد مرتفع: {}
+Coolant rising fast: {} °C	سائل التبريد يرتفع بسرعة: {} °م
+Voltage high: {}	الجهد مرتفع: {}
+Voltage low: {}	الجهد منخفض: {}
+RPM very high: {}	دورات المحرك مرتفعة جدًا: {}
+Engine working very hard: {}	المحرك يعمل بجهد كبير: {}
+Intake air very hot: {}	هواء السحب ساخن جدًا: {}
+Low fuel: {}	الوقود منخفض: {}
+Engine oil very hot: {}	زيت المحرك ساخن جدًا: {}
+Trouble code {}	رمز عطل {}
+Pending code {}	رمز معلّق {}
+check the details on the screen	راجع التفاصيل على الشاشة
+Stop somewhere safe and turn off the engine. Don't open the radiator cap while hot. Let it cool, then check the coolant level, the radiator fan and the belt.	توقف في مكان آمن وأطفئ المحرك. لا تفتح غطاء الرادياتير وهو ساخن. انتظر حتى يبرد ثم افحص مستوى سائل التبريد والمروحة والسير.
+Ease off: use a lower gear, turn off the A/C and, if it keeps rising, set the heater to maximum and find a place to stop.	خفف الحمل: استخدم ترسًا أدنى وأطفئ المكيف، وإذا استمر الارتفاع شغّل التدفئة على الأقصى وابحث عن مكان للتوقف.
+Ease off: use a lower gear, turn off the A/C and check that the radiator fan turns on.	خفف الحمل: استخدم ترسًا أدنى وأطفئ المكيف وتأكد من تشغيل مروحة الرادياتير.
+The alternator is overcharging and may damage the battery. Have it checked soon.	الدينامو يشحن أكثر من اللازم وقد يتلف البطارية. افحصه قريبًا.
+The alternator isn't charging properly: turn off what you don't need (A/C, extra lights) and get to a garage before the battery runs flat. Check the belt.	الدينامو لا يشحن جيدًا: أطفئ ما لا تحتاجه (المكيف، الأضواء الإضافية) وتوجّه إلى ورشة قبل أن تفرغ البطارية. افحص السير.
+Slow down or use a higher gear. On descents, engine-brake without entering the red zone.	خفف السرعة أو استخدم ترسًا أعلى. في المنحدرات استخدم فرامل المحرك دون دخول المنطقة الحمراء.
+The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.	المحرك تحت حمل كامل منذ مدة. في الصعود الطويل استخدم ترسًا أدنى وأرح المحرك وناقل الحركة.
+The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.	الهواء الداخل إلى المحرك ساخن جدًا فيفقد قوته. إذا كنت متوقفًا، انتقل إلى مكان يجري فيه الهواء.
+Refuel at the next station. In the mountains there may be none further on.	املأ الوقود في المحطة التالية. في الجبال قد لا توجد محطة أخرى.
+The engine is getting less fuel than it needs: it could be a vacuum leak, the fuel filter or the MAF sensor. It may lose power on climbs.	يحصل المحرك على وقود أقل من حاجته: قد يكون تسرب فراغ أو فلتر الوقود أو حساس MAF. قد يفقد قوته في الصعود.
+The engine is getting more fuel than it needs: check the air filter, the MAF sensor or a leaking injector.	يحصل المحرك على وقود أكثر من حاجته: افحص فلتر الهواء أو حساس MAF أو بخاخًا يسرّب.
+Ease off and check the oil level when you can stop.	خفف الحمل وافحص مستوى الزيت عندما تستطيع التوقف.
+code	رمز
+codes	رموز
+Body (airbag, seat belts, lights, locks…)	الهيكل (الوسائد الهوائية، الأحزمة، الأضواء، الأقفال…)
+Chassis (ABS brakes, steering, suspension, 4x4)	الشاسيه (فرامل ABS، التوجيه، التعليق، 4x4)
+Communication between the car's computers	الاتصال بين حواسيب السيارة
+Engine: air and fuel mixture	المحرك: خليط الهواء والوقود
+Engine: ignition and misfires	المحرك: الإشعال وتخطي الاشتعال
+Emission control	التحكم في الانبعاثات
+Speed, idle and auxiliary inputs	السرعة والدوران الحر والمدخلات المساعدة
+Engine computer and its outputs	حاسوب المحرك ومخرجاته
+Transmission	ناقل الحركة
+Engine or transmission (hybrid or other)	المحرك أو ناقل الحركة (هجين أو غيره)
+manufacturer-specific code	رمز خاص بالشركة المصنعة
+The API key isn't valid	مفتاح API غير صالح
+The AI is busy or out of credit. Try again later.	الذكاء الاصطناعي مشغول أو بلا رصيد. حاول لاحقًا.
+The AI declined to answer	رفض الذكاء الاصطناعي الإجابة
+The AI returned an empty answer	أعاد الذكاء الاصطناعي إجابة فارغة
+Check engine	لمبة المحرك
+Connect	اتصال
+Simulated car	سيارة محاكاة
+Live	مباشر
+Alerts	التنبيهات
+Trouble codes	رموز الأعطال
+Pending	معلّق
+Serious	خطير
+Minor	بسيط
+Check	للفحص
+Clear codes	مسح الرموز
+What to do	ما العمل
+AI explanation	شرح الذكاء الاصطناعي
+This code isn't in the offline table: it's usually a manufacturer-specific code. The AI can explain it.	هذا الرمز غير موجود في الجدول دون اتصال: عادةً يكون رمزًا خاصًا بالشركة المصنعة. يمكن للذكاء الاصطناعي شرحه.
+Note: airbag, ABS and body codes usually can't be read with generic OBD-II; if it shows here, the car reports it to the engine computer.	ملاحظة: رموز الوسائد الهوائية وABS والهيكل لا تُقرأ عادةً عبر OBD-II العام؛ إذا ظهر هنا فالسيارة تبلّغ به حاسوب المحرك.
+Ask the AI again	اسأل الذكاء الاصطناعي مجددًا
+Explain with AI	اشرح بالذكاء الاصطناعي
+Asking the AI…	جارٍ سؤال الذكاء الاصطناعي…
+Couldn't reach the AI	تعذر الوصول إلى الذكاء الاصطناعي
+Turn off the engine and leave only the ignition on to clear the codes.	أطفئ المحرك واترك الإشعال فقط مشغّلًا لمسح الرموز.
+Clear the trouble codes?	مسح رموز الأعطال؟
+Scanner	الماسح
+Artificial intelligence	الذكاء الاصطناعي
+Not set up	غير مُعد
+Voice alerts	التنبيهات الصوتية
+Yes	نعم
+Connection log	سجل الاتصال
+Vehicle settings	إعدادات المركبة
+Your vehicle: make, model, year, engine and transmission	مركبتك: العلامة والطراز والسنة والمحرك وناقل الحركة
+Wi-Fi scanner (enter IP and port)	ماسح Wi-Fi (اكتب IP والمنفذ)
+Simulated car (for testing)	سيارة محاكاة (للتجربة)
+No paired Bluetooth scanners: pair it in the head unit's settings	لا توجد ماسحات بلوتوث مقترنة: اقرنه من إعدادات جهاز السيارة
+Choose your scanner	اختر الماسح
+Wi-Fi scanner IP and port	IP ومنفذ ماسح Wi-Fi
+Enter IP:port, for example 192.168.0.10:35000	اكتب IP:المنفذ، مثلًا 192.168.0.10:35000
+Provider	المزود
+Model	النموذج
+API address	عنوان API
+Delete the API key	حذف مفتاح API
+Warning above	تحذير فوق
+Warning below	تحذير تحت
+Warning above ±	تحذير فوق ±
+Other OpenAI-compatible	آخر متوافق مع OpenAI
+choose…	اختر…
+Test the AI	تجربة الذكاء الاصطناعي
+Enter the API key first	اكتب مفتاح API أولًا
+Fetching the provider's models…	جارٍ البحث عن نماذج المزود…
+recommended	موصى به
+Type another…	اكتب غيره…
+Asking about sample code P0711…	جارٍ السؤال عن الرمز المثال P0711…
+The AI works · sample P0711	الذكاء الاصطناعي يعمل · مثال P0711
+Back	رجوع
+Choose the AI model in the settings	اختر نموذج الذكاء الاصطناعي في الإعدادات
+Enter the API address in the settings	اكتب عنوان API في الإعدادات
+Scanning	جارٍ الفحص
+Scan finished.	انتهى الفحص.
+The scan was interrupted	توقف الفحص
+Scan everything the car provides	افحص كل ما تقدمه السيارة
+Connect the scanner with the ignition on (ideally with the engine running) and try again.	صِل الماسح والإشعال مشغّل (ويفضل والمحرك يعمل) وحاول مجددًا.
+Asks the car for every standard value and for the manufacturer's own engine and transmission data. Takes up to 2 minutes and alerts pause meanwhile, so do it while stopped. It only reads; it changes nothing in the car.	يسأل السيارة عن كل قيمة قياسية وعن بيانات العلامة الخاصة بالمحرك وناقل الحركة. يستغرق حتى دقيقتين وتتوقف التنبيهات خلاله: افعله وأنت متوقف. يقرأ فقط ولا يغيّر شيئًا في السيارة.
+Scan	فحص
+What your car provides	ما تقدمه سيارتك
+Fuel consumption	استهلاك الوقود
+calculated	محسوب
+Dashboard	لوحة القيادة
+All data	كل البيانات
+Live data	بيانات مباشرة
+Emission monitors	مراقبات الانبعاثات
+✓ ready · ✗ test not finished yet (normal after clearing codes or disconnecting the battery).	✓ جاهز · ✗ الاختبار لم ينته بعد (طبيعي بعد مسح الرموز أو فصل البطارية).
+Catalyst	المحوّل الحفاز
+Ask the AI	اسأل الذكاء الاصطناعي
+Adjust this alert	ضبط هذا التنبيه
+Alerts to watch	تنبيهات للمراقبة
+Fast coolant rise	ارتفاع سريع لسائل التبريد
+New trouble codes (voice alert)	رموز أعطال جديدة (تنبيه صوتي)
+warning	تحذير
+alert	تنبيه
+low	منخفض
+Watch	مراقبة
+Factory values	قيم المصنع
+Enter a number	اكتب رقمًا
+Engine data when the fault was recorded	بيانات المحرك عند تسجيل العطل
+Search for nearby Bluetooth scanners	البحث عن ماسحات بلوتوث قريبة
+Paired	تم الإقران
+paired	مقترن
+Couldn't pair. Try PIN 1234 or 0000.	تعذر الإقران. جرّب الرمز 1234 أو 0000.
+Without location permission Android won't allow searching for Bluetooth devices	بدون إذن الموقع لا يسمح Android بالبحث عن أجهزة بلوتوث
+No devices found. Is the scanner plugged in and the ignition on?	لم يُعثر على أجهزة. هل الماسح موصول والإشعال مشغّل؟
+Searching… (plug in the scanner and turn the ignition on)	جارٍ البحث… (صِل الماسح وشغّل الإشعال)
+Pairing… if asked for a PIN, enter 1234 or 0000	جارٍ الإقران… إذا طُلب رمز فاكتب 1234 أو 0000
+Pair it in the head unit's Bluetooth settings	اقرنه من إعدادات بلوتوث جهاز السيارة
+Scanners are usually called OBDII, OBD2, V-LINK or Vgate.	عادةً تُسمى الماسحات OBDII أو OBD2 أو V-LINK أو Vgate.
+Search again	ابحث مجددًا
+Live charts	رسوم بيانية مباشرة
+Slide your finger over a chart to see the value at each moment. Tap the items above to compare up to 3.	مرّر إصبعك على الرسم لرؤية القيمة في كل لحظة. المس القيم بالأعلى لمقارنة حتى 3.
+min	أدنى
+max	أقصى
+avg	متوسط
+now	الآن
+ago	منذ
+Waiting for data…	في انتظار البيانات…
+Monitor off · tap to connect	المراقب متوقف · المس للاتصال
+monitor off	المراقب متوقف
+Monitor off	المراقب متوقف
+limit	الحد
+width	العرض
+APPS	التطبيقات
+normal	طبيعي
+Ignition timing	توقيت الإشعال
+O2 sensor bank 1	حساس O2 الصف 1
+O2 sensor bank 1 sensor 2	حساس O2 الصف 1 الحساس 2
+Run time	مدة التشغيل
+Distance with check engine light	المسافة مع لمبة المحرك
+Commanded EGR	EGR المطلوب
+Warm-ups since codes cleared	مرات الإحماء منذ المسح
+Distance since codes cleared	المسافة منذ المسح
+Barometric pressure	الضغط الجوي
+Catalyst bank 1	المحوّل الحفاز الصف 1
+Catalyst bank 1 sensor 2	المحوّل الحفاز الصف 1 الحساس 2
+Absolute load	الحمل المطلق
+Commanded equivalence ratio	نسبة التكافؤ المطلوبة
+Relative throttle	دواسة الوقود النسبية
+Throttle B	دواسة الوقود B
+Pedal D	الدواسة D
+Pedal E	الدواسة E
+Commanded throttle	دواسة الوقود المطلوبة
+Time with check engine light	الوقت مع لمبة المحرك
+Time since codes cleared	الوقت منذ المسح
+O2 trim bank 1	تصحيح O2 الصف 1
+O2 trim bank 1 sensor 2	تصحيح O2 الصف 1 الحساس 2
+API key	مفتاح API
+Send the VIN to the AI	إرسال VIN إلى الذكاء الاصطناعي
+RPM	الدورات
+Lean mixture ({}): {}	خليط فقير ({}): {}
+Rich mixture ({}): {}	خليط غني ({}): {}
+Intake camshaft more advanced than expected (CVVT phaser).	عمود كامات السحب متقدّم أكثر من المتوقع (منظّم CVVT).
+Check the oil level and condition: the phaser works on oil pressure. If the oil is fine, check the OCV solenoid valve.	افحص مستوى الزيت وحالته: المنظّم يعمل بضغط الزيت. إذا كان الزيت سليمًا، افحص صمام OCV الكهرومغناطيسي.
+Intake camshaft more retarded than expected (CVVT phaser).	عمود كامات السحب متأخر أكثر من المتوقع (منظّم CVVT).
+Check the oil level and condition. If it persists, check the OCV valve and the timing chain.	افحص مستوى الزيت وحالته. إذا استمر، افحص صمام OCV وجنزير التوقيت.
+Exhaust camshaft more advanced than expected.	عمود كامات العادم متقدّم أكثر من المتوقع.
+Check the oil level and condition. If it persists, check the exhaust OCV valve.	افحص مستوى الزيت وحالته. إذا استمر، افحص صمام OCV الخاص بالعادم.
+Crankshaft and camshaft positions don't match.	وضع عمود المرفق لا يتطابق مع وضع عمود الكامات.
+The timing chain may be stretched or have jumped a tooth. Avoid pushing the engine and take it to a shop soon.	قد يكون جنزير التوقيت مرتخيًا أو قفز سنًّا. تجنّب إجهاد المحرك واذهب إلى الورشة قريبًا.
+The mass air flow sensor (MAF) reads out of range.	حساس تدفق الهواء (MAF) يعطي قراءة غير متوقعة.
+Check the air filter and look for loose hoses after the sensor. Clean the MAF with a dedicated cleaner.	افحص فلتر الهواء وتأكد من عدم وجود خراطيم مفكوكة بعد الحساس. نظّف حساس MAF بمنظّف خاص.
+Mass air flow sensor (MAF) signal low.	إشارة حساس تدفق الهواء (MAF) منخفضة.
+Check the MAF connector and wiring.	افحص موصل حساس MAF وأسلاكه.
+Mass air flow sensor (MAF) signal high.	إشارة حساس تدفق الهواء (MAF) مرتفعة.
+The manifold pressure sensor (MAP) reads out of range.	حساس ضغط مجمّع السحب (MAP) يعطي قراءة غير متوقعة.
+Check the vacuum hoses and the MAP sensor connector.	افحص خراطيم التفريغ وموصل حساس MAP.
+The intake air temperature sensor reads out of range.	حساس حرارة هواء السحب يعطي قراءة غير متوقعة.
+Check the sensor connector. It rarely leaves you stranded.	افحص موصل الحساس. نادرًا ما يتسبب في توقف السيارة.
+Intake air temperature sensor signal low.	إشارة حساس حرارة هواء السحب منخفضة.
+Check the sensor connector and wiring.	افحص موصل الحساس وأسلاكه.
+Intake air temperature sensor signal high.	إشارة حساس حرارة هواء السحب مرتفعة.
+The coolant temperature sensor reads out of range.	حساس حرارة سائل التبريد يعطي قراءة غير متوقعة.
+Don't trust the temperature gauge until it's checked. Make sure the radiator fan turns on.	لا تثق بمؤشر الحرارة حتى يتم فحصه. تأكد من أن مروحة الرديتر تعمل.
+Coolant temperature sensor signal low.	إشارة حساس حرارة سائل التبريد منخفضة.
+Without this reading the engine can overheat without warning. Check the coolant level and the sensor connector.	بدون هذه القراءة قد ترتفع حرارة المحرك دون تحذير. افحص مستوى سائل التبريد وموصل الحساس.
+Coolant temperature sensor signal high.	إشارة حساس حرارة سائل التبريد مرتفعة.
+The throttle position sensor reads out of range.	حساس وضع دواسة البنزين يعطي قراءة غير متوقعة.
+The engine may go into limp mode (low power). Check the throttle body and its connector.	قد يدخل المحرك وضع الطوارئ (قدرة منخفضة). افحص بوابة الخانق وموصلها.
+Throttle position sensor signal low.	إشارة حساس وضع دواسة البنزين منخفضة.
+It may go into limp mode. Check the throttle body connector.	قد يدخل وضع الطوارئ. افحص موصل بوابة الخانق.
+Throttle position sensor signal high.	إشارة حساس وضع دواسة البنزين مرتفعة.
+The engine takes too long to warm up for fuel control.	المحرك يتأخر كثيرًا في الوصول إلى حرارة التحكم في الخليط.
+Usually a thermostat stuck open or the temperature sensor. Have it checked at a shop.	غالبًا الثرموستات مفتوح أو حساس الحرارة. افحصه في الورشة.
+The coolant doesn't reach thermostat temperature.	سائل التبريد لا يصل إلى حرارة الثرموستات.
+Almost always a thermostat stuck open. It uses more fuel and heats the cabin poorly; replace it when you can.	غالبًا الثرموستات عالق مفتوحًا. يستهلك وقودًا أكثر ويدفئ المقصورة قليلًا؛ غيّره عندما تستطيع.
+Front oxygen sensor circuit fault (bank 1).	عطل في دائرة حساس الأكسجين الأمامي (الصف 1).
+Check the sensor connector. Fuel use will be a bit higher.	افحص موصل الحساس. سيزيد استهلاك الوقود قليلًا.
+The front oxygen sensor responds slowly.	حساس الأكسجين الأمامي يستجيب ببطء.
+The sensor is worn out. Replace it when you can.	الحساس قديم. غيّره عندما تستطيع.
+Front oxygen sensor heater fault.	عطل في سخّان حساس الأكسجين الأمامي.
+Check the fuse and the sensor connector. You can keep driving.	افحص الفيوز وموصل الحساس. يمكنك متابعة السير.
+Rear oxygen sensor heater fault.	عطل في سخّان حساس الأكسجين الخلفي.
+Lean mixture: more air is getting in or less fuel is arriving than it should.	خليط فقير: يدخل هواء أكثر أو يصل وقود أقل مما يجب.
+Look for vacuum leaks (hoses, intake gasket), check the MAF, fuel pressure and filter. It may lose power on long climbs.	ابحث عن تسريب تفريغ (الخراطيم، جوان مجمّع السحب)، وافحص حساس MAF وضغط الوقود والفلتر. قد يفقد قوته في الصعود الطويل.
+Rich mixture: more fuel is arriving than it should.	خليط غني: يصل وقود أكثر مما يجب.
+Check the air filter, the MAF, leaking injectors and the pressure regulator.	افحص فلتر الهواء وحساس MAF والبخاخات التي تقطّر ومنظّم الضغط.
+Engine temperature too high.	حرارة المحرك مرتفعة جدًا.
+Stop in a safe place and turn off the engine. Don't open the radiator cap while hot. Check the coolant, fan and belt.	توقف في مكان آمن وأطفئ المحرك. لا تفتح غطاء الرديتر وهو ساخن. افحص سائل التبريد والمروحة والسير.
+Fuel pump relay circuit fault.	عطل في دائرة مرحّل مضخة الوقود.
+The engine may stall without warning. Check the pump relay and fuse.	قد ينطفئ المحرك دون تحذير. افحص مرحّل المضخة وفيوزها.
+Cylinder {} injector fault.	عطل في بخاخ الأسطوانة {}.
+Cylinder {} may misfire. Check the injector connector.	قد تتعطل الأسطوانة {}. افحص موصل البخاخ.
+Misfires in several cylinders.	أخطاء احتراق في عدة أسطوانات.
+If the engine light is flashing, slow down and don't push the engine: the catalytic converter can be damaged. Check spark plugs, coils, fuel and vacuum leaks.	إذا كانت لمبة المحرك تومض، خفّف السرعة ولا تجهد المحرك: قد يتلف المحوّل الحفاز. افحص البواجي والكويلات والوقود وتسريب التفريغ.
+Misfire in cylinder {}.	خطأ احتراق في الأسطوانة {}.
+If the light is flashing, don't push the engine. Swap the cylinder {} coil with another to see if the misfire moves; check the spark plug.	إذا كانت اللمبة تومض، لا تجهد المحرك. بدّل كويل الأسطوانة {} مع كويل آخر لترى إن كان العطل ينتقل؛ وافحص البوجي.
+Knock sensor circuit fault.	عطل في دائرة حساس الطرق.
+The engine protects itself by retarding ignition: it will have less power. Use the recommended fuel and check the sensor connector.	المحرك يحمي نفسه بتأخير الإشعال: ستقل قوته. استخدم الوقود الموصى به وافحص موصل الحساس.
+Crankshaft position sensor fault.	عطل في حساس وضع عمود المرفق.
+The engine may stall or not restart. Avoid isolated places and check the sensor and its connector.	قد ينطفئ المحرك أو لا يعود للدوران. تجنّب الأماكن المعزولة وافحص الحساس وموصله.
+The crankshaft position sensor reads out of range.	حساس وضع عمود المرفق يعطي قراءة غير متوقعة.
+The engine may stall or not restart. Check the sensor and its connector.	قد ينطفئ المحرك أو لا يعود للدوران. افحص الحساس وموصله.
+Camshaft position sensor fault.	عطل في حساس وضع عمود الكامات.
+It may be hard to start or may stall. Check the sensor and its connector.	قد يصعب تشغيله أو ينطفئ. افحص الحساس وموصله.
+The camshaft sensor reads out of range.	حساس عمود الكامات يعطي قراءة غير متوقعة.
+Check the sensor, its connector and the timing.	افحص الحساس وموصله والتوقيت.
+Cylinder {} ignition coil circuit fault.	عطل في دائرة كويل الأسطوانة {}.
+Cylinder {} may misfire. Check the coil and its connector.	قد تتعطل الأسطوانة {}. افحص الكويل وموصله.
+The catalytic converter (bank 1) no longer cleans the exhaust as it should.	المحوّل الحفاز (الصف 1) لم يعد ينظّف الغازات كما يجب.
+You can keep driving. Before replacing it, rule out misfires, exhaust leaks and oxygen sensors.	يمكنك متابعة القيادة. قبل تغييره، استبعد أخطاء الاحتراق وتسريبات العادم وحساسات الأكسجين.
+Incorrect flow in the fuel vapor system (EVAP).	تدفق غير صحيح في نظام أبخرة الوقود (EVAP).
+It doesn't affect how the car drives. Check the purge valve.	لا يؤثر على القيادة. افحص صمام التنفيس.
+Small leak in the fuel vapor system (EVAP).	تسريب صغير في نظام أبخرة الوقود (EVAP).
+Make sure the fuel cap closes properly. It doesn't affect how the car drives.	تأكد من أن غطاء خزان الوقود يُغلق جيدًا. لا يؤثر على القيادة.
+Large leak in the fuel vapor system (EVAP).	تسريب كبير في نظام أبخرة الوقود (EVAP).
+Make sure the fuel cap is on and properly closed.	تأكد من أن غطاء خزان الوقود موجود ومُغلق جيدًا.
+Very small leak in the fuel vapor system (EVAP).	تسريب صغير جدًا في نظام أبخرة الوقود (EVAP).
+Check the fuel cap. It doesn't affect how the car drives.	افحص غطاء خزان الوقود. لا يؤثر على القيادة.
+Vehicle speed sensor fault.	عطل في حساس سرعة السيارة.
+The automatic transmission may shift badly and the speedometer may fail. Check the sensor and its connector.	قد يبدّل ناقل الحركة الأوتوماتيكي بشكل سيئ ويتعطل عدّاد السرعة. افحص الحساس وموصله.
+Idle control fault.	عطل في التحكم بالسرعة الخاملة.
+The engine may idle high or stall at idle. Clean the throttle body.	قد يبقى المحرك مسرّعًا أو ينطفئ في السرعة الخاملة. نظّف بوابة الخانق.
+Idle lower than expected.	السرعة الخاملة أقل من المتوقع.
+Clean the throttle body and check for vacuum leaks.	نظّف بوابة الخانق وابحث عن تسريب تفريغ.
+Idle higher than expected.	السرعة الخاملة أعلى من المتوقع.
+Usually a vacuum leak or a dirty throttle body.	غالبًا تسريب تفريغ أو بوابة خانق متسخة.
+System voltage low.	جهد النظام منخفض.
+The alternator may not be charging. Check the belt, the battery terminals and the alternator before a long trip.	قد لا يشحن الدينامو. افحص السير وأقطاب البطارية والدينامو قبل رحلة طويلة.
+System voltage high.	جهد النظام مرتفع.
+The alternator regulator may be failing and could damage the battery. Have it checked soon.	قد يكون منظّم الدينامو معطلًا ويتلف البطارية. افحصه قريبًا.
+Engine computer internal communication fault.	عطل اتصال داخلي في كمبيوتر المحرك.
+Check the computer grounds and connectors.	افحص التأريض وموصلات الكمبيوتر.
+Engine computer memory fault.	عطل في ذاكرة كمبيوتر المحرك.
+Take it to a shop.	خذه إلى الورشة.
+The automatic transmission logged a fault (read the transmission computer).	ناقل الحركة الأوتوماتيكي سجّل عطلًا (اقرأ كمبيوتر ناقل الحركة).
+There is another code stored in the transmission computer. If it stays in one gear (limp mode), drive gently to a shop.	يوجد رمز آخر محفوظ في كمبيوتر ناقل الحركة. إذا بقي على غيار واحد (وضع الطوارئ)، قد بهدوء إلى الورشة.
+Gear selector position sensor fault.	عطل في حساس وضع ذراع الغيارات.
+It may not start in P or N or may show the wrong gear. Check the range switch.	قد لا يدور في P أو N أو يعرض غيارًا خاطئًا. افحص مفتاح نطاق الغيار.
+Automatic transmission fluid temperature sensor circuit fault.	عطل في دائرة حساس حرارة زيت ناقل الحركة الأوتوماتيكي.
+Shifts may be harsh. Check the transmission fluid level and color and the sensor connector. Avoid towing or long steep climbs that strain the transmission.	قد يبدّل ناقل الحركة بخشونة. افحص مستوى زيت ناقل الحركة ولونه وموصل الحساس. تجنّب القَطر أو صعود المنحدرات الطويلة مع إجهاد ناقل الحركة.
+The automatic transmission fluid temperature sensor reads out of range.	حساس حرارة زيت ناقل الحركة الأوتوماتيكي يعطي قراءة غير متوقعة.
+Shifts may be harsh or it may go into limp mode. Check the transmission fluid level and color (dark or a burnt smell is a bad sign) and the sensor connector. On long climbs use a low gear and let the transmission rest.	قد يبدّل ناقل الحركة بخشونة أو يدخل وضع الطوارئ. افحص مستوى زيت ناقل الحركة ولونه (اللون الداكن أو رائحة الاحتراق علامة سيئة) وموصل الحساس. في الصعود الطويل استخدم غيارًا منخفضًا وأرح ناقل الحركة.
+Automatic transmission fluid temperature sensor signal low.	إشارة حساس حرارة زيت ناقل الحركة الأوتوماتيكي منخفضة.
+Check the sensor connector and wiring. Shifts may be harsh.	افحص موصل الحساس وأسلاكه. قد يبدّل ناقل الحركة بخشونة.
+Automatic transmission fluid temperature sensor signal high.	إشارة حساس حرارة زيت ناقل الحركة الأوتوماتيكي مرتفعة.
+Transmission input speed sensor fault.	عطل في حساس سرعة دخل ناقل الحركة.
+Shifts may be harsh or it may go into limp mode. Check the sensor and its connector.	قد يبدّل ناقل الحركة بخشونة أو يدخل وضع الطوارئ. افحص الحساس وموصله.
+Transmission output speed sensor fault.	عطل في حساس سرعة خرج ناقل الحركة.
+Shifts may be harsh and the speedometer may fail. Check the sensor and its connector.	قد يبدّل ناقل الحركة بخشونة ويتعطل عدّاد السرعة. افحص الحساس وموصله.
+Incorrect gear ratio (the transmission is slipping).	نسبة الغيار غير صحيحة (ناقل الحركة ينزلق).
+Check the transmission fluid level right away. Drive gently: pushing it further can damage it.	افحص مستوى زيت ناقل الحركة فورًا. قد بهدوء: الاستمرار في إجهاده قد يتلفه.
+Incorrect ratio in 1st gear: the transmission slips in first.	نسبة خاطئة في الغيار الأول: ناقل الحركة ينزلق في الأول.
+Check the transmission fluid level. Drive gently to a shop.	افحص مستوى زيت ناقل الحركة. قد بهدوء إلى الورشة.
+Incorrect ratio in 2nd gear: the transmission slips in second.	نسبة خاطئة في الغيار الثاني: ناقل الحركة ينزلق في الثاني.
+Incorrect ratio in 3rd gear: the transmission slips in third.	نسبة خاطئة في الغيار الثالث: ناقل الحركة ينزلق في الثالث.
+Incorrect ratio in 4th gear: the transmission slips in fourth.	نسبة خاطئة في الغيار الرابع: ناقل الحركة ينزلق في الرابع.
+Torque converter clutch circuit fault.	عطل في دائرة قابض محوّل العزم.
+It will use more fuel and the transmission will run hotter. Check the transmission fluid.	سيستهلك وقودًا أكثر وسترتفع حرارة ناقل الحركة. افحص زيت ناقل الحركة.
+The torque converter clutch doesn't engage or slips.	قابض محوّل العزم لا يعشّق أو ينزلق.
+The transmission runs hotter: avoid long demanding climbs and check the transmission fluid.	ترتفع حرارة ناقل الحركة: تجنّب الصعود الطويل الشاق وافحص زيت ناقل الحركة.
+Torque converter clutch electrical fault.	عطل كهربائي في قابض محوّل العزم.
+Check the transmission connector. It will use more fuel.	افحص موصل ناقل الحركة. سيستهلك وقودًا أكثر.
+Shift solenoid {} fault.	عطل في ملف تبديل الغيار {}.
+The transmission may stay in one gear. Drive gently to a shop.	قد يبقى ناقل الحركة على غيار واحد. قد بهدوء إلى الورشة.
+The rear oxygen sensor sees a lean mixture after the catalytic converter.	حساس الأكسجين الخلفي يرى خليطًا فقيرًا بعد المحوّل الحفاز.
+Check for exhaust leaks before the sensor.	ابحث عن تسريب في العادم قبل الحساس.
+The rear oxygen sensor sees a rich mixture after the catalytic converter.	حساس الأكسجين الخلفي يرى خليطًا غنيًا بعد المحوّل الحفاز.
+Check the oxygen sensors and the catalytic converter.	افحص حساسات الأكسجين والمحوّل الحفاز.
+Lean mixture at idle.	خليط فقير في السرعة الخاملة.
+Usually a vacuum leak. Check the hoses and the PCV valve.	غالبًا تسريب تفريغ. افحص الخراطيم وصمام PCV.
+Rich mixture at idle.	خليط غني في السرعة الخاملة.
+Check the injectors and the EVAP purge valve.	افحص البخاخات وصمام تنفيس EVAP.
+Misfire	أخطاء الاحتراق
+Fuel system	نظام الوقود
+Components	المكوّنات
+Heated catalyst	المحوّل الحفاز المسخّن
+Fuel vapor (EVAP)	أبخرة الوقود (EVAP)
+Secondary air	الهواء الثانوي
+Oxygen sensors	حساسات الأكسجين
+Oxygen sensor heater	سخّان حساسات الأكسجين
+Exhaust gas recirculation (EGR)	إعادة تدوير غازات العادم (EGR)
+Scanning: {}	جارٍ الفحص: {}
+Standard data (mode 01)…	البيانات القياسية (الوضع 01)…
+Vehicle information (mode 09)…	معلومات المركبة (الوضع 09)…
+Mode 01 · PID {}	الوضع 01 · PID {}
+Not connected	لا يوجد اتصال
+Interrupted	تمت المقاطعة
+Invalid address: {}	عنوان غير صالح: {}
+Apps	التطبيقات
+Scanner guide	دليل الماسح
+Guide	الدليل
+What to buy, how to connect it and what everything means · works offline	ماذا تشتري وكيف توصله وماذا يعني كل شيء · دون إنترنت
+Unlock	فتح
+Unlocks with a donation. Every Crux feature stays free.	يُفتح بتبرع. كل ميزات Crux تبقى مجانية.
+Unlocked on this screen. Thanks for your donation!	مفتوح على هذه الشاشة. شكرًا على تبرعك!
+Test: apply without a code again	تجربة: التطبيق دون رمز مرة أخرى
+Test: unlock like the regular version	تجربة: الفتح كما في النسخة العادية
+1. Donate 5 USD on Ko-fi: scan the code with your phone or go to {}.	1. تبرّع بـ 5 دولارات على Ko-fi: امسح الرمز بهاتفك أو ادخل إلى {}.
+2. In the donation message, write this screen's ID:	2. في رسالة التبرع اكتب معرّف هذه الشاشة:
+3. We'll send you a code STRD-XXXX-XXXX, usually the same day. Enter it under “I have a code”.	3. نرسل لك رمزًا STRD-XXXX-XXXX، غالبًا في اليوم نفسه. اكتبه في «لدي رمز».
+The theme stays on this screen. If you change head units or reset it, write to us with the new ID and we'll send you another code at no cost.	تبقى السمة على هذه الشاشة. إن غيّرت الراديو أو أعدت ضبطها، راسلنا بالمعرّف الجديد ونرسل لك رمزًا آخر دون تكلفة.
+Unlock {}	فتح {}
+I have a code	لدي رمز
+File via USB	ملف عبر USB
+This screen's ID: {}. You only need internet this once.	معرّف هذه الشاشة: {}. تحتاج إلى الإنترنت هذه المرة فقط.
+Enter your code	اكتب رمزك
+The code has 8 letters or numbers after STRD, for example STRD-7KQ2-M9XA.	الرمز فيه 8 حروف أو أرقام بعد STRD، مثل STRD-7KQ2-M9XA.
+Checking the code…	جارٍ التحقق من الرمز…
+No internet. Connect for a moment (for example, using your phone as a hotspot) and try again, or ask for the license file and copy it via USB.	لا يوجد إنترنت. اتصل لحظة (مثلًا عبر نقطة اتصال هاتفك) وحاول مجددًا، أو اطلب ملف الترخيص وانسخه عبر USB.
+We couldn't find that code for this screen. Check that it's typed correctly and that the ID you sent is {}.	لم نجد هذا الرمز لهذه الشاشة. تأكد من كتابته بشكل صحيح وأن المعرّف الذي أرسلته هو {}.
+Couldn't unlock	تعذّر الفتح
+Try again	حاول مجددًا
+Looking for the license on the screen and on USB drives…	جارٍ البحث عن الترخيص في الشاشة ووحدات USB…
+License not found	لم يُعثر على الترخيص
+Copy the file we sent you (stradaos-licencia.txt) to the root of a USB drive, plug it in and try again. It has to be for the ID {}.	انسخ الملف الذي أرسلناه (stradaos-licencia.txt) إلى جذر وحدة USB، وصلها وحاول مجددًا. يجب أن يكون للمعرّف {}.
+Done!	تم!
+{} is now unlocked on this screen. Thanks for supporting Crux.	تم فتح {} على هذه الشاشة. شكرًا لدعمك Crux.
+Apply now	تطبيق الآن
+1. Donate on Ko-fi, 5 USD for one theme or 8 USD for two: scan the code with your phone or go to {}.	1. تبرّع على Ko-fi بـ 5 دولارات لسمة واحدة أو 8 دولارات لسمتين: امسح الرمز بهاتفك أو ادخل إلى {}.
+2. In the donation message, write this screen's ID and which themes you want:	2. في رسالة التبرع اكتب معرّف هذه الشاشة والسمات التي تريدها:
+Unlocks with a 5 USD donation, or 8 USD for two themes. Every Crux feature stays free.	يُفتح بتبرع قدره 5 دولارات، أو 8 دولارات لسمتين. كل ميزات Crux تبقى مجانية.
+Use the scanner's speed	استخدام سرعة الماسح
+With the scanner connected, the home screen shows the car's speed instead of GPS speed: more accurate, no lag	عند توصيل الماسح، تعرض الشاشة الرئيسية سرعة السيارة بدل سرعة GPS: أدق وبلا تأخير
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000). USB cable: plug it into the screen and accept the permission Android asks for.\n3. Choose it above in “Scanner”.	1. صِل ماسح ELM327 بمنفذ OBD (تحت المقود) وشغّل الإشعال.\n2. بلوتوث: اقرنه بالرمز 1234 أو 0000. Wi-Fi: صِل جهاز السيارة بشبكة الماسح واكتب عنوان IP والمنفذ (غالبًا 192.168.0.10:35000). كابل USB: صِله بالشاشة ووافق على الإذن الذي يطلبه أندرويد.\n3. اختره أعلاه في «الماسح».
+USB cable scanner	ماسح بكابل USB
+ELM327 USB cable (CH340, FTDI, PL2303 or CP2102 chips)	كابل ELM327 USB (شرائح CH340 أو FTDI أو PL2303 أو CP2102)
+Paired Bluetooth, Wi-Fi (IP and port), USB cable or a simulated car for testing	بلوتوث مقترن أو Wi-Fi (IP والمنفذ) أو كابل USB أو سيارة محاكاة للتجربة
+I can't see any USB scanner connected. Plug the ELM327 USB cable into the screen (with an OTG adapter if needed), plug it into the OBD port with the ignition on and try again. Cables with a CH340, FTDI, PL2303 or CP2102 chip work.	لا أرى أي ماسح USB متصل. صِل كابل ELM327 USB بالشاشة (بمحوّل OTG إذا لزم)، وركّبه في منفذ OBD مع تشغيل المفتاح، ثم حاول مرة أخرى. تعمل الكابلات ذات شرائح CH340 أو FTDI أو PL2303 أو CP2102.
+I can't see the scanner's USB cable: check that it's plugged in	لا أرى كابل USB الخاص بالماسح: تأكد من توصيله
+Permission to use the USB cable is missing: accept it on the screen	إذن استخدام كابل USB غير موجود: وافق عليه على الشاشة
+The USB cable doesn't respond like an ELM327 scanner	كابل USB لا يستجيب كماسح ELM327
+This USB cable doesn't look like a scanner	لا يبدو كابل USB هذا ماسحًا
+Android didn't allow opening the USB cable	لم يسمح أندرويد بفتح كابل USB
+This device has no USB for accessories	هذا الجهاز لا يدعم USB للملحقات
+Couldn't set up the USB cable	تعذّر تجهيز كابل USB
+The USB cable has no data channel	كابل USB ليس له قناة بيانات
+Another app is using the USB cable	تطبيق آخر يستخدم كابل USB
+The USB cable didn't accept the speed	لم يقبل كابل USB السرعة
+The USB cable was disconnected	انفصل كابل USB
+Data panel	لوحة البيانات
+Panel data	بيانات اللوحة
+Maximum 6 values	6 بيانات كحد أقصى
+Up to 6 scanner values, for example RPM, speed, coolant and fuel consumption	حتى 6 بيانات من الماسح، مثل الدورات والسرعة وسائل التبريد واستهلاك الوقود
+Connect your OBD-II scanner	وصّل ماسح OBD-II
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. If it's Bluetooth, pair it first in the head unit's Bluetooth settings (PIN 1234 or 0000).\n3. Tap ⚙ to choose it, then Connect.\n\nCrux watches temperature, voltage, fuel mixture and trouble codes, and warns you by voice even while you use another app.	1. أدخل ماسح ELM327 في منفذ OBD (أسفل المقود) وشغّل الإشعال.\n2. إذا كان بلوتوث، اقرنه أولاً من إعدادات البلوتوث في الجهاز (الرمز 1234 أو 0000).\n3. اضغط ⚙ لاختياره ثم اتصال.\n\nيراقب Crux الحرارة والجهد وخليط الوقود وأكواد الأعطال، وينبّهك بالصوت حتى لو كنت في تطبيق آخر.
+Choose scanner	اختر الماسح
+Try with a simulated car	جرّب بسيارة محاكاة
+All normal for now.	كل شيء طبيعي حتى الآن.
+Monitor not running.	لا يوجد مراقب نشط.
+The car has no stored codes.	لا توجد أكواد محفوظة في السيارة.
+Checked on connect and every 30 seconds.	تُفحص عند الاتصال وكل 30 ثانية.
+Tap to see what to do	اضغط لمعرفة ما يجب فعله
+To have an AI explain the codes, add your API key (Claude, Groq, Gemini or another) in ⚙ → Artificial intelligence. Explanations are saved on the device and then work offline.	لكي يشرح الذكاء الاصطناعي الأكواد، أضف مفتاح API الخاص بك (Claude أو Groq أو Gemini أو غيرها) في ⚙ ← الذكاء الاصطناعي. تُحفظ الشروح في الجهاز وتعمل بعدها دون إنترنت.
+The check-engine light turns off and the data the garage uses for diagnosis is erased. If the fault persists, the code will come back. Write the codes down first.	ينطفئ ضوء المحرك وتُمسح البيانات التي تستخدمها الورشة للتشخيص. إذا استمر العطل سيعود الكود. دوّن الأكواد قبل ذلك.
+My vehicle (for the AI)	مركبتي (للذكاء الاصطناعي)
+Start the monitor when Crux starts	تشغيل المراقب عند بدء Crux
+E.g.: Kia Sorento 2010 2.4 petrol 4x4 automatic	مثال: Kia Sorento 2010 2.4 بنزين 4x4 أوتوماتيك
+The AI only receives the code, the vehicle you entered and the engine data; never your location. Each request is billed by your provider to your API key.	يستلم الذكاء الاصطناعي الكود والمركبة التي كتبتها وبيانات المحرك فقط، ولا يستلم موقعك أبداً. كل استعلام يحاسبك عليه مزوّدك عبر مفتاح API الخاص بك.
+alert above	تنبيه فوق
+alert below	تنبيه تحت
+alert above ±	تنبيه فوق ±
+With the engine running it should be 13.5 to 14.8 V. With the engine off, 12.4 to 12.8 V is normal.	والمحرك يعمل يجب أن يكون بين 13,5 و14,8 فولت. والمحرك متوقف، من 12,4 إلى 12,8 فولت طبيعي.
+Normal when running: 85 to 98 °C. It also warns if it rises more than 4 °C per minute above 95 °C.	الطبيعي أثناء التشغيل: من 85 إلى 98 °C. وينبّه أيضاً إذا ارتفعت أكثر من 4 °C في الدقيقة فوق 95 °C.
+How much the computer corrects the mixture. Positive = short of fuel (air leak); negative = too much fuel.	مقدار تصحيح الكمبيوتر للخليط. موجب = نقص في الوقود (تسرب هواء)؛ سالب = زيادة في الوقود.
+Information only: this value doesn't trigger alerts.	للمعلومة فقط: هذه القيمة لا تُصدر تنبيهات.
+VEHICLE	المركبة
+What each card shows	ماذا تعرض كل بطاقة
+Music, the vehicle monitor (temperature, voltage, RPM and alerts) or a live chart	الموسيقى أو مراقب المركبة (الحرارة والجهد والدورات والتنبيهات) أو رسم بياني مباشر
+Live chart	رسم بياني مباشر
+Player card chart	رسم بطاقة المشغّل
+Scanner value to chart (last 5 minutes)	قيمة الماسح المعروضة في الرسم (آخر 5 دقائق)
+Center card	البطاقة الوسطى
+The map, the vehicle monitor or a live chart. Without the map, Android Auto and CarPlay open from the button bar	الخريطة أو مراقب المركبة أو رسم بياني مباشر. دون الخريطة، يُفتح Android Auto وCarPlay من شريط الأزرار
+Center card chart	رسم البطاقة الوسطى
+Speed (GPS)	السرعة (GPS)
+Speed box	مربع السرعة
+GPS speed or, in large type, another scanner value (for example coolant temperature)	سرعة GPS أو، بخط كبير، قيمة أخرى من الماسح (مثل حرارة سائل التبريد)
+This card	هذه البطاقة
+Change this card…	تغيير هذه البطاقة…
+Which value to chart?	أي قيمة تُرسم؟
+Change what it shows…	تغيير ما تعرضه…
+◀  Move left	◀  نقل إلى اليسار
+Move right  ▶	نقل إلى اليمين  ▶
+Card width…	عرض البطاقة…
+Card width	عرض البطاقة
+Back to the default order and size	العودة إلى الترتيب والحجم المعتادين
+It's already on the left	هي بالفعل على اليسار
+It's already on the right	هي بالفعل على اليمين
+Wide	عريضة
+Extra wide	عريضة جداً
+✋  Adjust by touch (move and resize)	✋  ضبط بالإصبع (نقل وتغيير الحجم)
+Drag the handle between two cards to resize · drag a card to move it	اسحب المقبض بين بطاقتين لتغيير العرض · اسحب بطاقة لنقلها
+adjusts itself	يتكيّف تلقائياً
+TRIP	الرحلة
+ALTITUDE	الارتفاع
+grade —	الميل —
+Long-press to reset the trip or change the widgets	اضغط مطوّلاً لتصفير الرحلة أو تغيير الأدوات
+Remove this shortcut	إزالة هذا الاختصار
+Shortcut {}	اختصار {}
+Altitude, grade and heading	الارتفاع والميل والاتجاه
+Trip (km, time, consumption)	الرحلة (كم، الوقت، الاستهلاك)
+Vehicle value…	قيمة من المركبة…
+Shortcuts (3 apps)	اختصارات (3 تطبيقات)
+Vehicle value	قيمة من المركبة
+Widget	أداة
+Remove the strip	إزالة الشريط
+Widget strip	شريط الأدوات
+Which value to show?	أي قيمة تُعرض؟
+Remove the widget strip below	إزالة شريط الأدوات السفلي
+Widget strip below (altitude, trip, apps…)	شريط أدوات في الأسفل (الارتفاع، الرحلة، التطبيقات…)
+Drag the handles to resize · drag a card to move it · tap a widget to change it	اسحب المقابض لتغيير الأحجام · اسحب بطاقة لنقلها · اضغط على أداة لتغييرها
+Add widget strip	إضافة شريط أدوات
+Add a widget	إضافة أداة
+Adjust sizes by touch	ضبط الأحجام بالإصبع
+Remove this widget	إزالة هذه الأداة
+Shortcuts (apps)	اختصارات (تطبيقات)
+MUSIC	الموسيقى
+Music (song and controls)	الموسيقى (الأغنية وأزرار التحكم)
+Drag the handles to resize · drag a card to move it · tap a widget to change it · ✕ hides a card	اسحب المقابض لتغيير الأحجام · اسحب بطاقة لنقلها · اضغط على أداة لتغييرها · ✕ يخفي البطاقة
+Hide the vehicle card	إخفاء بطاقة المركبة
+Hide the music card	إخفاء بطاقة الموسيقى
+Show the vehicle card	إظهار بطاقة المركبة
+Show the music card	إظهار بطاقة الموسيقى
+The AI receives only the code, the vehicle you typed and the engine data; never your location. The VIN is sent only if you enable it here. Each query is charged by your provider with your API key.	يستلم الذكاء الاصطناعي الكود والمركبة التي كتبتها وبيانات المحرك فقط، ولا يستلم موقعك أبداً. لا يُرسل رقم VIN إلا إذا فعّلته هنا. كل استعلام يحاسبك عليه مزوّدك عبر مفتاح API الخاص بك.
+Android Auto / CarPlay apps with a notification: {} · media: {}	تطبيقات Android Auto / CarPlay مع إشعار: {} · وسائط: {}
+▶ with nothing playing opens your music app: {}	▶ بدون تشغيل يفتح تطبيق الموسيقى: {}
+no (Android Auto / CarPlay connected)	لا (Android Auto / CarPlay متصل)
+Music from any app (Android 5+): {}	موسيقى من أي تطبيق (Android 5+): {}
+not available on this Android	غير متاح في هذا الإصدار من Android
+notification access {} · reader connected {}	الوصول إلى الإشعارات {} · القارئ متصل {}
+YES	نعم
+NO	لا
+Music audio in the system: {}	صوت الموسيقى في النظام: {}
+Media sessions: {}	جلسات الوسائط: {}
+none (no app publishes what's playing)	لا شيء (لا يوجد تطبيق ينشر ما يُشغَّل)
+the reader didn't start	القارئ لم يبدأ
+no access ({})	لا يوجد وصول ({})
+HCN screen (sourceinfo service): {}	شاشة HCN (خدمة sourceinfo): {}
+not applicable (this screen isn't HCN)	لا ينطبق (هذه الشاشة ليست HCN)
+not tested	لم يُختبر
+connected, polled every 2 s (no events)	متصل، يُستعلم كل 2 ث (بدون إشعارات)
+connected, with service events	متصل، مع إشعارات الخدمة
+System Bluetooth (AVRCP): {}	بلوتوث النظام (AVRCP): {}
+no events	لا إشعارات
+{} events, the last one {} s ago: {}	{} إشعارات، آخرها منذ {} ث: {}
+Live traffic: {}	حركة المرور المباشرة: {}
+active	نشط
+inactive	غير نشط
+unit source: {}	مصدر الجهاز: {}
+last reading: {}	آخر قراءة: {}
+events received: {}	الإشعارات المستلمة: {}
+file tags: {}	وسوم الملف: {}
+{} s, {} s ago	{} ث، منذ {} ث
+simulated (test hook)	محاكاة (خطاف اختبار)
+read: «{}» — {} · {}/{} s · {}	مقروءة: «{}» — {} · {}/{} ث · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} ث
+playing	قيد التشغيل
+paused	متوقف مؤقتاً
+state ?	الحالة ؟
+Magnetic gray	رمادي مغناطيسي
+Pearl white	أبيض لؤلؤي
+Deep black	أسود داكن
+Platinum gray	رمادي بلاتيني
+Graphite	غرافيت
+Racing red	أحمر سباق
+Arctic blue	أزرق قطبي
+Modern beige	بيج عصري
+Next service	الصيانة التالية
+The Carbono theme car, seen from above. You can also change it with a long press on the car.	سيارة سمة Carbono من الأعلى. يمكنك تغييرها أيضاً بضغطة طويلة على السيارة.
+Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	بطاقات أنيقة على خلفية كربونية بملمس خفيف وضوء ناعم من الأسفل (أو رمادي لؤلؤي في الوضع الفاتح). مركبتك بحجم كبير مع عداد السرعة وأقرب صيانتين، والخريطة مع المشغّل والطقس فوقها، وشريط تطبيقات على شكل كبسولة.

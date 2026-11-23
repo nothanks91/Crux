@@ -1,4 +1,4 @@
-# Crux · zh translation. Format: english<TAB>translation. See I18n.java.
+﻿# Crux · zh translation. Format: english<TAB>translation. See I18n.java.
 Camera	相机
 Files	文件
 Settings	设置
@@ -1285,3 +1285,771 @@ no	否
 Hospital	医院
 Hotel	酒店
 Error	错误
+{}\n    → {}	{}\n    → {}
+Saved to:\n{}\n\nCopy the StradaDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	已保存到：\n{}\n\n将 StradaDiag 文件夹复制到 USB 存储设备，并在 GitHub 上的 Crux 仓库中将它附加到一个“issue”。
+App: {}	应用：{}
+{} (GPS)	{}（GPS）
+Tell us your screen model and its Android version. You can attach the StradaDiag folder (System → Export diagnostics).	请说明你的车机型号和 Android 版本。你可以附上 StradaDiag 文件夹（系统 → 导出诊断信息）。
+Open Headunit · USB	Open Headunit · USB
+Crux ✓	Crux ✓
+Real	实际
+• {}: {}	• {}：{}
+Technical log to send to the developer (it is kept in Spanish).	发送给开发者的技术日志（以西班牙语保存）。
+Layout	布局
+Screen layout	屏幕布局
+Automatic: based on the screen's shape. Choose Vertical if your screen is vertical and looks small in the middle	自动：根据屏幕形状。如果你的屏幕是竖屏且显示得很小、居中，请选择竖屏
+Horizontal	横屏
+Vertical	竖屏
+you can choose it in Settings → Home screen → Layout	可在 设置 → 主屏幕 → 布局 中选择
+Usable screen area:	屏幕可用区域：
+Schedule	时间安排
+Sunrise and sunset: calculated with GPS, no internet	日出和日落：通过 GPS 计算，无需联网
+Fixed hours	固定时间
+Sunrise and sunset	日出和日落
+dark from sunset to sunrise	从日落到日出为深色
+Waiting for GPS location	正在等待 GPS 位置
+Uses the fixed hours in the meantime	在此期间使用固定时间
+Order	排序
+Recently used	最近使用
+Recently installed	最近安装
+Manual	手动
+App order	应用顺序
+Long-press an app and choose “Move” to change its place	长按应用并选择“移动”来改变它的位置
+Move	移动
+Tap the spot where you want to put “{}”	点按要放置“{}”的位置
+Idle screen	待机屏幕
+If you don't touch the screen for a while, it turns black with the time, date and speed. One tap brings it back	一段时间不触摸屏幕后，屏幕会变黑并显示时间、日期和车速。轻点一下即可退出
+1 minute	1 分钟
+{} minutes	{} 分钟
+After	之后
+Time without touching the screen	未触摸屏幕的时间
+With the speedometer style you prefer	使用你喜欢的车速表样式
+No speed	不显示车速
+Text color	文字颜色
+White	白色
+Soft gray	柔和灰
+Amber	琥珀色
+Preview now	立即预览
+Tap the screen to go back	点按屏幕返回
+Stopover	途经点
+Personalization	个性化
+Change the look of the home screen with one tap. You can still fine-tune every detail in the other sections.	轻点一下即可更改主屏幕的外观。你仍可在其他部分调整每个细节。
+Free themes	免费主题
+Premium themes	高级主题
+Coming soon	即将推出
+Exclusive themes for those who support Crux with a donation. Every feature stays free.	为通过捐赠支持 Crux 的用户提供的专属主题。所有功能仍然免费。
+In use	使用中
+Theme applied:	已应用主题：
+Classic	经典
+Music on the left	音乐在左侧
+Wide map	宽地图
+Minimal	极简
+Vehicle on the left, map in the middle and music on the right	车辆在左、地图居中、音乐在右
+Map on top; below, vehicle on the left and music on the right	地图在上；下方车辆在左、音乐在右
+Music on the left, map in the middle and vehicle on the right	音乐在左、地图居中、车辆在右
+Map on top; below, music on the left and vehicle on the right	地图在上；下方音乐在左、车辆在右
+No vehicle card: wider map, speedometer bottom left and music on the right	不显示车辆卡片：地图更宽，车速表在左下角，音乐在右
+No vehicle card: taller map with the speedometer bottom left and full-width music	不显示车辆卡片：地图更高，车速表在左下角，音乐占满宽度
+Music on the left, speedometer bottom right, connection panel folded and compact bar	音乐在左，车速表在右下角，连接面板收起，紧凑栏
+Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar	几乎全屏地图：车速表在右下角，连接面板收起，音乐占满宽度，紧凑栏
+Each theme adapts on its own to the screen orientation.	每个主题都会自动适应屏幕方向。
+Premium theme	高级主题
+Aurora in use	Aurora 使用中
+The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.	该主题会排布主屏幕。移除它（在个性化中）后，这里的卡片、栏和车速表会重新生效。
+Premium theme removed	已移除高级主题
+Premium	高级
+Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.	柔和带颗粒的彩色弧形背景、半透明卡片、大号时钟，顶部有音乐、车辆和天气，全宽地图和胶囊形栏。「仅地图」按钮可放大地图。
+Follows the light or dark mode from Appearance.	跟随外观中的浅色或深色模式。
+Remove the premium theme	移除高级主题
+Apply	应用
+Test version: can be applied without a code.	测试版：无需代码即可应用。
+Coming soon with a donation. All features stay free.	即将通过捐赠提供。所有功能仍然免费。
+Cobalt	钴蓝
+Night blue in three columns: the map fades into the player with a round cover, and your vehicle shows the speedometer on top, its photo in the middle and maintenance below. The temperature sits above the map.	三栏夜蓝风格：地图渐隐到圆形封面的播放器，车辆卡片上方是车速表、中间是车辆照片、下方是保养。温度显示在地图上方。
+Free	免费
+Free for everyone. Upcoming premium themes will be unlocked with a donation.	对所有人免费。之后的高级主题将通过捐赠解锁。
+Screen brightness	屏幕亮度
+Sunrise and sunset: calculated with GPS, no internet. Brightness: for screens that dim when you turn on the lights	日出和日落：用 GPS 计算，无需联网。亮度：适用于开车灯时会调暗的屏幕
+Current brightness	当前亮度
+Turn the car lights on and off to see how much it changes	开关车灯，看看亮度变化多少
+Dark when brightness is below	亮度低于此值时为深色
+Pick a level between your daytime and nighttime brightness	在白天和夜间亮度之间选一个值
+This screen doesn't report its brightness	此屏幕不提供亮度信息
+Gulf countries	海湾国家
+Northern Ireland	北爱尔兰
+Canary Islands	加那利群岛
+Time in Crux: {}	Crux 中的时间：{}
+Last time from Bluetooth: {}	蓝牙最后一次的时间：{}
+Charcoal background (pearl in light mode) with a diagonal beam of light. On the left, the speedometer and a top-down car that turns its headlights on at night; in the center, the map blended into the background; on the right, the hourly weather and your upcoming maintenance, with the player and the app bar below.	炭黑背景（浅色模式下为珍珠白），一道光束斜向穿过。左侧是车速表和一辆俯视的汽车，夜间会打开前灯；中间是融入背景的地图；右侧是逐小时天气和即将到来的保养项目，下方是播放器和应用栏。
+Car color	车身颜色
+The car in the Faro theme, seen from above. You can also change it by long-pressing the car.	Faro 主题中的俯视汽车。也可以长按汽车来更换。
+Map intensity	地图浓度
+How visible the map is over the background. Auto makes it stronger on the simple screens of car radios and softer on high-end screens. Turn it up if it's hard to see in the sun.	地图在背景上的清晰程度。“自动”会在车机的普通屏幕上加强显示，在高端屏幕上保持柔和。如果在阳光下看不清，请调高。
+Black	黑色
+No maintenance scheduled	没有已安排的保养
+Tap to add one	点按即可添加
+Navigate	导航
+Music playing	正在播放音乐
+Tap to see the song	点按查看歌曲
+See the song from your apps	查看应用中的歌曲
+To show the song, artist and cover from Spotify, YouTube Music and other apps, Crux needs “Notification access”. It only uses it to read what's playing: nothing is stored or sent.	要显示 Spotify、YouTube Music 等应用的歌曲、歌手和封面，Crux 需要“通知使用权”。它只用来读取正在播放的内容：不会保存或发送任何信息。
+Don't show again	不再显示
+This screen doesn't have the “Notification access” setting. You can turn it on once from a computer with ADB:	此屏幕没有“通知使用权”设置。可以用装有 ADB 的电脑开启一次：
+Spotify, YouTube Music and other apps on the screen (notification access)	屏幕上的 Spotify、YouTube Music 和其他应用（通知使用权）
+Delay before switching to dark	切换到深色前的等待
+How long the change (lights on, low brightness…) must last before going dark	变化（车灯开启、亮度降低……）需持续多久才切换到深色
+Delay before switching to light	切换到浅色前的等待
+Useful if, when you turn off the car at night, the lights go off and the screen suddenly turns light	适用于夜间熄火时车灯熄灭、屏幕突然变成浅色的情况
+No delay	不等待
+Head unit brand	屏幕品牌
+Generic	通用
+Detected:	已检测到：
+No brand with its own features was detected	未检测到具有专属功能的品牌
+Car data	车辆数据
+Current reading	当前读数
+com.syu.ms service:	com.syu.ms 服务：
+no CAN box	无 CAN 盒
+Waiting for data	等待数据
+Car lights	车灯
+No data	无数据
+not connected	未连接
+connecting	正在连接
+connected	已连接
+disconnected	已断开
+com.syu.ms not found	未找到 com.syu.ms
+com.syu.ms didn't respond	com.syu.ms 无响应
+com.syu.ms restarted	com.syu.ms 已重启
+Theme by the lights, battery and outside temperature	随车灯切换主题、电瓶电压和车外温度
+FYT head units (com.syu.ms)	FYT 屏幕 (com.syu.ms)
+lights detected	已检测到车灯
+Auto: by schedule. System: follows the car's lights (FYT head unit)	自动：按时间表。系统：跟随车灯（FYT 屏幕）
+Delay theme changes	主题切换等待
+Avoids sudden changes, e.g. when turning off the car at night	避免突然切换，例如夜间熄火时
+To follow them, choose Appearance → Theme → Mode → System	如需跟随，请选择 外观 → 主题 → 模式 → 系统
+Choose which car data appears at the top, next to Wi-Fi	选择在顶部 Wi-Fi 旁显示哪些车辆数据
+Battery voltage	电瓶电压
+Measured by the head unit; doesn't need the CAN box	由屏幕测量；无需 CAN 盒
+Outside temperature	车外温度
+From the car's sensor; needs the CAN box	来自车辆传感器；需要 CAN 盒
+FYT screen detected: choose it in Your vehicle → Head unit	检测到 FYT 屏幕：请在 你的车辆 → 车机 中选择
+this screen doesn't report the lights	此屏幕不提供车灯信息
+OBD-II scanner	OBD-II 诊断仪
+Turn on the engine monitor in “OBD-II scanner”	请在“OBD-II 诊断仪”中打开发动机监测
+Engine monitor	发动机监测
+It's off: turn it on to connect the scanner	已关闭：打开后即可连接诊断仪
+Status	状态
+Open the vehicle panel	打开车辆面板
+Gauges, alerts and codes on top of your theme	在当前主题之上显示仪表、警报和故障码
+Diagnostics	诊断
+What Crux watches and when it speaks up	Crux 监测哪些数据以及何时语音提醒
+All normal	一切正常
+What they mean and what to do; clear them with the engine off	含义与处理方法；请在发动机熄火时清除
+Every value your car provides, with charts	车辆提供的每项数据，附图表
+More	更多
+Optional: explains codes for your specific car	可选：针对你的车辆解释故障码
+Engine, protocol, panel and full scan	发动机、协议、面板和完整扫描
+Paired Bluetooth, Wi-Fi (IP and port) or a simulated car for testing	已配对的蓝牙、Wi-Fi（IP 和端口）或用于测试的模拟车辆
+Pair the scanner without leaving Crux (PIN 1234 or 0000)	无需离开 Crux 即可配对诊断仪（PIN 1234 或 0000）
+Reconnect	重新连接
+Connect when Crux starts	Crux 启动时连接
+Alerts work even while you're in another app (with a persistent notification)	即使在其他应用中警报也能工作（带常驻通知）
+How to connect the scanner	如何连接诊断仪
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000).\n3. Choose it above in “Scanner”.	1. 将 ELM327 诊断仪插入 OBD 接口（方向盘下方）并打开点火开关。\n2. 蓝牙：用 PIN 1234 或 0000 配对。Wi-Fi：将车机连接到诊断仪的网络并输入其 IP 和端口（几乎总是 192.168.0.10:35000）。\n3. 在上方“诊断仪”中选择它。
+What the scanner replied (to report a problem)	诊断仪的回复（用于报告问题）
+All normal for now	目前一切正常
+Alert	警报
+Warning	提醒
+Notices	提醒
+Speaks even while you're in Waze or playing music	使用 Waze 或播放音乐时也会播报
+Open the panel on a serious alert	出现严重警报时打开面板
+For example, the engine very hot or the battery not charging	例如发动机过热或电瓶不充电
+More than 4 °C per minute with the engine warm	发动机热车时每分钟上升超过 4 °C
+When each value alerts	各项数据何时报警
+Codes stored in the car	车辆中保存的故障码
+The car has no stored codes	车辆没有保存的故障码
+Checked when connecting and every 30 seconds	连接时及每 30 秒检查一次
+Check engine light on	发动机故障灯亮
+The engine computer confirmed a fault	发动机电脑已确认故障
+With the engine off and the ignition on. Write the codes down first: it can't be undone	发动机熄火、点火开关打开时进行。请先记下故障码：此操作无法撤销
+Connect the scanner to see the data	连接诊断仪以查看数据
+Charts	图表
+Up to 3 values at a time, from 1 to 30 minutes	最多同时 3 项数据，1 至 30 分钟
+Your own: each request is billed by your provider	使用你自己的密钥：每次请求由服务商计费
+Privacy	隐私
+What is sent	发送哪些内容
+Only the code, the vehicle you enter and the engine data at that moment; never your location. Answers are saved on the head unit	仅发送故障码、你填写的车辆信息及当时的发动机数据；绝不发送你的位置。回答保存在车机上
+Your vehicle (for the AI)	你的车辆（供 AI 使用）
+Make, model, year, engine and transmission	品牌、型号、年份、发动机和变速箱
+Uniquely identifies your car. Off by default	可唯一识别你的车辆。默认关闭
+Test	测试
+Asks about a sample code	询问一个示例故障码
+Engine	发动机
+To calculate fuel consumption on engines without a MAF sensor	用于计算没有 MAF 传感器的发动机油耗
+Automatic almost always; force one if the scanner doesn't detect it	几乎总是自动；若诊断仪检测不到可强制指定
+Vehicle panel	车辆面板
+Panel side	面板位置
+Edge tab	边缘拉手
+Tap or swipe the tab to open the panel. Without it, open it with a bar button	点按或滑动拉手打开面板。没有拉手时，可用快捷栏按钮打开
+Report of every standard value and the manufacturer's own. Read-only	报告每项标准数据及品牌专有数据。只读
+View the last report	查看最近的报告
+With an ELM327 scanner over Wi-Fi or Bluetooth: temperature, battery, voice alerts and trouble codes	使用 Wi-Fi 或蓝牙 ELM327 诊断仪：温度、电瓶、语音警报和故障码
+Also with the edge tab or a bar button	也可通过边缘拉手或快捷栏按钮打开
+Vehicle (OBD-II)	车辆 (OBD-II)
+Not chosen	未选择
+Alert above	高于时警报
+Alert below	低于时警报
+Alert above ±	高于 ± 时警报
+No	否
+For an AI to explain the codes, enter your API key (Claude, Groq, Gemini or another) in Settings → Your vehicle → OBD-II scanner → Artificial intelligence. Explanations are saved on the device and then work offline.	要让 AI 解释故障码，请在 设置 → 你的车辆 → OBD-II 诊断仪 → 人工智能 中填写你的 API 密钥（Claude、Groq、Gemini 或其他）。解释会保存在设备上，之后无需联网即可查看。
+The check engine light turns off and the data the garage uses for diagnosis is erased; emission monitors are reset too. It can't be undone and, if the fault persists, the code will come back. Write the codes down first.	发动机故障灯会熄灭，维修厂用于诊断的数据会被清除，排放监测也会重置。此操作无法撤销，若故障仍在，故障码会再次出现。请先记下故障码。
+E.g.: Kia Picanto 2019 1.2 petrol manual	例如：Kia Picanto 2019 1.2 汽油 手动挡
+Not set	未设置
+Scanning… progress shows in the scanner status	正在扫描… 进度显示在诊断仪状态中
+There's no report yet	还没有报告
+No active monitor	没有运行中的监测
+No stored codes	没有保存的故障码
+Checked when connecting	连接时检查
+See all	查看全部
+1 active	1 个
+{} active	{} 个
+Vehicle	车辆
+Vehicle monitor	车辆监测
+Battery	电瓶
+Engine load	发动机负荷
+Throttle	节气门
+Intake air	进气温度
+Short fuel trim	短期燃油修正
+Long fuel trim	长期燃油修正
+Air flow	空气流量
+Manifold pressure	进气歧管压力
+Engine fuel rate	发动机油耗
+Fuel rate	每小时油耗
+Engine oil	机油
+Engine data	发动机数据
+Engine displacement	发动机排量
+Engine displacement (liters)	发动机排量（升）
+Protocol	协议
+CAN 11-bit · 500 kbps	CAN 11 位 · 500 kbps
+CAN 29-bit · 500 kbps	CAN 29 位 · 500 kbps
+CAN 11-bit · 250 kbps	CAN 11 位 · 250 kbps
+CAN 29-bit · 250 kbps	CAN 29 位 · 250 kbps
+Enter a number between 0.5 and 8	请输入 0.5 到 8 之间的数字
+Connecting to the scanner…	正在连接诊断仪…
+Connected	已连接
+Waiting for the car (ignition off?)	等待车辆（点火开关关闭？）
+Scanner connected. Watching the engine.	诊断仪已连接。正在监测发动机。
+Lost connection to the scanner.	与诊断仪的连接已断开。
+Codes cleared.	故障码已清除。
+The car didn't accept clearing the codes.	车辆不接受清除故障码。
+The scanner can't talk to the car. Is the ignition on?	诊断仪无法与车辆通信。点火开关打开了吗？
+The scanner isn't responding	诊断仪无响应
+The scanner closed the connection	诊断仪关闭了连接
+Bluetooth is off	蓝牙已关闭
+This device has no Bluetooth	此设备没有蓝牙
+Couldn't connect	无法连接
+Engine overheating: {}	发动机过热：{}
+Coolant high: {}	冷却液温度高：{}
+Coolant rising fast: {} °C	冷却液温度快速上升：{} °C
+Voltage high: {}	电压过高：{}
+Voltage low: {}	电压过低：{}
+RPM very high: {}	转速过高：{}
+Engine working very hard: {}	发动机负荷过大：{}
+Intake air very hot: {}	进气温度过高：{}
+Low fuel: {}	燃油不足：{}
+Engine oil very hot: {}	机油温度过高：{}
+Trouble code {}	故障码 {}
+Pending code {}	待定故障码 {}
+check the details on the screen	请查看屏幕上的详情
+Stop somewhere safe and turn off the engine. Don't open the radiator cap while hot. Let it cool, then check the coolant level, the radiator fan and the belt.	请在安全处停车并熄火。发动机热时不要打开水箱盖。待冷却后检查冷却液液位、电子风扇和皮带。
+Ease off: use a lower gear, turn off the A/C and, if it keeps rising, set the heater to maximum and find a place to stop.	降低负荷：换低挡、关闭空调；若仍在上升，把暖风开到最大并寻找停车地点。
+Ease off: use a lower gear, turn off the A/C and check that the radiator fan turns on.	降低负荷：换低挡、关闭空调，并确认电子风扇已启动。
+The alternator is overcharging and may damage the battery. Have it checked soon.	发电机充电过度，可能损坏电瓶。请尽快检查。
+The alternator isn't charging properly: turn off what you don't need (A/C, extra lights) and get to a garage before the battery runs flat. Check the belt.	发电机充电不正常：关闭不需要的设备（空调、额外灯光），在电瓶耗尽前前往维修厂。检查皮带。
+Slow down or use a higher gear. On descents, engine-brake without entering the red zone.	减速或换高挡。下坡时用发动机制动，不要进入红区。
+The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.	发动机已满负荷运转一段时间。长上坡时换低挡，让发动机和变速箱休息。
+The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.	进入发动机的空气很热，因此动力下降。如果停着，请移到通风处。
+Refuel at the next station. In the mountains there may be none further on.	请在下一个加油站加油。山区可能再没有加油站。
+The engine is getting less fuel than it needs: it could be a vacuum leak, the fuel filter or the MAF sensor. It may lose power on climbs.	发动机得到的燃油少于所需：可能是真空泄漏、燃油滤清器或 MAF 传感器问题。上坡时可能无力。
+The engine is getting more fuel than it needs: check the air filter, the MAF sensor or a leaking injector.	发动机得到的燃油多于所需：检查空气滤清器、MAF 传感器或是否有喷油嘴泄漏。
+Ease off and check the oil level when you can stop.	降低负荷，能停车时检查机油液位。
+code	个故障码
+codes	个故障码
+Body (airbag, seat belts, lights, locks…)	车身（安全气囊、安全带、灯光、门锁…）
+Chassis (ABS brakes, steering, suspension, 4x4)	底盘（ABS 制动、转向、悬挂、四驱）
+Communication between the car's computers	车辆各电脑之间的通信
+Engine: air and fuel mixture	发动机：空燃混合
+Engine: ignition and misfires	发动机：点火与失火
+Emission control	排放控制
+Speed, idle and auxiliary inputs	车速、怠速和辅助输入
+Engine computer and its outputs	发动机电脑及其输出
+Transmission	变速箱
+Engine or transmission (hybrid or other)	发动机或变速箱（混动或其他）
+manufacturer-specific code	厂商专用故障码
+The API key isn't valid	API 密钥无效
+The AI is busy or out of credit. Try again later.	AI 繁忙或余额不足。请稍后再试。
+The AI declined to answer	AI 拒绝回答
+The AI returned an empty answer	AI 返回了空回答
+Check engine	发动机故障灯
+Connect	连接
+Simulated car	模拟车辆
+Live	实时
+Alerts	警报
+Trouble codes	故障码
+Pending	待定
+Serious	严重
+Minor	轻微
+Check	需检查
+Clear codes	清除故障码
+What to do	处理方法
+AI explanation	AI 解释
+This code isn't in the offline table: it's usually a manufacturer-specific code. The AI can explain it.	此故障码不在离线表中：通常是厂商专用故障码。AI 可以解释它。
+Note: airbag, ABS and body codes usually can't be read with generic OBD-II; if it shows here, the car reports it to the engine computer.	注意：安全气囊、ABS 和车身故障码通常无法通过通用 OBD-II 读取；若出现在这里，说明车辆将其上报给了发动机电脑。
+Ask the AI again	再次询问 AI
+Explain with AI	用 AI 解释
+Asking the AI…	正在询问 AI…
+Couldn't reach the AI	无法连接 AI
+Turn off the engine and leave only the ignition on to clear the codes.	请熄火并只保持点火开关打开以清除故障码。
+Clear the trouble codes?	清除故障码？
+Scanner	诊断仪
+Artificial intelligence	人工智能
+Not set up	未设置
+Voice alerts	语音警报
+Yes	是
+Connection log	连接日志
+Vehicle settings	车辆设置
+Your vehicle: make, model, year, engine and transmission	你的车辆：品牌、型号、年份、发动机和变速箱
+Wi-Fi scanner (enter IP and port)	Wi-Fi 诊断仪（输入 IP 和端口）
+Simulated car (for testing)	模拟车辆（用于测试）
+No paired Bluetooth scanners: pair it in the head unit's settings	没有已配对的蓝牙诊断仪：请在车机设置中配对
+Choose your scanner	选择你的诊断仪
+Wi-Fi scanner IP and port	Wi-Fi 诊断仪的 IP 和端口
+Enter IP:port, for example 192.168.0.10:35000	请输入 IP:端口，例如 192.168.0.10:35000
+Provider	服务商
+Model	模型
+API address	API 地址
+Delete the API key	删除 API 密钥
+Warning above	高于时提醒
+Warning below	低于时提醒
+Warning above ±	高于 ± 时提醒
+Other OpenAI-compatible	其他兼容 OpenAI 的服务
+choose…	选择…
+Test the AI	测试 AI
+Enter the API key first	请先输入 API 密钥
+Fetching the provider's models…	正在获取服务商的模型…
+recommended	推荐
+Type another…	输入其他…
+Asking about sample code P0711…	正在询问示例故障码 P0711…
+The AI works · sample P0711	AI 工作正常 · 示例 P0711
+Back	返回
+Choose the AI model in the settings	请在设置中选择 AI 模型
+Enter the API address in the settings	请在设置中填写 API 地址
+Scanning	正在扫描
+Scan finished.	扫描完成。
+The scan was interrupted	扫描已中断
+Scan everything the car provides	扫描车辆提供的全部数据
+Connect the scanner with the ignition on (ideally with the engine running) and try again.	请在点火开关打开（最好发动机运转）时连接诊断仪，然后重试。
+Asks the car for every standard value and for the manufacturer's own engine and transmission data. Takes up to 2 minutes and alerts pause meanwhile, so do it while stopped. It only reads; it changes nothing in the car.	向车辆询问每项标准数据以及品牌专有的发动机和变速箱数据。最多需要 2 分钟，期间警报暂停：请在停车时进行。只读取，不会更改车辆任何设置。
+Scan	扫描
+What your car provides	你的车辆提供的数据
+Fuel consumption	油耗
+calculated	计算值
+Dashboard	仪表盘
+All data	全部数据
+Live data	实时数据
+Emission monitors	排放监测
+✓ ready · ✗ test not finished yet (normal after clearing codes or disconnecting the battery).	✓ 就绪 · ✗ 测试尚未完成（清除故障码或断开电瓶后属正常）。
+Catalyst	三元催化器
+Ask the AI	询问 AI
+Adjust this alert	调整此警报
+Alerts to watch	要监测的警报
+Fast coolant rise	冷却液温度快速上升
+New trouble codes (voice alert)	新故障码（语音提醒）
+warning	提醒
+alert	警报
+low	低
+Watch	监测
+Factory values	出厂值
+Enter a number	请输入数字
+Engine data when the fault was recorded	记录故障时的发动机数据
+Search for nearby Bluetooth scanners	搜索附近的蓝牙诊断仪
+Paired	已配对
+paired	已配对
+Couldn't pair. Try PIN 1234 or 0000.	无法配对。请尝试 PIN 1234 或 0000。
+Without location permission Android won't allow searching for Bluetooth devices	没有位置权限时，Android 不允许搜索蓝牙设备
+No devices found. Is the scanner plugged in and the ignition on?	未找到设备。诊断仪已插好且点火开关已打开吗？
+Searching… (plug in the scanner and turn the ignition on)	正在搜索…（插好诊断仪并打开点火开关）
+Pairing… if asked for a PIN, enter 1234 or 0000	正在配对… 若要求 PIN，请输入 1234 或 0000
+Pair it in the head unit's Bluetooth settings	请在车机的蓝牙设置中配对
+Scanners are usually called OBDII, OBD2, V-LINK or Vgate.	诊断仪通常名为 OBDII、OBD2、V-LINK 或 Vgate。
+Search again	重新搜索
+Live charts	实时图表
+Slide your finger over a chart to see the value at each moment. Tap the items above to compare up to 3.	在图表上滑动手指可查看每一时刻的数值。点按上方数据最多可比较 3 项。
+min	最小
+max	最大
+avg	平均
+now	现在
+ago	前
+Waiting for data…	等待数据…
+Monitor off · tap to connect	监测已关闭 · 点按连接
+monitor off	监测已关闭
+Monitor off	监测已关闭
+limit	限值
+width	宽度
+APPS	应用
+normal	正常
+Ignition timing	点火提前角
+O2 sensor bank 1	氧传感器 第1列
+O2 sensor bank 1 sensor 2	氧传感器 第1列 传感器2
+Run time	运行时间
+Distance with check engine light	故障灯亮后的行驶距离
+Commanded EGR	EGR 指令值
+Warm-ups since codes cleared	清码后的暖机次数
+Distance since codes cleared	清码后的行驶距离
+Barometric pressure	大气压力
+Catalyst bank 1	催化器 第1列
+Catalyst bank 1 sensor 2	催化器 第1列 传感器2
+Absolute load	绝对负荷
+Commanded equivalence ratio	指令当量比
+Relative throttle	相对节气门
+Throttle B	节气门 B
+Pedal D	踏板 D
+Pedal E	踏板 E
+Commanded throttle	指令节气门
+Time with check engine light	故障灯亮的时间
+Time since codes cleared	清码后的时间
+O2 trim bank 1	氧修正 第1列
+O2 trim bank 1 sensor 2	氧修正 第1列 传感器2
+API key	API 密钥
+Send the VIN to the AI	将 VIN 发送给 AI
+RPM	转速
+Lean mixture ({}): {}	混合气过稀（{}）：{}
+Rich mixture ({}): {}	混合气过浓（{}）：{}
+Intake camshaft more advanced than expected (CVVT phaser).	进气凸轮轴提前超出预期（CVVT 调节器）。
+Check the oil level and condition: the phaser works on oil pressure. If the oil is fine, check the OCV solenoid valve.	检查机油液位和状态：调节器靠机油压力工作。若机油正常，检查 OCV 电磁阀。
+Intake camshaft more retarded than expected (CVVT phaser).	进气凸轮轴滞后超出预期（CVVT 调节器）。
+Check the oil level and condition. If it persists, check the OCV valve and the timing chain.	检查机油液位和状态。若仍存在，检查 OCV 阀和正时链条。
+Exhaust camshaft more advanced than expected.	排气凸轮轴提前超出预期。
+Check the oil level and condition. If it persists, check the exhaust OCV valve.	检查机油液位和状态。若仍存在，检查排气 OCV 阀。
+Crankshaft and camshaft positions don't match.	曲轴与凸轮轴位置不一致。
+The timing chain may be stretched or have jumped a tooth. Avoid pushing the engine and take it to a shop soon.	可能是正时链条拉长或跳齿。避免让发动机高负荷运转，尽快送修。
+The mass air flow sensor (MAF) reads out of range.	空气流量传感器（MAF）读数异常。
+Check the air filter and look for loose hoses after the sensor. Clean the MAF with a dedicated cleaner.	检查空气滤清器，并确认传感器后方没有松脱的管路。用专用清洁剂清洗 MAF。
+Mass air flow sensor (MAF) signal low.	空气流量传感器（MAF）信号过低。
+Check the MAF connector and wiring.	检查 MAF 的插头和线束。
+Mass air flow sensor (MAF) signal high.	空气流量传感器（MAF）信号过高。
+The manifold pressure sensor (MAP) reads out of range.	进气歧管压力传感器（MAP）读数异常。
+Check the vacuum hoses and the MAP sensor connector.	检查真空管和 MAP 传感器插头。
+The intake air temperature sensor reads out of range.	进气温度传感器读数异常。
+Check the sensor connector. It rarely leaves you stranded.	检查传感器插头。一般不会导致抛锚。
+Intake air temperature sensor signal low.	进气温度传感器信号过低。
+Check the sensor connector and wiring.	检查传感器的插头和线束。
+Intake air temperature sensor signal high.	进气温度传感器信号过高。
+The coolant temperature sensor reads out of range.	冷却液温度传感器读数异常。
+Don't trust the temperature gauge until it's checked. Make sure the radiator fan turns on.	检修前不要相信水温表。留意散热风扇是否启动。
+Coolant temperature sensor signal low.	冷却液温度传感器信号过低。
+Without this reading the engine can overheat without warning. Check the coolant level and the sensor connector.	没有这个数据，发动机可能在无提示的情况下过热。检查冷却液液位和传感器插头。
+Coolant temperature sensor signal high.	冷却液温度传感器信号过高。
+The throttle position sensor reads out of range.	节气门位置传感器读数异常。
+The engine may go into limp mode (low power). Check the throttle body and its connector.	发动机可能进入跛行模式（动力不足）。检查节气门体及其插头。
+Throttle position sensor signal low.	节气门位置传感器信号过低。
+It may go into limp mode. Check the throttle body connector.	可能进入跛行模式。检查节气门体插头。
+Throttle position sensor signal high.	节气门位置传感器信号过高。
+The engine takes too long to warm up for fuel control.	发动机达到混合气控制所需温度的时间过长。
+Usually a thermostat stuck open or the temperature sensor. Have it checked at a shop.	通常是节温器常开或温度传感器故障。请到维修厂检查。
+The coolant doesn't reach thermostat temperature.	冷却液达不到节温器开启温度。
+Almost always a thermostat stuck open. It uses more fuel and heats the cabin poorly; replace it when you can.	几乎总是节温器卡在常开状态。油耗增加、暖风不热；有空时更换。
+Front oxygen sensor circuit fault (bank 1).	前氧传感器电路故障（第 1 列）。
+Check the sensor connector. Fuel use will be a bit higher.	检查传感器插头。油耗会略有增加。
+The front oxygen sensor responds slowly.	前氧传感器响应缓慢。
+The sensor is worn out. Replace it when you can.	传感器已老化。有空时更换。
+Front oxygen sensor heater fault.	前氧传感器加热器故障。
+Check the fuse and the sensor connector. You can keep driving.	检查保险丝和传感器插头。可以继续行驶。
+Rear oxygen sensor heater fault.	后氧传感器加热器故障。
+Lean mixture: more air is getting in or less fuel is arriving than it should.	混合气过稀：进入的空气过多或供油不足。
+Look for vacuum leaks (hoses, intake gasket), check the MAF, fuel pressure and filter. It may lose power on long climbs.	检查真空泄漏（管路、进气歧管垫），检查 MAF、燃油压力和滤清器。长上坡时可能动力不足。
+Rich mixture: more fuel is arriving than it should.	混合气过浓：供油过多。
+Check the air filter, the MAF, leaking injectors and the pressure regulator.	检查空气滤清器、MAF、滴漏的喷油嘴和压力调节器。
+Engine temperature too high.	发动机温度过高。
+Stop in a safe place and turn off the engine. Don't open the radiator cap while hot. Check the coolant, fan and belt.	在安全的地方停车并熄火。发动机热时不要打开水箱盖。检查冷却液、风扇和皮带。
+Fuel pump relay circuit fault.	燃油泵继电器电路故障。
+The engine may stall without warning. Check the pump relay and fuse.	发动机可能突然熄火。检查油泵继电器和保险丝。
+Cylinder {} injector fault.	{} 缸喷油嘴故障。
+Cylinder {} may misfire. Check the injector connector.	{} 缸可能缺火。检查喷油嘴插头。
+Misfires in several cylinders.	多个气缸缺火。
+If the engine light is flashing, slow down and don't push the engine: the catalytic converter can be damaged. Check spark plugs, coils, fuel and vacuum leaks.	若发动机故障灯闪烁，请减速并避免高负荷：三元催化器可能损坏。检查火花塞、点火线圈、燃油和真空泄漏。
+Misfire in cylinder {}.	{} 缸缺火。
+If the light is flashing, don't push the engine. Swap the cylinder {} coil with another to see if the misfire moves; check the spark plug.	若故障灯闪烁，避免高负荷。把 {} 缸的点火线圈与其他气缸对调，看故障是否跟着转移；检查火花塞。
+Knock sensor circuit fault.	爆震传感器电路故障。
+The engine protects itself by retarding ignition: it will have less power. Use the recommended fuel and check the sensor connector.	发动机通过推迟点火来自我保护：动力会下降。使用推荐标号的燃油并检查传感器插头。
+Crankshaft position sensor fault.	曲轴位置传感器故障。
+The engine may stall or not restart. Avoid isolated places and check the sensor and its connector.	发动机可能熄火或无法再次启动。避开偏僻地方，检查传感器及其插头。
+The crankshaft position sensor reads out of range.	曲轴位置传感器读数异常。
+The engine may stall or not restart. Check the sensor and its connector.	发动机可能熄火或无法再次启动。检查传感器及其插头。
+Camshaft position sensor fault.	凸轮轴位置传感器故障。
+It may be hard to start or may stall. Check the sensor and its connector.	可能难以启动或熄火。检查传感器及其插头。
+The camshaft sensor reads out of range.	凸轮轴传感器读数异常。
+Check the sensor, its connector and the timing.	检查传感器、插头和正时。
+Cylinder {} ignition coil circuit fault.	{} 缸点火线圈电路故障。
+Cylinder {} may misfire. Check the coil and its connector.	{} 缸可能缺火。检查点火线圈及其插头。
+The catalytic converter (bank 1) no longer cleans the exhaust as it should.	三元催化器（第 1 列）净化效率不足。
+You can keep driving. Before replacing it, rule out misfires, exhaust leaks and oxygen sensors.	可以继续驾驶。更换前先排除缺火、排气泄漏和氧传感器问题。
+Incorrect flow in the fuel vapor system (EVAP).	燃油蒸发系统（EVAP）流量不正确。
+It doesn't affect how the car drives. Check the purge valve.	不影响驾驶。检查炭罐电磁阀。
+Small leak in the fuel vapor system (EVAP).	燃油蒸发系统（EVAP）小泄漏。
+Make sure the fuel cap closes properly. It doesn't affect how the car drives.	检查油箱盖是否拧紧。不影响驾驶。
+Large leak in the fuel vapor system (EVAP).	燃油蒸发系统（EVAP）大泄漏。
+Make sure the fuel cap is on and properly closed.	检查油箱盖是否装上并拧紧。
+Very small leak in the fuel vapor system (EVAP).	燃油蒸发系统（EVAP）极小泄漏。
+Check the fuel cap. It doesn't affect how the car drives.	检查油箱盖。不影响驾驶。
+Vehicle speed sensor fault.	车速传感器故障。
+The automatic transmission may shift badly and the speedometer may fail. Check the sensor and its connector.	自动变速箱可能换挡异常，车速表可能失灵。检查传感器及其插头。
+Idle control fault.	怠速控制故障。
+The engine may idle high or stall at idle. Clean the throttle body.	发动机可能怠速过高或怠速熄火。清洗节气门体。
+Idle lower than expected.	怠速低于预期。
+Clean the throttle body and check for vacuum leaks.	清洗节气门体并检查真空泄漏。
+Idle higher than expected.	怠速高于预期。
+Usually a vacuum leak or a dirty throttle body.	通常是真空泄漏或节气门体脏污。
+System voltage low.	系统电压过低。
+The alternator may not be charging. Check the belt, the battery terminals and the alternator before a long trip.	发电机可能没有充电。长途出行前检查皮带、电瓶接线柱和发电机。
+System voltage high.	系统电压过高。
+The alternator regulator may be failing and could damage the battery. Have it checked soon.	发电机调节器可能故障并损坏电瓶。请尽快检查。
+Engine computer internal communication fault.	发动机电脑内部通信故障。
+Check the computer grounds and connectors.	检查电脑的搭铁和插头。
+Engine computer memory fault.	发动机电脑存储器故障。
+Take it to a shop.	请送修。
+The automatic transmission logged a fault (read the transmission computer).	自动变速箱记录了故障（请读取变速箱电脑）。
+There is another code stored in the transmission computer. If it stays in one gear (limp mode), drive gently to a shop.	变速箱电脑里还存有其他故障码。若变速箱只剩一个挡位（跛行模式），请平稳驾驶到维修厂。
+Gear selector position sensor fault.	挡位开关（换挡杆位置）传感器故障。
+It may not start in P or N or may show the wrong gear. Check the range switch.	可能在 P 或 N 挡无法启动，或显示错误挡位。检查挡位开关。
+Automatic transmission fluid temperature sensor circuit fault.	自动变速箱油温传感器电路故障。
+Shifts may be harsh. Check the transmission fluid level and color and the sensor connector. Avoid towing or long steep climbs that strain the transmission.	变速箱可能换挡冲击。检查变速箱油的液位和颜色以及传感器插头。避免拖车或长时间大负荷爬坡。
+The automatic transmission fluid temperature sensor reads out of range.	自动变速箱油温传感器读数异常。
+Shifts may be harsh or it may go into limp mode. Check the transmission fluid level and color (dark or a burnt smell is a bad sign) and the sensor connector. On long climbs use a low gear and let the transmission rest.	变速箱可能换挡冲击或进入跛行模式。检查变速箱油的液位和颜色（发黑或有焦味是不好的迹象）以及传感器插头。长上坡时用低挡并让变速箱休息。
+Automatic transmission fluid temperature sensor signal low.	自动变速箱油温传感器信号过低。
+Check the sensor connector and wiring. Shifts may be harsh.	检查传感器的插头和线束。变速箱可能换挡冲击。
+Automatic transmission fluid temperature sensor signal high.	自动变速箱油温传感器信号过高。
+Transmission input speed sensor fault.	变速箱输入转速传感器故障。
+Shifts may be harsh or it may go into limp mode. Check the sensor and its connector.	变速箱可能换挡冲击或进入跛行模式。检查传感器及其插头。
+Transmission output speed sensor fault.	变速箱输出转速传感器故障。
+Shifts may be harsh and the speedometer may fail. Check the sensor and its connector.	变速箱可能换挡冲击，车速表可能失灵。检查传感器及其插头。
+Incorrect gear ratio (the transmission is slipping).	传动比不正确（变速箱打滑）。
+Check the transmission fluid level right away. Drive gently: pushing it further can damage it.	立即检查变速箱油液位。平稳驾驶：继续大负荷可能损坏变速箱。
+Incorrect ratio in 1st gear: the transmission slips in first.	1 挡传动比错误：变速箱在一挡打滑。
+Check the transmission fluid level. Drive gently to a shop.	检查变速箱油液位。平稳驾驶到维修厂。
+Incorrect ratio in 2nd gear: the transmission slips in second.	2 挡传动比错误：变速箱在二挡打滑。
+Incorrect ratio in 3rd gear: the transmission slips in third.	3 挡传动比错误：变速箱在三挡打滑。
+Incorrect ratio in 4th gear: the transmission slips in fourth.	4 挡传动比错误：变速箱在四挡打滑。
+Torque converter clutch circuit fault.	变矩器锁止离合器电路故障。
+It will use more fuel and the transmission will run hotter. Check the transmission fluid.	油耗会增加，变速箱温度会升高。检查变速箱油。
+The torque converter clutch doesn't engage or slips.	变矩器锁止离合器无法锁止或打滑。
+The transmission runs hotter: avoid long demanding climbs and check the transmission fluid.	变速箱温度更高：避免长时间大负荷爬坡并检查变速箱油。
+Torque converter clutch electrical fault.	变矩器锁止离合器电气故障。
+Check the transmission connector. It will use more fuel.	检查变速箱插头。油耗会增加。
+Shift solenoid {} fault.	换挡电磁阀 {} 故障。
+The transmission may stay in one gear. Drive gently to a shop.	变速箱可能只剩一个挡位。平稳驾驶到维修厂。
+The rear oxygen sensor sees a lean mixture after the catalytic converter.	后氧传感器在三元催化器后检测到混合气过稀。
+Check for exhaust leaks before the sensor.	检查传感器前方是否有排气泄漏。
+The rear oxygen sensor sees a rich mixture after the catalytic converter.	后氧传感器在三元催化器后检测到混合气过浓。
+Check the oxygen sensors and the catalytic converter.	检查氧传感器和三元催化器。
+Lean mixture at idle.	怠速时混合气过稀。
+Usually a vacuum leak. Check the hoses and the PCV valve.	通常是真空泄漏。检查管路和 PCV 阀。
+Rich mixture at idle.	怠速时混合气过浓。
+Check the injectors and the EVAP purge valve.	检查喷油嘴和 EVAP 炭罐电磁阀。
+Misfire	缺火
+Fuel system	燃油系统
+Components	综合部件
+Heated catalyst	加热型催化器
+Fuel vapor (EVAP)	燃油蒸发（EVAP）
+Secondary air	二次空气
+Oxygen sensors	氧传感器
+Oxygen sensor heater	氧传感器加热器
+Exhaust gas recirculation (EGR)	废气再循环（EGR）
+Scanning: {}	正在扫描：{}
+Standard data (mode 01)…	标准数据（模式 01）…
+Vehicle information (mode 09)…	车辆信息（模式 09）…
+Mode 01 · PID {}	模式 01 · PID {}
+Not connected	未连接
+Interrupted	已中断
+Invalid address: {}	地址无效：{}
+Apps	应用
+Scanner guide	诊断仪指南
+Guide	指南
+What to buy, how to connect it and what everything means · works offline	买什么、怎么连接、每项是什么意思 · 无需联网
+Unlock	解锁
+Unlocks with a donation. Every Crux feature stays free.	通过捐赠解锁。Crux 的所有功能仍然免费。
+Unlocked on this screen. Thanks for your donation!	已在此屏幕解锁。感谢你的捐赠！
+Test: apply without a code again	测试：再次无需代码直接应用
+Test: unlock like the regular version	测试：像正式版一样解锁
+1. Donate 5 USD on Ko-fi: scan the code with your phone or go to {}.	1. 在 Ko-fi 捐赠 5 美元：用手机扫描二维码，或访问 {}。
+2. In the donation message, write this screen's ID:	2. 在捐赠留言中写下这块屏幕的 ID：
+3. We'll send you a code STRD-XXXX-XXXX, usually the same day. Enter it under “I have a code”.	3. 我们会发给你一个 STRD-XXXX-XXXX 代码，通常当天就到。在“我有代码”中输入。
+The theme stays on this screen. If you change head units or reset it, write to us with the new ID and we'll send you another code at no cost.	主题只在这块屏幕上有效。如果你更换车机或恢复出厂设置，请把新的 ID 发给我们，我们会免费再发一个代码。
+Unlock {}	解锁{}
+I have a code	我有代码
+File via USB	通过 USB 导入文件
+This screen's ID: {}. You only need internet this once.	这块屏幕的 ID：{}。只有这一次需要联网。
+Enter your code	输入你的代码
+The code has 8 letters or numbers after STRD, for example STRD-7KQ2-M9XA.	代码在 STRD 后面有 8 个字母或数字，例如 STRD-7KQ2-M9XA。
+Checking the code…	正在验证代码…
+No internet. Connect for a moment (for example, using your phone as a hotspot) and try again, or ask for the license file and copy it via USB.	没有网络。请暂时联网（例如用手机热点）后重试，或索取许可证文件并通过 USB 导入。
+We couldn't find that code for this screen. Check that it's typed correctly and that the ID you sent is {}.	没有找到这块屏幕对应的代码。请检查是否输入正确，以及你发送的 ID 是否为 {}。
+Couldn't unlock	无法解锁
+Try again	重试
+Looking for the license on the screen and on USB drives…	正在屏幕和 U 盘中查找许可证…
+License not found	未找到许可证
+Copy the file we sent you (stradaos-licencia.txt) to the root of a USB drive, plug it in and try again. It has to be for the ID {}.	把我们发给你的文件（stradaos-licencia.txt）复制到 U 盘根目录，插上后重试。文件必须对应 ID {}。
+Done!	完成！
+{} is now unlocked on this screen. Thanks for supporting Crux.	{}已在此屏幕解锁。感谢支持 Crux。
+Apply now	立即应用
+1. Donate on Ko-fi, 5 USD for one theme or 8 USD for two: scan the code with your phone or go to {}.	1. 在 Ko-fi 捐赠：一个主题 5 美元，两个 8 美元。用手机扫描二维码，或访问 {}。
+2. In the donation message, write this screen's ID and which themes you want:	2. 在捐赠留言中写下这块屏幕的 ID 和你想要的主题：
+Unlocks with a 5 USD donation, or 8 USD for two themes. Every Crux feature stays free.	捐赠 5 美元解锁，两个主题 8 美元。Crux 的所有功能仍然免费。
+Use the scanner's speed	使用扫描仪的车速
+With the scanner connected, the home screen shows the car's speed instead of GPS speed: more accurate, no lag	连接扫描仪后，主屏幕显示汽车的车速而不是 GPS 车速：更准确，无延迟
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000). USB cable: plug it into the screen and accept the permission Android asks for.\n3. Choose it above in “Scanner”.	1. 将 ELM327 诊断仪插入 OBD 接口（方向盘下方）并打开点火开关。\n2. 蓝牙：用 PIN 1234 或 0000 配对。Wi-Fi：将车机连接到诊断仪的网络并输入其 IP 和端口（几乎总是 192.168.0.10:35000）。USB 线：插到屏幕上，并允许 Android 请求的权限。\n3. 在上方“诊断仪”中选择它。
+USB cable scanner	USB 线诊断仪
+ELM327 USB cable (CH340, FTDI, PL2303 or CP2102 chips)	ELM327 USB 线（CH340、FTDI、PL2303 或 CP2102 芯片）
+Paired Bluetooth, Wi-Fi (IP and port), USB cable or a simulated car for testing	已配对的蓝牙、Wi-Fi（IP 和端口）、USB 线或用于测试的模拟车辆
+I can't see any USB scanner connected. Plug the ELM327 USB cable into the screen (with an OTG adapter if needed), plug it into the OBD port with the ignition on and try again. Cables with a CH340, FTDI, PL2303 or CP2102 chip work.	没有看到已连接的 USB 诊断仪。把 ELM327 USB 线插到屏幕上（需要时用 OTG 转接头），在打开点火的情况下插入 OBD 接口，然后重试。带 CH340、FTDI、PL2303 或 CP2102 芯片的线都可以。
+I can't see the scanner's USB cable: check that it's plugged in	看不到诊断仪的 USB 线：请检查是否已连接
+Permission to use the USB cable is missing: accept it on the screen	缺少使用 USB 线的权限：请在屏幕上允许
+The USB cable doesn't respond like an ELM327 scanner	USB 线没有像 ELM327 诊断仪那样响应
+This USB cable doesn't look like a scanner	这条 USB 线看起来不是诊断仪
+Android didn't allow opening the USB cable	Android 不允许打开 USB 线
+This device has no USB for accessories	此设备没有用于配件的 USB
+Couldn't set up the USB cable	无法设置 USB 线
+The USB cable has no data channel	USB 线没有数据通道
+Another app is using the USB cable	另一个应用正在使用 USB 线
+The USB cable didn't accept the speed	USB 线不接受该速率
+The USB cable was disconnected	USB 线已断开
+Data panel	数据面板
+Panel data	面板数据
+Maximum 6 values	最多 6 项
+Up to 6 scanner values, for example RPM, speed, coolant and fuel consumption	最多 6 项诊断仪数据，例如转速、车速、冷却液和油耗
+Connect your OBD-II scanner	连接你的 OBD-II 诊断仪
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. If it's Bluetooth, pair it first in the head unit's Bluetooth settings (PIN 1234 or 0000).\n3. Tap ⚙ to choose it, then Connect.\n\nCrux watches temperature, voltage, fuel mixture and trouble codes, and warns you by voice even while you use another app.	1. 把 ELM327 诊断仪插入 OBD 接口（方向盘下方），打开点火开关。\n2. 如果是蓝牙的，先在车机的蓝牙设置里配对（密码 1234 或 0000）。\n3. 点 ⚙ 选择它，然后点连接。\n\nCrux 会监测温度、电压、混合气和故障码，即使你在别的应用里也会语音提醒。
+Choose scanner	选择诊断仪
+Try with a simulated car	用模拟车辆试试
+All normal for now.	目前一切正常。
+Monitor not running.	监测未开启。
+The car has no stored codes.	车辆没有存储的故障码。
+Checked on connect and every 30 seconds.	连接时及每 30 秒检查一次。
+Tap to see what to do	点击查看怎么做
+To have an AI explain the codes, add your API key (Claude, Groq, Gemini or another) in ⚙ → Artificial intelligence. Explanations are saved on the device and then work offline.	要让 AI 解释故障码，请在 ⚙ → 人工智能 中填写你的 API 密钥（Claude、Groq、Gemini 或其他）。解释会保存在车机上，之后无需联网也能查看。
+The check-engine light turns off and the data the garage uses for diagnosis is erased. If the fault persists, the code will come back. Write the codes down first.	发动机故障灯会熄灭，维修店用于诊断的数据会被清除。如果故障仍在，故障码会再次出现。请先记下故障码。
+My vehicle (for the AI)	我的车辆（供 AI 使用）
+Start the monitor when Crux starts	启动 Crux 时开启监测
+E.g.: Kia Sorento 2010 2.4 petrol 4x4 automatic	例如：Kia Sorento 2010 2.4 汽油 四驱 自动挡
+The AI only receives the code, the vehicle you entered and the engine data; never your location. Each request is billed by your provider to your API key.	AI 只会收到故障码、你填写的车辆和发动机数据，绝不会收到你的位置。每次查询由你的服务商按你的 API 密钥计费。
+alert above	高于报警
+alert below	低于报警
+alert above ±	超出 ± 报警
+With the engine running it should be 13.5 to 14.8 V. With the engine off, 12.4 to 12.8 V is normal.	发动机运转时应在 13.5 到 14.8 V 之间。熄火时 12.4 到 12.8 V 属正常。
+Normal when running: 85 to 98 °C. It also warns if it rises more than 4 °C per minute above 95 °C.	行驶中正常：85 到 98 °C。超过 95 °C 后每分钟升高超过 4 °C 也会提醒。
+How much the computer corrects the mixture. Positive = short of fuel (air leak); negative = too much fuel.	电脑对混合气的修正量。正值 = 燃油不足（漏气）；负值 = 燃油过多。
+Information only: this value doesn't trigger alerts.	仅供参考：此数据不会触发报警。
+VEHICLE	车辆
+What each card shows	各卡片显示什么
+Music, the vehicle monitor (temperature, voltage, RPM and alerts) or a live chart	音乐、车辆监测（温度、电压、转速和报警）或实时图表
+Live chart	实时图表
+Player card chart	播放器卡片图表
+Scanner value to chart (last 5 minutes)	要绘制的诊断仪数据（最近 5 分钟）
+Center card	中间卡片
+The map, the vehicle monitor or a live chart. Without the map, Android Auto and CarPlay open from the button bar	地图、车辆监测或实时图表。没有地图时，Android Auto 和 CarPlay 从按钮栏打开
+Center card chart	中间卡片图表
+Speed (GPS)	车速（GPS）
+Speed box	车速框
+GPS speed or, in large type, another scanner value (for example coolant temperature)	GPS 车速，或以大字显示其他诊断仪数据（例如冷却液温度）
+This card	此卡片
+Change this card…	更换此卡片…
+Which value to chart?	绘制哪项数据？
+Change what it shows…	更改显示内容…
+◀  Move left	◀  向左移动
+Move right  ▶	向右移动  ▶
+Card width…	卡片宽度…
+Card width	卡片宽度
+Back to the default order and size	恢复默认顺序和大小
+It's already on the left	已经在最左边
+It's already on the right	已经在最右边
+Wide	宽
+Extra wide	很宽
+✋  Adjust by touch (move and resize)	✋  用手指调整（移动和改变大小）
+Drag the handle between two cards to resize · drag a card to move it	拖动两张卡片之间的手柄可改变宽度 · 拖动卡片可移动它
+adjusts itself	自动调整
+TRIP	行程
+ALTITUDE	海拔
+grade —	坡度 —
+Long-press to reset the trip or change the widgets	长按可重置行程或更换小组件
+Remove this shortcut	移除此快捷方式
+Shortcut {}	快捷方式 {}
+Altitude, grade and heading	海拔、坡度和方向
+Trip (km, time, consumption)	行程（公里、时间、油耗）
+Vehicle value…	车辆数据…
+Shortcuts (3 apps)	快捷方式（3 个应用）
+Vehicle value	车辆数据
+Widget	小组件
+Remove the strip	移除横条
+Widget strip	小组件横条
+Which value to show?	显示哪项数据？
+Remove the widget strip below	移除下方的小组件横条
+Widget strip below (altitude, trip, apps…)	下方小组件横条（海拔、行程、应用…）
+Drag the handles to resize · drag a card to move it · tap a widget to change it	拖动手柄可改变大小 · 拖动卡片可移动它 · 点击小组件可更换
+Add widget strip	添加小组件横条
+Add a widget	添加小组件
+Adjust sizes by touch	用手指调整大小
+Remove this widget	移除此小组件
+Shortcuts (apps)	快捷方式（应用）
+MUSIC	音乐
+Music (song and controls)	音乐（歌曲和控制）
+Drag the handles to resize · drag a card to move it · tap a widget to change it · ✕ hides a card	拖动手柄可改变大小 · 拖动卡片可移动它 · 点击小组件可更换 · ✕ 隐藏卡片
+Hide the vehicle card	隐藏车辆卡片
+Hide the music card	隐藏音乐卡片
+Show the vehicle card	显示车辆卡片
+Show the music card	显示音乐卡片
+The AI receives only the code, the vehicle you typed and the engine data; never your location. The VIN is sent only if you enable it here. Each query is charged by your provider with your API key.	AI 只会收到故障码、你填写的车辆和发动机数据，绝不会收到你的位置。只有在这里开启后才会发送 VIN。每次查询由你的服务商按你的 API 密钥计费。
+Android Auto / CarPlay apps with a notification: {} · media: {}	有通知的 Android Auto / CarPlay 应用：{} · 媒体：{}
+▶ with nothing playing opens your music app: {}	▶ 没有播放时打开你的音乐应用：{}
+no (Android Auto / CarPlay connected)	否（Android Auto / CarPlay 已连接）
+Music from any app (Android 5+): {}	任意应用的音乐（Android 5+）：{}
+not available on this Android	此 Android 版本不支持
+notification access {} · reader connected {}	通知访问权限 {} · 读取器已连接 {}
+YES	是
+NO	否
+Music audio in the system: {}	系统中的音乐声音：{}
+Media sessions: {}	媒体会话：{}
+none (no app publishes what's playing)	无（没有应用发布正在播放的内容）
+the reader didn't start	读取器未启动
+no access ({})	无权访问（{}）
+HCN screen (sourceinfo service): {}	HCN 屏幕（sourceinfo 服务）：{}
+not applicable (this screen isn't HCN)	不适用（此屏幕不是 HCN）
+not tested	未测试
+connected, polled every 2 s (no events)	已连接，每 2 秒查询一次（无通知）
+connected, with service events	已连接，有服务通知
+System Bluetooth (AVRCP): {}	系统蓝牙（AVRCP）：{}
+no events	无通知
+{} events, the last one {} s ago: {}	{} 条通知，最后一条在 {} 秒前：{}
+Live traffic: {}	实时路况：{}
+active	开启
+inactive	关闭
+unit source: {}	车机来源：{}
+last reading: {}	最后读取：{}
+events received: {}	收到的通知：{}
+file tags: {}	文件标签：{}
+{} s, {} s ago	{} 秒，{} 秒前
+simulated (test hook)	模拟（测试钩子）
+read: «{}» — {} · {}/{} s · {}	已读取：«{}» — {} · {}/{} 秒 · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} 秒
+playing	正在播放
+paused	已暂停
+state ?	状态 ?
+Magnetic gray	磁灰
+Pearl white	珍珠白
+Deep black	深邃黑
+Platinum gray	铂金灰
+Graphite	石墨灰
+Racing red	赛道红
+Arctic blue	极地蓝
+Modern beige	摩登米色
+Next service	下次保养
+The Carbono theme car, seen from above. You can also change it with a long press on the car.	Carbono 主题的车辆俯视图。长按车辆也可以更换。
+Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	质感碳纤维背景上的简洁卡片，光线从左下方柔和照亮（浅色模式为珍珠灰）。大尺寸的车辆、速度表和最近的两项保养，地图上悬浮着播放器和天气，以及胶囊形的应用栏。
