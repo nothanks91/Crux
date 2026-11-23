@@ -1,0 +1,3 @@
+2026-11-23 16:19:29 · v3.1.0-beta · Android 6.0 (API 23) · unknown Android SDK built for x86
+TEST backup: ok=true error=null archivo=/storage/emulated/0/Crux/Crux-backup-test.json encontradas=1 usb=[]
+

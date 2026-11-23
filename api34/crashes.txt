@@ -1,0 +1,3 @@
+2026-11-23 16:17:35 · v3.1.0-beta · Android 14 (API 34) · unknown Android SDK built for x86_64
+TEST backup: ok=true error=null archivo=/storage/emulated/0/Android/data/com.crux.launcher.debug/files/Crux-backup-test.json encontradas=1 usb=[]
+
