@@ -13,17 +13,17 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Internationalization for Crux (English base + 13 translated languages).
+ * Internationalization for Crux (English base + 15 translated languages).
  * Source strings in Java are written in English and translated on display via assets/i18n/LANG.txt.
  *
  * File format: one entry per line, "english<TAB>translation". "\n" represents a line break.
  * "{}" defines a wildcard pattern: "Saved: {}<TAB>Guardado: {}". Captured parts are recursively translated.
  */
 public class I18n {
-    static final String[] CODES = {"en", "es", "ar", "ur", "id", "hi", "ru", "zh", "fr", "de", "it", "pt", "ms", "tr"};
+    static final String[] CODES = {"en", "es", "ar", "ur", "id", "hi", "ru", "zh", "fr", "de", "it", "pt", "ms", "tr", "hu", "pl"};
     static final String[] NAMES = {
         "English", "Español", "العربية", "اردو", "Bahasa Indonesia", "हिन्दी",
-        "Русский", "中文", "Français", "Deutsch", "Italiano", "Português", "Melayu", "Türkçe"
+        "Русский", "中文", "Français", "Deutsch", "Italiano", "Português", "Melayu", "Türkçe", "Magyar", "Polski"
     };
 
     static String lang = "en";
@@ -33,6 +33,10 @@ public class I18n {
     private static final HashMap<String, String> map = new HashMap<String, String>();
     private static final List<Pat> pats = new ArrayList<Pat>();
     private static final HashMap<String, String> cache = new HashMap<String, String>();
+    /** Solo en StradaOS Prueba: anota en el logcat (StradaI18n) cada texto que quedó sin traducir. */
+    private static boolean audit;
+    private static final java.util.HashSet<String> missed = new java.util.HashSet<String>();
+    private static final java.util.regex.Pattern WORD = java.util.regex.Pattern.compile("[a-záéíóúñ]{3,}");
 
     private static class Pat {
         Pattern re;
@@ -40,6 +44,7 @@ public class I18n {
         int lit;
     }
 
+    /** Saved language preference ("auto", "en", "es", "ar", etc.). */
     static String pref(SharedPreferences p) {
         String v = p.getString("lang", null);
         if (v == null) {
@@ -63,6 +68,8 @@ public class I18n {
     static synchronized void set(Context c, String code) {
         if (code == null) code = "en";
         lang = code;
+        audit = c != null && c.getPackageName().endsWith(".debug");
+        missed.clear();
         loc = "es".equals(code) ? new Locale("es", "CO")
             : "pt".equals(code) ? new Locale("pt", "BR")
             : "it".equals(code) ? Locale.ITALY
@@ -76,6 +83,8 @@ public class I18n {
             : "ru".equals(code) ? new Locale("ru", "RU")
             : "zh".equals(code) ? Locale.SIMPLIFIED_CHINESE
             : "tr".equals(code) ? new Locale("tr", "TR")
+            : "hu".equals(code) ? new Locale("hu", "HU")
+            : "pl".equals(code) ? new Locale("pl", "PL")
             : Locale.US;
         num = ("ar".equals(code) || "ur".equals(code)) ? Locale.US : loc;
         map.clear();
@@ -127,6 +136,13 @@ public class I18n {
         return tr(s, 0);
     }
 
+    /** Whether an exact or pattern translation exists in the current language (always true for English). */
+    static synchronized boolean has(String s) {
+        if ("en".equals(lang) || s != null && map.containsKey(s)) return true;
+        return s != null && !tr(s, 0).equals(s);
+    }
+
+    /** Multi-line text (diagnostics): translates each line separately. */
     static String lines(String s) {
         if (s == null || "en".equals(lang)) return s;
         String[] ls = s.split("\n", -1);
@@ -185,6 +201,8 @@ public class I18n {
                 break;
             }
         }
+        if (audit && out.equals(s) && missed.size() < 3000 && WORD.matcher(s).find() && missed.add(s))
+            android.util.Log.w("StradaI18n", lang + "\t" + s.replace("\n", "\\n"));
         if (cache.size() > 3000) cache.clear();
         cache.put(s, out);
         return out;
@@ -214,6 +232,9 @@ public class I18n {
         if ("de".equals(lang)) return "EEEE, d. MMMM";
         if ("ms".equals(lang) || "id".equals(lang) || "tr".equals(lang) || "ru".equals(lang) || "ur".equals(lang)) return "EEEE, d MMMM";
         if ("ar".equals(lang)) return "EEEE، d MMMM";
+        if ("zh".equals(lang)) return "EEEE, M月d日";
+        if ("hu".equals(lang)) return "MMMM d., EEEE";
+        if ("pl".equals(lang)) return "EEEE, d MMMM";
         return "EEEE, d 'de' MMMM";
     }
 }

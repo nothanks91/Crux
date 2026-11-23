@@ -16,8 +16,8 @@ android {
         minSdk 16
         // 28 intentionally: preserves proven behavior across old and modern head units.
         targetSdk 28
-        versionCode 54
-        versionName '3.0.0'
+        versionCode 55
+        versionName '3.1.0'
         manifestPlaceholders = [appLabel: 'Crux']
     }
 

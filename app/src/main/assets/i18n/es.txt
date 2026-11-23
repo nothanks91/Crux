@@ -1,4 +1,4 @@
-# Crux · es translation. Format: english<TAB>translation. See I18n.java.
+﻿# Crux · es translation. Format: english<TAB>translation. See I18n.java.
 Camera	Cámara
 Files	Archivos
 Settings	Ajustes
@@ -1317,3 +1317,750 @@ NE	NE
 E	E
 SE	SE
 S	S
+Saved to:\n{}\n\nCopy the StradaDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de Crux en GitHub.
+Tell us your screen model and its Android version. You can attach the StradaDiag folder (System → Export diagnostics).	Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).
+Technical log to send to the developer (it is kept in Spanish).	Registro técnico para enviar al desarrollador (se guarda en español).
+Layout	Diseño
+Screen layout	Diseño de la pantalla
+Automatic: based on the screen's shape. Choose Vertical if your screen is vertical and looks small in the middle	Automático: según la forma de la pantalla. Elige Vertical si tu pantalla es vertical y se ve chica en el medio
+you can choose it in Settings → Home screen → Layout	se puede elegir en Ajustes → Pantalla de inicio → Diseño
+Usable screen area:	Área útil de la pantalla:
+Schedule	Horario
+Sunrise and sunset: calculated with GPS, no internet	Amanecer y atardecer: se calcula con el GPS, sin internet
+Fixed hours	Horas fijas
+Sunrise and sunset	Amanecer y atardecer
+dark from sunset to sunrise	oscuro desde el atardecer hasta el amanecer
+Waiting for GPS location	Esperando la ubicación del GPS
+Uses the fixed hours in the meantime	Mientras tanto usa las horas fijas
+Order	Orden
+Recently used	Usadas recientemente
+Recently installed	Instaladas recientemente
+Manual	A mano
+App order	Orden de las apps
+Long-press an app and choose “Move” to change its place	Deja presionada una app y elige «Mover» para cambiarla de lugar
+Move	Mover
+Tap the spot where you want to put “{}”	Toca el lugar donde quieres poner «{}»
+Idle screen	Pantalla en reposo
+If you don't touch the screen for a while, it turns black with the time, date and speed. One tap brings it back	Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita
+1 minute	1 minuto
+{} minutes	{} minutos
+After	Después de
+Time without touching the screen	Tiempo sin tocar la pantalla
+With the speedometer style you prefer	Con el diseño de velocímetro que prefieras
+No speed	Sin velocidad
+Text color	Color de la letra
+White	Blanco
+Soft gray	Gris suave
+Amber	Ámbar
+Preview now	Ver ahora
+Tap the screen to go back	Toca la pantalla para volver
+Personalization	Personalización
+Change the look of the home screen with one tap. You can still fine-tune every detail in the other sections.	Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.
+Free themes	Temas gratis
+Premium themes	Temas premium
+Coming soon	Próximamente
+Exclusive themes for those who support Crux with a donation. Every feature stays free.	Temas exclusivos para quienes apoyan Crux con una donación. Todas las funciones siguen siendo gratis.
+In use	En uso
+Theme applied:	Tema aplicado:
+Classic	Clásico
+Music on the left	Música a la izquierda
+Wide map	Mapa amplio
+Minimal	Minimalista
+Vehicle on the left, map in the middle and music on the right	Vehículo a la izquierda, mapa en el centro y música a la derecha
+Map on top; below, vehicle on the left and music on the right	Mapa arriba; debajo, vehículo a la izquierda y música a la derecha
+Music on the left, map in the middle and vehicle on the right	Música a la izquierda, mapa en el centro y vehículo a la derecha
+Map on top; below, music on the left and vehicle on the right	Mapa arriba; debajo, música a la izquierda y vehículo a la derecha
+No vehicle card: wider map, speedometer bottom left and music on the right	Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha
+No vehicle card: taller map with the speedometer bottom left and full-width music	Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho
+Music on the left, speedometer bottom right, connection panel folded and compact bar	Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta
+Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar	Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta
+Each theme adapts on its own to the screen orientation.	Cada tema se adapta solo a la orientación de la pantalla.
+Premium theme	Tema premium
+Aurora in use	Aurora en uso
+The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.	El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.
+Premium theme removed	Tema premium quitado
+Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.	Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.
+Follows the light or dark mode from Appearance.	Sigue el modo claro u oscuro de Apariencia.
+Remove the premium theme	Quitar el tema premium
+Apply	Aplicar
+Test version: can be applied without a code.	Versión de prueba: se puede aplicar sin código.
+Coming soon with a donation. All features stay free.	Disponible pronto con una donación. Todas las funciones siguen siendo gratis.
+Cobalt	Cobalto
+Night blue in three columns: the map fades into the player with a round cover, and your vehicle shows the speedometer on top, its photo in the middle and maintenance below. The temperature sits above the map.	Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.
+Free	Gratis
+Free for everyone. Upcoming premium themes will be unlocked with a donation.	Gratis para todos. Los próximos temas premium se desbloquearán con una donación.
+Screen brightness	Brillo de la pantalla
+Sunrise and sunset: calculated with GPS, no internet. Brightness: for screens that dim when you turn on the lights	Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces
+Current brightness	Brillo actual
+Turn the car lights on and off to see how much it changes	Prende y apaga las luces del carro para ver cuánto cambia
+Dark when brightness is below	Oscuro con brillo menor a
+Pick a level between your daytime and nighttime brightness	Elige un nivel entre el brillo de día y el de noche
+This screen doesn't report its brightness	Esta pantalla no informa su brillo
+Gulf countries	Países del Golfo
+Northern Ireland	Irlanda del Norte
+Canary Islands	Islas Canarias
+Time in Crux: {}	Tiempo en Crux: {}
+Last time from Bluetooth: {}	Último tiempo por Bluetooth: {}
+Charcoal background (pearl in light mode) with a diagonal beam of light. On the left, the speedometer and a top-down car that turns its headlights on at night; in the center, the map blended into the background; on the right, the hourly weather and your upcoming maintenance, with the player and the app bar below.	Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.
+Car color	Color del carro
+The car in the Faro theme, seen from above. You can also change it by long-pressing the car.	El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.
+Map intensity	Intensidad del mapa
+How visible the map is over the background. Auto makes it stronger on the simple screens of car radios and softer on high-end screens. Turn it up if it's hard to see in the sun.	Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.
+Black	Negro
+No maintenance scheduled	Sin mantenimientos programados
+Tap to add one	Toca para agregar uno
+Navigate	Navegar
+Music playing	Música sonando
+Tap to see the song	Toca para ver la canción
+See the song from your apps	Ver la canción de tus apps
+To show the song, artist and cover from Spotify, YouTube Music and other apps, Crux needs “Notification access”. It only uses it to read what's playing: nothing is stored or sent.	Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, Crux necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.
+Don't show again	No volver a mostrar
+This screen doesn't have the “Notification access” setting. You can turn it on once from a computer with ADB:	Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:
+Spotify, YouTube Music and other apps on the screen (notification access)	Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)
+Delay before switching to dark	Espera para pasar a oscuro
+How long the change (lights on, low brightness…) must last before going dark	Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer
+Delay before switching to light	Espera para pasar a claro
+Useful if, when you turn off the car at night, the lights go off and the screen suddenly turns light	Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe
+No delay	Sin espera
+Head unit brand	Marca de la pantalla
+Generic	Genérica
+Detected:	Detectada:
+No brand with its own features was detected	No se detectó una marca con funciones propias
+Car data	Datos del carro
+Current reading	Lectura actual
+com.syu.ms service:	Servicio com.syu.ms:
+no CAN box	sin caja CAN
+Waiting for data	Esperando datos
+Car lights	Luces del carro
+No data	Sin datos
+not connected	sin conectar
+connecting	conectando
+connected	conectado
+disconnected	desconectado
+com.syu.ms not found	no se encontró com.syu.ms
+com.syu.ms didn't respond	com.syu.ms no respondió
+com.syu.ms restarted	com.syu.ms se reinició
+Theme by the lights, battery and outside temperature	Tema según las luces, batería y temperatura exterior
+FYT head units (com.syu.ms)	Pantallas FYT (com.syu.ms)
+lights detected	luces detectadas
+Auto: by schedule. System: follows the car's lights (FYT head unit)	Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)
+Delay theme changes	Espera para cambiar de tema
+Avoids sudden changes, e.g. when turning off the car at night	Evita cambios de golpe, p. ej. al apagar el carro de noche
+To follow them, choose Appearance → Theme → Mode → System	Para seguirlas, elige Apariencia → Tema → Modo → Sistema
+Choose which car data appears at the top, next to Wi-Fi	Elige qué datos del carro se ven arriba, junto al Wi-Fi
+Battery voltage	Tensión de la batería
+Measured by the head unit; doesn't need the CAN box	Medida por la pantalla; no necesita la caja CAN
+Outside temperature	Temperatura exterior
+From the car's sensor; needs the CAN box	Del sensor del carro; necesita la caja CAN
+FYT screen detected: choose it in Your vehicle → Head unit	pantalla FYT detectada: elígela en Tu vehículo → Equipo
+this screen doesn't report the lights	esta pantalla no informa las luces
+Vehicle	Vehículo
+Vehicle monitor	Monitor del vehículo
+Battery	Batería
+Engine load	Carga del motor
+Throttle	Acelerador
+Intake air	Aire de admisión
+Short fuel trim	Mezcla corta
+Long fuel trim	Mezcla larga
+Air flow	Flujo de aire
+Manifold pressure	Presión del múltiple
+Engine fuel rate	Consumo del motor
+Fuel rate	Consumo por hora
+Engine oil	Aceite del motor
+Data panel	Panel de datos
+Panel data	Datos del panel
+Engine data	Datos del motor
+Engine displacement	Cilindrada del motor
+Engine displacement (liters)	Cilindrada del motor (litros)
+Protocol	Protocolo
+CAN 11-bit · 500 kbps	CAN 11 bits · 500 kbps
+CAN 29-bit · 500 kbps	CAN 29 bits · 500 kbps
+CAN 11-bit · 250 kbps	CAN 11 bits · 250 kbps
+CAN 29-bit · 250 kbps	CAN 29 bits · 250 kbps
+Enter a number between 0.5 and 8	Escribe un número entre 0,5 y 8
+Maximum 6 values	Máximo 6 datos
+Up to 6 scanner values, for example RPM, speed, coolant and fuel consumption	Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo
+Connecting to the scanner…	Conectando con el escáner…
+Connected	Conectado
+Waiting for the car (ignition off?)	Esperando al auto (¿contacto apagado?)
+Scanner connected. Watching the engine.	Escáner conectado. Vigilando el motor.
+Lost connection to the scanner.	Se perdió la conexión con el escáner.
+Codes cleared.	Códigos borrados.
+The car didn't accept clearing the codes.	El auto no aceptó borrar los códigos.
+The scanner can't talk to the car. Is the ignition on?	El escáner no logra hablar con el auto. ¿Está el contacto puesto?
+The scanner isn't responding	El escáner no responde
+The scanner closed the connection	El escáner cerró la conexión
+Bluetooth is off	El Bluetooth está apagado
+This device has no Bluetooth	Este equipo no tiene Bluetooth
+Couldn't connect	No se pudo conectar
+Engine overheating: {}	Motor sobrecalentado: {}
+Coolant high: {}	Refrigerante alto: {}
+Coolant rising fast: {} °C	El refrigerante sube rápido: {} °C
+Voltage high: {}	Voltaje alto: {}
+Voltage low: {}	Voltaje bajo: {}
+RPM very high: {}	RPM muy altas: {}
+Engine working very hard: {}	Motor muy exigido: {}
+Intake air very hot: {}	Aire de admisión muy caliente: {}
+Low fuel: {}	Poco combustible: {}
+Lean mixture ({}): {}	Mezcla pobre ({}): {}
+Rich mixture ({}): {}	Mezcla rica ({}): {}
+Engine oil very hot: {}	Aceite del motor muy caliente: {}
+Trouble code {}	Código de falla {}
+Pending code {}	Código pendiente {}
+check the details on the screen	revisa el detalle en la pantalla
+Stop somewhere safe and turn off the engine. Don't open the radiator cap while hot. Let it cool, then check the coolant level, the radiator fan and the belt.	Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.
+Ease off: use a lower gear, turn off the A/C and, if it keeps rising, set the heater to maximum and find a place to stop.	Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.
+Ease off: use a lower gear, turn off the A/C and check that the radiator fan turns on.	Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.
+The alternator is overcharging and may damage the battery. Have it checked soon.	El alternador está cargando de más y puede dañar la batería. Revísalo pronto.
+The alternator isn't charging properly: turn off what you don't need (A/C, extra lights) and get to a garage before the battery runs flat. Check the belt.	El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.
+Slow down or use a higher gear. On descents, engine-brake without entering the red zone.	Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.
+The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.	El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.
+The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.	El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.
+Refuel at the next station. In the mountains there may be none further on.	Carga combustible en la próxima estación. En la montaña puede no haber más adelante.
+The engine is getting less fuel than it needs: it could be a vacuum leak, the fuel filter or the MAF sensor. It may lose power on climbs.	El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.
+The engine is getting more fuel than it needs: check the air filter, the MAF sensor or a leaking injector.	El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.
+Ease off and check the oil level when you can stop.	Baja la exigencia y revisa el nivel de aceite cuando puedas parar.
+code	código
+codes	códigos
+Body (airbag, seat belts, lights, locks…)	Carrocería (airbag, cinturones, luces, cierre…)
+Chassis (ABS brakes, steering, suspension, 4x4)	Chasis (frenos ABS, dirección, suspensión, 4x4)
+Communication between the car's computers	Comunicación entre computadores del auto
+Engine: air and fuel mixture	Motor: mezcla de aire y combustible
+Engine: ignition and misfires	Motor: encendido y fallas de encendido
+Emission control	Control de emisiones
+Speed, idle and auxiliary inputs	Velocidad, ralentí y entradas auxiliares
+Engine computer and its outputs	Computador del motor y sus salidas
+Transmission	Caja de cambios
+Engine or transmission (hybrid or other)	Motor o caja (sistema híbrido u otro)
+manufacturer-specific code	código propio de la marca
+The API key isn't valid	La API key no es válida
+The AI is busy or out of credit. Try again later.	La IA está ocupada o sin saldo. Intenta más tarde.
+The AI declined to answer	La IA no quiso responder
+The AI returned an empty answer	La IA respondió vacío
+Check engine	Luz del motor
+Connect	Conectar
+Simulated car	Auto simulado
+Live	En vivo
+Connect your OBD-II scanner	Conecta tu escáner OBD-II
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. If it's Bluetooth, pair it first in the head unit's Bluetooth settings (PIN 1234 or 0000).\n3. Tap ⚙ to choose it, then Connect.\n\nCrux watches temperature, voltage, fuel mixture and trouble codes, and warns you by voice even while you use another app.	1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nCrux vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.
+Choose scanner	Elegir escáner
+Try with a simulated car	Probar con un auto simulado
+Alerts	Alertas
+All normal for now.	Todo normal por ahora.
+Monitor not running.	Sin monitor activo.
+Trouble codes	Códigos de falla
+The car has no stored codes.	El auto no tiene códigos guardados.
+Checked on connect and every 30 seconds.	Se revisan al conectar y cada 30 segundos.
+Pending	Pendiente
+Serious	Grave
+Minor	Leve
+Check	Revisar
+Tap to see what to do	Toca para ver qué hacer
+Clear codes	Borrar códigos
+What to do	Qué hacer
+AI explanation	Explicación de la IA
+This code isn't in the offline table: it's usually a manufacturer-specific code. The AI can explain it.	Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.
+Note: airbag, ABS and body codes usually can't be read with generic OBD-II; if it shows here, the car reports it to the engine computer.	Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.
+Ask the AI again	Volver a preguntar a la IA
+Explain with AI	Explicar con IA
+To have an AI explain the codes, add your API key (Claude, Groq, Gemini or another) in ⚙ → Artificial intelligence. Explanations are saved on the device and then work offline.	Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.
+Asking the AI…	Preguntando a la IA…
+Couldn't reach the AI	No se pudo consultar la IA
+Turn off the engine and leave only the ignition on to clear the codes.	Apaga el motor y deja solo el contacto puesto para borrar los códigos.
+Clear the trouble codes?	¿Borrar los códigos de falla?
+The check-engine light turns off and the data the garage uses for diagnosis is erased. If the fault persists, the code will come back. Write the codes down first.	Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.
+Scanner	Escáner
+My vehicle (for the AI)	Mi vehículo (para la IA)
+Artificial intelligence	Inteligencia artificial
+Not set up	Sin configurar
+Voice alerts	Avisos por voz
+Yes	Sí
+Start the monitor when Crux starts	Encender el monitor al iniciar Crux
+Connection log	Registro de la conexión
+Vehicle settings	Ajustes del vehículo
+Your vehicle: make, model, year, engine and transmission	Tu vehículo: marca, modelo, año, motor y caja
+E.g.: Kia Sorento 2010 2.4 petrol 4x4 automatic	Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático
+Wi-Fi scanner (enter IP and port)	Escáner Wi-Fi (escribir IP y puerto)
+Simulated car (for testing)	Auto simulado (para probar)
+No paired Bluetooth scanners: pair it in the head unit's settings	No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo
+Choose your scanner	Elige tu escáner
+Wi-Fi scanner IP and port	IP y puerto del escáner Wi-Fi
+Enter IP:port, for example 192.168.0.10:35000	Escribe IP:puerto, por ejemplo 192.168.0.10:35000
+Provider	Proveedor
+Model	Modelo
+API address	Dirección de la API
+Delete the API key	Borrar la API key
+The AI only receives the code, the vehicle you entered and the engine data; never your location. Each request is billed by your provider to your API key.	La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.
+Warning above	Aviso sobre
+alert above	alerta sobre
+Warning below	Aviso bajo
+alert below	alerta bajo
+Warning above ±	Aviso sobre ±
+alert above ±	alerta sobre ±
+With the engine running it should be 13.5 to 14.8 V. With the engine off, 12.4 to 12.8 V is normal.	Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.
+Normal when running: 85 to 98 °C. It also warns if it rises more than 4 °C per minute above 95 °C.	Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.
+How much the computer corrects the mixture. Positive = short of fuel (air leak); negative = too much fuel.	Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.
+Information only: this value doesn't trigger alerts.	Solo informativo: este dato no genera alertas.
+Other OpenAI-compatible	Otra compatible con OpenAI
+choose…	elegir…
+Test the AI	Probar la IA
+Enter the API key first	Primero escribe la API key
+Fetching the provider's models…	Buscando los modelos del proveedor…
+recommended	recomendado
+Type another…	Escribir otro…
+Asking about sample code P0711…	Preguntando por el código de ejemplo P0711…
+The AI works · sample P0711	La IA funciona · P0711 de ejemplo
+Back	Volver
+Choose the AI model in the settings	Elige el modelo de la IA en los ajustes
+Enter the API address in the settings	Escribe la dirección de la API en los ajustes
+Scanning	Escaneando
+Scan finished.	Escaneo terminado.
+The scan was interrupted	El escaneo se cortó
+Scan everything the car provides	Escanear todo lo que entrega el auto
+Connect the scanner with the ignition on (ideally with the engine running) and try again.	Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.
+Asks the car for every standard value and for the manufacturer's own engine and transmission data. Takes up to 2 minutes and alerts pause meanwhile, so do it while stopped. It only reads; it changes nothing in the car.	Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.
+Scan	Escanear
+What your car provides	Lo que entrega tu auto
+Fuel consumption	Consumo
+calculated	calculado
+Dashboard	Panel
+All data	Todos los datos
+Live data	Datos en vivo
+Emission monitors	Monitores de emisiones
+✓ ready · ✗ test not finished yet (normal after clearing codes or disconnecting the battery).	✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).
+Misfire	Fallas de encendido
+Fuel system	Sistema de combustible
+Components	Componentes
+Catalyst	Catalizador
+Heated catalyst	Catalizador calefaccionado
+Fuel vapor (EVAP)	Vapores de combustible (EVAP)
+Secondary air	Aire secundario
+Oxygen sensors	Sensores de oxígeno
+Oxygen sensor heater	Calefactor de sensores de oxígeno
+Exhaust gas recirculation (EGR)	Recirculación de gases (EGR)
+Ask the AI	Preguntar a la IA
+Adjust this alert	Ajustar esta alerta
+Alerts to watch	Alertas a vigilar
+Fast coolant rise	Subida rápida del refrigerante
+New trouble codes (voice alert)	Códigos de falla nuevos (aviso por voz)
+warning	aviso
+alert	alerta
+low	bajo
+Watch	Vigilar
+Factory values	Valores de fábrica
+Enter a number	Escribe un número
+Engine data when the fault was recorded	Datos del motor cuando se registró la falla
+Search for nearby Bluetooth scanners	Buscar escáneres Bluetooth cercanos
+Paired	Emparejado
+paired	emparejado
+Couldn't pair. Try PIN 1234 or 0000.	No se pudo emparejar. Prueba con la clave 1234 o 0000.
+Without location permission Android won't allow searching for Bluetooth devices	Sin el permiso de ubicación Android no deja buscar equipos Bluetooth
+No devices found. Is the scanner plugged in and the ignition on?	No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?
+Searching… (plug in the scanner and turn the ignition on)	Buscando… (enchufa el escáner y pon el contacto)
+Pairing… if asked for a PIN, enter 1234 or 0000	Emparejando… si pide clave, escribe 1234 o 0000
+Pair it in the head unit's Bluetooth settings	Emparéjalo en los ajustes de Bluetooth del equipo
+Scanners are usually called OBDII, OBD2, V-LINK or Vgate.	Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.
+Search again	Buscar de nuevo
+Live charts	Gráficos en vivo
+Slide your finger over a chart to see the value at each moment. Tap the items above to compare up to 3.	Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.
+min	mín
+max	máx
+avg	prom
+now	ahora
+ago	hace
+Waiting for data…	Esperando datos…
+Monitor off · tap to connect	Monitor apagado · toca para conectar
+monitor off	monitor apagado
+VEHICLE	VEHÍCULO
+What each card shows	Qué muestra cada tarjeta
+Music, the vehicle monitor (temperature, voltage, RPM and alerts) or a live chart	Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo
+Live chart	Gráfico en vivo
+Player card chart	Gráfico del reproductor
+Scanner value to chart (last 5 minutes)	Dato del escáner que se grafica (últimos 5 minutos)
+Center card	Tarjeta del centro
+The map, the vehicle monitor or a live chart. Without the map, Android Auto and CarPlay open from the button bar	El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones
+Center card chart	Gráfico del centro
+Speed (GPS)	Velocidad (GPS)
+Speed box	Recuadro de la velocidad
+GPS speed or, in large type, another scanner value (for example coolant temperature)	La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)
+This card	Esta tarjeta
+Change this card…	Cambiar esta tarjeta…
+Which value to chart?	¿Qué dato graficar?
+Monitor off	Monitor apagado
+Change what it shows…	Cambiar qué muestra…
+◀  Move left	◀  Mover a la izquierda
+Move right  ▶	Mover a la derecha  ▶
+Card width…	Ancho de la tarjeta…
+Card width	Ancho de la tarjeta
+Back to the default order and size	Volver al orden y tamaño de siempre
+It's already on the left	Ya está a la izquierda
+It's already on the right	Ya está a la derecha
+Wide	Ancha
+Extra wide	Muy ancha
+✋  Adjust by touch (move and resize)	✋  Ajustar con el dedo (mover y cambiar tamaño)
+Drag the handle between two cards to resize · drag a card to move it	Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla
+limit	límite
+adjusts itself	se ajusta solo
+width	ancho
+TRIP	VIAJE
+ALTITUDE	ALTITUD
+grade —	pendiente —
+Long-press to reset the trip or change the widgets	Mantén presionado para reiniciar el viaje o cambiar los widgets
+Remove this shortcut	Quitar este acceso
+Shortcut {}	Acceso directo {}
+Altitude, grade and heading	Altitud, pendiente y rumbo
+Trip (km, time, consumption)	Viaje (km, tiempo, consumo)
+Vehicle value…	Dato del vehículo…
+Shortcuts (3 apps)	Accesos directos (3 apps)
+Vehicle value	Dato del vehículo
+Remove the strip	Quitar la franja
+Widget strip	Franja de widgets
+Which value to show?	¿Qué dato mostrar?
+Remove the widget strip below	Quitar la franja de widgets de abajo
+Widget strip below (altitude, trip, apps…)	Franja de widgets debajo (altitud, viaje, apps…)
+Drag the handles to resize · drag a card to move it · tap a widget to change it	Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo
+Add widget strip	Agregar franja de widgets
+Add a widget	Agregar un widget
+Adjust sizes by touch	Ajustar tamaños con el dedo
+Remove this widget	Quitar este widget
+Shortcuts (apps)	Accesos directos (apps)
+MUSIC	MÚSICA
+Music (song and controls)	Música (canción y controles)
+Drag the handles to resize · drag a card to move it · tap a widget to change it · ✕ hides a card	Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta
+Hide the vehicle card	Ocultar la tarjeta del vehículo
+Hide the music card	Ocultar la tarjeta de música
+Show the vehicle card	Mostrar la tarjeta del vehículo
+Show the music card	Mostrar la tarjeta de música
+Ignition timing	Avance del encendido
+O2 sensor bank 1	Sonda O2 banco 1
+O2 sensor bank 1 sensor 2	Sonda O2 banco 1 sensor 2
+Run time	Tiempo de marcha
+Distance with check engine light	Distancia con la luz del motor
+Commanded EGR	EGR comandada
+Warm-ups since codes cleared	Arranques desde borrar códigos
+Distance since codes cleared	Distancia desde borrar códigos
+Barometric pressure	Presión barométrica
+Catalyst bank 1	Catalizador banco 1
+Catalyst bank 1 sensor 2	Catalizador banco 1 sensor 2
+Absolute load	Carga absoluta
+Commanded equivalence ratio	Mezcla comandada
+Relative throttle	Acelerador relativo
+Throttle B	Acelerador B
+Commanded throttle	Acelerador comandado
+Time with check engine light	Tiempo con la luz del motor
+Time since codes cleared	Tiempo desde borrar códigos
+O2 trim bank 1	Mezcla O2 banco 1
+O2 trim bank 1 sensor 2	Mezcla O2 banco 1 sensor 2
+Send the VIN to the AI	Enviar el VIN a la IA
+The AI receives only the code, the vehicle you typed and the engine data; never your location. The VIN is sent only if you enable it here. Each query is charged by your provider with your API key.	La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.
+OBD-II scanner	Escáner OBD-II
+Turn on the engine monitor in “OBD-II scanner”	Enciende el monitor del motor en «Escáner OBD-II»
+Engine monitor	Monitor del motor
+It's off: turn it on to connect the scanner	Está apagado: enciéndelo para conectar el escáner
+Status	Estado
+Open the vehicle panel	Abrir el panel del vehículo
+Gauges, alerts and codes on top of your theme	Medidores, alertas y códigos encima del tema que tengas
+Diagnostics	Diagnóstico
+What Crux watches and when it speaks up	Qué vigila Crux y cuándo avisa por voz
+All normal	Todo normal
+What they mean and what to do; clear them with the engine off	Qué significan y qué hacer; borrarlos con el motor apagado
+Every value your car provides, with charts	Cada dato que entrega tu auto, con gráficos
+More	Más
+Optional: explains codes for your specific car	Opcional: explica los códigos para tu auto en particular
+Engine, protocol, panel and full scan	Motor, protocolo, panel y escaneo completo
+Paired Bluetooth, Wi-Fi (IP and port) or a simulated car for testing	Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar
+Pair the scanner without leaving Crux (PIN 1234 or 0000)	Empareja el escáner sin salir de Crux (clave 1234 o 0000)
+Reconnect	Reconectar
+Connect when Crux starts	Conectar al iniciar Crux
+Alerts work even while you're in another app (with a persistent notification)	Las alertas funcionan aunque estés en otra app (con una notificación fija)
+How to connect the scanner	Cómo conectar el escáner
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000).\n3. Choose it above in “Scanner”.	1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».
+What the scanner replied (to report a problem)	Lo que respondió el escáner (para reportar un problema)
+All normal for now	Todo normal por ahora
+Alert	Alerta
+Warning	Aviso
+Notices	Avisos
+Speaks even while you're in Waze or playing music	Habla aunque estés en Waze o con música
+Open the panel on a serious alert	Abrir el panel con una alerta grave
+For example, the engine very hot or the battery not charging	Por ejemplo, el motor muy caliente o la batería que no carga
+More than 4 °C per minute with the engine warm	Más de 4 °C por minuto con el motor caliente
+When each value alerts	Cuándo avisa cada dato
+Codes stored in the car	Códigos guardados en el auto
+The car has no stored codes	El auto no tiene códigos guardados
+Checked when connecting and every 30 seconds	Se revisan al conectar y cada 30 segundos
+Check engine light on	Luz del motor encendida
+The engine computer confirmed a fault	El computador del motor confirmó una falla
+With the engine off and the ignition on. Write the codes down first: it can't be undone	Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer
+Connect the scanner to see the data	Conecta el escáner para ver los datos
+Charts	Gráficos
+Up to 3 values at a time, from 1 to 30 minutes	Hasta 3 datos a la vez, de 1 a 30 minutos
+Your own: each request is billed by your provider	La tuya: cada consulta la cobra tu proveedor
+Privacy	Privacidad
+What is sent	Qué se envía
+Only the code, the vehicle you enter and the engine data at that moment; never your location. Answers are saved on the head unit	Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla
+Your vehicle (for the AI)	Tu vehículo (para la IA)
+Make, model, year, engine and transmission	Marca, modelo, año, motor y caja
+Uniquely identifies your car. Off by default	Identifica tu auto de forma única. Apagado por defecto
+Test	Probar
+Asks about a sample code	Pregunta por un código de ejemplo
+Engine	Motor
+To calculate fuel consumption on engines without a MAF sensor	Para calcular el consumo en motores sin sensor MAF
+Automatic almost always; force one if the scanner doesn't detect it	Automático casi siempre; fuerza uno si el escáner no lo detecta
+Vehicle panel	Panel del vehículo
+Panel side	Lado del panel
+Edge tab	Pestaña en el borde
+Tap or swipe the tab to open the panel. Without it, open it with a bar button	Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra
+Report of every standard value and the manufacturer's own. Read-only	Informe de cada dato estándar y los propios de la marca. Solo lee
+View the last report	Ver el último informe
+With an ELM327 scanner over Wi-Fi or Bluetooth: temperature, battery, voice alerts and trouble codes	Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla
+Also with the edge tab or a bar button	También con la pestaña del borde o con un botón de la barra
+Vehicle (OBD-II)	Vehículo (OBD-II)
+Not chosen	Sin elegir
+Alert above	Alerta sobre
+Alert below	Alerta bajo
+Alert above ±	Alerta sobre ±
+For an AI to explain the codes, enter your API key (Claude, Groq, Gemini or another) in Settings → Your vehicle → OBD-II scanner → Artificial intelligence. Explanations are saved on the device and then work offline.	Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.
+The check engine light turns off and the data the garage uses for diagnosis is erased; emission monitors are reset too. It can't be undone and, if the fault persists, the code will come back. Write the codes down first.	Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.
+E.g.: Kia Picanto 2019 1.2 petrol manual	Ej.: Kia Picanto 2019 1.2 gasolina mecánico
+Not set	Sin poner
+Scanning… progress shows in the scanner status	Escaneando… el avance se ve en el estado del escáner
+There's no report yet	Todavía no hay un informe
+No active monitor	Sin monitor activo
+No stored codes	Sin códigos guardados
+Checked when connecting	Se revisan al conectar
+See all	Ver todo
+1 active	1 activa
+{} active	{} activas
+Stopover	Parada intermedia
+Intake camshaft more advanced than expected (CVVT phaser).	Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).
+Check the oil level and condition: the phaser works on oil pressure. If the oil is fine, check the OCV solenoid valve.	Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.
+Intake camshaft more retarded than expected (CVVT phaser).	Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).
+Check the oil level and condition. If it persists, check the OCV valve and the timing chain.	Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.
+Exhaust camshaft more advanced than expected.	Árbol de levas de escape adelantado más de lo esperado.
+Check the oil level and condition. If it persists, check the exhaust OCV valve.	Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.
+Crankshaft and camshaft positions don't match.	La posición del cigüeñal y del árbol de levas no coinciden.
+The timing chain may be stretched or have jumped a tooth. Avoid pushing the engine and take it to a shop soon.	Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.
+The mass air flow sensor (MAF) reads out of range.	El sensor de flujo de aire (MAF) marca fuera de lo esperado.
+Check the air filter and look for loose hoses after the sensor. Clean the MAF with a dedicated cleaner.	Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.
+Mass air flow sensor (MAF) signal low.	Señal baja del sensor de flujo de aire (MAF).
+Check the MAF connector and wiring.	Revisa el conector y el cableado del MAF.
+Mass air flow sensor (MAF) signal high.	Señal alta del sensor de flujo de aire (MAF).
+The manifold pressure sensor (MAP) reads out of range.	El sensor de presión del múltiple (MAP) marca fuera de lo esperado.
+Check the vacuum hoses and the MAP sensor connector.	Revisa mangueras de vacío y el conector del sensor MAP.
+The intake air temperature sensor reads out of range.	El sensor de temperatura del aire de admisión marca fuera de lo esperado.
+Check the sensor connector. It rarely leaves you stranded.	Revisa el conector del sensor. No suele dejarte botado.
+Intake air temperature sensor signal low.	Señal baja del sensor de temperatura del aire de admisión.
+Check the sensor connector and wiring.	Revisa el conector y el cableado del sensor.
+Intake air temperature sensor signal high.	Señal alta del sensor de temperatura del aire de admisión.
+The coolant temperature sensor reads out of range.	El sensor de temperatura del refrigerante marca fuera de lo esperado.
+Don't trust the temperature gauge until it's checked. Make sure the radiator fan turns on.	No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.
+Coolant temperature sensor signal low.	Señal baja del sensor de temperatura del refrigerante.
+Without this reading the engine can overheat without warning. Check the coolant level and the sensor connector.	Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.
+Coolant temperature sensor signal high.	Señal alta del sensor de temperatura del refrigerante.
+The throttle position sensor reads out of range.	El sensor de posición del acelerador marca fuera de lo esperado.
+The engine may go into limp mode (low power). Check the throttle body and its connector.	El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.
+Throttle position sensor signal low.	Señal baja del sensor de posición del acelerador.
+It may go into limp mode. Check the throttle body connector.	Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.
+Throttle position sensor signal high.	Señal alta del sensor de posición del acelerador.
+The engine takes too long to warm up for fuel control.	El motor tarda mucho en llegar a temperatura para el control de mezcla.
+Usually a thermostat stuck open or the temperature sensor. Have it checked at a shop.	Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.
+The coolant doesn't reach thermostat temperature.	El refrigerante no llega a la temperatura del termostato.
+Almost always a thermostat stuck open. It uses more fuel and heats the cabin poorly; replace it when you can.	Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.
+Front oxygen sensor circuit fault (bank 1).	Falla en el circuito del sensor de oxígeno delantero (banco 1).
+Check the sensor connector. Fuel use will be a bit higher.	Revisa el conector del sensor. Gastarás algo más de combustible.
+The front oxygen sensor responds slowly.	El sensor de oxígeno delantero responde lento.
+The sensor is worn out. Replace it when you can.	El sensor está viejo. Cámbialo cuando puedas.
+Front oxygen sensor heater fault.	Falla en el calentador del sensor de oxígeno delantero.
+Check the fuse and the sensor connector. You can keep driving.	Revisa el fusible y el conector del sensor. Se puede seguir.
+Rear oxygen sensor heater fault.	Falla en el calentador del sensor de oxígeno trasero.
+Lean mixture: more air is getting in or less fuel is arriving than it should.	Mezcla pobre: entra más aire o llega menos combustible de lo que debería.
+Look for vacuum leaks (hoses, intake gasket), check the MAF, fuel pressure and filter. It may lose power on long climbs.	Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.
+Rich mixture: more fuel is arriving than it should.	Mezcla rica: llega más combustible del que debería.
+Check the air filter, the MAF, leaking injectors and the pressure regulator.	Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.
+Engine temperature too high.	Temperatura del motor excesiva.
+Stop in a safe place and turn off the engine. Don't open the radiator cap while hot. Check the coolant, fan and belt.	Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.
+Fuel pump relay circuit fault.	Falla en el circuito del relé de la bomba de combustible.
+The engine may stall without warning. Check the pump relay and fuse.	El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.
+Cylinder {} injector fault.	Falla en el inyector del cilindro {}.
+Cylinder {} may misfire. Check the injector connector.	Puede fallar el cilindro {}. Revisa el conector del inyector.
+Misfires in several cylinders.	Fallas de encendido en varios cilindros.
+If the engine light is flashing, slow down and don't push the engine: the catalytic converter can be damaged. Check spark plugs, coils, fuel and vacuum leaks.	Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.
+Misfire in cylinder {}.	Falla de encendido en el cilindro {}.
+If the light is flashing, don't push the engine. Swap the cylinder {} coil with another to see if the misfire moves; check the spark plug.	Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.
+Knock sensor circuit fault.	Falla en el circuito del sensor de detonación.
+The engine protects itself by retarding ignition: it will have less power. Use the recommended fuel and check the sensor connector.	El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.
+Crankshaft position sensor fault.	Falla en el sensor de posición del cigüeñal.
+The engine may stall or not restart. Avoid isolated places and check the sensor and its connector.	El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.
+The crankshaft position sensor reads out of range.	El sensor de posición del cigüeñal marca fuera de lo esperado.
+The engine may stall or not restart. Check the sensor and its connector.	El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.
+Camshaft position sensor fault.	Falla en el sensor de posición del árbol de levas.
+It may be hard to start or may stall. Check the sensor and its connector.	Puede costar arrancar o apagarse. Revisa el sensor y su conector.
+The camshaft sensor reads out of range.	El sensor del árbol de levas marca fuera de lo esperado.
+Check the sensor, its connector and the timing.	Revisa el sensor, su conector y la distribución.
+Cylinder {} ignition coil circuit fault.	Falla en el circuito de la bobina del cilindro {}.
+Cylinder {} may misfire. Check the coil and its connector.	Puede fallar el cilindro {}. Revisa la bobina y su conector.
+The catalytic converter (bank 1) no longer cleans the exhaust as it should.	El catalizador (banco 1) ya no limpia los gases como debería.
+You can keep driving. Before replacing it, rule out misfires, exhaust leaks and oxygen sensors.	Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.
+Incorrect flow in the fuel vapor system (EVAP).	Flujo incorrecto en el sistema de vapores de combustible (EVAP).
+It doesn't affect how the car drives. Check the purge valve.	No afecta cómo maneja. Revisa la válvula de purga.
+Small leak in the fuel vapor system (EVAP).	Pequeña fuga en el sistema de vapores de combustible (EVAP).
+Make sure the fuel cap closes properly. It doesn't affect how the car drives.	Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.
+Large leak in the fuel vapor system (EVAP).	Fuga grande en el sistema de vapores de combustible (EVAP).
+Make sure the fuel cap is on and properly closed.	Revisa que la tapa del estanque esté puesta y bien cerrada.
+Very small leak in the fuel vapor system (EVAP).	Fuga muy pequeña en el sistema de vapores de combustible (EVAP).
+Check the fuel cap. It doesn't affect how the car drives.	Revisa la tapa del estanque. No afecta cómo maneja.
+Vehicle speed sensor fault.	Falla en el sensor de velocidad del vehículo.
+The automatic transmission may shift badly and the speedometer may fail. Check the sensor and its connector.	La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.
+Idle control fault.	Falla en el control de ralentí.
+The engine may idle high or stall at idle. Clean the throttle body.	El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.
+Idle lower than expected.	Ralentí más bajo de lo esperado.
+Clean the throttle body and check for vacuum leaks.	Limpia el cuerpo de aceleración y revisa fugas de vacío.
+Idle higher than expected.	Ralentí más alto de lo esperado.
+Usually a vacuum leak or a dirty throttle body.	Suele ser una fuga de vacío o el cuerpo de aceleración sucio.
+System voltage low.	Voltaje del sistema bajo.
+The alternator may not be charging. Check the belt, the battery terminals and the alternator before a long trip.	El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.
+System voltage high.	Voltaje del sistema alto.
+The alternator regulator may be failing and could damage the battery. Have it checked soon.	El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.
+Engine computer internal communication fault.	Falla de comunicación interna del computador del motor.
+Check the computer grounds and connectors.	Revisa masas (tierras) y conectores del computador.
+Engine computer memory fault.	Falla de memoria del computador del motor.
+Take it to a shop.	Llévalo al taller.
+The automatic transmission logged a fault (read the transmission computer).	La caja automática registró una falla (pide leer el computador de la caja).
+There is another code stored in the transmission computer. If it stays in one gear (limp mode), drive gently to a shop.	Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.
+Gear selector position sensor fault.	Falla en el sensor de posición de la palanca de cambios.
+It may not start in P or N or may show the wrong gear. Check the range switch.	Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.
+Automatic transmission fluid temperature sensor circuit fault.	Falla en el circuito del sensor de temperatura del aceite de la caja automática.
+Shifts may be harsh. Check the transmission fluid level and color and the sensor connector. Avoid towing or long steep climbs that strain the transmission.	La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.
+The automatic transmission fluid temperature sensor reads out of range.	El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.
+Shifts may be harsh or it may go into limp mode. Check the transmission fluid level and color (dark or a burnt smell is a bad sign) and the sensor connector. On long climbs use a low gear and let the transmission rest.	La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.
+Automatic transmission fluid temperature sensor signal low.	Señal baja del sensor de temperatura del aceite de la caja automática.
+Check the sensor connector and wiring. Shifts may be harsh.	Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.
+Automatic transmission fluid temperature sensor signal high.	Señal alta del sensor de temperatura del aceite de la caja automática.
+Transmission input speed sensor fault.	Falla en el sensor de velocidad de entrada de la caja.
+Shifts may be harsh or it may go into limp mode. Check the sensor and its connector.	La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.
+Transmission output speed sensor fault.	Falla en el sensor de velocidad de salida de la caja.
+Shifts may be harsh and the speedometer may fail. Check the sensor and its connector.	La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.
+Incorrect gear ratio (the transmission is slipping).	La relación de cambios no es la correcta (la caja patina).
+Check the transmission fluid level right away. Drive gently: pushing it further can damage it.	Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.
+Incorrect ratio in 1st gear: the transmission slips in first.	Relación incorrecta en 1ª: la caja patina en primera.
+Check the transmission fluid level. Drive gently to a shop.	Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.
+Incorrect ratio in 2nd gear: the transmission slips in second.	Relación incorrecta en 2ª: la caja patina en segunda.
+Incorrect ratio in 3rd gear: the transmission slips in third.	Relación incorrecta en 3ª: la caja patina en tercera.
+Incorrect ratio in 4th gear: the transmission slips in fourth.	Relación incorrecta en 4ª: la caja patina en cuarta.
+Torque converter clutch circuit fault.	Falla en el circuito del embrague del convertidor de torque.
+It will use more fuel and the transmission will run hotter. Check the transmission fluid.	Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.
+The torque converter clutch doesn't engage or slips.	El embrague del convertidor de torque no acopla o patina.
+The transmission runs hotter: avoid long demanding climbs and check the transmission fluid.	La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.
+Torque converter clutch electrical fault.	Falla eléctrica en el embrague del convertidor de torque.
+Check the transmission connector. It will use more fuel.	Revisa el conector de la caja. Gastará más combustible.
+Shift solenoid {} fault.	Falla en el solenoide de cambio {}.
+The transmission may stay in one gear. Drive gently to a shop.	La caja puede quedar en un solo cambio. Maneja suave hasta el taller.
+The rear oxygen sensor sees a lean mixture after the catalytic converter.	El sensor de oxígeno trasero ve mezcla pobre después del catalizador.
+Check for exhaust leaks before the sensor.	Revisa fugas de escape antes del sensor.
+The rear oxygen sensor sees a rich mixture after the catalytic converter.	El sensor de oxígeno trasero ve mezcla rica después del catalizador.
+Check the oxygen sensors and the catalytic converter.	Revisa sensores de oxígeno y el catalizador.
+Lean mixture at idle.	Mezcla pobre en ralentí.
+Usually a vacuum leak. Check the hoses and the PCV valve.	Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.
+Rich mixture at idle.	Mezcla rica en ralentí.
+Check the injectors and the EVAP purge valve.	Revisa inyectores y la válvula de purga del EVAP.
+Scanning: {}	Escaneando: {}
+Standard data (mode 01)…	Datos estándar (modo 01)…
+Vehicle information (mode 09)…	Información del vehículo (modo 09)…
+Mode 01 · PID {}	Modo 01 · PID {}
+Not connected	Sin conexión
+Interrupted	Interrumpido
+Invalid address: {}	Dirección no válida: {}
+Scanner guide	Guía del escáner
+Guide	Guía
+What to buy, how to connect it and what everything means · works offline	Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet
+Unlock	Desbloquear
+Unlocks with a donation. Every Crux feature stays free.	Se desbloquea con una donación. Todas las funciones de Crux siguen siendo gratis.
+Unlocked on this screen. Thanks for your donation!	Desbloqueado en esta pantalla. ¡Gracias por tu donación!
+Test: apply without a code again	Prueba: volver a aplicar sin código
+Test: unlock like the regular version	Prueba: desbloquear como en la versión normal
+1. Donate 5 USD on Ko-fi: scan the code with your phone or go to {}.	1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.
+2. In the donation message, write this screen's ID:	2. En el mensaje de la donación escribe el ID de esta pantalla:
+3. We'll send you a code STRD-XXXX-XXXX, usually the same day. Enter it under “I have a code”.	3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».
+The theme stays on this screen. If you change head units or reset it, write to us with the new ID and we'll send you another code at no cost.	El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.
+Unlock {}	Desbloquear {}
+I have a code	Tengo un código
+File via USB	Archivo por USB
+This screen's ID: {}. You only need internet this once.	ID de esta pantalla: {}. Necesitas internet solo esta vez.
+Enter your code	Escribe tu código
+The code has 8 letters or numbers after STRD, for example STRD-7KQ2-M9XA.	El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.
+Checking the code…	Comprobando el código…
+No internet. Connect for a moment (for example, using your phone as a hotspot) and try again, or ask for the license file and copy it via USB.	No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.
+We couldn't find that code for this screen. Check that it's typed correctly and that the ID you sent is {}.	No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.
+Couldn't unlock	No se pudo desbloquear
+Try again	Intentar de nuevo
+Looking for the license on the screen and on USB drives…	Buscando la licencia en la pantalla y en las USB…
+License not found	No encontramos la licencia
+Copy the file we sent you (stradaos-licencia.txt) to the root of a USB drive, plug it in and try again. It has to be for the ID {}.	Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.
+Done!	¡Listo!
+{} is now unlocked on this screen. Thanks for supporting Crux.	{} quedó desbloqueado en esta pantalla. Gracias por apoyar Crux.
+Apply now	Aplicar ahora
+1. Donate on Ko-fi, 5 USD for one theme or 8 USD for two: scan the code with your phone or go to {}.	1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.
+2. In the donation message, write this screen's ID and which themes you want:	2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:
+Unlocks with a 5 USD donation, or 8 USD for two themes. Every Crux feature stays free.	Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de Crux siguen siendo gratis.
+Use the scanner's speed	Usar la velocidad del escáner
+With the scanner connected, the home screen shows the car's speed instead of GPS speed: more accurate, no lag	Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000). USB cable: plug it into the screen and accept the permission Android asks for.\n3. Choose it above in “Scanner”.	1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».
+USB cable scanner	Escáner por cable USB
+ELM327 USB cable (CH340, FTDI, PL2303 or CP2102 chips)	Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)
+Paired Bluetooth, Wi-Fi (IP and port), USB cable or a simulated car for testing	Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar
+I can't see any USB scanner connected. Plug the ELM327 USB cable into the screen (with an OTG adapter if needed), plug it into the OBD port with the ignition on and try again. Cables with a CH340, FTDI, PL2303 or CP2102 chip work.	No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.
+I can't see the scanner's USB cable: check that it's plugged in	No veo el cable USB del escáner: revisa que esté conectado
+Permission to use the USB cable is missing: accept it on the screen	Falta el permiso para usar el cable USB: acéptalo en la pantalla
+The USB cable doesn't respond like an ELM327 scanner	El cable USB no responde como un escáner ELM327
+This USB cable doesn't look like a scanner	Este cable USB no parece un escáner
+Android didn't allow opening the USB cable	Android no dejó abrir el cable USB
+This device has no USB for accessories	Este equipo no tiene USB para accesorios
+Couldn't set up the USB cable	No se pudo preparar el cable USB
+The USB cable has no data channel	El cable USB no tiene canal de datos
+Another app is using the USB cable	Otra app está usando el cable USB
+The USB cable didn't accept the speed	El cable USB no aceptó la velocidad
+The USB cable was disconnected	Se desconectó el cable USB
+Android Auto / CarPlay apps with a notification: {} · media: {}	Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}
+▶ with nothing playing opens your music app: {}	▶ sin nada sonando abre tu app de música: {}
+no (Android Auto / CarPlay connected)	no (Android Auto / CarPlay conectado)
+Music from any app (Android 5+): {}	Música de cualquier app (Android 5+): {}
+not available on this Android	no aplica en este Android
+notification access {} · reader connected {}	acceso a notificaciones {} · lector conectado {}
+YES	SÍ
+Music audio in the system: {}	Sonido de música en el sistema: {}
+Media sessions: {}	Sesiones multimedia: {}
+none (no app publishes what's playing)	ninguna (ninguna app publica lo que suena)
+the reader didn't start	el lector no arrancó
+no access ({})	sin acceso ({})
+HCN screen (sourceinfo service): {}	Pantalla HCN (servicio sourceinfo): {}
+not applicable (this screen isn't HCN)	no aplica (esta pantalla no es HCN)
+not tested	no se probó
+connected, polled every 2 s (no events)	conectado, se consulta cada 2 s (sin avisos)
+connected, with service events	conectado, con avisos del servicio
+System Bluetooth (AVRCP): {}	Bluetooth del sistema (AVRCP): {}
+no events	ningún aviso
+{} events, the last one {} s ago: {}	{} avisos, el último hace {} s: {}
+Live traffic: {}	Tráfico en vivo: {}
+active	activo
+inactive	inactivo
+unit source: {}	fuente del equipo: {}
+last reading: {}	última lectura: {}
+events received: {}	avisos recibidos: {}
+file tags: {}	etiquetas del archivo: {}
+{} s, {} s ago	{} s, hace {} s
+simulated (test hook)	simulado (gancho de prueba)
+read: «{}» — {} · {}/{} s · {}	leída: «{}» — {} · {}/{} s · {}
+playing	sonando
+paused	en pausa
+state ?	estado ?
+Magnetic gray	Gris magnético
+Pearl white	Blanco perla
+Deep black	Negro profundo
+Platinum gray	Gris platino
+Graphite	Grafito
+Racing red	Rojo carrera
+Arctic blue	Azul ártico
+Modern beige	Beige moderno
+Next service	Próximo mantenimiento
+The Carbono theme car, seen from above. You can also change it with a long press on the car.	El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.
+Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.
