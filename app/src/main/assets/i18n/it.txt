@@ -2053,3 +2053,311 @@ Modern beige	Beige moderno
 Next service	Prossima manutenzione
 The Carbono theme car, seen from above. You can also change it with a long press on the car.	L'auto del tema Carbono, vista dall'alto. Si cambia anche tenendo premuto sull'auto.
 Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	Schede pulite su uno sfondo carbonio con texture e una luce morbida dal basso (o grigio perla in chiaro). Il tuo veicolo in grande con il tachimetro e le due manutenzioni più vicine, la mappa con il lettore e il meteo sopra, e una barra delle app a pillola.
+RPM next to the speedometer	Giri accanto al tachimetro
+A small tachometer beside it, with the RPM from the OBD scanner (only while it's connected)	Un piccolo contagiri accanto, con i giri dello scanner OBD (solo mentre è collegato)
+Car mileage (OBD scanner)	Chilometraggio dell'auto (scanner OBD)
+The car's odometer is {} and the oil change is due (every {}).	Il chilometraggio dell'auto è {} ed è ora del cambio dell'olio (ogni {}).
+In the center card	Nella scheda centrale
+Map and video: swipe the card to go from the map to the videos on the memory and USB drives	Mappa e video: scorri la scheda per passare dalla mappa ai video della memoria e delle chiavette USB
+Map and video	Mappa e video
+Video folder	Cartella dei video
+Tap to choose. If you don't choose one, it searches the whole memory and the USB drives	Tocca per scegliere. Se non ne scegli una, cerca in tutta la memoria e nelle chiavette USB
+All	Tutte
+Video while moving	Video in movimento
+Above 5 km/h. The law forbids watching video while driving	Sopra i 5 km/h. La legge vieta di guardare video mentre si guida
+Always cover	Copri sempre
+Without storage permission videos can't be searched	Senza il permesso di archiviazione non si possono cercare i video
+Searching for videos…	Ricerca dei video…
+videos	video
+Can't play here	Impossibile riprodurlo qui
+open it in full screen	aprilo a schermo intero
+Searching for videos in the memory and USB drives…	Ricerca dei video nella memoria e nelle chiavette USB…
+No videos. Copy videos (MP4 or MKV) to the memory or a USB drive, or choose the folder in Settings → Map & weather.	Nessun video. Copia dei video (MP4 o MKV) nella memoria o su una chiavetta USB, oppure scegli la cartella in Impostazioni → Mappa e meteo.
+Watch in full screen	Guarda a schermo intero
+No video app for full screen	Nessuna app video per lo schermo intero
+Do you want to keep watching the video?	Vuoi continuare a guardare il video?
+Picture paused while driving · audio keeps playing	Immagine in pausa durante la guida · l'audio continua
+Only shown when the car is stopped	Si vede solo con l'auto ferma
+Without GPS or scanner, it's unknown whether the car is moving	Senza GPS né scanner non si sa se l'auto è in movimento
+Choose video	Scegli video
+Careful while driving	Attenzione alla guida
+Keep your eyes on the road. Watching video while driving is dangerous and illegal in many countries. If you continue, you do so at your own risk.	Tieni gli occhi sulla strada. Guardare video mentre guidi è pericoloso e in molti paesi è vietato. Se continui, lo fai sotto la tua responsabilità.
+Keep watching	Continua a guardare
+Storage	Archivi
+No videos in this folder	Nessun video in questa cartella
+No videos	Nessun video
+Playing	In riproduzione
+Thumbnail in progress: opening anyway	Miniatura in corso: si apre comunque
+Open	Apri
+retry	nuovo tentativo
+Ready	Pronto
+First frame	Primo fotogramma
+no picture	nessuna immagine
+The screen can't show the picture of this video	Lo schermo non può mostrare l'immagine di questo video
+Press and hold the full-screen button to open it in VLC or another app	Tieni premuto il pulsante schermo intero per aprirlo in VLC o in un'altra app
+None of the videos in the list could be opened	Nessun video della lista si è potuto aprire
+no video	nessun video
+Video diagnostics	Diagnostica video
+Format of each video and what the screen can decode	Formato di ogni video e cosa può decodificare lo schermo
+Video decoders	Decodificatori video
+Latest videos	Ultimi video
+No video has been opened yet	Nessun video è stato ancora aperto
+Saved to StradaDiag/video.txt	Salvato in StradaDiag/video.txt
+read with the video stopped	letti con il video fermo
+the screen has no decoder for	lo schermo non ha un decodificatore
+asks for more than the screen can decode	richiede più di quanto lo schermo possa decodificare
+Not compatible with this screen	Non compatibile con questo schermo
+Convert it to H.264 at 720p or 1080p landscape, 30 frames per second	Convertilo in H.264 a 720p o 1080p orizzontale, 30 fotogrammi al secondo
+No thumbnail	Nessuna miniatura
+Read several values per request	Leggi più dati per richiesta
+Your scanner doesn't support it: Crux reads one value at a time. Turn it on to try again	Il tuo scanner non lo supporta: Crux legge un dato alla volta. Attivalo per riprovare
+Faster. Turn it off if your scanner keeps disconnecting	Più veloce. Disattivalo se lo scanner si disconnette di continuo
+Thumbnail taken from the video	Miniatura presa dal video
+Huge	Enorme
+«Extra large» and «Huge» also make the names bigger	«Molto grande» ed «Enorme» ingrandiscono anche i nomi
+Find album art online	Cerca copertine su internet
+If a song arrives without album art (e.g. over Bluetooth), it is looked up on MusicBrainz and Cover Art Archive and, if not found, on iTunes or Deezer. Only the title and artist are sent	Se il brano arriva senza copertina (ad es. via Bluetooth), la cerca su MusicBrainz e Cover Art Archive e, se non c'è, su iTunes o Deezer. Vengono inviati solo titolo e artista
+Delete saved album art	Elimina copertine salvate
+Covers downloaded from the internet and saved on this unit	Quelle scaricate da internet e salvate sul dispositivo
+Album art deleted	Copertine eliminate
+Testing…	Test in corso…
+Test the album art search	Prova la ricerca delle copertine
+Tests each server with the song that's playing and shows the exact error	Prova ogni server con il brano in riproduzione e mostra l'errore esatto
+Album art test	Prova delle copertine
+Saved to StradaDiag/caratulas.txt	Salvato in StradaDiag/caratulas.txt
+Navigate here	Naviga fin qui
+Car position	Posizione dell'auto
+Bottom: while navigating, see more of the road ahead (with the map in direction of travel)	In basso: durante la navigazione vedi più strada davanti (con la mappa nella direzione di marcia)
+Center	Centro
+Bottom	In basso
+Welcome at startup	Benvenuto all'accensione
+A light glides behind the logo and the name, everything lights up and it greets you (about 7 seconds). Tap it to skip	Una luce passa dietro il logo e il nome, tutto si illumina e ti saluta (circa 7 secondi). Toccalo per saltarlo
+Voice greeting	Saluto vocale
+Uses the screen's voice, no internet needed. If there's no voice for your language, only the text appears	Usa la voce dello schermo, senza internet. Se non c'è una voce per la tua lingua, appare solo il testo
+Watch the welcome	Guarda il benvenuto
+To be greeted by name, enter it in Your vehicle → Your name	Per essere salutato per nome, scrivilo in Il tuo veicolo → Il tuo nome
+No voice was found on this screen	Nessuna voce trovata su questo schermo
+There's no voice for this language on this screen: only the text is shown	Non c'è una voce per questa lingua su questo schermo: viene mostrato solo il testo
+Export the factory Bluetooth app	Esporta l'app Bluetooth di fabbrica
+If Bluetooth music doesn't show on the home screen: save that app to a .zip file (on the screen or a USB drive) so you can send it and Crux can learn to read it. No ADB needed	Se la musica Bluetooth non appare nella schermata iniziale: salva quell'app in un file .zip (sullo schermo o su una chiavetta USB) per inviarlo e far sì che Crux impari a leggerla. Senza ADB
+Export Bluetooth app	Esporta app Bluetooth
+No factory Bluetooth apps were found	Nessuna app Bluetooth di fabbrica trovata
+All factory Bluetooth and music apps (recommended)	Tutte le app di Bluetooth e musica di fabbrica (consigliato)
+detected	rilevata
+Which app should be exported?	Quale app esportare?
+Where should the file be saved?	Dove salvare il file?
+Couldn't export	Impossibile esportare
+Couldn't save the file	Impossibile salvare il file
+Attach that .zip file to your GitHub report (or to the message where you were asked for it). If it's larger than 25 MB, upload it to Google Drive and share the link.	Allega quel file .zip alla tua segnalazione su GitHub (o al messaggio in cui ti è stato chiesto). Se pesa più di 25 MB, caricalo su Google Drive e condividi il link.
+Export ready	Esportazione pronta
+Clean cards in three columns with your accent color: a tall player with big cover art (it slides away to one side and the map grows), the map with your city, a large clock, the weather for the coming days and your next maintenance with three app shortcuts. The app bar goes at the bottom or on one side.	Schede sobrie su tre colonne con il tuo colore principale: il lettore alto con la copertina grande (si nasconde di lato e la mappa si allarga), la mappa con la città, l'ora in grande, il meteo dei prossimi giorni e la prossima manutenzione con tre scorciatoie alle tue app. La barra delle app va in basso o di lato.
+Shortcut	Scorciatoia
+Change app	Cambia app
+Remove shortcut	Rimuovi scorciatoia
+Couldn't open the app. Long-press it to choose another one.	Impossibile aprire l'app. Tienila premuta per sceglierne un'altra.
+It's hidden in App bar → Bar layout. On the sides, the cards reach all the way down.	È nascosta in Barra delle app → Aspetto della barra. Ai lati, le schede arrivano fino in fondo.
+On the sides, the cards reach all the way down.	Ai lati, le schede arrivano fino in fondo.
+A pill-shaped dashboard with your accent color: the sporty speedometer and the map in circles with the logo in the middle, plus the time, weather and date on its tab. Swipe the pill to enlarge the map or watch a video. Below, the player with round cover art and your upcoming maintenance (swap their sides). The app bar goes on one side or at the bottom.	Un cruscotto a pillola con il tuo colore d'accento: il tachimetro sportivo e la mappa in cerchi con il logo al centro, e ora, meteo e data nella sua linguetta. Scorri la pillola per ingrandire la mappa o guardare un video. Sotto, il lettore con la copertina rotonda e le tue prossime manutenzioni (scambiale di lato). La barra delle app va su un lato o in basso.
+Upcoming maintenance	Prossime manutenzioni
+Maintenance goes on the other side.	Le manutenzioni vanno dall'altro lato.
+On one side or along the bottom.	Su un lato o in fondo.
+It's hidden in App bar → Bar layout.	È nascosta in Barra delle app → Aspetto della barra.
+Edit icon	Modifica icona
+Same for both themes	Uguale nei due temi
+One for each theme	Una per ogni tema
+Tap an icon to change it. A square PNG with a transparent background works best	Tocca un'icona per cambiarla. Meglio un'immagine PNG quadrata con sfondo trasparente
+Icon for both themes	Icona per entrambi i temi
+Icon for the light theme	Icona per il tema chiaro
+Icon for the dark theme	Icona per il tema scuro
+Original icon	Icona originale
+Choose the image	Scegli l'immagine
+Looking for images…	Ricerca immagini…
+Opening the image…	Apertura dell'immagine…
+No images found (.png/.jpg). Copy them to the USB drive or to Download.	Nessuna immagine trovata (.png/.jpg). Copiale sulla chiavetta USB o in Download.
+Couldn't save the icon	Impossibile salvare l'icona
+Map mode	Modalità della mappa
+Separate from the interface theme. Auto: by schedule. System: follows the screen's dark mode	Separata dal tema dell'interfaccia. Auto: a orario. Sistema: segue la modalità scura dello schermo
+Same as the interface	Come l'interfaccia
+Dark map from	Mappa scura dalle
+Light map from	Mappa chiara dalle
+Your dashboard's unit, for oil and maintenance (e.g. an imported car that shows miles)	Quella del tuo cruscotto, per l'olio e le manutenzioni (es. un'auto importata che segna miglia)
+Same as speed	Come la velocità
+Play when opened	Riproduci all'apertura
+Asks the app to start playing. Almost all music apps accept it; some factory radios don't	Chiede all'app di iniziare a suonare. Quasi tutte le app musicali lo accettano; alcune radio di fabbrica no
+You didn't choose an image: the icon stays as it was. Tap Light or Dark to choose one	Non hai scelto nessuna immagine: l'icona resta com'era. Tocca Chiara o Scura per sceglierne una
+Beware of scams	Attenzione alle truffe
+Crux is free and not for sale. stradaos.com and similar sites are not ours: don't pay or download anything there. The only official sources are:	Crux è gratuito e non è in vendita. stradaos.com e siti simili non sono nostri: non pagare né scaricare nulla da lì. Le uniche fonti ufficiali sono:
+If there is ever a new website, we'll announce it here and wherever we've always promoted Crux.	Se un giorno ci sarà un nuovo sito, lo annunceremo qui e dove abbiamo sempre promosso Crux.
+Official download	Download ufficiale
+Crux is free. Only download it from GitHub or from our website	Crux è gratuito. Scaricalo solo da GitHub o dal nostro sito
+Crux is free and not for sale. The only official sources are GitHub (github.com/lordnordic-debug/Crux) and our website:	Crux è gratuito e non è in vendita. Le uniche fonti ufficiali sono GitHub (github.com/lordnordic-debug/Crux) e il nostro sito:
+In {} the player sits on the map	Con {} il lettore sta sulla mappa
+In {} the cards have a fixed place	Con {} le schede hanno un posto fisso
+{} always shows your vehicle	{} mostra sempre il tuo veicolo
+{} has no vehicle card	{} non ha la scheda del veicolo
+{} has its own speedometer	{} ha il suo tachimetro
+In {} you navigate with “Go to…” on the map	Con {} si naviga con «Vai a…» sulla mappa
+The {} bar has no room for names	La barra di {} non ha spazio per i nomi
+{} has its own maintenance card	{} ha la sua scheda delle manutenzioni
+Theme in use: {}	Tema in uso: {}
+Dimmed options don't change anything with this theme. They work again if you change themes.	Le opzioni attenuate non cambiano nulla con questo tema. Tornano a funzionare se cambi tema.
+Change theme	Cambia tema
+With a premium theme, the bar is either shown or hidden. Its side is below if the theme allows it	Con un tema premium la barra si mostra o si nasconde. Il lato è qui sotto se il tema lo permette
+Shown	Visibile
+Bar position	Lato della barra
+On the driver's side (right-hand drive: Right)	Dal lato del conducente (guida a destra: Destra)
+In {}, Extra large and Huge look like Large	Con {}, Molto grande ed Enorme appaiono come Grande
+Map buttons	Pulsanti della mappa
+{} settings	Impostazioni di {}
+Display	Schermo
+Your car	La tua auto
+Aurora and Cobalto are free. The others are unlocked with a donation of 5 USD, or 8 USD for two themes. All Crux features remain free.	Aurora e Cobalto sono gratis. Gli altri si sbloccano con una donazione di 5 USD, o 8 USD per due temi. Tutte le funzioni di Crux restano gratis.
+Aurora and Cobalto are free. The others are unlocked with a donation. All Crux features remain free.	Aurora e Cobalto sono gratis. Gli altri si sbloccano con una donazione. Tutte le funzioni di Crux restano gratis.
+Remove	Rimuovi
+Map view	Vista della mappa
+3D: the map tilts so you see more road ahead (best with «Direction of travel»). If the screen gets slow, go back to 2D	3D: la mappa si inclina e vedi più strada davanti (meglio con «Direzione di marcia»). Se lo schermo rallenta, torna al 2D
+Street name	Nome della via
+Below the car, like in Waze. With the offline map it comes from the .map file; otherwise it is looked up online	Sotto l'auto, come in Waze. Con la mappa offline viene dal file .map; altrimenti viene chiesto via internet
+3D (tilted) map and street name	Mappa 3D (inclinata) e nome della via
+street name from the offline map	nome della via dalla mappa offline
+street name online (Photon)	nome della via via internet (Photon)
+Phone screen	Schermo del telefono
+Enlarge	Ingrandisci
+Phone screen settings	Impostazioni schermo del telefono
+Off in Settings → Connection	Disattivata in Impostazioni → Connessione
+Looking for phones on the network…	Ricerca di telefoni nella rete…
+This screen: %s	Questo schermo: %s
+See and use your phone here: maps, music or any app you like	Guarda e usa il telefono qui: mappe, musica o l'app che vuoi
+No network: connect the screen to Wi-Fi	Nessuna rete: collega lo schermo al Wi-Fi
+iPhone: not for now. With iPhone use CarPlay (adapter); with Android you can also use Android Auto.	iPhone: per ora no. Con iPhone usa CarPlay (adattatore); con Android puoi anche usare Android Auto.
+Install Crux Link	Installa Crux Link
+On your Android phone (5 or newer): scan the code or go to the Crux website.	Sul tuo telefono Android (5 o successivo): scansiona il codice o vai al sito di Crux.
+Connect both to the same network	Collega entrambi alla stessa rete
+Easiest: the screen connects to the phone's hotspot.	Il modo più semplice: lo schermo si collega all'hotspot del telefono.
+Tap “Cast” on the phone	Tocca «Trasmetti» sul telefono
+Android asks for permission every time. Sound keeps going through the car's Bluetooth.	Android chiede il permesso ogni volta. L'audio continua tramite il Bluetooth dell'auto.
+Different Crux Link version: update both apps	Versione di Crux Link diversa: aggiorna entrambe le app
+That app is not the official Crux Link	Quell'app non è lo Crux Link ufficiale
+See your Android phone here with the Crux Link app, over Wi-Fi	Guarda il tuo telefono Android qui con l'app Crux Link, via Wi-Fi
+Open the phone panel	Apri il pannello del telefono
+Also with the edge tab or a “Phone” button on the bar	Anche con la linguetta sul bordo o un pulsante «Telefono» nella barra
+On the side opposite the vehicle panel	Sul lato opposto al pannello del veicolo
+This screen's address	Indirizzo di questo schermo
+In case the phone doesn't find it by itself: type it in Crux Link	Se il telefono non lo trova da solo: scrivilo in Crux Link
+No network	Nessuna rete
+Download Crux Link	Scarica Crux Link
+The free app for your phone (Android 5 or newer)	L'app gratuita per il telefono (Android 5 o successivo)
+Install Crux Link on your Android phone to see its screen here.	Installa Crux Link sul tuo telefono Android per vederne lo schermo qui.
+Phone connected: open it with the edge tab	Telefono connesso: aprilo con la linguetta sul bordo
+Turn on “Phone screen” to use Crux Link	Attiva «Schermo del telefono» per usare Crux Link
+Cards next to the phone	Schede accanto al telefono
+Weather, speed and shortcuts next to the video	Meteo, velocità e scorciatoie accanto al video
+Switch sound to Bluetooth	Passa l'audio al Bluetooth
+When the phone connects, briefly opens “Bluetooth Audio” so the sound plays through the car	Quando il telefono si collega, apre per un attimo «Audio Bluetooth» così l'audio esce dall'auto
+While driving, use the phone screen only for maps, music and calls. Don't watch videos or play games: it's dangerous and illegal in many countries.	Mentre guidi, usa lo schermo del telefono solo per mappe, musica e chiamate. Non guardare video né giocare: è pericoloso e vietato in molti paesi.
+Recents	Recenti
+Update Crux Link to control your phone from here	Aggiorna Crux Link per toccare il telefono da qui
+Your phone needs Android 7 or newer to be controlled from here	Il telefono deve avere Android 7 o più recente per essere toccato da qui
+To control your phone from here, turn on touch control in Crux Link	Per toccare il telefono da qui, attiva il controllo touch in Crux Link
+Rotate phone	Ruota il telefono
+To rotate your phone from here, allow “Display over other apps” in Crux Link	Per ruotare il telefono da qui, consenti «Mostra sopra altre app» in Crux Link
+Phone in landscape: apps that only work in portrait may look odd	Telefono in orizzontale: le app che funzionano solo in verticale possono apparire strane
+Phone back to normal	Telefono come prima
+No phone	Nessun telefono
+Mirage Glass wallpaper	Sfondo di Mirage Glass
+It shows behind the glass. Pick one of ours or your own image.	Si vede dietro il vetro. Scegline uno incluso o una tua immagine.
+Liquid	Liquido
+Boreal	Boreale
+Ocean	Oceano
+Dunes	Dune
+Neon	Neon
+Forest	Foresta
+Your image	La tua immagine
+Storage or USB	Memoria o USB
+Choose image…	Scegli immagine…
+Glass	Vetro
+Soft	Leggero
+Strong	Forte
+Darken the wallpaper	Scurisci lo sfondo
+A little	Un po’
+Wallpaper	Sfondo
+Behind the glass. Also by long-pressing an empty spot on the home screen	Dietro il vetro. Anche tenendo premuto uno spazio libero della home
+Phone window	Finestra del telefono
+With no phone connected it shows the live map	Senza telefono collegato mostra la mappa dal vivo
+In {} the window shows the map or your phone	Con {} la finestra mostra la mappa o il tuo telefono
+Glass cards over the wallpaper you choose (9 included or your own image). The Crux Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.	Schede di vetro sullo sfondo che scegli (9 inclusi o una tua immagine). La finestra del telefono di Crux Link sta da un lato e, senza telefono, mostra la mappa dal vivo. L’ora, il meteo, il tachimetro nei suoi tre stili e il lettore con la copertina dietro il vetro. Tieni premuto uno spazio libero dello sfondo per cambiarlo.
+Aurora and Cobalto are free. The others are a one-time purchase on Google Play. All Crux features stay free.	Aurora e Cobalto sono gratuiti. Gli altri si acquistano una sola volta su Google Play. Tutte le funzioni di Crux restano gratuite.
+Crux is free. Download it only from Google Play, GitHub or our website	Crux è gratuito. Scaricalo solo da Google Play, GitHub o dal nostro sito
+The only official sources of Crux are Google Play, GitHub (github.com/lordnordic-debug/Crux) and our website. This is Crux on Google Play:	Le uniche fonti ufficiali di Crux sono Google Play, GitHub (github.com/lordnordic-debug/Crux) e il nostro sito. Questo è Crux su Google Play:
+If you enjoy Crux, give it a star on GitHub.	Se ti piace Crux, dagli una stella su GitHub.
+To install it, open “{}” with the screen's file manager.	Per installarlo, apri «{}» con il file manager dello schermo.
+Add folder…	Aggiungi cartella…
+Choose your videos folder (in the memory or on a USB drive) in Settings → Map & weather → Video folder.	Scegli la cartella dei tuoi video (nella memoria o su una chiavetta USB) in Impostazioni → Mappa e meteo → Cartella dei video.
+Tap to choose your videos folder (in the memory or on a USB drive)	Tocca per scegliere la cartella dei tuoi video (nella memoria o su una chiavetta USB)
+Couldn't open the folder	Impossibile aprire la cartella
+Restore Google Play purchases	Ripristina acquisti Google Play
+Your payment is pending. When Google confirms it, the theme unlocks by itself.	Il pagamento è in sospeso. Quando Google lo conferma, il tema si sblocca da solo.
+Check now	Controlla ora
+Connecting to Google Play…	Connessione a Google Play…
+Buy {} once with Google Play. It's yours forever on every screen and phone with your Google account.	Acquista {} una sola volta con Google Play. È tuo per sempre su tutti gli schermi e telefoni con il tuo account Google.
+All Crux features are still free.	Tutte le funzioni di Crux restano gratuite.
+Buy · {}	Acquista · {}
+Buy	Acquista
+Restore purchases	Ripristina acquisti
+Payment pending	Pagamento in sospeso
+{} is yours. Thanks for supporting Crux.	{} è tuo. Grazie per sostenere Crux.
+Looking for your purchases on Google Play…	Ricerca dei tuoi acquisti su Google Play…
+We didn't find any themes bought with this Google account.	Non abbiamo trovato temi acquistati con questo account Google.
+Done: you have 1 theme purchased.	Fatto: hai 1 tema acquistato.
+Done: you have {} themes purchased.	Fatto: hai {} temi acquistati.
+This theme isn't on sale on Google Play yet. Try again later.	Questo tema non è ancora in vendita su Google Play. Riprova più tardi.
+No connection to Google Play. Check the internet and try again.	Nessuna connessione a Google Play. Controlla Internet e riprova.
+Google Play isn't available on this device or account. Open Play Store, sign in and try again.	Google Play non è disponibile su questo dispositivo o account. Apri il Play Store, accedi e riprova.
+Google Play couldn't complete the purchase. Try again; you weren't charged.	Google Play non è riuscito a completare l'acquisto. Riprova; non ti è stato addebitato nulla.
+ADAS Vision	Visione ADAS
+ADAS (Driver Assistance)	ADAS (Assistenza alla guida)
+Enable ADAS	Attiva ADAS
+Forward collision, lane departure, pedestrian & traffic alerts	Avvisi di collisione frontale, corsia, pedoni e traffico
+Open ADAS Vision	Apri Visione ADAS
+Fullscreen camera, 3D road & reality modes	Fotocamera a schermo intero, strada 3D e modalitÃ  realtÃ 
+ADAS settings	Impostazioni ADAS
+Mode, camera source, calibration, alerts & neural pack	ModalitÃ , sorgente fotocamera, calibrazione, avvisi e pacchetto neurale
+3D Road	Strada 3D
+Reality	RealtÃ 
+ADAS Â· Assist Only	ADAS Â· Solo assistenza
+BRAKE!	FRENA!
+Brake! Vehicle ahead	Frena! Veicolo davanti
+Pedestrian ahead	Pedone davanti
+Lead vehicle moving	Il veicolo davanti si muove
+Horizon	Orizzonte
+Hood	Cofano
+Horizon updated	Orizzonte aggiornato
+Horizon drift Â· Tap to calibrate	Deriva orizzonte Â· Tocca per calibrare
+Drag horizon, hood & center to align	Trascina orizzonte, cofano e centro
+Camera Source	Sorgente fotocamera
+Camera source	Sorgente fotocamera
+Default mode	ModalitÃ  predefinita
+Open ADAS Fullscreen	Apri ADAS a schermo intero
+Calibrate horizon & hood	Calibra orizzonte e cofano
+ADAS on home map card	ADAS nella scheda mappa home
+Forward collision warning	Avviso collisione frontale
+Lane departure warning	Avviso abbandono corsia
+Pedestrian & cyclist alert	Avviso pedoni e ciclisti
+Lead vehicle departure	Ripartenza veicolo davanti
+Tier 2 Neural Pack	Pacchetto neurale Livello 2
+Neural model pack	Pacchetto modelli neurali
+Companion engine	Motore companion
+Offline map & GPS needed for 3D buildings	Mappa offline e GPS necessari per edifici 3D
+ADAS paused: head unit hot	ADAS in pausa: unitÃ  calda
+ADAS alerts muted	Avvisi ADAS disattivati
+ADAS alerts active	Avvisi ADAS attivi
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	ADAS Ã¨ solo un ausilio alla guida. La fotocamera puÃ² non rilevare veicoli, corsie o pedoni con maltempo, abbagliamento o di notte. Tieni sempre gli occhi sulla strada e il pieno controllo del veicolo.
+I Understand	Ho capito
+Demo Simulation	Simulazione demo
+USB UVC	USB UVC
+System Camera	Fotocamera sistema
+USB camera unplugged	Fotocamera USB scollegata
+Companion app not installed	App companion non installata
+Requires Android 5.0+	Richiede Android 5.0+
+Not downloaded	Non scaricato
+Enable Tier 2 neural detector	Attiva rilevatore neurale Livello 2

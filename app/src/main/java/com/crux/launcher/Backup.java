@@ -101,6 +101,10 @@ public class Backup {
                 root.put("photo", photoCache);
             }
         }
+        // íconos propios de las apps (PNG pequeños); siempre va, aunque esté vacío: al restaurar se reemplazan
+        JSONObject ic = new JSONObject();
+        for (Map.Entry<String, byte[]> e : AppIcons.all(c).entrySet()) ic.put(e.getKey(), Base64.encodeToString(e.getValue(), Base64.NO_WRAP));
+        root.put("icons", ic);
         return root.toString();
     }
 
@@ -126,7 +130,7 @@ public class Backup {
     // ───────────────────────── dónde guardar ─────────────────────────
 
     /** Memoria de la pantalla (la «tarjeta SD» interna). */
-    static File primary() { return Environment.getExternalStorageDirectory(); }
+    static File primary() { return Canal.PLAY ? Store.root() : Environment.getExternalStorageDirectory(); }
 
     /** Carpetas propias de StradaOS en cada memoria (Android 4.4+): se puede escribir en ellas sin permisos. */
     static File[] appDirs(Context c) {
@@ -147,6 +151,8 @@ public class Backup {
     /** Memorias USB y tarjetas SD conectadas (la raíz de cada una). */
     static List<File> removable(Context c) {
         LinkedHashMap<String, File> out = new LinkedHashMap<String, File>();
+        // versión Play en Android 11+: a una USB solo se llega con el selector de Android («Elegir otra carpeta…»)
+        if (Canal.PLAY && Store.saf()) return new ArrayList<File>();
         String prim = canon(primary());
         // 1) Lo que Android reconoce como memoria (4.4+): …/Android/data/<paquete>/files → la raíz está 4 carpetas arriba
         for (File d : appDirs(c)) {
@@ -272,7 +278,8 @@ public class Backup {
         for (File d : appDirs(c)) if (d != null) dirs.add(d);
         HashSet<String> walked = new HashSet<String>();
         int[] budget = {2500};
-        for (String r : new String[]{canon(primary()), "/storage", "/mnt"}) walk(new File(r), 0, dirs, walked, budget);
+        if (!(Canal.PLAY && Store.saf()))
+            for (String r : new String[]{canon(primary()), "/storage", "/mnt"}) walk(new File(r), 0, dirs, walked, budget);
         ArrayList<Info> out = new ArrayList<Info>();
         HashSet<String> seen = new HashSet<String>();
         for (File d : dirs) {
@@ -369,11 +376,20 @@ public class Backup {
             e.putBoolean("setup_done", true);   // quien restaura ya configuró: no se repite el asistente
             String photo = root.optString("photo", "");
             byte[] data = photo.length() > 0 ? Base64.decode(photo, Base64.DEFAULT) : null;   // antes de guardar: si está dañada, no se cambia nada
+            // Custom icons: older backups don't include them, so current ones are kept
+            JSONObject ic = root.optJSONObject("icons");
+            Map<String, byte[]> icons = null;
+            if (ic != null) {
+                icons = new LinkedHashMap<String, byte[]>();
+                Iterator<String> ik = ic.keys();
+                while (ik.hasNext()) { String n = ik.next(); icons.put(n, Base64.decode(ic.getString(n), Base64.DEFAULT)); }
+            }
             if (!e.commit()) return "Could not save settings";
             if (data != null && data.length > 0) {
                 FileOutputStream os = new FileOutputStream(new File(c.getFilesDir(), CarPhoto.FILE));
                 try { os.write(data); } finally { os.close(); }
             }
+            if (icons != null) AppIcons.replaceAll(c, icons);
             return null;
         } catch (Throwable ex) {
             Guard.log("Restore backup: " + ex);

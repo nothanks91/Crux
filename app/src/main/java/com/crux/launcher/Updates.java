@@ -16,9 +16,24 @@ import org.json.JSONObject;
 public class Updates {
 
     public static final String OWNER = "nothanks91";
-    public static final String REPO = "Strada-Reloaded";
+    public static final String REPO = "Crux";
     public static final String REPO_URL = "https://github.com/" + OWNER + "/" + REPO;
     public static final String RELEASES_URL = REPO_URL + "/releases/latest";
+    /** Página oficial (GitHub Pages). Con el repositorio, las únicas fuentes oficiales de StradaOS. */
+    public static final String SITE_URL = "https://" + OWNER + ".github.io/" + REPO + "/";
+    /** Ficha de Crux en Google Play. */
+    public static final String PLAY_URL = "https://play.google.com/store/apps/details?id=com.crux.launcher";
+
+    /**
+     * 2.41: aviso contra estafas en la ventana de «Nueva versión» (stradaos.com se hizo pasar por el sitio oficial y
+     * cobraba por un «StradaOS Pro»). Sale siempre, salvo que las notas de la versión nueva traigan una línea
+     * «[](#sin-aviso)». Para retirarlo cuando todo vuelva a la normalidad basta con poner esa línea en
+     * changelogs/X.md de la próxima versión: así también lo dejan de mostrar las 2.41 ya instaladas, sin tocar el
+     * código. (Las versiones anteriores convierten esa línea en una línea en blanco.)
+     */
+    public static boolean scamNotice(String notes) {
+        return notes == null || !notes.contains("[](#sin-aviso)");
+    }
     public static final String ISSUES_URL = REPO_URL + "/issues";
     public static final String DONATE_DEFAULT = REPO_URL;
     /** Only place APKs are downloaded from (GitHub Releases of this repository). */
@@ -149,7 +164,7 @@ public class Updates {
         return v;
     }
 
-    /** Release page and APK URL in github.com/nothanks91/Strada-Reloaded. */
+    /** Release page and APK URL in github.com/nothanks91/Crux. */
     static void links(Release r) {
         r.pageUrl = REPO_URL + "/releases/tag/v" + r.version;
         r.apkUrl = APK_PREFIX + r.version + "/Crux-" + r.version + ".apk";
@@ -178,6 +193,40 @@ public class Updates {
     }
 
     /** Notas de la versión sin marcas de Markdown, para mostrarlas en pantalla. */
+    /**
+     * Notas en el idioma de la pantalla. changelogs/X.md trae primero el español y después secciones que empiezan con
+     * una línea «[](#lang-en)», «[](#lang-pt)»…: un enlace vacío que GitHub no muestra y que {@link #plain} de las
+     * versiones anteriores convierte en una línea en blanco (así a ellas les salen las dos, sin marcas raras). Sin
+     * sección para el idioma elegido, en inglés; en español, la primera. Se quita lo que va después de una línea «---»
+     * (las instrucciones de instalación del Release: el aviso ya descarga e instala).
+     */
+    public static String localNotes(String md) {
+        if (md == null) return "";
+        java.util.Map<String, StringBuilder> secs = new java.util.LinkedHashMap<String, StringBuilder>();
+        String cur = "es";
+        secs.put(cur, new StringBuilder());
+        boolean cut = false;
+        for (String line : md.replace("\r", "").split("\n")) {
+            java.util.regex.Matcher m = LANG_MARK.matcher(line);
+            if (m.matches()) {
+                cur = m.group(1).toLowerCase(java.util.Locale.US);
+                if (!secs.containsKey(cur)) secs.put(cur, new StringBuilder());
+                cut = false;
+                continue;
+            }
+            if (line.trim().equals("---")) cut = true;
+            if (!cut) secs.get(cur).append(line).append('\n');
+        }
+        String lang = I18n.lang != null ? I18n.lang : "es";
+        StringBuilder pick = secs.get(lang);
+        if ((pick == null || pick.toString().trim().length() == 0) && !"es".equals(lang)) pick = secs.get("en");
+        if (pick == null || pick.toString().trim().length() == 0) pick = secs.get("es");
+        return pick.toString().trim();
+    }
+
+    private static final java.util.regex.Pattern LANG_MARK =
+        java.util.regex.Pattern.compile("^\\s*\\[\\]\\(#lang-([a-zA-Z]{2})\\)\\s*$");
+
     public static String plain(String md) {
         if (md == null) return "";
         StringBuilder b = new StringBuilder();

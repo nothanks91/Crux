@@ -1285,3 +1285,1079 @@ no	нет
 Hospital	Больница
 Hotel	Отель
 Error	Ошибка
+{}\n    → {}	{}\n    → {}
+Saved to:\n{}\n\nCopy the StradaDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	Сохранено в:\n{}\n\nСкопируйте папку StradaDiag на USB-накопитель и прикрепите её к «issue» в репозитории Crux на GitHub.
+App: {}	Приложение: {}
+{} (GPS)	{} (GPS)
+Tell us your screen model and its Android version. You can attach the StradaDiag folder (System → Export diagnostics).	Укажите модель экрана и версию Android. Можно приложить папку StradaDiag (Система → Экспорт диагностики).
+Open Headunit · USB	Open Headunit · USB
+Crux ✓	Crux ✓
+Real	Реальный
+• {}: {}	• {}: {}
+Technical log to send to the developer (it is kept in Spanish).	Технический журнал для отправки разработчику (хранится на испанском языке).
+Layout	Раскладка
+Screen layout	Раскладка экрана
+Automatic: based on the screen's shape. Choose Vertical if your screen is vertical and looks small in the middle	Автоматически: по форме экрана. Выберите «Вертикальная», если экран вертикальный и в середине выглядит маленьким
+Horizontal	Горизонтальная
+Vertical	Вертикальная
+you can choose it in Settings → Home screen → Layout	можно выбрать в Настройки → Главный экран → Раскладка
+Usable screen area:	Полезная область экрана:
+Schedule	Расписание
+Sunrise and sunset: calculated with GPS, no internet	Рассвет и закат: вычисляются по GPS, без интернета
+Fixed hours	Фиксированное время
+Sunrise and sunset	Рассвет и закат
+dark from sunset to sunrise	тёмная тема с заката до рассвета
+Waiting for GPS location	Ожидание местоположения GPS
+Uses the fixed hours in the meantime	Пока используется фиксированное время
+Order	Порядок
+Recently used	Недавно использованные
+Recently installed	Недавно установленные
+Manual	Вручную
+App order	Порядок приложений
+Long-press an app and choose “Move” to change its place	Зажмите приложение и выберите «Переместить», чтобы изменить его место
+Move	Переместить
+Tap the spot where you want to put “{}”	Нажмите место, куда хотите поставить «{}»
+Idle screen	Режим ожидания экрана
+If you don't touch the screen for a while, it turns black with the time, date and speed. One tap brings it back	Если не трогать экран некоторое время, он станет чёрным с временем, датой и скоростью. Одно касание возвращает изображение
+1 minute	1 минута
+{} minutes	{} мин.
+After	Через
+Time without touching the screen	Время без касания экрана
+With the speedometer style you prefer	С выбранным вами стилем спидометра
+No speed	Без скорости
+Text color	Цвет текста
+White	Белый
+Soft gray	Мягкий серый
+Amber	Янтарный
+Preview now	Посмотреть сейчас
+Tap the screen to go back	Коснитесь экрана, чтобы вернуться
+Personalization	Персонализация
+Change the look of the home screen with one tap. You can still fine-tune every detail in the other sections.	Измените внешний вид главного экрана одним касанием. Остальные детали можно настроить в других разделах.
+Free themes	Бесплатные темы
+Premium themes	Премиум-темы
+Coming soon	Скоро
+Exclusive themes for those who support Crux with a donation. Every feature stays free.	Эксклюзивные темы для тех, кто поддерживает Crux пожертвованием. Все функции по-прежнему бесплатны.
+In use	Используется
+Theme applied:	Применена тема:
+Classic	Классическая
+Music on the left	Музыка слева
+Wide map	Широкая карта
+Minimal	Минимализм
+Vehicle on the left, map in the middle and music on the right	Автомобиль слева, карта по центру и музыка справа
+Map on top; below, vehicle on the left and music on the right	Карта сверху; ниже — автомобиль слева и музыка справа
+Music on the left, map in the middle and vehicle on the right	Музыка слева, карта по центру и автомобиль справа
+Map on top; below, music on the left and vehicle on the right	Карта сверху; ниже — музыка слева и автомобиль справа
+No vehicle card: wider map, speedometer bottom left and music on the right	Без карточки автомобиля: карта шире, спидометр внизу слева и музыка справа
+No vehicle card: taller map with the speedometer bottom left and full-width music	Без карточки автомобиля: карта выше, спидометр внизу слева и музыка на всю ширину
+Music on the left, speedometer bottom right, connection panel folded and compact bar	Музыка слева, спидометр внизу справа, панель подключения свёрнута и компактная панель
+Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar	Почти полная карта: спидометр внизу справа, панель подключения свёрнута, музыка на всю ширину и компактная панель
+Each theme adapts on its own to the screen orientation.	Каждая тема сама подстраивается под ориентацию экрана.
+Premium theme	Премиум-тема
+Aurora in use	Аврора используется
+The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.	Тема формирует главный экран. Карточки, панель и спидометр отсюда снова используются, когда вы уберёте тему в разделе Персонализация.
+Premium theme removed	Премиум-тема удалена
+Premium	Премиум
+Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.	Фон с мягкой зернистой цветной дугой, полупрозрачные карточки, большие часы с музыкой, автомобилем и погодой сверху, карта на всю ширину и панель в форме таблетки. Кнопка «Только карта» увеличивает карту.
+Follows the light or dark mode from Appearance.	Следует светлому или тёмному режиму из раздела Оформление.
+Remove the premium theme	Убрать премиум-тему
+Apply	Применить
+Test version: can be applied without a code.	Тестовая версия: можно применить без кода.
+Coming soon with a donation. All features stay free.	Скоро будет доступно при пожертвовании. Все функции по-прежнему бесплатны.
+Cobalt	Кобальт
+Night blue in three columns: the map fades into the player with a round cover, and your vehicle shows the speedometer on top, its photo in the middle and maintenance below. The temperature sits above the map.	Ночной синий в три колонки: карта плавно переходит в плеер с круглой обложкой, а ваш автомобиль показывает спидометр сверху, его фото посередине и обслуживание внизу. Температура находится над картой.
+Free	Бесплатно
+Free for everyone. Upcoming premium themes will be unlocked with a donation.	Бесплатно для всех. Следующие премиум-темы откроются при пожертвовании.
+Screen brightness	Яркость экрана
+Sunrise and sunset: calculated with GPS, no internet. Brightness: for screens that dim when you turn on the lights	Восход и закат: рассчитываются по GPS, интернет не нужен. Яркость: для экранов, которые тускнеют при включении фар
+Current brightness	Текущая яркость
+Turn the car lights on and off to see how much it changes	Включайте и выключайте габаритные огни автомобиля, чтобы увидеть, насколько меняется яркость
+Dark when brightness is below	Тёмный при яркости ниже
+Pick a level between your daytime and nighttime brightness	Выберите уровень между дневной и ночной яркостью
+This screen doesn't report its brightness	Этот экран не сообщает свою яркость
+Gulf countries	Страны Персидского залива
+Northern Ireland	Северная Ирландия
+Canary Islands	Канарские острова
+Time in Crux: {}	Время в Crux: {}
+Last time from Bluetooth: {}	Последнее время по Bluetooth: {}
+Charcoal background (pearl in light mode) with a diagonal beam of light. On the left, the speedometer and a top-down car that turns its headlights on at night; in the center, the map blended into the background; on the right, the hourly weather and your upcoming maintenance, with the player and the app bar below.	Угольный фон (в светлом режиме — жемчужный) с диагональным лучом света. Слева спидометр и автомобиль, вид сверху, который ночью включает фары; в центре карта, встроенная в фон; справа почасовая погода и ближайшее обслуживание, внизу плеер и панель приложений.
+Car color	Цвет автомобиля
+The car in the Faro theme, seen from above. You can also change it by long-pressing the car.	Автомобиль темы «Фара», вид сверху. Его также можно сменить долгим нажатием на автомобиль.
+Map intensity	Яркость карты
+How visible the map is over the background. Auto makes it stronger on the simple screens of car radios and softer on high-end screens. Turn it up if it's hard to see in the sun.	Насколько заметна карта на фоне. «Авто» делает её ярче на простых экранах магнитол и мягче на дорогих. Увеличьте, если плохо видно на солнце.
+Black	Чёрный
+No maintenance scheduled	Нет запланированного обслуживания
+Tap to add one	Нажмите, чтобы добавить
+Navigate	Навигация
+Music playing	Играет музыка
+Tap to see the song	Нажмите, чтобы посмотреть песню
+See the song from your apps	Смотрите песню из ваших приложений
+To show the song, artist and cover from Spotify, YouTube Music and other apps, Crux needs “Notification access”. It only uses it to read what's playing: nothing is stored or sent.	Чтобы показывать песню, исполнителя и обложку из Spotify, YouTube Music и других приложений, Crux нужен «Доступ к уведомлениям». Он используется только для чтения того, что играет: ничего не сохраняется и не отправляется.
+Don't show again	Больше не показывать
+This screen doesn't have the “Notification access” setting. You can turn it on once from a computer with ADB:	На этом экране нет настройки «Доступ к уведомлениям». Включить её можно один раз с компьютера через ADB:
+Spotify, YouTube Music and other apps on the screen (notification access)	Spotify, YouTube Music и другие приложения на экране (доступ к уведомлениям)
+Delay before switching to dark	Задержка перед переходом на тёмную тему
+How long the change (lights on, low brightness…) must last before going dark	Сколько должно длиться изменение (включённые фары, низкая яркость…) перед затемнением
+Delay before switching to light	Задержка перед переходом на светлую тему
+Useful if, when you turn off the car at night, the lights go off and the screen suddenly turns light	Полезно, если при выключении автомобиля ночью гаснут фары и экран внезапно становится светлым
+No delay	Без задержки
+Head unit brand	Марка головного устройства
+Generic	Общая
+Detected:	Определено:
+No brand with its own features was detected	Марка с собственными функциями не определена
+Car data	Данные автомобиля
+Current reading	Текущее показание
+com.syu.ms service:	Сервис com.syu.ms:
+no CAN box	без CAN-бокса
+Waiting for data	Ожидание данных
+Car lights	Фары автомобиля
+No data	Нет данных
+not connected	не подключено
+connecting	подключение
+connected	подключено
+disconnected	отключено
+com.syu.ms not found	com.syu.ms не найден
+com.syu.ms didn't respond	com.syu.ms не отвечает
+com.syu.ms restarted	com.syu.ms перезапущен
+Theme by the lights, battery and outside temperature	Тема по свету фар, батарее и температуре снаружи
+FYT head units (com.syu.ms)	Экраны FYT (com.syu.ms)
+lights detected	обнаружены фары
+Auto: by schedule. System: follows the car's lights (FYT head unit)	Авто: по расписанию. Система: следует за фарами автомобиля (экран FYT)
+Delay theme changes	Задержка смены темы
+Avoids sudden changes, e.g. when turning off the car at night	Избегает резких изменений, например при выключении автомобиля ночью
+To follow them, choose Appearance → Theme → Mode → System	Чтобы следовать им, выберите Оформление → Тема → Режим → Системный
+Choose which car data appears at the top, next to Wi-Fi	Выберите, какие данные автомобиля отображать вверху, рядом с Wi-Fi
+Battery voltage	Напряжение батареи
+Measured by the head unit; doesn't need the CAN box	Измеряется головным устройством; CAN-бокс не нужен
+Outside temperature	Температура снаружи
+From the car's sensor; needs the CAN box	С датчика автомобиля; нужен CAN-бокс
+FYT screen detected: choose it in Your vehicle → Head unit	Экран FYT обнаружен: выберите его в разделе Ваш автомобиль → Головное устройство
+this screen doesn't report the lights	Этот экран не показывает индикаторы
+Vehicle	Автомобиль
+Vehicle monitor	Монитор автомобиля
+Battery	Аккумулятор
+Engine load	Нагрузка двигателя
+Throttle	Дроссельная заслонка
+Intake air	Впускной воздух
+Short fuel trim	Краткосрочная коррекция топлива
+Long fuel trim	Долгосрочная коррекция топлива
+Air flow	Расход воздуха
+Manifold pressure	Давление во впускном коллекторе
+Engine fuel rate	Расход топлива двигателем
+Fuel rate	Расход топлива в час
+Engine oil	Моторное масло
+Data panel	Панель данных
+Panel data	Данные панели
+Engine data	Данные двигателя
+Engine displacement	Рабочий объём двигателя
+Engine displacement (liters)	Рабочий объём двигателя (литры)
+Protocol	Протокол
+CAN 11-bit · 500 kbps	CAN 11 бит · 500 kbps
+CAN 29-bit · 500 kbps	CAN 29 бит · 500 kbps
+CAN 11-bit · 250 kbps	CAN 11 бит · 250 kbps
+CAN 29-bit · 250 kbps	CAN 29 бит · 250 kbps
+Enter a number between 0.5 and 8	Введите число от 0,5 до 8
+Maximum 6 values	Не более 6 значений
+Up to 6 scanner values, for example RPM, speed, coolant and fuel consumption	До 6 параметров сканера, например обороты, скорость, охлаждающая жидкость и расход топлива
+Connecting to the scanner…	Подключение к сканеру…
+Connected	Подключено
+Waiting for the car (ignition off?)	Ожидание автомобиля (зажигание выключено?)
+Scanner connected. Watching the engine.	Сканер подключён. Контроль двигателя.
+Lost connection to the scanner.	Связь со сканером потеряна.
+Codes cleared.	Коды стёрты.
+The car didn't accept clearing the codes.	Автомобиль не принял команду стереть коды.
+The scanner can't talk to the car. Is the ignition on?	Сканер не может связаться с автомобилем. Зажигание включено?
+The scanner isn't responding	Сканер не отвечает
+The scanner closed the connection	Сканер закрыл соединение
+Bluetooth is off	Bluetooth выключен
+This device has no Bluetooth	В этом устройстве нет Bluetooth
+Couldn't connect	Не удалось подключиться
+Engine overheating: {}	Перегрев двигателя: {}
+Coolant high: {}	Высокая температура охлаждающей жидкости: {}
+Coolant rising fast: {} °C	Охлаждающая жидкость быстро нагревается: {} °C
+Voltage high: {}	Высокое напряжение: {}
+Voltage low: {}	Низкое напряжение: {}
+RPM very high: {}	Очень высокие обороты: {}
+Engine working very hard: {}	Двигатель сильно нагружен: {}
+Intake air very hot: {}	Впускной воздух очень горячий: {}
+Low fuel: {}	Мало топлива: {}
+Lean mixture ({}): {}	Бедная смесь ({}): {}
+Rich mixture ({}): {}	Богатая смесь ({}): {}
+Engine oil very hot: {}	Моторное масло очень горячее: {}
+Trouble code {}	Код неисправности {}
+Pending code {}	Ожидающий код {}
+check the details on the screen	подробности на экране
+Stop somewhere safe and turn off the engine. Don't open the radiator cap while hot. Let it cool, then check the coolant level, the radiator fan and the belt.	Остановитесь в безопасном месте и заглушите двигатель. Не открывайте крышку радиатора в горячем состоянии. Дайте ему остыть и проверьте уровень охлаждающей жидкости, вентилятор радиатора и ремень.
+Ease off: use a lower gear, turn off the A/C and, if it keeps rising, set the heater to maximum and find a place to stop.	Снизьте нагрузку: включите более низкую передачу, выключите кондиционер и, если температура продолжит расти, включите печку на максимум и найдите место для остановки.
+Ease off: use a lower gear, turn off the A/C and check that the radiator fan turns on.	Снизьте нагрузку: включите более низкую передачу, выключите кондиционер и проверьте, включился ли вентилятор радиатора.
+The alternator is overcharging and may damage the battery. Have it checked soon.	Генератор заряжает слишком сильно и может повредить аккумулятор. Проверьте его как можно скорее.
+The alternator isn't charging properly: turn off what you don't need (A/C, extra lights) and get to a garage before the battery runs flat. Check the belt.	Генератор заряжает плохо: выключите всё лишнее (кондиционер, дополнительные фары) и доедьте до сервиса, пока аккумулятор не разрядился. Проверьте ремень.
+Slow down or use a higher gear. On descents, engine-brake without entering the red zone.	Снизьте скорость или включите более высокую передачу. На спусках тормозите двигателем, не заходя в красную зону.
+The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.	Двигатель давно работает на полной нагрузке. На длинных подъёмах включайте более низкую передачу и давайте отдохнуть двигателю и коробке.
+The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.	Воздух, поступающий в двигатель, очень горячий, поэтому мощность падает. Если стоите, троньтесь, чтобы воздух продувал.
+Refuel at the next station. In the mountains there may be none further on.	Заправьтесь на следующей станции. В горах дальше может не быть заправок.
+The engine is getting less fuel than it needs: it could be a vacuum leak, the fuel filter or the MAF sensor. It may lose power on climbs.	Двигатель получает меньше топлива, чем нужно: возможно, подсос воздуха, топливный фильтр или датчик MAF. На подъёмах может терять мощность.
+The engine is getting more fuel than it needs: check the air filter, the MAF sensor or a leaking injector.	Двигатель получает больше топлива, чем нужно: проверьте воздушный фильтр, датчик MAF или подтекающую форсунку.
+Ease off and check the oil level when you can stop.	Снизьте нагрузку и, когда сможете остановиться, проверьте уровень масла.
+code	код
+codes	коды
+Body (airbag, seat belts, lights, locks…)	Кузов (подушки безопасности, ремни, освещение, замки…)
+Chassis (ABS brakes, steering, suspension, 4x4)	Шасси (тормоза ABS, рулевое управление, подвеска, 4x4)
+Communication between the car's computers	Обмен между блоками управления автомобиля
+Engine: air and fuel mixture	Двигатель: смесь воздуха и топлива
+Engine: ignition and misfires	Двигатель: зажигание и пропуски зажигания
+Emission control	Контроль выбросов
+Speed, idle and auxiliary inputs	Скорость, холостой ход и дополнительные входы
+Engine computer and its outputs	Блок управления двигателем и его выходы
+Transmission	Коробка передач
+Engine or transmission (hybrid or other)	Двигатель или коробка (гибридная система или другая)
+manufacturer-specific code	код производителя
+The API key isn't valid	API-ключ недействителен
+The AI is busy or out of credit. Try again later.	ИИ занят или на счёте нет средств. Попробуйте позже.
+The AI declined to answer	ИИ отказался отвечать
+The AI returned an empty answer	ИИ вернул пустой ответ
+Check engine	Лампа неисправности двигателя
+Connect	Подключить
+Simulated car	Симулированный автомобиль
+Live	В реальном времени
+Connect your OBD-II scanner	Подключите сканер OBD-II
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. If it's Bluetooth, pair it first in the head unit's Bluetooth settings (PIN 1234 or 0000).\n3. Tap ⚙ to choose it, then Connect.\n\nCrux watches temperature, voltage, fuel mixture and trouble codes, and warns you by voice even while you use another app.	1. Подключите сканер ELM327 к разъёму OBD (под рулём) и включите зажигание.\n2. Если сканер Bluetooth, сначала сопрягите его в настройках Bluetooth устройства (PIN 1234 или 0000).\n3. Нажмите ⚙, чтобы выбрать его, затем «Подключить».\n\nCrux контролирует температуру, напряжение, состав смеси и коды неисправностей и предупреждает голосом, даже когда вы пользуетесь другим приложением.
+Choose scanner	Выбрать сканер
+Try with a simulated car	Попробовать с симулированным автомобилем
+Alerts	Оповещения
+All normal for now.	Пока всё в норме.
+Monitor not running.	Монитор не запущен.
+Trouble codes	Коды неисправностей
+The car has no stored codes.	В автомобиле нет сохранённых кодов.
+Checked on connect and every 30 seconds.	Проверяются при подключении и каждые 30 секунд.
+Pending	Ожидающий
+Serious	Серьёзный
+Minor	Незначительный
+Check	Проверить
+Tap to see what to do	Нажмите, чтобы узнать, что делать
+Clear codes	Стереть коды
+What to do	Что делать
+AI explanation	Объяснение от ИИ
+This code isn't in the offline table: it's usually a manufacturer-specific code. The AI can explain it.	Этого кода нет в офлайн-таблице: обычно это код производителя. ИИ может его объяснить.
+Note: airbag, ABS and body codes usually can't be read with generic OBD-II; if it shows here, the car reports it to the engine computer.	Внимание: коды подушек безопасности, ABS и кузова обычно не читаются через стандартный OBD-II; если они здесь отображаются, значит, автомобиль передаёт их в блок управления двигателем.
+Ask the AI again	Спросить ИИ ещё раз
+Explain with AI	Объяснить с помощью ИИ
+To have an AI explain the codes, add your API key (Claude, Groq, Gemini or another) in ⚙ → Artificial intelligence. Explanations are saved on the device and then work offline.	Чтобы ИИ объяснял коды, добавьте API-ключ (Claude, Groq, Gemini или другой) в ⚙ → Искусственный интеллект. Объяснения сохраняются на устройстве и потом работают без интернета.
+Asking the AI…	Запрос к ИИ…
+Couldn't reach the AI	Не удалось обратиться к ИИ
+Turn off the engine and leave only the ignition on to clear the codes.	Заглушите двигатель и оставьте только включённое зажигание, чтобы стереть коды.
+Clear the trouble codes?	Стереть коды неисправностей?
+The check-engine light turns off and the data the garage uses for diagnosis is erased. If the fault persists, the code will come back. Write the codes down first.	Лампа двигателя погаснет, а данные, которые сервис использует для диагностики, будут стёрты. Если неисправность сохраняется, код появится снова. Сначала запишите коды.
+Scanner	Сканер
+My vehicle (for the AI)	Мой автомобиль (для ИИ)
+Artificial intelligence	Искусственный интеллект
+Not set up	Не настроено
+Voice alerts	Голосовые оповещения
+Yes	Да
+Start the monitor when Crux starts	Запускать монитор при старте Crux
+Connection log	Журнал подключения
+Vehicle settings	Настройки автомобиля
+Your vehicle: make, model, year, engine and transmission	Ваш автомобиль: марка, модель, год, двигатель и коробка передач
+E.g.: Kia Sorento 2010 2.4 petrol 4x4 automatic	Напр.: Kia Sorento 2010 2.4 бензин 4x4 автомат
+Wi-Fi scanner (enter IP and port)	Сканер Wi-Fi (ввести IP и порт)
+Simulated car (for testing)	Симулированный автомобиль (для теста)
+No paired Bluetooth scanners: pair it in the head unit's settings	Нет сопряжённых сканеров Bluetooth: сопрягите его в настройках устройства
+Choose your scanner	Выберите сканер
+Wi-Fi scanner IP and port	IP и порт Wi-Fi сканера
+Enter IP:port, for example 192.168.0.10:35000	Введите IP:порт, например 192.168.0.10:35000
+Provider	Провайдер
+Model	Модель
+API address	Адрес API
+Delete the API key	Удалить API-ключ
+The AI only receives the code, the vehicle you entered and the engine data; never your location. Each request is billed by your provider to your API key.	ИИ получает только код, указанный вами автомобиль и данные двигателя; никогда ваше местоположение. Каждый запрос оплачивается вашим провайдером с вашего API-ключа.
+Warning above	Предупреждение о превышении
+alert above	тревога при превышении
+Warning below	Предупреждение о снижении
+alert below	тревога при снижении
+Warning above ±	Предупреждение при превышении ±
+alert above ±	тревога при превышении ±
+With the engine running it should be 13.5 to 14.8 V. With the engine off, 12.4 to 12.8 V is normal.	При работающем двигателе должно быть от 13,5 до 14,8 В. При выключенном двигателе нормально 12,4–12,8 В.
+Normal when running: 85 to 98 °C. It also warns if it rises more than 4 °C per minute above 95 °C.	В норме при работе: 85–98 °C. Также предупреждает, если выше 95 °C температура растёт более чем на 4 °C в минуту.
+How much the computer corrects the mixture. Positive = short of fuel (air leak); negative = too much fuel.	Насколько блок управления корректирует смесь. Плюс = не хватает топлива (подсос воздуха); минус = топлива в избытке.
+Information only: this value doesn't trigger alerts.	Только информация: это значение не вызывает оповещений.
+Other OpenAI-compatible	Другой совместимый с OpenAI
+choose…	выбрать…
+Test the AI	Проверить ИИ
+Enter the API key first	Сначала введите API-ключ
+Fetching the provider's models…	Поиск моделей провайдера…
+recommended	рекомендуется
+Type another…	Ввести другой…
+Asking about sample code P0711…	Запрос по примеру кода P0711…
+The AI works · sample P0711	ИИ работает · пример P0711
+Back	Назад
+Choose the AI model in the settings	Выберите модель ИИ в настройках
+Enter the API address in the settings	Введите адрес API в настройках
+Scanning	Сканирование
+Scan finished.	Сканирование завершено.
+The scan was interrupted	Сканирование прервано
+Scan everything the car provides	Сканировать все данные, которые выдаёт автомобиль
+Connect the scanner with the ignition on (ideally with the engine running) and try again.	Подключите сканер при включённом зажигании (лучше при работающем двигателе) и попробуйте снова.
+Asks the car for every standard value and for the manufacturer's own engine and transmission data. Takes up to 2 minutes and alerts pause meanwhile, so do it while stopped. It only reads; it changes nothing in the car.	Запрашивает у автомобиля каждый стандартный параметр и данные двигателя и коробки производителя. Занимает до 2 минут, всё это время оповещения приостановлены, поэтому выполняйте на стоянке. Только чтение, ничего в автомобиле не меняет.
+Scan	Сканировать
+What your car provides	Что выдаёт ваш автомобиль
+Fuel consumption	Расход топлива
+calculated	расчётный
+Dashboard	Панель
+All data	Все данные
+Live data	Данные в реальном времени
+Emission monitors	Мониторы выбросов
+✓ ready · ✗ test not finished yet (normal after clearing codes or disconnecting the battery).	✓ готово · ✗ тест ещё не завершён (нормально после стирания кодов или отключения аккумулятора).
+Misfire	Пропуски зажигания
+Fuel system	Топливная система
+Components	Компоненты
+Catalyst	Катализатор
+Heated catalyst	Подогреваемый катализатор
+Fuel vapor (EVAP)	Пары топлива (EVAP)
+Secondary air	Вторичный воздух
+Oxygen sensors	Датчики кислорода
+Oxygen sensor heater	Подогрев датчиков кислорода
+Exhaust gas recirculation (EGR)	Рециркуляция выхлопных газов (EGR)
+Ask the AI	Спросить ИИ
+Adjust this alert	Настроить это оповещение
+Alerts to watch	Оповещения для контроля
+Fast coolant rise	Быстрый рост температуры охлаждающей жидкости
+New trouble codes (voice alert)	Новые коды неисправностей (голосовое оповещение)
+warning	предупреждение
+alert	тревога
+low	низкое
+Watch	Контролировать
+Factory values	Заводские значения
+Enter a number	Введите число
+Engine data when the fault was recorded	Данные двигателя при фиксации неисправности
+Search for nearby Bluetooth scanners	Искать сканеры Bluetooth поблизости
+Paired	Сопряжено
+paired	сопряжено
+Couldn't pair. Try PIN 1234 or 0000.	Не удалось сопрячь. Попробуйте PIN 1234 или 0000.
+Without location permission Android won't allow searching for Bluetooth devices	Без разрешения на геолокацию Android не позволяет искать устройства Bluetooth
+No devices found. Is the scanner plugged in and the ignition on?	Устройства не найдены. Сканер подключён и зажигание включено?
+Searching… (plug in the scanner and turn the ignition on)	Поиск… (подключите сканер и включите зажигание)
+Pairing… if asked for a PIN, enter 1234 or 0000	Сопряжение… если запросит PIN, введите 1234 или 0000
+Pair it in the head unit's Bluetooth settings	Сопрягите его в настройках Bluetooth устройства
+Scanners are usually called OBDII, OBD2, V-LINK or Vgate.	Сканеры обычно называются OBDII, OBD2, V-LINK или Vgate.
+Search again	Искать снова
+Live charts	Графики в реальном времени
+Slide your finger over a chart to see the value at each moment. Tap the items above to compare up to 3.	Проведите пальцем по графику, чтобы увидеть значение в каждый момент. Нажмите на данные выше, чтобы сравнить до 3.
+min	мин
+max	макс
+avg	сред
+now	сейчас
+ago	назад
+Waiting for data…	Ожидание данных…
+Monitor off · tap to connect	Монитор выключен · нажмите, чтобы подключить
+monitor off	монитор выключен
+VEHICLE	АВТОМОБИЛЬ
+What each card shows	Что показывает каждая карточка
+Music, the vehicle monitor (temperature, voltage, RPM and alerts) or a live chart	Музыка, монитор автомобиля (температура, напряжение, обороты и оповещения) или график в реальном времени
+Live chart	График в реальном времени
+Player card chart	График плеера
+Scanner value to chart (last 5 minutes)	Параметр сканера для графика (последние 5 минут)
+Center card	Центральная карточка
+The map, the vehicle monitor or a live chart. Without the map, Android Auto and CarPlay open from the button bar	Карта, монитор автомобиля или график в реальном времени. Без карты Android Auto и CarPlay открываются с панели кнопок.
+Center card chart	График в центре
+Speed (GPS)	Скорость (GPS)
+Speed box	Блок скорости
+GPS speed or, in large type, another scanner value (for example coolant temperature)	Скорость по GPS или, крупно, другой параметр сканера (например, температура охлаждающей жидкости)
+This card	Эта карточка
+Change this card…	Изменить эту карточку…
+Which value to chart?	Какой параметр построить на графике?
+Monitor off	Монитор выключен
+Change what it shows…	Изменить, что показывает…
+◀  Move left	◀  Переместить влево
+Move right  ▶	Переместить вправо  ▶
+Card width…	Ширина карточки…
+Card width	Ширина карточки
+Back to the default order and size	Вернуть обычный порядок и размер
+It's already on the left	Уже слева
+It's already on the right	Уже справа
+Wide	Широкая
+Extra wide	Очень широкая
+✋  Adjust by touch (move and resize)	✋  Настроить касанием (перемещение и изменение размера)
+Drag the handle between two cards to resize · drag a card to move it	Перетащите маркер между двумя карточками, чтобы изменить ширину · перетащите карточку, чтобы переместить её
+limit	предел
+adjusts itself	подстраивается само
+width	ширина
+TRIP	ПОЕЗДКА
+ALTITUDE	ВЫСОТА
+APPS	ПРИЛОЖЕНИЯ
+grade —	уклон —
+normal	обычный
+Long-press to reset the trip or change the widgets	Удерживайте, чтобы сбросить поездку или изменить виджеты
+Remove this shortcut	Убрать этот ярлык
+Shortcut {}	Ярлык {}
+Altitude, grade and heading	Высота, уклон и курс
+Trip (km, time, consumption)	Поездка (км, время, расход)
+Vehicle value…	Показатель авто…
+Shortcuts (3 apps)	Ярлыки (3 приложения)
+Vehicle value	Показатель авто
+Widget	Виджет
+Remove the strip	Убрать полосу
+Widget strip	Полоса виджетов
+Which value to show?	Какой показатель показать?
+Remove the widget strip below	Убрать нижнюю полосу виджетов
+Widget strip below (altitude, trip, apps…)	Нижняя полоса виджетов (высота, поездка, приложения…)
+Drag the handles to resize · drag a card to move it · tap a widget to change it	Перетаскивайте маркеры, чтобы менять размеры · перетащите карточку, чтобы переместить её · нажмите на виджет, чтобы заменить его
+Add widget strip	Добавить полосу виджетов
+Add a widget	Добавить виджет
+Adjust sizes by touch	Настроить размеры касанием
+Remove this widget	Убрать этот виджет
+Shortcuts (apps)	Ярлыки (приложения)
+MUSIC	МУЗЫКА
+Music (song and controls)	Музыка (трек и управление)
+Drag the handles to resize · drag a card to move it · tap a widget to change it · ✕ hides a card	Перетаскивайте маркеры, чтобы менять размеры · перетащите карточку, чтобы переместить её · нажмите на виджет, чтобы заменить его · ✕ скрывает карточку
+Hide the vehicle card	Скрыть карточку авто
+Hide the music card	Скрыть карточку музыки
+Show the vehicle card	Показать карточку авто
+Show the music card	Показать карточку музыки
+Ignition timing	Опережение зажигания
+O2 sensor bank 1	Датчик O2, банк 1
+O2 sensor bank 1 sensor 2	Датчик O2, банк 1, датчик 2
+Run time	Время работы двигателя
+Distance with check engine light	Пробег с горящей лампой двигателя
+Commanded EGR	Команда EGR
+Warm-ups since codes cleared	Прогревов после сброса кодов
+Distance since codes cleared	Пробег после сброса кодов
+Barometric pressure	Атмосферное давление
+Catalyst bank 1	Катализатор, банк 1
+Catalyst bank 1 sensor 2	Катализатор, банк 1, датчик 2
+Absolute load	Абсолютная нагрузка
+Commanded equivalence ratio	Заданное соотношение смеси
+Relative throttle	Относительное положение дросселя
+Throttle B	Дроссель B
+Pedal D	Педаль D
+Pedal E	Педаль E
+Commanded throttle	Заданное положение дросселя
+Time with check engine light	Время с горящей лампой двигателя
+Time since codes cleared	Время после сброса кодов
+O2 trim bank 1	Коррекция смеси O2, банк 1
+O2 trim bank 1 sensor 2	Коррекция смеси O2, банк 1, датчик 2
+API key	API key
+Send the VIN to the AI	Отправлять VIN в ИИ
+The AI receives only the code, the vehicle you typed and the engine data; never your location. The VIN is sent only if you enable it here. Each query is charged by your provider with your API key.	ИИ получает только код, введённый вами автомобиль и данные двигателя; никогда ваше местоположение. VIN отправляется, только если вы включили это здесь. Каждый запрос оплачивает ваш провайдер по вашему API key.
+RPM	RPM
+OBD-II scanner	Сканер OBD-II
+Turn on the engine monitor in “OBD-II scanner”	Включите монитор двигателя в «Сканер OBD-II»
+Engine monitor	Монитор двигателя
+It's off: turn it on to connect the scanner	Выключен: включите, чтобы подключить сканер
+Status	Состояние
+Open the vehicle panel	Открыть панель авто
+Gauges, alerts and codes on top of your theme	Датчики, оповещения и коды поверх вашей темы
+Diagnostics	Диагностика
+What Crux watches and when it speaks up	За чем следит Crux и когда сообщает голосом
+All normal	Всё в норме
+What they mean and what to do; clear them with the engine off	Что они значат и что делать; стирать при выключенном двигателе
+Every value your car provides, with charts	Каждый показатель автомобиля, с графиками
+More	Ещё
+Optional: explains codes for your specific car	Необязательно: объясняет коды для вашего конкретного авто
+Engine, protocol, panel and full scan	Двигатель, протокол, панель и полное сканирование
+Paired Bluetooth, Wi-Fi (IP and port) or a simulated car for testing	Сопряжённый Bluetooth, Wi-Fi (IP и порт) или имитация авто для проверки
+Pair the scanner without leaving Crux (PIN 1234 or 0000)	Сопрягите сканер, не выходя из Crux (PIN 1234 или 0000)
+Reconnect	Переподключить
+Connect when Crux starts	Подключаться при запуске Crux
+Alerts work even while you're in another app (with a persistent notification)	Оповещения работают, даже когда вы в другом приложении (постоянным уведомлением)
+How to connect the scanner	Как подключить сканер
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000).\n3. Choose it above in “Scanner”.	1. Подключите сканер ELM327 к разъёму OBD (под рулём) и включите зажигание.\n2. Bluetooth: сопрягите его с PIN 1234 или 0000. Wi-Fi: подключите головное устройство к сети сканера и введите его IP и порт (почти всегда 192.168.0.10:35000).\n3. Выберите его выше в «Сканер».
+What the scanner replied (to report a problem)	Ответ сканера (для сообщения о проблеме)
+All normal for now	Пока всё в норме
+Alert	Тревога
+Warning	Предупреждение
+Notices	Уведомления
+Speaks even while you're in Waze or playing music	Говорит, даже в Waze или при музыке
+Open the panel on a serious alert	Открыть панель при серьёзной тревоге
+For example, the engine very hot or the battery not charging	Например, двигатель сильно перегрет или батарея не заряжается
+More than 4 °C per minute with the engine warm	Более 4 °C в минуту при прогретом двигателе
+When each value alerts	Когда каждый показатель подаёт сигнал
+Codes stored in the car	Коды, сохранённые в авто
+The car has no stored codes	В авто нет сохранённых кодов
+Checked when connecting and every 30 seconds	Проверяются при подключении и каждые 30 секунд
+Check engine light on	Горит лампа двигателя
+The engine computer confirmed a fault	Компьютер двигателя подтвердил неисправность
+With the engine off and the ignition on. Write the codes down first: it can't be undone	При выключенном двигателе и включённом зажигании. Сначала запишите коды: это нельзя отменить
+Connect the scanner to see the data	Подключите сканер, чтобы увидеть данные
+Charts	Графики
+Up to 3 values at a time, from 1 to 30 minutes	До 3 показателей одновременно, от 1 до 30 минут
+Your own: each request is billed by your provider	Ваш собственный: каждый запрос оплачивает ваш провайдер
+Privacy	Конфиденциальность
+What is sent	Что отправляется
+Only the code, the vehicle you enter and the engine data at that moment; never your location. Answers are saved on the head unit	Только код, введённый вами автомобиль и данные двигателя на тот момент; никогда ваше местоположение. Ответы сохраняются на головном устройстве
+Your vehicle (for the AI)	Ваш автомобиль (для ИИ)
+Make, model, year, engine and transmission	Марка, модель, год, двигатель и коробка передач
+Uniquely identifies your car. Off by default	Однозначно определяет ваш авто. По умолчанию выключено
+Test	Проверить
+Asks about a sample code	Спросить про пример кода
+Engine	Двигатель
+To calculate fuel consumption on engines without a MAF sensor	Для расчёта расхода на двигателях без датчика MAF
+Automatic almost always; force one if the scanner doesn't detect it	Почти всегда автоматически; задайте вручную, если сканер не определяет
+Vehicle panel	Панель авто
+Panel side	Сторона панели
+Edge tab	Вкладка на краю
+Tap or swipe the tab to open the panel. Without it, open it with a bar button	Нажмите или проведите по вкладке, чтобы открыть панель. Без неё откройте кнопкой на панели
+Report of every standard value and the manufacturer's own. Read-only	Отчёт по каждому стандартному показателю и показателям производителя. Только чтение
+View the last report	Открыть последний отчёт
+With an ELM327 scanner over Wi-Fi or Bluetooth: temperature, battery, voice alerts and trouble codes	Со сканером ELM327 по Wi-Fi или Bluetooth: температура, батарея, голосовые оповещения и коды неисправностей
+Also with the edge tab or a bar button	Также с вкладкой на краю или кнопкой на панели
+Vehicle (OBD-II)	Авто (OBD-II)
+Not chosen	Не выбрано
+Alert above	Тревога выше
+Alert below	Тревога ниже
+Alert above ±	Тревога выше ±
+No	Нет
+For an AI to explain the codes, enter your API key (Claude, Groq, Gemini or another) in Settings → Your vehicle → OBD-II scanner → Artificial intelligence. Explanations are saved on the device and then work offline.	Чтобы ИИ объяснял коды, введите свой API key (Claude, Groq, Gemini или другой) в Настройки → Ваш автомобиль → Сканер OBD-II → Искусственный интеллект. Объяснения сохраняются на устройстве и потом работают без интернета.
+The check engine light turns off and the data the garage uses for diagnosis is erased; emission monitors are reset too. It can't be undone and, if the fault persists, the code will come back. Write the codes down first.	Лампа двигателя гаснет, а данные, которые использует сервис для диагностики, стираются; также сбрасываются мониторы выбросов. Это нельзя отменить, и если неисправность останется, код появится снова. Сначала запишите коды.
+E.g.: Kia Picanto 2019 1.2 petrol manual	Напр.: Kia Picanto 2019 1.2 бензин, механика
+Not set	Не задано
+Scanning… progress shows in the scanner status	Сканирование… прогресс виден в состоянии сканера
+There's no report yet	Отчёта пока нет
+No active monitor	Нет активного монитора
+No stored codes	Нет сохранённых кодов
+Checked when connecting	Проверяются при подключении
+See all	Показать всё
+1 active	1 активна
+{} active	{} активных
+Stopover	Промежуточная остановка
+Intake camshaft more advanced than expected (CVVT phaser).	Распредвал впуска опережён больше ожидаемого (фазовращатель CVVT).
+Check the oil level and condition: the phaser works on oil pressure. If the oil is fine, check the OCV solenoid valve.	Проверьте уровень и состояние масла: фазовращатель работает от давления масла. Если масло в порядке, проверьте электромагнитный клапан OCV.
+Intake camshaft more retarded than expected (CVVT phaser).	Распредвал впуска отстаёт больше ожидаемого (фазовращатель CVVT).
+Check the oil level and condition. If it persists, check the OCV valve and the timing chain.	Проверьте уровень и состояние масла. Если сохраняется, проверьте клапан OCV и цепь ГРМ.
+Exhaust camshaft more advanced than expected.	Распредвал выпуска опережён больше ожидаемого.
+Check the oil level and condition. If it persists, check the exhaust OCV valve.	Проверьте уровень и состояние масла. Если сохраняется, проверьте клапан OCV выпуска.
+Crankshaft and camshaft positions don't match.	Положения коленвала и распредвала не совпадают.
+The timing chain may be stretched or have jumped a tooth. Avoid pushing the engine and take it to a shop soon.	Возможно, растянулась или перескочила цепь ГРМ. Не нагружайте двигатель и скоро отвезите в сервис.
+The mass air flow sensor (MAF) reads out of range.	Датчик массового расхода воздуха (MAF) показывает вне нормы.
+Check the air filter and look for loose hoses after the sensor. Clean the MAF with a dedicated cleaner.	Проверьте воздушный фильтр и отсутствие ослабших шлангов после датчика. Чистите MAF специальным очистителем.
+Mass air flow sensor (MAF) signal low.	Низкий сигнал датчика массового расхода воздуха (MAF).
+Check the MAF connector and wiring.	Проверьте разъём и проводку MAF.
+Mass air flow sensor (MAF) signal high.	Высокий сигнал датчика массового расхода воздуха (MAF).
+The manifold pressure sensor (MAP) reads out of range.	Датчик давления во впускном коллекторе (MAP) показывает вне нормы.
+Check the vacuum hoses and the MAP sensor connector.	Проверьте вакуумные шланги и разъём датчика MAP.
+The intake air temperature sensor reads out of range.	Датчик температуры впускного воздуха показывает вне нормы.
+Check the sensor connector. It rarely leaves you stranded.	Проверьте разъём датчика. Он редко подводит.
+Intake air temperature sensor signal low.	Низкий сигнал датчика температуры впускного воздуха.
+Check the sensor connector and wiring.	Проверьте разъём датчика и проводку.
+Intake air temperature sensor signal high.	Высокий сигнал датчика температуры впускного воздуха.
+The coolant temperature sensor reads out of range.	Датчик температуры охлаждающей жидкости показывает вне нормы.
+Don't trust the temperature gauge until it's checked. Make sure the radiator fan turns on.	Не доверяйте указателю температуры, пока не проверите. Убедитесь, что включается вентилятор радиатора.
+Coolant temperature sensor signal low.	Низкий сигнал датчика температуры охлаждающей жидкости.
+Without this reading the engine can overheat without warning. Check the coolant level and the sensor connector.	Без этого показателя двигатель может перегреться без предупреждения. Проверьте уровень охлаждающей жидкости и разъём датчика.
+Coolant temperature sensor signal high.	Высокий сигнал датчика температуры охлаждающей жидкости.
+The throttle position sensor reads out of range.	Датчик положения дросселя показывает вне нормы.
+The engine may go into limp mode (low power). Check the throttle body and its connector.	Двигатель может перейти в аварийный режим (малая мощность). Проверьте корпус дроссельной заслонки и его разъём.
+Throttle position sensor signal low.	Низкий сигнал датчика положения дросселя.
+It may go into limp mode. Check the throttle body connector.	Может перейти в аварийный режим. Проверьте разъём корпуса дросселя.
+Throttle position sensor signal high.	Высокий сигнал датчика положения дросселя.
+The engine takes too long to warm up for fuel control.	Двигатель слишком долго прогревается для управления смесью.
+Usually a thermostat stuck open or the temperature sensor. Have it checked at a shop.	Обычно это термостат, застрявший открытым, или датчик температуры. Проверьте в сервисе.
+The coolant doesn't reach thermostat temperature.	Охлаждающая жидкость не достигает температуры срабатывания термостата.
+Almost always a thermostat stuck open. It uses more fuel and heats the cabin poorly; replace it when you can.	Почти всегда термостат застрял открытым. Расходует больше топлива и плохо греет салон; замените при первой возможности.
+Front oxygen sensor circuit fault (bank 1).	Неисправность цепи переднего датчика кислорода (банк 1).
+Check the sensor connector. Fuel use will be a bit higher.	Проверьте разъём датчика. Расход топлива будет немного выше.
+The front oxygen sensor responds slowly.	Передний датчик кислорода медленно реагирует.
+The sensor is worn out. Replace it when you can.	Датчик изношен. Замените при первой возможности.
+Front oxygen sensor heater fault.	Неисправность нагревателя переднего датчика кислорода.
+Check the fuse and the sensor connector. You can keep driving.	Проверьте предохранитель и разъём датчика. Ехать можно.
+Rear oxygen sensor heater fault.	Неисправность нагревателя заднего датчика кислорода.
+Lean mixture: more air is getting in or less fuel is arriving than it should.	Бедная смесь: поступает больше воздуха или приходит меньше топлива, чем нужно.
+Look for vacuum leaks (hoses, intake gasket), check the MAF, fuel pressure and filter. It may lose power on long climbs.	Ищите подсосы воздуха (шланги, прокладка впуска), проверьте MAF, давление топлива и фильтр. На длинных подъёмах может терять мощность.
+Rich mixture: more fuel is arriving than it should.	Богатая смесь: поступает больше топлива, чем нужно.
+Check the air filter, the MAF, leaking injectors and the pressure regulator.	Проверьте воздушный фильтр, MAF, подтекающие форсунки и регулятор давления.
+Engine temperature too high.	Чрезмерная температура двигателя.
+Stop in a safe place and turn off the engine. Don't open the radiator cap while hot. Check the coolant, fan and belt.	Остановитесь в безопасном месте и заглушите двигатель. Не открывайте крышку радиатора в горячем состоянии. Проверьте охлаждающую жидкость, вентилятор и ремень.
+Fuel pump relay circuit fault.	Неисправность цепи реле топливного насоса.
+The engine may stall without warning. Check the pump relay and fuse.	Двигатель может заглохнуть без предупреждения. Проверьте реле и предохранитель насоса.
+Cylinder {} injector fault.	Неисправность форсунки цилиндра {}.
+Cylinder {} may misfire. Check the injector connector.	Цилиндр {} может пропускать воспламенение. Проверьте разъём форсунки.
+Misfires in several cylinders.	Пропуски зажигания в нескольких цилиндрах.
+If the engine light is flashing, slow down and don't push the engine: the catalytic converter can be damaged. Check spark plugs, coils, fuel and vacuum leaks.	Если лампа двигателя мигает, снизьте скорость и не нагружайте двигатель: катализатор может повредиться. Проверьте свечи, катушки, топливо и подсосы воздуха.
+Misfire in cylinder {}.	Пропуск зажигания в цилиндре {}.
+If the light is flashing, don't push the engine. Swap the cylinder {} coil with another to see if the misfire moves; check the spark plug.	Если лампа мигает, не нагружайте двигатель. Поменяйте катушку цилиндра {} местами с другой, чтобы увидеть, переместится ли пропуск; проверьте свечу.
+Knock sensor circuit fault.	Неисправность цепи датчика детонации.
+The engine protects itself by retarding ignition: it will have less power. Use the recommended fuel and check the sensor connector.	Двигатель защищается, отодвигая зажигание: мощности будет меньше. Используйте рекомендованное топливо и проверьте разъём датчика.
+Crankshaft position sensor fault.	Неисправность датчика положения коленчатого вала.
+The engine may stall or not restart. Avoid isolated places and check the sensor and its connector.	Двигатель может заглохнуть или не запуститься снова. Избегайте безлюдных мест и проверьте датчик и его разъём.
+The crankshaft position sensor reads out of range.	Датчик положения коленвала показывает вне нормы.
+The engine may stall or not restart. Check the sensor and its connector.	Двигатель может заглохнуть или не запуститься снова. Проверьте датчик и его разъём.
+Camshaft position sensor fault.	Неисправность датчика положения распредвала.
+It may be hard to start or may stall. Check the sensor and its connector.	Может быть трудно завести или он может заглохнуть. Проверьте датчик и его разъём.
+The camshaft sensor reads out of range.	Датчик распредвала показывает вне нормы.
+Check the sensor, its connector and the timing.	Проверьте датчик, его разъём и ГРМ.
+Cylinder {} ignition coil circuit fault.	Неисправность цепи катушки цилиндра {}.
+Cylinder {} may misfire. Check the coil and its connector.	Цилиндр {} может пропускать воспламенение. Проверьте катушку и её разъём.
+The catalytic converter (bank 1) no longer cleans the exhaust as it should.	Катализатор (банк 1) уже не очищает выхлоп как должен.
+You can keep driving. Before replacing it, rule out misfires, exhaust leaks and oxygen sensors.	Ехать можно. Перед заменой исключите пропуски зажигания, утечки выхлопа и датчики кислорода.
+Incorrect flow in the fuel vapor system (EVAP).	Неверный поток в системе улавливания паров топлива (EVAP).
+It doesn't affect how the car drives. Check the purge valve.	На управление не влияет. Проверьте клапан продувки.
+Small leak in the fuel vapor system (EVAP).	Небольшая утечка в системе улавливания паров топлива (EVAP).
+Make sure the fuel cap closes properly. It doesn't affect how the car drives.	Проверьте, плотно ли закрывается крышка бензобака. На управление не влияет.
+Large leak in the fuel vapor system (EVAP).	Большая утечка в системе улавливания паров топлива (EVAP).
+Make sure the fuel cap is on and properly closed.	Проверьте, стоит ли крышка бензобака и плотно ли она закрыта.
+Very small leak in the fuel vapor system (EVAP).	Очень малая утечка в системе улавливания паров топлива (EVAP).
+Check the fuel cap. It doesn't affect how the car drives.	Проверьте крышку бензобака. На управление не влияет.
+Vehicle speed sensor fault.	Неисправность датчика скорости автомобиля.
+The automatic transmission may shift badly and the speedometer may fail. Check the sensor and its connector.	Автоматическая коробка может переключаться плохо, а спидометр — отказать. Проверьте датчик и его разъём.
+Idle control fault.	Неисправность управления холостым ходом.
+The engine may idle high or stall at idle. Clean the throttle body.	Двигатель может работать на повышенных оборотах или глохнуть на холостом ходу. Очистите корпус дроссельной заслонки.
+Idle lower than expected.	Холостой ход ниже ожидаемого.
+Clean the throttle body and check for vacuum leaks.	Очистите корпус дроссельной заслонки и проверьте подсосы воздуха.
+Idle higher than expected.	Холостой ход выше ожидаемого.
+Usually a vacuum leak or a dirty throttle body.	Обычно это утечка вакуума или загрязнённый корпус дроссельной заслонки.
+System voltage low.	Низкое напряжение системы.
+The alternator may not be charging. Check the belt, the battery terminals and the alternator before a long trip.	Генератор может не заряжать. Проверьте ремень, клеммы аккумулятора и генератор перед дальней поездкой.
+System voltage high.	Высокое напряжение системы.
+The alternator regulator may be failing and could damage the battery. Have it checked soon.	Регулятор генератора может выходить из строя и повредить аккумулятор. Проверьте его как можно скорее.
+Engine computer internal communication fault.	Внутренний сбой связи компьютера двигателя.
+Check the computer grounds and connectors.	Проверьте массы и разъёмы компьютера.
+Engine computer memory fault.	Сбой памяти компьютера двигателя.
+Take it to a shop.	Отвезите в сервис.
+The automatic transmission logged a fault (read the transmission computer).	Автоматическая коробка передач зафиксировала сбой (считайте данные блока управления КПП).
+There is another code stored in the transmission computer. If it stays in one gear (limp mode), drive gently to a shop.	В блоке управления КПП есть ещё один сохранённый код. Если коробка остаётся на одной передаче (аварийный режим), езжайте плавно до сервиса.
+Gear selector position sensor fault.	Неисправность датчика положения рычага переключения передач.
+It may not start in P or N or may show the wrong gear. Check the range switch.	Двигатель может не запускаться в P или N или неверно показывать передачу. Проверьте переключатель диапазонов.
+Automatic transmission fluid temperature sensor circuit fault.	Неисправность цепи датчика температуры масла автоматической коробки передач.
+Shifts may be harsh. Check the transmission fluid level and color and the sensor connector. Avoid towing or long steep climbs that strain the transmission.	Переключения могут быть резкими. Проверьте уровень и цвет масла КПП и разъём датчика. Избегайте буксировки и длинных крутых подъёмов, которые нагружают коробку.
+The automatic transmission fluid temperature sensor reads out of range.	Датчик температуры масла АКПП показывает значение вне диапазона.
+Shifts may be harsh or it may go into limp mode. Check the transmission fluid level and color (dark or a burnt smell is a bad sign) and the sensor connector. On long climbs use a low gear and let the transmission rest.	Переключения могут быть резкими или коробка может перейти в аварийный режим. Проверьте уровень и цвет масла КПП (тёмный цвет или запах гари — плохой признак) и разъём датчика. На длинных подъёмах используйте низкую передачу и давайте коробке отдохнуть.
+Automatic transmission fluid temperature sensor signal low.	Низкий сигнал датчика температуры масла АКПП.
+Check the sensor connector and wiring. Shifts may be harsh.	Проверьте разъём и проводку датчика. Переключения могут быть резкими.
+Automatic transmission fluid temperature sensor signal high.	Высокий сигнал датчика температуры масла АКПП.
+Transmission input speed sensor fault.	Неисправность датчика скорости на входе КПП.
+Shifts may be harsh or it may go into limp mode. Check the sensor and its connector.	Переключения могут быть резкими или коробка может перейти в аварийный режим. Проверьте датчик и его разъём.
+Transmission output speed sensor fault.	Неисправность датчика скорости на выходе КПП.
+Shifts may be harsh and the speedometer may fail. Check the sensor and its connector.	Переключения могут быть резкими, а спидометр может не работать. Проверьте датчик и его разъём.
+Incorrect gear ratio (the transmission is slipping).	Неверное передаточное число (коробка пробуксовывает).
+Check the transmission fluid level right away. Drive gently: pushing it further can damage it.	Немедленно проверьте уровень масла КПП. Езжайте плавно: дальнейшая нагрузка может повредить коробку.
+Incorrect ratio in 1st gear: the transmission slips in first.	Неверное передаточное число на 1-й передаче: коробка пробуксовывает на первой.
+Check the transmission fluid level. Drive gently to a shop.	Проверьте уровень масла КПП. Езжайте плавно до сервиса.
+Incorrect ratio in 2nd gear: the transmission slips in second.	Неверное передаточное число на 2-й передаче: коробка пробуксовывает на второй.
+Incorrect ratio in 3rd gear: the transmission slips in third.	Неверное передаточное число на 3-й передаче: коробка пробуксовывает на третьей.
+Incorrect ratio in 4th gear: the transmission slips in fourth.	Неверное передаточное число на 4-й передаче: коробка пробуксовывает на четвёртой.
+Torque converter clutch circuit fault.	Неисправность цепи блокировки гидротрансформатора.
+It will use more fuel and the transmission will run hotter. Check the transmission fluid.	Расход топлива вырастет, а коробка будет нагреваться сильнее. Проверьте масло КПП.
+The torque converter clutch doesn't engage or slips.	Блокировка гидротрансформатора не включается или пробуксовывает.
+The transmission runs hotter: avoid long demanding climbs and check the transmission fluid.	КПП нагревается сильнее: избегайте длинных тяжёлых подъёмов и проверьте масло КПП.
+Torque converter clutch electrical fault.	Электрическая неисправность блокировки гидротрансформатора.
+Check the transmission connector. It will use more fuel.	Проверьте разъём КПП. Расход топлива вырастет.
+Shift solenoid {} fault.	Неисправность соленоида переключения {}.
+The transmission may stay in one gear. Drive gently to a shop.	Коробка может оставаться на одной передаче. Езжайте плавно до сервиса.
+The rear oxygen sensor sees a lean mixture after the catalytic converter.	Задний датчик кислорода видит бедную смесь после катализатора.
+Check for exhaust leaks before the sensor.	Проверьте выхлопную систему на утечки до датчика.
+The rear oxygen sensor sees a rich mixture after the catalytic converter.	Задний датчик кислорода видит богатую смесь после катализатора.
+Check the oxygen sensors and the catalytic converter.	Проверьте датчики кислорода и катализатор.
+Lean mixture at idle.	Бедная смесь на холостом ходу.
+Usually a vacuum leak. Check the hoses and the PCV valve.	Обычно это утечка вакуума. Проверьте шланги и клапан PCV.
+Rich mixture at idle.	Богатая смесь на холостом ходу.
+Check the injectors and the EVAP purge valve.	Проверьте форсунки и клапан продувки адсорбера (EVAP).
+Scanning: {}	Сканирование: {}
+Standard data (mode 01)…	Стандартные данные (режим 01)…
+Vehicle information (mode 09)…	Информация о транспортном средстве (режим 09)…
+Mode 01 · PID {}	Режим 01 · PID {}
+Not connected	Нет связи
+Interrupted	Прервано
+Invalid address: {}	Недопустимый адрес: {}
+Apps	Приложения
+Scanner guide	Руководство по сканеру
+Guide	Руководство
+What to buy, how to connect it and what everything means · works offline	Что купить, как подключить и что означает каждый параметр · работает без интернета
+Unlock	Разблокировать
+Unlocks with a donation. Every Crux feature stays free.	Разблокируется пожертвованием. Все функции Crux остаются бесплатными.
+Unlocked on this screen. Thanks for your donation!	Разблокировано на этом экране. Спасибо за пожертвование!
+Test: apply without a code again	Тест: применить снова без кода
+Test: unlock like the regular version	Тест: разблокировать как в обычной версии
+1. Donate 5 USD on Ko-fi: scan the code with your phone or go to {}.	1. Пожертвуйте 5 USD в Ko-fi: отсканируйте код телефоном или перейдите по адресу {}.
+2. In the donation message, write this screen's ID:	2. В сообщении к пожертвованию напишите ID этого экрана:
+3. We'll send you a code STRD-XXXX-XXXX, usually the same day. Enter it under “I have a code”.	3. Мы пришлём код STRD-XXXX-XXXX, обычно в тот же день. Введите его в разделе «У меня есть код».
+The theme stays on this screen. If you change head units or reset it, write to us with the new ID and we'll send you another code at no cost.	Тема остаётся на этом экране. Если вы смените головное устройство или сбросите его, напишите нам с новым ID, и мы бесплатно пришлём другой код.
+Unlock {}	Разблокировать {}
+I have a code	У меня есть код
+File via USB	Файл через USB
+This screen's ID: {}. You only need internet this once.	ID этого экрана: {}. Интернет нужен только один раз.
+Enter your code	Введите код
+The code has 8 letters or numbers after STRD, for example STRD-7KQ2-M9XA.	Код состоит из 8 букв или цифр после STRD, например STRD-7KQ2-M9XA.
+Checking the code…	Проверка кода…
+No internet. Connect for a moment (for example, using your phone as a hotspot) and try again, or ask for the license file and copy it via USB.	Нет интернета. Подключитесь ненадолго (например, через телефон как точку доступа) и повторите попытку, или запросите файл лицензии и передайте его через USB.
+We couldn't find that code for this screen. Check that it's typed correctly and that the ID you sent is {}.	Не нашли этот код для данного экрана. Проверьте правильность написания и то, что ID, который вы отправили, — {}.
+Couldn't unlock	Не удалось разблокировать
+Try again	Повторить
+Looking for the license on the screen and on USB drives…	Поиск лицензии на экране и USB-накопителях…
+License not found	Лицензия не найдена
+Copy the file we sent you (stradaos-licencia.txt) to the root of a USB drive, plug it in and try again. It has to be for the ID {}.	Скопируйте присланный файл (stradaos-licencia.txt) в корневой каталог USB-накопителя, подключите его и повторите попытку. Он должен быть для ID {}.
+Done!	Готово!
+{} is now unlocked on this screen. Thanks for supporting Crux.	{} разблокирован на этом экране. Спасибо за поддержку Crux.
+Apply now	Применить сейчас
+1. Donate on Ko-fi, 5 USD for one theme or 8 USD for two: scan the code with your phone or go to {}.	1. Пожертвуйте в Ko-fi 5 USD за одну тему или 8 USD за две: отсканируйте код телефоном или перейдите по адресу {}.
+2. In the donation message, write this screen's ID and which themes you want:	2. В сообщении к пожертвованию напишите ID этого экрана и какие темы вы хотите:
+Unlocks with a 5 USD donation, or 8 USD for two themes. Every Crux feature stays free.	Разблокируется пожертвованием 5 USD или 8 USD за две темы. Все функции Crux остаются бесплатными.
+Use the scanner's speed	Использовать скорость сканера
+With the scanner connected, the home screen shows the car's speed instead of GPS speed: more accurate, no lag	Если сканер подключён, на главном экране отображается скорость автомобиля вместо скорости GPS: точнее и без задержки
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000). USB cable: plug it into the screen and accept the permission Android asks for.\n3. Choose it above in “Scanner”.	1. Вставьте сканер ELM327 в разъём OBD (под рулём) и включите зажигание.\n2. Bluetooth: сопрягите его с PIN-кодом 1234 или 0000. Wi-Fi: подключите головное устройство к сети сканера и введите его IP и порт (почти всегда 192.168.0.10:35000). USB-кабель: подключите его к экрану и разрешите доступ, который запрашивает Android.\n3. Выберите его сверху в разделе «Сканер».
+USB cable scanner	Сканер по USB-кабелю
+ELM327 USB cable (CH340, FTDI, PL2303 or CP2102 chips)	USB-кабель ELM327 (чипы CH340, FTDI, PL2303 или CP2102)
+Paired Bluetooth, Wi-Fi (IP and port), USB cable or a simulated car for testing	Сопряжённый Bluetooth, Wi-Fi (IP и порт), USB-кабель или имитация автомобиля для тестов
+I can't see any USB scanner connected. Plug the ELM327 USB cable into the screen (with an OTG adapter if needed), plug it into the OBD port with the ignition on and try again. Cables with a CH340, FTDI, PL2303 or CP2102 chip work.	Не вижу подключённого USB-сканера. Подключите USB-кабель ELM327 к экрану (при необходимости через адаптер OTG), вставьте его в разъём OBD при включённом зажигании и повторите попытку. Подходят кабели с чипом CH340, FTDI, PL2303 или CP2102.
+I can't see the scanner's USB cable: check that it's plugged in	Не вижу USB-кабеля сканера: проверьте, что он подключён
+Permission to use the USB cable is missing: accept it on the screen	Нет разрешения на использование USB-кабеля: разрешите его на экране
+The USB cable doesn't respond like an ELM327 scanner	USB-кабель не отвечает как сканер ELM327
+This USB cable doesn't look like a scanner	Этот USB-кабель не похож на сканер
+Android didn't allow opening the USB cable	Android не позволил открыть USB-кабель
+This device has no USB for accessories	Это устройство не поддерживает USB для аксессуаров
+Couldn't set up the USB cable	Не удалось подготовить USB-кабель
+The USB cable has no data channel	У USB-кабеля нет канала передачи данных
+Another app is using the USB cable	USB-кабелем пользуется другое приложение
+The USB cable didn't accept the speed	USB-кабель не принял скорость обмена
+The USB cable was disconnected	USB-кабель отключён
+Android Auto / CarPlay apps with a notification: {} · media: {}	Приложения Android Auto / CarPlay с уведомлением: {} · медиа: {}
+▶ with nothing playing opens your music app: {}	▶ если ничего не играет, открывает ваше музыкальное приложение: {}
+no (Android Auto / CarPlay connected)	нет (Android Auto / CarPlay подключён)
+Music from any app (Android 5+): {}	Музыка из любого приложения (Android 5+): {}
+not available on this Android	недоступно на этом Android
+notification access {} · reader connected {}	доступ к уведомлениям {} · считыватель подключён {}
+YES	ДА
+NO	НЕТ
+Music audio in the system: {}	Звук музыки в системе: {}
+Media sessions: {}	Медиасессии: {}
+none (no app publishes what's playing)	нет (ни одно приложение не публикует, что играет)
+the reader didn't start	считыватель не запустился
+no access ({})	нет доступа ({})
+HCN screen (sourceinfo service): {}	Экран HCN (служба sourceinfo): {}
+not applicable (this screen isn't HCN)	не применимо (этот экран не HCN)
+not tested	не проверялось
+connected, polled every 2 s (no events)	подключено, опрос каждые 2 с (без событий)
+connected, with service events	подключено, с событиями службы
+System Bluetooth (AVRCP): {}	Системный Bluetooth (AVRCP): {}
+no events	событий нет
+{} events, the last one {} s ago: {}	{} событий, последнее — {} с назад: {}
+Live traffic: {}	Живой трафик: {}
+active	активен
+inactive	неактивен
+unit source: {}	источник в устройстве: {}
+last reading: {}	последнее показание: {}
+events received: {}	получено событий: {}
+file tags: {}	метки файла: {}
+{} s, {} s ago	{} с, {} с назад
+simulated (test hook)	имитация (тестовый хук)
+read: «{}» — {} · {}/{} s · {}	прочитано: «{}» — {} · {}/{} с · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} с
+playing	играет
+paused	на паузе
+state ?	состояние ?
+Magnetic gray	Магнитный серый
+Pearl white	Жемчужно-белый
+Deep black	Глубокий чёрный
+Platinum gray	Платиновый серый
+Graphite	Графит
+Racing red	Гоночный красный
+Arctic blue	Арктический синий
+Modern beige	Современный бежевый
+Next service	Следующее ТО
+The Carbono theme car, seen from above. You can also change it with a long press on the car.	Автомобиль темы «Карбон», вид сверху. Также его можно сменить долгим нажатием на автомобиль.
+Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	Чистые карточки на текстурированном угольном фоне с мягкой подсветкой снизу (или жемчужно-серый в светлом режиме). Ваш автомобиль крупно со спидометром и двумя ближайшими ТО, карта с плеером и погодой поверх, и панель приложений в виде таблетки.
+RPM next to the speedometer	Обороты рядом со спидометром
+A small tachometer beside it, with the RPM from the OBD scanner (only while it's connected)	Небольшой тахометр рядом, с оборотами двигателя со сканера OBD (только пока он подключён)
+Car mileage (OBD scanner)	Пробег автомобиля (сканер OBD)
+The car's odometer is {} and the oil change is due (every {}).	Пробег автомобиля: {}, и пора менять масло (каждые {}).
+In the center card	В центральной карточке
+Map and video: swipe the card to go from the map to the videos on the memory and USB drives	Карта и видео: проведите по карточке, чтобы перейти от карты к видео из памяти и с USB
+Map and video	Карта и видео
+Video folder	Папка с видео
+Tap to choose. If you don't choose one, it searches the whole memory and the USB drives	Нажмите, чтобы выбрать. Если не выбрать, поиск идёт по всей памяти и USB
+All	Все
+Video while moving	Видео в движении
+Above 5 km/h. The law forbids watching video while driving	Выше 5 км/ч. Закон запрещает смотреть видео за рулём
+Always cover	Всегда закрывать
+Without storage permission videos can't be searched	Без разрешения на доступ к памяти искать видео нельзя
+Searching for videos…	Поиск видео…
+videos	видео
+Can't play here	Здесь не воспроизводится
+open it in full screen	откройте на весь экран
+Searching for videos in the memory and USB drives…	Поиск видео в памяти и на USB…
+No videos. Copy videos (MP4 or MKV) to the memory or a USB drive, or choose the folder in Settings → Map & weather.	Видео нет. Скопируйте видео (MP4 или MKV) в память или на USB либо выберите папку в Настройки → Карта и погода.
+Watch in full screen	Смотреть на весь экран
+No video app for full screen	Нет видеоприложения для полноэкранного режима
+Do you want to keep watching the video?	Продолжить просмотр видео?
+Picture paused while driving · audio keeps playing	Изображение на паузе во время движения · звук идёт
+Only shown when the car is stopped	Показывается только когда машина стоит
+Without GPS or scanner, it's unknown whether the car is moving	Без GPS и сканера неизвестно, едет ли машина
+Choose video	Выбрать видео
+Careful while driving	Осторожно за рулём
+Keep your eyes on the road. Watching video while driving is dangerous and illegal in many countries. If you continue, you do so at your own risk.	Следите за дорогой. Смотреть видео за рулём опасно и во многих странах запрещено. Продолжая, вы берёте ответственность на себя.
+Keep watching	Продолжить просмотр
+Storage	Хранилища
+No videos in this folder	В этой папке нет видео
+No videos	Нет видео
+Playing	Воспроизводится
+Thumbnail in progress: opening anyway	Миниатюра ещё готовится: открываем всё равно
+Open	Открыть
+retry	повтор
+Ready	Готово
+First frame	Первый кадр
+no picture	без изображения
+The screen can't show the picture of this video	Экран не может показать изображение этого видео
+Press and hold the full-screen button to open it in VLC or another app	Нажмите и удерживайте кнопку полного экрана, чтобы открыть его в VLC или другом приложении
+None of the videos in the list could be opened	Ни одно видео из списка не открылось
+no video	без видео
+Video diagnostics	Диагностика видео
+Format of each video and what the screen can decode	Формат каждого видео и что умеет декодировать экран
+Video decoders	Видеодекодеры
+Latest videos	Последние видео
+No video has been opened yet	Ещё не открывалось ни одно видео
+Saved to StradaDiag/video.txt	Сохраняется в StradaDiag/video.txt
+read with the video stopped	считываются при остановленном видео
+the screen has no decoder for	у экрана нет декодера для
+asks for more than the screen can decode	требует больше, чем декодирует экран
+Not compatible with this screen	Не поддерживается этим экраном
+Convert it to H.264 at 720p or 1080p landscape, 30 frames per second	Сконвертируйте в H.264 720p или 1080p, горизонтально, 30 кадров в секунду
+No thumbnail	Без миниатюры
+Read several values per request	Читать несколько параметров за запрос
+Your scanner doesn't support it: Crux reads one value at a time. Turn it on to try again	Ваш сканер это не поддерживает: Crux читает по одному параметру. Включите, чтобы проверить снова
+Faster. Turn it off if your scanner keeps disconnecting	Быстрее. Выключите, если сканер постоянно отключается
+Thumbnail taken from the video	Миниатюра взята из видео
+Huge	Огромная
+«Extra large» and «Huge» also make the names bigger	«Очень большая» и «Огромная» также увеличивают подписи
+Find album art online	Искать обложки в интернете
+If a song arrives without album art (e.g. over Bluetooth), it is looked up on MusicBrainz and Cover Art Archive and, if not found, on iTunes or Deezer. Only the title and artist are sent	Если трек приходит без обложки (например, по Bluetooth), она ищется в MusicBrainz и Cover Art Archive, а если её там нет — в iTunes или Deezer. Отправляются только название и исполнитель
+Delete saved album art	Удалить сохранённые обложки
+Covers downloaded from the internet and saved on this unit	Загруженные из интернета и сохранённые на устройстве
+Album art deleted	Обложки удалены
+Testing…	Проверка…
+Test the album art search	Проверить поиск обложек
+Tests each server with the song that's playing and shows the exact error	Проверяет каждый сервер с текущим треком и показывает точную ошибку
+Album art test	Проверка обложек
+Saved to StradaDiag/caratulas.txt	Сохраняется в StradaDiag/caratulas.txt
+Navigate here	Проложить маршрут сюда
+Car position	Положение машины
+Bottom: while navigating, see more of the road ahead (with the map in direction of travel)	Внизу: при навигации видно больше дороги впереди (когда карта повёрнута по направлению движения)
+Center	По центру
+Bottom	Внизу
+Welcome at startup	Приветствие при включении
+A light glides behind the logo and the name, everything lights up and it greets you (about 7 seconds). Tap it to skip	За логотипом и названием проходит свет, всё загорается, и вас приветствуют (около 7 секунд). Коснитесь, чтобы пропустить
+Voice greeting	Голосовое приветствие
+Uses the screen's voice, no internet needed. If there's no voice for your language, only the text appears	Голосом экрана, без интернета. Если для вашего языка нет голоса, будет только текст
+Watch the welcome	Посмотреть приветствие
+To be greeted by name, enter it in Your vehicle → Your name	Чтобы приветствие было по имени, укажите его в Ваш автомобиль → Ваше имя
+No voice was found on this screen	На этом экране не найден голос
+There's no voice for this language on this screen: only the text is shown	На этом экране нет голоса для этого языка: показывается только текст
+Export the factory Bluetooth app	Экспортировать заводское приложение Bluetooth
+If Bluetooth music doesn't show on the home screen: save that app to a .zip file (on the screen or a USB drive) so you can send it and Crux can learn to read it. No ADB needed	Если музыка Bluetooth не появляется на главном экране: сохраните это приложение в файл .zip (на экран или USB-накопитель), отправьте его, и Crux научится его читать. Без ADB
+Export Bluetooth app	Экспорт приложения Bluetooth
+No factory Bluetooth apps were found	Заводские приложения Bluetooth не найдены
+All factory Bluetooth and music apps (recommended)	Все заводские приложения Bluetooth и музыки (рекомендуется)
+detected	обнаружено
+Which app should be exported?	Какое приложение экспортировать?
+Where should the file be saved?	Где сохранить файл?
+Couldn't export	Не удалось экспортировать
+Couldn't save the file	Не удалось сохранить файл
+Attach that .zip file to your GitHub report (or to the message where you were asked for it). If it's larger than 25 MB, upload it to Google Drive and share the link.	Прикрепите этот файл .zip к своему отчёту на GitHub (или к сообщению, где его попросили). Если он больше 25 МБ, загрузите его на Google Диск и поделитесь ссылкой.
+Export ready	Экспорт готов
+Clean cards in three columns with your accent color: a tall player with big cover art (it slides away to one side and the map grows), the map with your city, a large clock, the weather for the coming days and your next maintenance with three app shortcuts. The app bar goes at the bottom or on one side.	Строгие карточки в три колонки в вашем акцентном цвете: высокий плеер с большой обложкой (сдвигается в сторону, и карта становится больше), карта с вашим городом, крупные часы, погода на ближайшие дни и следующее обслуживание с тремя ярлыками приложений. Панель приложений — внизу или сбоку.
+Shortcut	Ярлык
+Change app	Сменить приложение
+Remove shortcut	Убрать ярлык
+Couldn't open the app. Long-press it to choose another one.	Не удалось открыть приложение. Удерживайте, чтобы выбрать другое.
+It's hidden in App bar → Bar layout. On the sides, the cards reach all the way down.	Скрыта в разделе «Панель приложений → Расположение панели». По бокам карточки доходят до самого низа.
+On the sides, the cards reach all the way down.	По бокам карточки доходят до самого низа.
+A pill-shaped dashboard with your accent color: the sporty speedometer and the map in circles with the logo in the middle, plus the time, weather and date on its tab. Swipe the pill to enlarge the map or watch a video. Below, the player with round cover art and your upcoming maintenance (swap their sides). The app bar goes on one side or at the bottom.	Приборная панель в форме капсулы в вашем акцентном цвете: спортивный спидометр и карта в кругах с логотипом посередине, а время, погода и дата — на её вкладке. Проведите по капсуле, чтобы увеличить карту или посмотреть видео. Внизу — плеер с круглой обложкой и ближайшее обслуживание (их можно поменять местами). Панель приложений — сбоку или внизу.
+Upcoming maintenance	Ближайшее обслуживание
+Maintenance goes on the other side.	Обслуживание будет с другой стороны.
+On one side or along the bottom.	Сбоку или в самом низу.
+It's hidden in App bar → Bar layout.	Скрыта в разделе «Панель приложений → Расположение панели».
+Edit icon	Изменить значок
+Same for both themes	Одинаковый для обеих тем
+One for each theme	Свой для каждой темы
+Tap an icon to change it. A square PNG with a transparent background works best	Нажмите на значок, чтобы изменить его. Лучше всего квадратное изображение PNG с прозрачным фоном
+Icon for both themes	Значок для обеих тем
+Icon for the light theme	Значок для светлой темы
+Icon for the dark theme	Значок для тёмной темы
+Original icon	Исходный значок
+Choose the image	Выберите изображение
+Looking for images…	Поиск изображений…
+Opening the image…	Открываем изображение…
+No images found (.png/.jpg). Copy them to the USB drive or to Download.	Изображения (.png/.jpg) не найдены. Скопируйте их на USB-накопитель или в папку Download.
+Couldn't save the icon	Не удалось сохранить значок
+Map mode	Режим карты
+Separate from the interface theme. Auto: by schedule. System: follows the screen's dark mode	Отдельно от темы интерфейса. Авто: по расписанию. Система: следует тёмной теме экрана
+Same as the interface	Как в интерфейсе
+Dark map from	Тёмная карта с
+Light map from	Светлая карта с
+Your dashboard's unit, for oil and maintenance (e.g. an imported car that shows miles)	Единица вашей приборной панели, для масла и обслуживания (например, импортный автомобиль, который показывает мили)
+Same as speed	Как у скорости
+Play when opened	Воспроизводить при открытии
+Asks the app to start playing. Almost all music apps accept it; some factory radios don't	Просит приложение начать воспроизведение. Почти все музыкальные приложения это принимают; некоторые штатные радио — нет
+You didn't choose an image: the icon stays as it was. Tap Light or Dark to choose one	Вы не выбрали изображение: значок остаётся прежним. Нажмите «Светлый» или «Тёмный», чтобы выбрать
+Beware of scams	Осторожно, мошенники
+Crux is free and not for sale. stradaos.com and similar sites are not ours: don't pay or download anything there. The only official sources are:	Crux бесплатен и не продаётся. stradaos.com и похожие сайты не наши: ничего там не оплачивайте и не скачивайте. Единственные официальные источники:
+If there is ever a new website, we'll announce it here and wherever we've always promoted Crux.	Если когда-нибудь появится новый сайт, мы объявим об этом здесь и там, где всегда рассказывали о Crux.
+Official download	Официальная загрузка
+Crux is free. Only download it from GitHub or from our website	Crux бесплатен. Скачивайте его только с GitHub или с нашего сайта
+Crux is free and not for sale. The only official sources are GitHub (github.com/lordnordic-debug/Crux) and our website:	Crux бесплатен и не продаётся. Единственные официальные источники — GitHub (github.com/lordnordic-debug/Crux) и наш сайт:
+In {} the player sits on the map	В теме {} плеер лежит на карте
+In {} the cards have a fixed place	В теме {} у карточек фиксированное место
+{} always shows your vehicle	{} всегда показывает ваш автомобиль
+{} has no vehicle card	В теме {} нет карточки автомобиля
+{} has its own speedometer	У темы {} свой спидометр
+In {} you navigate with “Go to…” on the map	В теме {} навигация через «Куда…» на карте
+The {} bar has no room for names	На панели {} нет места для названий
+{} has its own maintenance card	У темы {} своя карточка обслуживания
+Theme in use: {}	Текущая тема: {}
+Dimmed options don't change anything with this theme. They work again if you change themes.	Приглушённые настройки ничего не меняют в этой теме. Они снова заработают, если сменить тему.
+Change theme	Сменить тему
+With a premium theme, the bar is either shown or hidden. Its side is below if the theme allows it	В премиум-теме панель можно только показать или скрыть. Сторона — ниже, если тема это позволяет
+Shown	Показана
+Bar position	Сторона панели
+On the driver's side (right-hand drive: Right)	Со стороны водителя (правый руль: Справа)
+In {}, Extra large and Huge look like Large	В теме {} «Очень крупные» и «Огромные» выглядят как «Крупные»
+Map buttons	Кнопки карты
+{} settings	Настройки {}
+Display	Экран
+Your car	Ваш автомобиль
+Aurora and Cobalto are free. The others are unlocked with a donation of 5 USD, or 8 USD for two themes. All Crux features remain free.	Aurora и Cobalto бесплатны. Остальные открываются пожертвованием 5 USD или 8 USD за две темы. Все функции Crux остаются бесплатными.
+Aurora and Cobalto are free. The others are unlocked with a donation. All Crux features remain free.	Aurora и Cobalto бесплатны. Остальные открываются пожертвованием. Все функции Crux остаются бесплатными.
+Remove	Убрать
+Map view	Вид карты
+3D: the map tilts so you see more road ahead (best with «Direction of travel»). If the screen gets slow, go back to 2D	3D: карта наклоняется, и впереди видно больше дороги (лучше с «По направлению движения»). Если экран тормозит, вернитесь к 2D
+Street name	Название улицы
+Below the car, like in Waze. With the offline map it comes from the .map file; otherwise it is looked up online	Под машиной, как в Waze. С офлайн-картой берётся из файла .map; иначе запрашивается через интернет
+3D (tilted) map and street name	3D-карта (наклонная) и название улицы
+street name from the offline map	название улицы из офлайн-карты
+street name online (Photon)	название улицы через интернет (Photon)
+Phone screen	Экран телефона
+Enlarge	Увеличить
+Phone screen settings	Настройки экрана телефона
+Off in Settings → Connection	Выключено в Настройки → Подключение
+Looking for phones on the network…	Поиск телефонов в сети…
+This screen: %s	Этот экран: %s
+See and use your phone here: maps, music or any app you like	Смотрите и используйте телефон здесь: карты, музыка или любое приложение
+No network: connect the screen to Wi-Fi	Нет сети: подключите экран к Wi-Fi
+iPhone: not for now. With iPhone use CarPlay (adapter); with Android you can also use Android Auto.	iPhone: пока нет. С iPhone используйте CarPlay (адаптер); с Android можно также Android Auto.
+Install Crux Link	Установите Crux Link
+On your Android phone (5 or newer): scan the code or go to the Crux website.	На телефоне Android (5 или новее): отсканируйте код или откройте сайт Crux.
+Connect both to the same network	Подключите оба к одной сети
+Easiest: the screen connects to the phone's hotspot.	Проще всего: экран подключается к точке доступа (hotspot) телефона.
+Tap “Cast” on the phone	Нажмите «Транслировать» на телефоне
+Android asks for permission every time. Sound keeps going through the car's Bluetooth.	Android каждый раз спрашивает разрешение. Звук по-прежнему идёт через Bluetooth машины.
+Different Crux Link version: update both apps	Другая версия Crux Link: обновите оба приложения
+That app is not the official Crux Link	Это приложение — не официальный Crux Link
+See your Android phone here with the Crux Link app, over Wi-Fi	Смотрите здесь свой Android-телефон через приложение Crux Link по Wi-Fi
+Open the phone panel	Открыть панель телефона
+Also with the edge tab or a “Phone” button on the bar	Также вкладкой у края или кнопкой «Телефон» на панели
+On the side opposite the vehicle panel	С противоположной от панели автомобиля стороны
+This screen's address	Адрес этого экрана
+In case the phone doesn't find it by itself: type it in Crux Link	Если телефон не найдёт сам: введите его в Crux Link
+No network	Нет сети
+Download Crux Link	Скачать Crux Link
+The free app for your phone (Android 5 or newer)	Бесплатное приложение для телефона (Android 5 или новее)
+Install Crux Link on your Android phone to see its screen here.	Установите Crux Link на свой Android-телефон, чтобы видеть его экран здесь.
+Phone connected: open it with the edge tab	Телефон подключён: откройте его вкладкой у края
+Turn on “Phone screen” to use Crux Link	Включите «Экран телефона», чтобы использовать Crux Link
+Cards next to the phone	Карточки рядом с телефоном
+Weather, speed and shortcuts next to the video	Погода, скорость и ярлыки рядом с видео
+Switch sound to Bluetooth	Переключить звук на Bluetooth
+When the phone connects, briefly opens “Bluetooth Audio” so the sound plays through the car	При подключении телефона ненадолго открывает «Bluetooth-аудио», чтобы звук шёл через машину
+While driving, use the phone screen only for maps, music and calls. Don't watch videos or play games: it's dangerous and illegal in many countries.	Во время вождения используйте экран телефона только для карт, музыки и звонков. Не смотрите видео и не играйте: это опасно и во многих странах запрещено.
+Recents	Недавние
+Update Crux Link to control your phone from here	Обновите Crux Link, чтобы управлять телефоном отсюда
+Your phone needs Android 7 or newer to be controlled from here	Для управления отсюда на телефоне нужен Android 7 или новее
+To control your phone from here, turn on touch control in Crux Link	Чтобы управлять телефоном отсюда, включите сенсорное управление в Crux Link
+Rotate phone	Повернуть телефон
+To rotate your phone from here, allow “Display over other apps” in Crux Link	Чтобы поворачивать телефон отсюда, разрешите «Поверх других приложений» в Crux Link
+Phone in landscape: apps that only work in portrait may look odd	Телефон в горизонтальном режиме: приложения, работающие только вертикально, могут выглядеть странно
+Phone back to normal	Телефон как раньше
+No phone	Нет телефона
+Mirage Glass wallpaper	Фон Mirage Glass
+It shows behind the glass. Pick one of ours or your own image.	Виден за стеклом. Выберите один из встроенных или своё изображение.
+Liquid	Жидкость
+Boreal	Сияние
+Ocean	Океан
+Dunes	Дюны
+Neon	Неон
+Forest	Лес
+Your image	Ваше изображение
+Storage or USB	Память или USB
+Choose image…	Выбрать изображение…
+Glass	Стекло
+Soft	Слабое
+Strong	Сильное
+Darken the wallpaper	Затемнить фон
+A little	Немного
+Wallpaper	Фон
+Behind the glass. Also by long-pressing an empty spot on the home screen	За стеклом. Также долгим нажатием на свободное место главного экрана
+Phone window	Окно телефона
+With no phone connected it shows the live map	Без подключённого телефона показывает живую карту
+In {} the window shows the map or your phone	В {} окно показывает карту или ваш телефон
+Glass cards over the wallpaper you choose (9 included or your own image). The Crux Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.	Стеклянные карточки поверх выбранного фона (9 встроенных или ваше изображение). Окно телефона Crux Link сбоку, а без телефона в нём живая карта. Время, погода, спидометр в трёх стилях и плеер с обложкой за стеклом. Долго нажмите на свободное место фона, чтобы сменить его.
+Aurora and Cobalto are free. The others are a one-time purchase on Google Play. All Crux features stay free.	Aurora и Cobalto бесплатны. Остальные покупаются один раз в Google Play. Все функции Crux остаются бесплатными.
+Crux is free. Download it only from Google Play, GitHub or our website	Crux бесплатен. Скачивайте его только из Google Play, GitHub или с нашего сайта
+The only official sources of Crux are Google Play, GitHub (github.com/lordnordic-debug/Crux) and our website. This is Crux on Google Play:	Единственные официальные источники Crux — Google Play, GitHub (github.com/lordnordic-debug/Crux) и наш сайт. Это Crux в Google Play:
+If you enjoy Crux, give it a star on GitHub.	Если вам нравится Crux, поставьте звезду на GitHub.
+To install it, open “{}” with the screen's file manager.	Чтобы установить, откройте «{}» в файловом менеджере экрана.
+Add folder…	Добавить папку…
+Choose your videos folder (in the memory or on a USB drive) in Settings → Map & weather → Video folder.	Выберите папку с видео (в памяти или на USB-накопителе) в Настройки → Карта и погода → Папка с видео.
+Tap to choose your videos folder (in the memory or on a USB drive)	Нажмите, чтобы выбрать папку с видео (в памяти или на USB-накопителе)
+Couldn't open the folder	Не удалось открыть папку
+Restore Google Play purchases	Восстановить покупки Google Play
+Your payment is pending. When Google confirms it, the theme unlocks by itself.	Оплата ожидает подтверждения. Когда Google её подтвердит, тема откроется сама.
+Check now	Проверить сейчас
+Connecting to Google Play…	Подключение к Google Play…
+Buy {} once with Google Play. It's yours forever on every screen and phone with your Google account.	Купите {} один раз через Google Play. Тема ваша навсегда на всех экранах и телефонах с вашим аккаунтом Google.
+All Crux features are still free.	Все функции Crux остаются бесплатными.
+Buy · {}	Купить · {}
+Buy	Купить
+Restore purchases	Восстановить покупки
+Payment pending	Оплата ожидается
+{} is yours. Thanks for supporting Crux.	{} теперь ваша. Спасибо за поддержку Crux.
+Looking for your purchases on Google Play…	Ищем ваши покупки в Google Play…
+We didn't find any themes bought with this Google account.	С этим аккаунтом Google не куплено ни одной темы.
+Done: you have 1 theme purchased.	Готово: у вас 1 купленная тема.
+Done: you have {} themes purchased.	Готово: купленных тем: {}.
+This theme isn't on sale on Google Play yet. Try again later.	Эта тема пока не продаётся в Google Play. Попробуйте позже.
+No connection to Google Play. Check the internet and try again.	Нет связи с Google Play. Проверьте интернет и попробуйте снова.
+Google Play isn't available on this device or account. Open Play Store, sign in and try again.	Google Play недоступен на этом устройстве или в этом аккаунте. Откройте Play Маркет, войдите и попробуйте снова.
+Google Play couldn't complete the purchase. Try again; you weren't charged.	Google Play не смог завершить покупку. Попробуйте снова; деньги не списаны.
+ADAS Vision	ADAS ÐžÐ±Ð·Ð¾Ñ€
+ADAS (Driver Assistance)	ADAS (ÐŸÐ¾Ð¼Ð¾Ñ‰ÑŒ Ð²Ð¾Ð´Ð¸Ñ‚ÐµÐ»ÑŽ)
+Enable ADAS	Ð’ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ ADAS
+Forward collision, lane departure, pedestrian & traffic alerts	ÐŸÑ€ÐµÐ´ÑƒÐ¿Ñ€ÐµÐ¶Ð´ÐµÐ½Ð¸Ñ� Ð¾ Ñ�Ñ‚Ð¾Ð»ÐºÐ½Ð¾Ð²ÐµÐ½Ð¸Ð¸, Ñ�Ñ…Ð¾Ð´Ðµ Ñ� Ð¿Ð¾Ð»Ð¾Ñ�Ñ‹, Ð¿ÐµÑˆÐµÑ…Ð¾Ð´Ð°Ñ… Ð¸ Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ð¸
+Open ADAS Vision	ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ ADAS
+Fullscreen camera, 3D road & reality modes	ÐŸÐ¾Ð»Ð½Ñ‹Ð¹ Ñ�ÐºÑ€Ð°Ð½: ÐºÐ°Ð¼ÐµÑ€Ð°, 3D Ð´Ð¾Ñ€Ð¾Ð³Ð° Ð¸ Ñ€ÐµÐ¶Ð¸Ð¼ Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾Ñ�Ñ‚Ð¸
+ADAS settings	Ð�Ð°Ñ�Ñ‚Ñ€Ð¾Ð¹ÐºÐ¸ ADAS
+Mode, camera source, calibration, alerts & neural pack	Ð ÐµÐ¶Ð¸Ð¼, ÐºÐ°Ð¼ÐµÑ€Ð°, ÐºÐ°Ð»Ð¸Ð±Ñ€Ð¾Ð²ÐºÐ°, Ð¾Ð¿Ð¾Ð²ÐµÑ‰ÐµÐ½Ð¸Ñ� Ð¸ Ð½ÐµÐ¹Ñ€Ð¾Ð¿Ð°ÐºÐµÑ‚
+3D Road	3D Ð”Ð¾Ñ€Ð¾Ð³Ð°
+Reality	Ð ÐµÐ°Ð»ÑŒÐ½Ð¾Ñ�Ñ‚ÑŒ
+ADAS Â· Assist Only	ADAS Â· Ð¢Ð¾Ð»ÑŒÐºÐ¾ Ð¿Ð¾Ð¼Ð¾Ñ‰ÑŒ
+BRAKE!	Ð¢ÐžÐ ÐœÐžÐ—!
+Brake! Vehicle ahead	Ð¢Ð¾Ñ€Ð¼Ð¾Ð·Ð¸Ñ‚Ðµ! Ð’Ð¿ÐµÑ€ÐµÐ´Ð¸ Ð¼Ð°ÑˆÐ¸Ð½Ð°
+Pedestrian ahead	Ð’Ð¿ÐµÑ€ÐµÐ´Ð¸ Ð¿ÐµÑˆÐµÑ…Ð¾Ð´
+Lead vehicle moving	ÐœÐ°ÑˆÐ¸Ð½Ð° Ð²Ð¿ÐµÑ€ÐµÐ´Ð¸ Ð¿Ð¾ÐµÑ…Ð°Ð»Ð°
+Horizon	Ð“Ð¾Ñ€Ð¸Ð·Ð¾Ð½Ñ‚
+Hood	ÐšÐ°Ð¿Ð¾Ñ‚
+Horizon updated	Ð“Ð¾Ñ€Ð¸Ð·Ð¾Ð½Ñ‚ Ð¾Ð±Ð½Ð¾Ð²Ð»Ñ‘Ð½
+Horizon drift Â· Tap to calibrate	Ð¡Ð¼ÐµÑ‰ÐµÐ½Ð¸Ðµ Ð³Ð¾Ñ€Ð¸Ð·Ð¾Ð½Ñ‚Ð° Â· ÐšÐ°Ð»Ð¸Ð±Ñ€Ð¾Ð²ÐºÐ°
+Drag horizon, hood & center to align	ÐŸÐµÑ€ÐµÑ‚Ð°Ñ‰Ð¸Ñ‚Ðµ Ð³Ð¾Ñ€Ð¸Ð·Ð¾Ð½Ñ‚, ÐºÐ°Ð¿Ð¾Ñ‚ Ð¸ Ñ†ÐµÐ½Ñ‚Ñ€
+Camera Source	Ð˜Ñ�Ñ‚Ð¾Ñ‡Ð½Ð¸Ðº ÐºÐ°Ð¼ÐµÑ€Ñ‹
+Camera source	Ð˜Ñ�Ñ‚Ð¾Ñ‡Ð½Ð¸Ðº ÐºÐ°Ð¼ÐµÑ€Ñ‹
+Default mode	Ð ÐµÐ¶Ð¸Ð¼ Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ
+Open ADAS Fullscreen	ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ ADAS Ð½Ð° Ð²ÐµÑ�ÑŒ Ñ�ÐºÑ€Ð°Ð½
+Calibrate horizon & hood	ÐšÐ°Ð»Ð¸Ð±Ñ€Ð¾Ð²ÐºÐ° Ð³Ð¾Ñ€Ð¸Ð·Ð¾Ð½Ñ‚Ð° Ð¸ ÐºÐ°Ð¿Ð¾Ñ‚Ð°
+ADAS on home map card	ADAS Ð½Ð° ÐºÐ°Ñ€Ñ‚Ðµ Ð³Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ Ñ�ÐºÑ€Ð°Ð½Ð°
+Forward collision warning	ÐŸÑ€ÐµÐ´ÑƒÐ¿Ñ€ÐµÐ¶Ð´ÐµÐ½Ð¸Ðµ Ð¾ Ñ�Ñ‚Ð¾Ð»ÐºÐ½Ð¾Ð²ÐµÐ½Ð¸Ð¸
+Lane departure warning	ÐšÐ¾Ð½Ñ‚Ñ€Ð¾Ð»ÑŒ Ð¿Ð¾Ð»Ð¾Ñ�Ñ‹ Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ñ�
+Pedestrian & cyclist alert	ÐŸÐµÑˆÐµÑ…Ð¾Ð´Ñ‹ Ð¸ Ð²ÐµÐ»Ð¾Ñ�Ð¸Ð¿ÐµÐ´Ð¸Ñ�Ñ‚Ñ‹
+Lead vehicle departure	Ð�Ð°Ñ‡Ð°Ð»Ð¾ Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ñ� Ð²Ð¿ÐµÑ€ÐµÐ´Ð¸
+Tier 2 Neural Pack	Ð�ÐµÐ¹Ñ€Ð¾Ð¿Ð°ÐºÐµÑ‚ ÑƒÑ€Ð¾Ð²Ð½Ñ� 2
+Neural model pack	ÐŸÐ°ÐºÐµÑ‚ Ð½ÐµÐ¹Ñ€Ð¾Ð¼Ð¾Ð´ÐµÐ»ÐµÐ¹
+Companion engine	Ð’Ð½ÐµÑˆÐ½Ð¸Ð¹ Ð´Ð²Ð¸Ð¶Ð¾Ðº
+Offline map & GPS needed for 3D buildings	Ð”Ð»Ñ� 3D-Ð·Ð´Ð°Ð½Ð¸Ð¹ Ð½ÑƒÐ¶Ð½Ð° Ð¾Ñ„Ð»Ð°Ð¹Ð½-ÐºÐ°Ñ€Ñ‚Ð° Ð¸ GPS
+ADAS paused: head unit hot	ADAS Ð½Ð° Ð¿Ð°ÑƒÐ·Ðµ: Ð¿ÐµÑ€ÐµÐ³Ñ€ÐµÐ²
+ADAS alerts muted	Ð—Ð²ÑƒÐº ADAS Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½
+ADAS alerts active	Ð—Ð²ÑƒÐº ADAS Ð²ÐºÐ»ÑŽÑ‡Ñ‘Ð½
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	ADAS â€” Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð²Ñ�Ð¿Ð¾Ð¼Ð¾Ð³Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð°Ñ� Ñ�Ð¸Ñ�Ñ‚ÐµÐ¼Ð°. ÐšÐ°Ð¼ÐµÑ€Ð° Ð¼Ð¾Ð¶ÐµÑ‚ Ð½Ðµ Ñ€Ð°Ñ�Ð¿Ð¾Ð·Ð½Ð°Ñ‚ÑŒ Ð¼Ð°ÑˆÐ¸Ð½Ñ‹, Ñ€Ð°Ð·Ð¼ÐµÑ‚ÐºÑƒ Ð¸Ð»Ð¸ Ð¿ÐµÑˆÐµÑ…Ð¾Ð´Ð¾Ð² Ð² Ð¿Ð»Ð¾Ñ…ÑƒÑŽ Ð¿Ð¾Ð³Ð¾Ð´Ñƒ, Ð¿Ñ€Ð¸ Ð±Ð»Ð¸ÐºÐ°Ñ… Ð¸Ð»Ð¸ Ð½Ð¾Ñ‡ÑŒÑŽ. Ð’Ñ�ÐµÐ³Ð´Ð° Ñ�Ð»ÐµÐ´Ð¸Ñ‚Ðµ Ð·Ð° Ð´Ð¾Ñ€Ð¾Ð³Ð¾Ð¹ Ð¸ ÐºÐ¾Ð½Ñ‚Ñ€Ð¾Ð»Ð¸Ñ€ÑƒÐ¹Ñ‚Ðµ Ð°Ð²Ñ‚Ð¾Ð¼Ð¾Ð±Ð¸Ð»ÑŒ.
+I Understand	ÐŸÐ¾Ð½Ñ�Ñ‚Ð½Ð¾
+Demo Simulation	Ð”ÐµÐ¼Ð¾-Ñ�Ð¸Ð¼ÑƒÐ»Ñ�Ñ†Ð¸Ñ�
+USB UVC	USB UVC
+System Camera	Ð¡Ð¸Ñ�Ñ‚ÐµÐ¼Ð½Ð°Ñ� ÐºÐ°Ð¼ÐµÑ€Ð°
+USB camera unplugged	USB-ÐºÐ°Ð¼ÐµÑ€Ð° Ð¾Ñ‚ÐºÐ»ÑŽÑ‡ÐµÐ½Ð°
+Companion app not installed	ÐŸÑ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ-Ð´Ð²Ð¸Ð¶Ð¾Ðº Ð½Ðµ ÑƒÑ�Ñ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½Ð¾
+Requires Android 5.0+	Ð¢Ñ€ÐµÐ±ÑƒÐµÑ‚Ñ�Ñ� Android 5.0+
+Not downloaded	Ð�Ðµ Ð·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½Ð¾
+Enable Tier 2 neural detector	Ð’ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ Ð½ÐµÐ¹Ñ€Ð¾Ñ�ÐµÑ‚ÑŒ ÑƒÑ€Ð¾Ð²Ð½Ñ� 2

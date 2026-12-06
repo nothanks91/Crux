@@ -34,9 +34,12 @@ import java.util.PriorityQueue;
  */
 public class OfflineMap {
     // ── archivo ──
-    private final RandomAccessFile raf;
+    private final java.io.Closeable raf;
     private final FileChannel ch;
+    /** El archivo por su ruta; null si se abrió con el selector de Android (versión Play, Android 11+). */
     final File file;
+    /** Lo que quedó en el ajuste «map_file» (ruta o content://…) y el nombre que se muestra. */
+    final String id, name;
     final long fileSize, mapDate;
     final double minLat, minLon, maxLat, maxLon;
     private final boolean debug;
@@ -61,9 +64,15 @@ public class OfflineMap {
     volatile long renderMs;
 
     private OfflineMap(File f) throws IOException {
+        this(f, f.getAbsolutePath(), f.getName(), new RandomAccessFile(f, "r"));
+    }
+
+    private OfflineMap(File f, String id, String name, java.io.Closeable src) throws IOException {
         file = f;
-        raf = new RandomAccessFile(f, "r");
-        ch = raf.getChannel();
+        this.id = id;
+        this.name = name;
+        raf = src;
+        ch = src instanceof RandomAccessFile ? ((RandomAccessFile) src).getChannel() : ((java.io.FileInputStream) src).getChannel();
         fileSize = ch.size();
         try {
             byte[] head = read(0, 24);
@@ -121,6 +130,15 @@ public class OfflineMap {
         if (!f.isFile()) throw new IOException("file not found");
         if (!f.canRead()) throw new IOException("no permission to read file");
         return new OfflineMap(f);
+    }
+
+    /** Versión Play (Android 11+): el .map elegido con el selector de Android (content://…, con permiso guardado). */
+    static OfflineMap open(android.net.Uri u) throws IOException {
+        java.io.FileInputStream in;
+        try { in = Store.open(u); }
+        catch (SecurityException e) { throw new IOException("no permission to read the file"); }
+        catch (java.io.FileNotFoundException e) { throw new IOException("file not found"); }
+        return new OfflineMap(null, u.toString(), Store.name(u), in);
     }
 
     void close() {
@@ -293,7 +311,7 @@ public class OfflineMap {
     static final class W {
         int kind, layer;
         boolean tunnel;
-        String name;
+        String name, ref;
         float[][] pts;
     }
 
@@ -392,6 +410,78 @@ public class OfflineMap {
         return out;
     }
 
+    /**
+     * Queries nearby buildings and roads from zoom-16 offline map tiles around (lat, lon)
+     * and transforms vertices into ego-relative meters (xRightM, zForwardM) using headingDeg.
+     */
+    AdasTypes.RealityWay[] queryRealityWays(double lat, double lon, float headingDeg, float radiusM) {
+        if (radiusM <= 0f || !contains(lat, lon)) return new AdasTypes.RealityWay[0];
+        final int z = 16;
+        double cosLat = Math.max(0.15, Math.cos(Math.toRadians(lat)));
+        double mPerPx = 40075016.686 * cosLat / (256.0 * (1 << z));
+        double dLat = radiusM / 111320.0;
+        double dLon = radiusM / (111320.0 * cosLat);
+        long tx0 = tileX(lon - dLon, z), tx1 = tileX(lon + dLon, z);
+        long ty0 = tileY(lat + dLat, z), ty1 = tileY(lat - dLat, z);
+        if (tx1 - tx0 > 2) tx1 = tx0 + 2;
+        if (ty1 - ty0 > 2) ty1 = ty0 + 2;
+
+        double egoGx = lonX(lon, z) * 256.0;
+        double egoGy = latY(lat, z) * 256.0;
+        double hdgRad = Math.toRadians(Float.isNaN(headingDeg) ? 0.0 : headingDeg);
+        double fwdE = Math.sin(hdgRad), fwdN = Math.cos(hdgRad);
+        double rgtE = Math.cos(hdgRad), rgtN = -Math.sin(hdgRad);
+        float maxRange2 = (radiusM + 55f) * (radiusM + 55f);
+
+        ArrayList<AdasTypes.RealityWay> out = new ArrayList<AdasTypes.RealityWay>(64);
+        for (long ty = ty0; ty <= ty1; ty++) {
+            for (long tx = tx0; tx <= tx1; tx++) {
+                if (!coversFast(z, (int) tx, (int) ty)) continue;
+                Data d;
+                try {
+                    d = read(z, (int) tx, (int) ty, 256f);
+                } catch (Throwable ignored) {
+                    continue;
+                }
+                for (W w : d.ways) {
+                    if (w.pts == null || (w.kind != BUILDING && w.kind < ROAD)) continue;
+                    boolean isBld = w.kind == BUILDING;
+                    int rc = isBld ? 0 : (w.kind - ROAD);
+                    String nm = w.name != null && w.name.trim().length() > 0 ? w.name.trim()
+                            : (w.ref != null && w.ref.trim().length() > 0 ? w.ref.trim() : null);
+                    for (float[] p : w.pts) {
+                        if (p == null || p.length < 4) continue;
+                        float[] xz = new float[p.length];
+                        float minR2 = Float.MAX_VALUE;
+                        for (int i = 0; i + 1 < p.length; i += 2) {
+                            double gx = tx * 256.0 + p[i];
+                            double gy = ty * 256.0 + p[i + 1];
+                            double dxE = (gx - egoGx) * mPerPx;
+                            double dyN = (egoGy - gy) * mPerPx;
+                            float xR = (float) (dxE * rgtE + dyN * rgtN);
+                            float zF = (float) (dxE * fwdE + dyN * fwdN);
+                            xz[i] = xR;
+                            xz[i + 1] = zF;
+                            float r2 = xR * xR + zF * zF;
+                            if (r2 < minR2) minR2 = r2;
+                        }
+                        if (minR2 > maxRange2) continue;
+                        AdasTypes.RealityWay rw = new AdasTypes.RealityWay();
+                        rw.isBuilding = isBld;
+                        rw.roadClass = rc;
+                        rw.name = nm;
+                        rw.xzMeters = xz;
+                        out.add(rw);
+                        if (out.size() >= 180) {
+                            return out.toArray(new AdasTypes.RealityWay[out.size()]);
+                        }
+                    }
+                }
+            }
+        }
+        return out.toArray(new AdasTypes.RealityWay[out.size()]);
+    }
+
     private void parseBlock(Buf b, Sub s, int qz, boolean useMask, int mask, double tLat, double tLon,
                        int z, int x, int y, float size, double scale, Data out) {
         if (debug) b.str(32);
@@ -465,7 +555,7 @@ public class OfflineMap {
             int fb = b.byte8();
             String name = (fb & 0x80) != 0 ? local(b.str()) : null;
             if ((fb & 0x40) != 0) b.str();
-            if ((fb & 0x20) != 0) b.str();
+            String ref = (fb & 0x20) != 0 ? b.str() : null;   // número de la vía («45»), para el nombre de la calle (#85)
             if ((fb & 0x10) != 0) { b.svar(); b.svar(); }
             int blocks = (fb & 0x08) != 0 ? b.uvar() : 1;
             boolean dd = (fb & 0x04) != 0;
@@ -494,7 +584,7 @@ public class OfflineMap {
                 }
                 if (maxx < -margin || minx > size + margin || maxy < -margin || miny > size + margin) continue;
                 W w = new W();
-                w.kind = kind; w.layer = layer; w.tunnel = tunnel; w.name = name; w.pts = pts;
+                w.kind = kind; w.layer = layer; w.tunnel = tunnel; w.name = name; w.ref = ref; w.pts = pts;
                 out.ways.add(w);
             }
             b.p = end;
@@ -797,7 +887,7 @@ public class OfflineMap {
 
     String describe() {
         java.text.DateFormat df = I18n.latin(java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, I18n.loc));
-        return file.getName() + " · " + (fileSize / (1024 * 1024)) + " MB · " + df.format(new java.util.Date(mapDate));
+        return name + " · " + (fileSize / (1024 * 1024)) + " MB · " + df.format(new java.util.Date(mapDate));
     }
 
     // ───────────────────────── lectura directa y utilidades ─────────────────────────
@@ -814,6 +904,48 @@ public class OfflineMap {
         long len = next - cur;
         if (len <= 0 || len > 10000000 || s.start + cur + len > fileSize) return null;
         return read(s.start + cur, (int) len);
+    }
+
+    /**
+     * 2.43 (#85): nombre de la vía por la que va el carro, como en Waze. Se leen las vías de la tesela de zoom 16 del
+     * punto (unos 600 m, con su margen) y gana la vía con nombre más cercana, a menos de 30 m; si se conoce el rumbo,
+     * las que cruzan de lado cuentan como más lejos (así, en un cruce gana la calle por la que se va y no la que
+     * atraviesa). Sin nombre pero con número de vía («45») se usa el número. null si no hay ninguna cerca.
+     */
+    String roadNameAt(double lat, double lon, float br) throws IOException {
+        if (!contains(lat, lon)) return null;
+        final int z = 16;
+        int x = (int) tileX(lon, z), y = (int) tileY(lat, z);
+        Data d = read(z, x, y, 256f);
+        double px = (lonX(lon, z) - x) * 256, py = (latY(lat, z) - y) * 256;
+        double mpp = 40075016.686 * Math.cos(Math.toRadians(lat)) / (256.0 * (1 << z));   // metros por px
+        boolean hasBr = !Float.isNaN(br);
+        double best = Double.MAX_VALUE;
+        String out = null;
+        for (W w : d.ways) {
+            if (w.kind < ROAD || w.pts == null) continue;
+            String nm = w.name != null ? w.name.trim() : null;
+            if (nm == null || nm.length() == 0) nm = w.ref != null && w.ref.trim().length() > 0 ? w.ref.trim() : null;
+            if (nm == null) continue;
+            for (float[] p : w.pts) {
+                for (int i = 0; i + 3 < p.length; i += 2) {
+                    double ax = p[i], ay = p[i + 1], bx = p[i + 2], by = p[i + 3];
+                    double vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy;
+                    double t = l2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / l2)) : 0;
+                    double dx = ax + vx * t - px, dy = ay + vy * t - py;
+                    double dm = Math.sqrt(dx * dx + dy * dy) * mpp;
+                    if (dm > 30) continue;
+                    double score = dm;
+                    if (hasBr && l2 > 0) {
+                        double segBr = Math.toDegrees(Math.atan2(vx, -vy));   // y de la tesela crece hacia el sur
+                        double diff = Math.toRadians(segBr - br);
+                        score += 22 * Math.abs(Math.sin(diff));   // de lado: hasta 22 m «más lejos» (doble sentido: da igual ida o vuelta)
+                    }
+                    if (score < best) { best = score; out = nm; }
+                }
+            }
+        }
+        return out;
     }
 
     static double distM(double la1, double lo1, double la2, double lo2) {

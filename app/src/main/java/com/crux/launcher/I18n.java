@@ -234,7 +234,7 @@ public class I18n {
         if ("ar".equals(lang)) return "EEEE، d MMMM";
         if ("zh".equals(lang)) return "EEEE, M月d日";
         if ("hu".equals(lang)) return "MMMM d., EEEE";
-        if ("pl".equals(lang)) return "EEEE, d MMMM";
+        if ("pl".equals(lang) || "ru".equals(lang)) return "EEEE, d MMMM";
         return "EEEE, d 'de' MMMM";
     }
 }

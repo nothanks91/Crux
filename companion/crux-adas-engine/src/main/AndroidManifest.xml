@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <package android:name="com.crux.launcher"/>
+        <package android:name="com.crux.launcher.debug"/>
+    </queries>
+
+    <application
+        android:label="Crux ADAS Engine"
+        android:allowBackup="false"
+        android:hasCode="true">
+
+        <service
+            android:name="com.crux.launcher.adas.AdasEngineService"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="com.crux.launcher.adas.ENGINE"/>
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

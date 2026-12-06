@@ -1285,3 +1285,52 @@ no	نہیں
 Hospital	ہسپتال
 Hotel	ہوٹل
 Error	غلطی
+ADAS Vision	ADAS ÙˆÛŒÚ˜Ù†
+ADAS (Driver Assistance)	ADAS (ÚˆØ±Ø§Ø¦ÛŒÙˆØ± Ø§Ø³Ø³Ù¹Ù†Ø³)
+Enable ADAS	ADAS Ù�Ø¹Ø§Ù„ Ú©Ø±ÛŒÚº
+Forward collision, lane departure, pedestrian & traffic alerts	Ø§Ú¯Ù„Û’ ØªØµØ§Ø¯Ù…ØŒ Ù„ÛŒÙ† Ø³Û’ Û�Ù¹Ù†Û’ØŒ Ù¾ÛŒØ¯Ù„ Ú†Ù„Ù†Û’ ÙˆØ§Ù„ÙˆÚº Ø§ÙˆØ± Ù¹Ø±ÛŒÙ�Ú© Ú©Û’ Ø§Ù†ØªØ¨Ø§Û�Ø§Øª
+Open ADAS Vision	ADAS ÙˆÛŒÚ˜Ù† Ú©Ú¾ÙˆÙ„ÛŒÚº
+Fullscreen camera, 3D road & reality modes	Ù�Ù„ Ø§Ø³Ú©Ø±ÛŒÙ† Ú©ÛŒÙ…Ø±Û�ØŒ 3D Ø±ÙˆÚˆ Ø§ÙˆØ± Ø±ÛŒØ¦Ù„Ù¹ÛŒ Ù…ÙˆÚˆØ²
+ADAS settings	ADAS Ø³ÛŒÙ¹Ù†Ú¯Ø²
+Mode, camera source, calibration, alerts & neural pack	Ù…ÙˆÚˆØŒ Ú©ÛŒÙ…Ø±Û� Ø³ÙˆØ±Ø³ØŒ Ú©ÛŒÙ„ÛŒØ¨Ø±ÛŒØ´Ù†ØŒ Ø§Ù„Ø±Ù¹Ø³ Ø§ÙˆØ± Ù†ÛŒÙˆØ±Ù„ Ù¾ÛŒÚ©
+3D Road	3D Ø±ÙˆÚˆ
+Reality	Ø±ÛŒØ¦Ù„Ù¹ÛŒ
+ADAS Â· Assist Only	ADAS Â· ØµØ±Ù� Ù…Ø¯Ø¯ Ú©Û’ Ù„ÛŒÛ’
+BRAKE!	Ø¨Ø±ÛŒÚ© Ù„Ú¯Ø§Ø¦ÛŒÚº!
+Brake! Vehicle ahead	Ø¨Ø±ÛŒÚ© Ù„Ú¯Ø§Ø¦ÛŒÚº! Ø¢Ú¯Û’ Ú¯Ø§Ú‘ÛŒ Û�Û’
+Pedestrian ahead	Ø¢Ú¯Û’ Ù¾ÛŒØ¯Ù„ Ú†Ù„Ù†Û’ ÙˆØ§Ù„Ø§ Û�Û’
+Lead vehicle moving	Ø¢Ú¯Û’ ÙˆØ§Ù„ÛŒ Ú¯Ø§Ú‘ÛŒ Ú†Ù„ Ù¾Ú‘ÛŒ
+Horizon	Ø§Ù�Ù‚
+Hood	Ø¨ÙˆÙ†Ù¹
+Center	Ù…Ø±Ú©Ø²
+Horizon updated	Ø§Ù�Ù‚ Ø§Ù¾ ÚˆÛŒÙ¹ Û�Ùˆ Ú¯ÛŒØ§
+Horizon drift Â· Tap to calibrate	Ø§Ù�Ù‚ Ù…ÛŒÚº ØªØ¨Ø¯ÛŒÙ„ÛŒ Â· Ú©ÛŒÙ„ÛŒØ¨Ø±ÛŒÙ¹ Ú©Ø±Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ Ù¹ÛŒÙ¾ Ú©Ø±ÛŒÚº
+Drag horizon, hood & center to align	Ø³ÛŒØ¯Ú¾ Ù…ÛŒÚº Ù„Ø§Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ Ø§Ù�Ù‚ØŒ Ø¨ÙˆÙ†Ù¹ Ø§ÙˆØ± Ù…Ø±Ú©Ø² Ú©Ùˆ Ú¯Ú¾Ø³ÛŒÙ¹ÛŒÚº
+Camera Source	Ú©ÛŒÙ…Ø±Û� Ø³ÙˆØ±Ø³
+Camera source	Ú©ÛŒÙ…Ø±Û� Ø³ÙˆØ±Ø³
+Default mode	ÚˆÛŒÙ�Ø§Ù„Ù¹ Ù…ÙˆÚˆ
+Open ADAS Fullscreen	ADAS Ù�Ù„ Ø§Ø³Ú©Ø±ÛŒÙ† Ú©Ú¾ÙˆÙ„ÛŒÚº
+Calibrate horizon & hood	Ø§Ù�Ù‚ Ø§ÙˆØ± Ø¨ÙˆÙ†Ù¹ Ú©ÛŒÙ„ÛŒØ¨Ø±ÛŒÙ¹ Ú©Ø±ÛŒÚº
+ADAS on home map card	Û�ÙˆÙ… Ù…ÛŒÙ¾ Ú©Ø§Ø±Úˆ Ù¾Ø± ADAS
+Forward collision warning	Ø§Ú¯Ù„Û’ ØªØµØ§Ø¯Ù… Ú©Ø§ Ø§Ù†ØªØ¨Ø§Û�
+Lane departure warning	Ù„ÛŒÙ† Ø³Û’ Û�Ù¹Ù†Û’ Ú©Ø§ Ø§Ù†ØªØ¨Ø§Û�
+Pedestrian & cyclist alert	Ù¾ÛŒØ¯Ù„ Ø§ÙˆØ± Ø³Ø§Ø¦ÛŒÚ©Ù„ Ø³ÙˆØ§Ø± Ø§Ù„Ø±Ù¹
+Lead vehicle departure	Ø§Ú¯Ù„ÛŒ Ú¯Ø§Ú‘ÛŒ Ú©ÛŒ Ø±ÙˆØ§Ù†Ú¯ÛŒ
+Tier 2 Neural Pack	Ù¹ÛŒØ± 2 Ù†ÛŒÙˆØ±Ù„ Ù¾ÛŒÚ©
+Neural model pack	Ù†ÛŒÙˆØ±Ù„ Ù…Ø§ÚˆÙ„ Ù¾ÛŒÚ©
+Companion engine	Ú©Ù…Ù¾ÛŒÙ†Ø¦Ù† Ø§Ù†Ø¬Ù†
+Offline map & GPS needed for 3D buildings	3D Ø¹Ù…Ø§Ø±ØªÙˆÚº Ú©Û’ Ù„ÛŒÛ’ Ø¢Ù� Ù„Ø§Ø¦Ù† Ù…ÛŒÙ¾ Ø§ÙˆØ± GPS Ø¶Ø±ÙˆØ±ÛŒ Û�Û’
+ADAS paused: head unit hot	ADAS Ø¹Ø§Ø±Ø¶ÛŒ Ø·ÙˆØ± Ù¾Ø± Ø¨Ù†Ø¯: ÛŒÙˆÙ†Ù¹ Ú¯Ø±Ù… Û�Û’
+ADAS alerts muted	ADAS Ø§Ù„Ø±Ù¹Ø³ Ø®Ø§Ù…ÙˆØ´ Û�ÛŒÚº
+ADAS alerts active	ADAS Ø§Ù„Ø±Ù¹Ø³ Ù�Ø¹Ø§Ù„ Û�ÛŒÚº
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	ADAS ØµØ±Ù� ÚˆØ±Ø§Ø¦ÛŒÙˆÙ†Ú¯ Ù…ÛŒÚº Ù…Ø¯Ø¯ Ú©Û’ Ù„ÛŒÛ’ Û�Û’Û” Ø®Ø±Ø§Ø¨ Ù…ÙˆØ³Ù…ØŒ ØªÛŒØ² Ø±ÙˆØ´Ù†ÛŒ ÛŒØ§ Ø±Ø§Øª Ù…ÛŒÚº Ú©ÛŒÙ…Ø±Û� Ú¯Ø§Ú‘ÛŒØ§ÚºØŒ Ù„ÛŒÙ† ÛŒØ§ Ù¾ÛŒØ¯Ù„ Ú†Ù„Ù†Û’ ÙˆØ§Ù„ÙˆÚº Ú©Ùˆ Ù†Ø¸Ø± Ø§Ù†Ø¯Ø§Ø² Ú©Ø± Ø³Ú©ØªØ§ Û�Û’Û” Û�Ù…ÛŒØ´Û� Ø³Ú‘Ú© Ù¾Ø± Ù†Ø¸Ø± Ø±Ú©Ú¾ÛŒÚº Ø§ÙˆØ± Ú¯Ø§Ú‘ÛŒ Ú©Ø§ Ù…Ú©Ù…Ù„ Ú©Ù†Ù¹Ø±ÙˆÙ„ Ø¨Ø±Ù‚Ø±Ø§Ø± Ø±Ú©Ú¾ÛŒÚºÛ”
+I Understand	Ù…ÛŒÚº Ø³Ù…Ø¬Ú¾ Ú¯ÛŒØ§
+Demo Simulation	ÚˆÛŒÙ…Ùˆ Ø³Ù…ÙˆÙ„ÛŒØ´Ù†
+USB UVC	USB UVC
+System Camera	Ø³Ø³Ù¹Ù… Ú©ÛŒÙ…Ø±Û�
+USB camera unplugged	USB Ú©ÛŒÙ…Ø±Û� Û�Ù¹Ø§ Ø¯ÛŒØ§ Ú¯ÛŒØ§
+Companion app not installed	Ú©Ù…Ù¾ÛŒÙ†Ø¦Ù† Ø§ÛŒÙ¾ Ø§Ù†Ø³Ù¹Ø§Ù„ Ù†Û�ÛŒÚº Û�Û’
+Requires Android 5.0+	Android 5.0+ Ø¯Ø±Ú©Ø§Ø± Û�Û’
+Ready	ØªÛŒØ§Ø±
+Not downloaded	ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ù†Û�ÛŒÚº Û�ÙˆØ§
+Enable Tier 2 neural detector	Ù¹ÛŒØ± 2 Ù†ÛŒÙˆØ±Ù„ ÚˆÛŒÙ¹ÛŒÚ©Ù¹Ø± Ù�Ø¹Ø§Ù„ Ú©Ø±ÛŒÚº
