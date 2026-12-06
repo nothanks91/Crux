@@ -2314,3 +2314,50 @@ This theme isn't on sale on Google Play yet. Try again later.	Tema ini belum dij
 No connection to Google Play. Check the internet and try again.	Tiada sambungan ke Google Play. Semak internet dan cuba lagi.
 Google Play isn't available on this device or account. Open Play Store, sign in and try again.	Google Play tidak tersedia pada peranti atau akaun ini. Buka Play Store, log masuk dan cuba lagi.
 Google Play couldn't complete the purchase. Try again; you weren't charged.	Google Play tidak dapat melengkapkan pembelian. Cuba lagi; anda tidak dicaj.
+ADAS Vision	Visi ADAS
+ADAS (Driver Assistance)	ADAS (Bantuan Pemandu)
+Enable ADAS	Aktifkan ADAS
+Forward collision, lane departure, pedestrian & traffic alerts	Amaran perlanggaran hadapan, keluar lorong, pejalan kaki & trafik
+Open ADAS Vision	Buka Visi ADAS
+Fullscreen camera, 3D road & reality modes	Kamera skrin penuh, jalan 3D & mod realiti
+ADAS settings	Tetapan ADAS
+Mode, camera source, calibration, alerts & neural pack	Mod, sumber kamera, penentukuran, amaran & pek neural
+3D Road	Jalan 3D
+Reality	Realiti
+ADAS Â· Assist Only	ADAS Â· Bantuan Sahaja
+BRAKE!	BREK!
+Brake! Vehicle ahead	Brek! Kenderaan di hadapan
+Pedestrian ahead	Pejalan kaki di hadapan
+Lead vehicle moving	Kenderaan hadapan bergerak
+Horizon	Ufuk
+Hood	Bonet
+Horizon updated	Ufuk dikemas kini
+Horizon drift Â· Tap to calibrate	Anjakan ufuk Â· Ketik untuk tentukur
+Drag horizon, hood & center to align	Seret ufuk, bonet & tengah untuk selaraskan
+Camera Source	Sumber Kamera
+Camera source	Sumber kamera
+Default mode	Mod lalai
+Open ADAS Fullscreen	Buka ADAS Skrin Penuh
+Calibrate horizon & hood	Tentukur ufuk & bonet
+ADAS on home map card	ADAS pada kad peta utama
+Forward collision warning	Amaran perlanggaran hadapan
+Lane departure warning	Amaran keluar lorong
+Pedestrian & cyclist alert	Amaran pejalan kaki & penunggang
+Lead vehicle departure	Pergerakan kenderaan hadapan
+Tier 2 Neural Pack	Pek Neural Tahap 2
+Neural model pack	Pek model neural
+Companion engine	Enjin pendamping
+Offline map & GPS needed for 3D buildings	Peta luar talian & GPS diperlukan untuk bangunan 3D
+ADAS paused: head unit hot	ADAS dijeda: unit panas
+ADAS alerts muted	Amaran ADAS disenyapkan
+ADAS alerts active	Amaran ADAS aktif
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	ADAS ialah bantuan pemanduan sahaja. Kamera mungkin terlepas kenderaan, lorong atau pejalan kaki dalam cuaca buruk, silau atau waktu malam. Sentiasa fokus pada jalan dan kawal kenderaan sepenuhnya.
+I Understand	Saya Faham
+Demo Simulation	Simulasi Demo
+USB UVC	USB UVC
+System Camera	Kamera Sistem
+USB camera unplugged	Kamera USB dicabut
+Companion app not installed	Apl pendamping tidak dipasang
+Requires Android 5.0+	Perlukan Android 5.0+
+Not downloaded	Belum dimuat turun
+Enable Tier 2 neural detector	Aktifkan pengesan neural Tahap 2

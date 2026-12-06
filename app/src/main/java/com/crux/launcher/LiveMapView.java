@@ -149,6 +149,10 @@ public class LiveMapView extends View {
     private int zoom = 16;
     private int netErrors;
 
+    public double currentLat() { return !Double.isNaN(dLat) ? dLat : tLat; }
+    public double currentLon() { return !Double.isNaN(dLon) ? dLon : tLon; }
+    public float currentBearing() { return !Float.isNaN(dBr) ? dBr : tBr; }
+
     // Zoom suave (en «Seguir»): «zoom» es el nivel al que se va; zv es el que se ve, que llega a él en ZOOM_MS (antes
     // saltaba de golpe, p. ej. al pasar de 70 km/h). Mientras cambia, se agrandan o achican las teselas que ya se estaban
     // viendo y se piden las del nivel nuevo; lo que falte se cubre con lo que haya en memoria de otro nivel (drawFallback).

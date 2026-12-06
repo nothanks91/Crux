@@ -2314,3 +2314,50 @@ This theme isn't on sale on Google Play yet. Try again later.	هذه السمة 
 No connection to Google Play. Check the internet and try again.	لا يوجد اتصال بـ Google Play. تحقق من الإنترنت وحاول مرة أخرى.
 Google Play isn't available on this device or account. Open Play Store, sign in and try again.	Google Play غير متاح على هذا الجهاز أو الحساب. افتح متجر Play وسجّل الدخول ثم حاول مرة أخرى.
 Google Play couldn't complete the purchase. Try again; you weren't charged.	تعذّر على Google Play إتمام الشراء. حاول مرة أخرى؛ لم يتم خصم أي مبلغ.
+ADAS Vision	Ø±Ø¤ÙŠØ© ADAS
+ADAS (Driver Assistance)	ADAS (Ù…Ø³Ø§Ø¹Ø¯Ø© Ø§Ù„Ø³Ø§Ø¦Ù‚)
+Enable ADAS	ØªÙ�Ø¹ÙŠÙ„ ADAS
+Forward collision, lane departure, pedestrian & traffic alerts	ØªÙ†Ø¨ÙŠÙ‡Ø§Øª Ø§Ù„ØªØµØ§Ø¯Ù… Ø§Ù„Ø£Ù…Ø§Ù…ÙŠ ÙˆÙ…ØºØ§Ø¯Ø±Ø© Ø§Ù„Ù…Ø³Ø§Ø± ÙˆØ§Ù„Ù…Ø´Ø§Ø© ÙˆØ§Ù„Ù…Ø±ÙˆØ±
+Open ADAS Vision	Ù�ØªØ­ Ø±Ø¤ÙŠØ© ADAS
+Fullscreen camera, 3D road & reality modes	ÙƒØ§Ù…ÙŠØ±Ø§ Ø¨Ù…Ù„Ø¡ Ø§Ù„Ø´Ø§Ø´Ø© ÙˆØ§Ù„Ø·Ø±ÙŠÙ‚ Ø«Ù„Ø§Ø«ÙŠ Ø§Ù„Ø£Ø¨Ø¹Ø§Ø¯ ÙˆØ§Ù„ÙˆØ§Ù‚Ø¹ Ø§Ù„Ù…Ø¹Ø²Ø²
+ADAS settings	Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ADAS
+Mode, camera source, calibration, alerts & neural pack	Ø§Ù„ÙˆØ¶Ø¹ØŒ Ù…ØµØ¯Ø± Ø§Ù„ÙƒØ§Ù…ÙŠØ±Ø§ØŒ Ø§Ù„Ù…Ø¹Ø§ÙŠØ±Ø©ØŒ Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡Ø§Øª ÙˆØ§Ù„Ø­Ø²Ù…Ø© Ø§Ù„Ø¹ØµØ¨ÙŠØ©
+3D Road	Ø·Ø±ÙŠÙ‚ Ø«Ù„Ø§Ø«ÙŠ Ø§Ù„Ø£Ø¨Ø¹Ø§Ø¯
+Reality	Ø§Ù„ÙˆØ§Ù‚Ø¹
+ADAS Â· Assist Only	ADAS Â· Ù„Ù„Ù…Ø³Ø§Ø¹Ø¯Ø© Ù�Ù‚Ø·
+BRAKE!	Ù�Ø±Ù…Ù„!
+Brake! Vehicle ahead	Ù�Ø±Ù…Ù„! Ù…Ø±ÙƒØ¨Ø© Ø£Ù…Ø§Ù…Ùƒ
+Pedestrian ahead	Ù…Ø´Ø§Ø© Ø£Ù…Ø§Ù…Ùƒ
+Lead vehicle moving	ØªØ­Ø±ÙƒØª Ø§Ù„Ù…Ø±ÙƒØ¨Ø© Ø§Ù„Ø£Ù…Ø§Ù…ÙŠØ©
+Horizon	Ø§Ù„Ø£Ù�Ù‚
+Hood	ØºØ·Ø§Ø¡ Ø§Ù„Ù…Ø­Ø±Ùƒ
+Horizon updated	ØªÙ… ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø£Ù�Ù‚
+Horizon drift Â· Tap to calibrate	Ø§Ù†Ø­Ø±Ø§Ù� Ø§Ù„Ø£Ù�Ù‚ Â· Ø§Ø¶ØºØ· Ù„Ù„Ù…Ø¹Ø§ÙŠØ±Ø©
+Drag horizon, hood & center to align	Ø§Ø³Ø­Ø¨ Ø§Ù„Ø£Ù�Ù‚ ÙˆØºØ·Ø§Ø¡ Ø§Ù„Ù…Ø­Ø±Ùƒ ÙˆØ§Ù„Ù…Ø±ÙƒØ² Ù„Ù„Ù…Ø­Ø§Ø°Ø§Ø©
+Camera Source	Ù…ØµØ¯Ø± Ø§Ù„ÙƒØ§Ù…ÙŠØ±Ø§
+Camera source	Ù…ØµØ¯Ø± Ø§Ù„ÙƒØ§Ù…ÙŠØ±Ø§
+Default mode	Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ø§Ù�ØªØ±Ø§Ø¶ÙŠ
+Open ADAS Fullscreen	Ù�ØªØ­ ADAS Ø¨Ù…Ù„Ø¡ Ø§Ù„Ø´Ø§Ø´Ø©
+Calibrate horizon & hood	Ù…Ø¹Ø§ÙŠØ±Ø© Ø§Ù„Ø£Ù�Ù‚ ÙˆØºØ·Ø§Ø¡ Ø§Ù„Ù…Ø­Ø±Ùƒ
+ADAS on home map card	ADAS Ù�ÙŠ Ø¨Ø·Ø§Ù‚Ø© Ø§Ù„Ø®Ø±ÙŠØ·Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©
+Forward collision warning	ØªØ­Ø°ÙŠØ± Ø§Ù„ØªØµØ§Ø¯Ù… Ø§Ù„Ø£Ù…Ø§Ù…ÙŠ
+Lane departure warning	ØªØ­Ø°ÙŠØ± Ù…ØºØ§Ø¯Ø±Ø© Ø§Ù„Ù…Ø³Ø§Ø±
+Pedestrian & cyclist alert	ØªÙ†Ø¨ÙŠÙ‡ Ø§Ù„Ù…Ø´Ø§Ø© ÙˆØ§Ù„Ø¯Ø±Ø§Ø¬Ø§Øª
+Lead vehicle departure	Ø§Ù†Ø·Ù„Ø§Ù‚ Ø§Ù„Ù…Ø±ÙƒØ¨Ø© Ø§Ù„Ø£Ù…Ø§Ù…ÙŠØ©
+Tier 2 Neural Pack	Ø§Ù„Ø­Ø²Ù…Ø© Ø§Ù„Ø¹ØµØ¨ÙŠØ© Ø§Ù„Ù…Ø³ØªÙˆÙ‰ 2
+Neural model pack	Ø­Ø²Ù…Ø© Ø§Ù„Ù†Ù…Ø§Ø°Ø¬ Ø§Ù„Ø¹ØµØ¨ÙŠØ©
+Companion engine	Ø§Ù„Ù…Ø­Ø±Ùƒ Ø§Ù„Ù…Ø±Ø§Ù�Ù‚
+Offline map & GPS needed for 3D buildings	ØªØ­ØªØ§Ø¬ Ø®Ø±ÙŠØ·Ø© Ø¨Ù„Ø§ Ø¥Ù†ØªØ±Ù†Øª ÙˆGPS Ù„Ù„Ù…Ø¨Ø§Ù†ÙŠ Ø«Ù„Ø§Ø«ÙŠØ© Ø§Ù„Ø£Ø¨Ø¹Ø§Ø¯
+ADAS paused: head unit hot	ØªÙ… Ø¥ÙŠÙ‚Ø§Ù� ADAS Ù…Ø¤Ù‚ØªØ§Ù‹: Ø§Ù„Ø¬Ù‡Ø§Ø² Ø³Ø§Ø®Ù†
+ADAS alerts muted	ØªÙ†Ø¨ÙŠÙ‡Ø§Øª ADAS Ù…ÙƒØªÙˆÙ…Ø©
+ADAS alerts active	ØªÙ†Ø¨ÙŠÙ‡Ø§Øª ADAS Ù†Ø´Ø·Ø©
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	Ù†Ø¸Ø§Ù… ADAS Ù‡Ùˆ Ù„Ù„Ù…Ø³Ø§Ø¹Ø¯Ø© Ù�ÙŠ Ø§Ù„Ù‚ÙŠØ§Ø¯Ø© Ù�Ù‚Ø·. Ù‚Ø¯ Ù„Ø§ ØªØ±ØµØ¯ Ø§Ù„ÙƒØ§Ù…ÙŠØ±Ø§ Ø§Ù„Ù…Ø±ÙƒØ¨Ø§Øª Ø£Ùˆ Ø§Ù„Ù…Ø³Ø§Ø±Ø§Øª Ø£Ùˆ Ø§Ù„Ù…Ø´Ø§Ø© Ù�ÙŠ Ø§Ù„Ø·Ù‚Ø³ Ø§Ù„Ø³ÙŠØ¦ Ø£Ùˆ Ø§Ù„ÙˆÙ‡Ø¬ Ø£Ùˆ Ø§Ù„Ù„ÙŠÙ„. Ø£Ø¨Ù‚Ù� Ø¹ÙŠÙ†ÙŠÙƒ Ø¯Ø§Ø¦Ù…Ø§Ù‹ Ø¹Ù„Ù‰ Ø§Ù„Ø·Ø±ÙŠÙ‚ ÙˆØªØ­ÙƒÙ… Ø¨Ù…Ø±ÙƒØ¨ØªÙƒ Ø¨Ø§Ù„ÙƒØ§Ù…Ù„.
+I Understand	Ø£Ù�Ù‡Ù… Ø°Ù„Ùƒ
+Demo Simulation	Ù…Ø­Ø§ÙƒØ§Ø© ØªØ¬Ø±ÙŠØ¨ÙŠØ©
+USB UVC	USB UVC
+System Camera	ÙƒØ§Ù…ÙŠØ±Ø§ Ø§Ù„Ù†Ø¸Ø§Ù…
+USB camera unplugged	ØªÙ… Ù�ØµÙ„ ÙƒØ§Ù…ÙŠØ±Ø§ USB
+Companion app not installed	Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ù…Ø±Ø§Ù�Ù‚ ØºÙŠØ± Ù…Ø«Ø¨Øª
+Requires Android 5.0+	ÙŠØªØ·Ù„Ø¨ Android 5.0+
+Not downloaded	ØºÙŠØ± Ù…Ø­Ù…Ù‘Ù„
+Enable Tier 2 neural detector	ØªÙ�Ø¹ÙŠÙ„ Ø§Ù„ÙƒØ§Ø´Ù� Ø§Ù„Ø¹ØµØ¨ÙŠ Ø§Ù„Ù…Ø³ØªÙˆÙ‰ 2

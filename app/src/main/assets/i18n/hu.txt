@@ -2060,3 +2060,50 @@ This theme isn't on sale on Google Play yet. Try again later.	Ez a téma még ne
 No connection to Google Play. Check the internet and try again.	Nincs kapcsolat a Google Playjel. Ellenőrizd az internetet, és próbáld újra.
 Google Play isn't available on this device or account. Open Play Store, sign in and try again.	A Google Play nem érhető el ezen az eszközön vagy fiókban. Nyisd meg a Play Áruházat, jelentkezz be, és próbáld újra.
 Google Play couldn't complete the purchase. Try again; you weren't charged.	A Google Play nem tudta befejezni a vásárlást. Próbáld újra; nem lett terhelés.
+ADAS Vision	ADAS LÃ¡tÃ¡s
+ADAS (Driver Assistance)	ADAS (VezetÃ©stÃ¡mogatÃ¡s)
+Enable ADAS	ADAS engedÃ©lyezÃ©se
+Forward collision, lane departure, pedestrian & traffic alerts	ÃœtkÃ¶zÃ©s-, sÃ¡velhagyÃ¡s-, gyalogos- Ã©s forgalmi figyelmeztÃ©sek
+Open ADAS Vision	ADAS LÃ¡tÃ¡s megnyitÃ¡sa
+Fullscreen camera, 3D road & reality modes	Teljes kÃ©pernyÅ‘s kamera, 3D Ãºt Ã©s valÃ³sÃ¡g mÃ³d
+ADAS settings	ADAS beÃ¡llÃ­tÃ¡sok
+Mode, camera source, calibration, alerts & neural pack	MÃ³d, kameraforrÃ¡s, kalibrÃ¡lÃ¡s, riasztÃ¡sok Ã©s neurÃ¡lis csomag
+3D Road	3D Ãšt
+Reality	ValÃ³sÃ¡g
+ADAS Â· Assist Only	ADAS Â· Csak segÃ©dlet
+BRAKE!	FÃ‰KEZZ!
+Brake! Vehicle ahead	FÃ©kezz! JÃ¡rmÅ± elÃ¶l
+Pedestrian ahead	Gyalogos elÃ¶l
+Lead vehicle moving	Az elÅ‘tted lÃ©vÅ‘ elindult
+Horizon	Horizont
+Hood	MotorhÃ¡ztetÅ‘
+Horizon updated	Horizont frissÃ­tve
+Horizon drift Â· Tap to calibrate	Horizont eltolÃ³dÃ¡s Â· Koppints a kalibrÃ¡lÃ¡shoz
+Drag horizon, hood & center to align	HÃºzd a horizontot, motorhÃ¡ztetÅ‘t Ã©s kÃ¶zepet
+Camera Source	KameraforrÃ¡s
+Camera source	KameraforrÃ¡s
+Default mode	AlapÃ©rtelmezett mÃ³d
+Open ADAS Fullscreen	ADAS teljes kÃ©pernyÅ‘n
+Calibrate horizon & hood	Horizont Ã©s motorhÃ¡ztetÅ‘ kalibrÃ¡lÃ¡sa
+ADAS on home map card	ADAS a kezdÅ‘ tÃ©rkÃ©pkÃ¡rtyÃ¡n
+Forward collision warning	FrontÃ¡lis Ã¼tkÃ¶zÃ©s riasztÃ¡s
+Lane departure warning	SÃ¡velhagyÃ¡s figyelmeztetÃ©s
+Pedestrian & cyclist alert	Gyalogos Ã©s kerÃ©kpÃ¡ros riasztÃ¡s
+Lead vehicle departure	ElÃ¶l Ã¡llÃ³ jÃ¡rmÅ± elindulÃ¡sa
+Tier 2 Neural Pack	2. szintÅ± neurÃ¡lis csomag
+Neural model pack	NeurÃ¡lis modellcsomag
+Companion engine	KÃ­sÃ©rÅ‘ motor
+Offline map & GPS needed for 3D buildings	3D Ã©pÃ¼letekhez offline tÃ©rkÃ©p Ã©s GPS kell
+ADAS paused: head unit hot	ADAS szÃ¼netel: fejegysÃ©g meleg
+ADAS alerts muted	ADAS riasztÃ¡sok nÃ©mÃ­tva
+ADAS alerts active	ADAS riasztÃ¡sok aktÃ­vak
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	Az ADAS csak vezetÃ©stÃ¡mogatÃ³ segÃ©dlet. Rossz idÅ‘ben, vakÃ­tÃ¡snÃ¡l vagy Ã©jjel a kamera tÃ©veszthet. Mindig figyeld az utat Ã©s tartsd teljes kontroll alatt a jÃ¡rmÅ±vet.
+I Understand	MegÃ©rtettem
+Demo Simulation	DemÃ³ szimulÃ¡ciÃ³
+USB UVC	USB UVC
+System Camera	Rendszerkamera
+USB camera unplugged	USB kamera levÃ¡lasztva
+Companion app not installed	A kÃ­sÃ©rÅ‘ app nincs telepÃ­tve
+Requires Android 5.0+	Android 5.0+ szÃ¼ksÃ©ges
+Not downloaded	Nincs letÃ¶ltve
+Enable Tier 2 neural detector	2. szintÅ± neurÃ¡lis Ã©szlelÅ‘ engedÃ©lyezÃ©se

@@ -1285,3 +1285,52 @@ no	tidak
 Hospital	Rumah sakit
 Hotel	Hotel
 Error	Galat
+ADAS Vision	Visi ADAS
+ADAS (Driver Assistance)	ADAS (Bantuan Pengemudi)
+Enable ADAS	Aktifkan ADAS
+Forward collision, lane departure, pedestrian & traffic alerts	Peringatan tabrakan depan, keluar jalur, pejalan kaki & lalu lintas
+Open ADAS Vision	Buka Visi ADAS
+Fullscreen camera, 3D road & reality modes	Kamera layar penuh, jalan 3D & mode realitas
+ADAS settings	Pengaturan ADAS
+Mode, camera source, calibration, alerts & neural pack	Mode, sumber kamera, kalibrasi, peringatan & paket neural
+3D Road	Jalan 3D
+Reality	Realitas
+ADAS Â· Assist Only	ADAS Â· Hanya Bantuan
+BRAKE!	REM!
+Brake! Vehicle ahead	Rem! Kendaraan di depan
+Pedestrian ahead	Pejalan kaki di depan
+Lead vehicle moving	Kendaraan depan bergerak
+Horizon	Horizon
+Hood	Kap mesin
+Center	Tengah
+Horizon updated	Horizon diperbarui
+Horizon drift Â· Tap to calibrate	Horizon bergeser Â· Ketuk kalibrasi
+Drag horizon, hood & center to align	Seret horizon, kap & tengah untuk sejajarkan
+Camera Source	Sumber Kamera
+Camera source	Sumber kamera
+Default mode	Mode bawaan
+Open ADAS Fullscreen	Buka ADAS Layar Penuh
+Calibrate horizon & hood	Kalibrasi horizon & kap
+ADAS on home map card	ADAS di kartu peta utama
+Forward collision warning	Peringatan tabrakan depan
+Lane departure warning	Peringatan keluar jalur
+Pedestrian & cyclist alert	Peringatan pejalan kaki & pesepeda
+Lead vehicle departure	Kendaraan depan jalan
+Tier 2 Neural Pack	Paket Neural Tingkat 2
+Neural model pack	Paket model neural
+Companion engine	Mesin pendamping
+Offline map & GPS needed for 3D buildings	Peta luring & GPS diperlukan untuk bangunan 3D
+ADAS paused: head unit hot	ADAS dijeda: head unit panas
+ADAS alerts muted	Peringatan ADAS dibisukan
+ADAS alerts active	Peringatan ADAS aktif
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	ADAS hanya alat bantu mengemudi. Kamera dapat melewatkan kendaraan, jalur, atau pejalan kaki saat cuaca buruk, silau, atau malam hari. Selalu fokus ke jalan dan kendalikan penuh kendaraan Anda.
+I Understand	Saya Mengerti
+Demo Simulation	Simulasi Demo
+USB UVC	USB UVC
+System Camera	Kamera Sistem
+USB camera unplugged	Kamera USB dicabut
+Companion app not installed	Aplikasi pendamping belum terpasang
+Requires Android 5.0+	Butuh Android 5.0+
+Ready	Siap
+Not downloaded	Belum diunduh
+Enable Tier 2 neural detector	Aktifkan detektor neural Tingkat 2

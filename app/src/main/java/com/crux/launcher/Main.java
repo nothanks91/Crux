@@ -507,6 +507,8 @@ public class Main extends Activity {
         saveParkedLocationNow();
         FaithRadio.setListener(null);
         FaithRadio.stop();
+        if (adasFullscreen != null) { adasFullscreen.release(); adasFullscreen = null; adasOverlay = null; }
+        if (adasHomeCard != null) { adasHomeCard.release(); adasHomeCard = null; }
         Nav.shutdownTts();
         try { LinkServer.stop(); } catch (Throwable ignored) { }
         Guard.stopWatchdog();
@@ -518,6 +520,8 @@ public class Main extends Activity {
         super.onResume();
         resumed = true;
         if (videoCard != null) videoCard.onResume();
+        if (adasFullscreen != null) { adasFullscreen.reloadPrefs(); adasFullscreen.start(); }
+        else if (adasHomeCard != null) { adasHomeCard.reloadPrefs(); adasHomeCard.start(); }
         Obd.addListener(obdWatch);
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
@@ -693,6 +697,12 @@ public class Main extends Activity {
         }
         if (req == REQ_BACKUP_W) { h.post(new Runnable() { public void run() { backupSave0(); } }); return; }   // con o sin permiso se sigue
         if (req == REQ_BACKUP_R) { h.post(new Runnable() { public void run() { backupRestore0(); } }); return; }
+        if (req == REQ_ADAS_CAM) {
+            boolean granted = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+            if (adasFullscreen != null) adasFullscreen.onCameraPermissionResult(granted);
+            if (adasHomeCard != null) adasHomeCard.onCameraPermissionResult(granted);
+            return;
+        }
         if (req != 77 && req != 78) return;
         try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
         odoRunning = false;
@@ -708,6 +718,8 @@ public class Main extends Activity {
         super.onPause();
         resumed = false;
         if (videoCard != null) videoCard.onPause();
+        if (adasFullscreen != null) adasFullscreen.stop();
+        if (adasHomeCard != null) adasHomeCard.stop();
         Obd.removeListener(obdWatch);
         if (obdDlg != null) obdDlg.stopDiscovery();
         h.removeCallbacks(idleRun);
@@ -1268,6 +1280,24 @@ public class Main extends Activity {
                     feedMap(l);
                     updateNavHud();
                 }
+                else if ("adas-open".equals(v)) openAdasPanel();
+                else if ("adas-demo".equals(v)) {
+                    prefs.edit().putBoolean("adas_enabled", true).putString("adas_source", AdasTypes.SRC_DEMO)
+                            .putBoolean("adas_disclaimer_ok", true).apply();
+                    openAdasPanel();
+                }
+                else if (v.startsWith("adas-mode:")) {
+                    int m = Integer.parseInt(v.substring(10));
+                    prefs.edit().putInt("adas_mode", m).apply();
+                    if (adasFullscreen != null) adasFullscreen.setMode(m);
+                    if (adasHomeCard != null) adasHomeCard.setMode(m);
+                }
+                else if ("adas-calib".equals(v)) {
+                    prefs.edit().putBoolean("adas_disclaimer_ok", true).apply();
+                    openAdasPanel();
+                    if (adasFullscreen != null) adasFullscreen.openCalibration();
+                }
+                else if ("adas-ajustes".equals(v)) { settingsSub = "adas"; showSettings(C_VEHICLE); }
             } catch (Throwable e) {
                 Guard.log("Test “" + v + "” failed: " + e);
             }
@@ -1277,6 +1307,11 @@ public class Main extends Activity {
     @Override
     public void onBackPressed() {
         if (welcome != null) { welcome.skip(); return; }   // 2.38: Atrás salta la bienvenida
+        if (adasFullscreen != null) {
+            if (adasFullscreen.isCalibrating()) adasFullscreen.closeCalibration();
+            else closeAdasPanel();
+            return;
+        }
         if (mirageWallOpen()) { closeMirageWall(); return; }   // 2.46: la ventana del fondo de Mirage Glass
         if (videoBig != null && videoCard != null) { videoMode(videoCard, 0); return; }
         if (liveMap != null && liveMap.isExploring()) { liveMap.follow(); return; }
@@ -1416,6 +1451,7 @@ public class Main extends Activity {
             updateStatusIcons();
             updatePrayerUi();
             if (++prayerAlertTick % 15 == 0) checkPrayerAlerts();
+            feedAdasSpeed();
             if (++themeTick % 30 == 0) {
                 int was = themeKey();
                 applyTheme();
@@ -1446,6 +1482,8 @@ public class Main extends Activity {
     }
 
     private void build0(int W, int H) {
+        if (adasHomeCard != null) { adasHomeCard.release(); adasHomeCard = null; }
+        if (adasFullscreen != null) closeAdasPanel();
         root.removeAllViews();
         idleView = null; idleClock = idleDate = idleSpeedTv = null; idleGauge = null;
         // versión de prueba: simular otra pantalla (p. ej. una ancha de 1920x720 en una tablet)
@@ -3349,6 +3387,20 @@ public class Main extends Activity {
         seedLastLocation();
 
         buildAaCardRest(card);
+        if (prefs.getBoolean("adas_enabled", true) && prefs.getBoolean("adas_home_card", false)) {
+            adasHomeCard = new AdasContainerView(this, true);
+            adasHomeCard.setMapBridge(adasMapBridge);
+            adasHomeCard.setHostCallbacks(new AdasContainerView.HostCallbacks() {
+                public void onCloseRequested() { }
+                public void onExpandRequested() { openAdasPanel(); }
+                public void onCameraPermissionRequested() {
+                    if (SDK >= 23) requestPermissions(new String[]{android.Manifest.permission.CAMERA}, REQ_ADAS_CAM);
+                }
+            });
+            card.addView(adasHomeCard, new FrameLayout.LayoutParams(-1, -1));
+            feedAdasSpeed();
+            if (resumed && adasFullscreen == null) adasHomeCard.start();
+        }
         startCenterPager();
     }
 
@@ -4372,7 +4424,7 @@ public class Main extends Activity {
         {"music", "Music", "music_note"}, {"nav", "Navigation", "map"}, {"aa", "Android Auto", "navigation"},
         {"carplay", "CarPlay", "phone_iphone"}, {"web", "Web browser", "public"}, {"files", "Files", "folder"},
         {"nav_home", "Navigate Home", "location_on"}, {"nav_work", "Navigate Work", "directions_car"},
-        {"obd", "Vehicle (OBD-II)", "car_repair"}, {"phone", "Phone", "phone_android"},
+        {"obd", "Vehicle (OBD-II)", "car_repair"}, {"adas", "ADAS Vision", "photo_camera"}, {"phone", "Phone", "phone_android"},
         {"prayer", "Schedule & Compass", "nights_stay"}, {"quran", "Devotional Radio", "music_note"},
         {"dua_safar", "Travel Prayer", "navigation"}, {"masjid", "Nearest Worship", "location_on"},
         {"vol", "Volume", "tune"}, {"settings", "Settings", "settings"}, {"apps", "Apps", "apps"},
@@ -9695,6 +9747,7 @@ public class Main extends Activity {
         else if ("nav_home".equals(id)) navigateSavedSlot("nav_home", "Home");
         else if ("nav_work".equals(id)) navigateSavedSlot("nav_work", "Work");
         else if ("obd".equals(id)) openVehiclePanel();
+        else if ("adas".equals(id)) openAdasPanel();
         else if ("prayer".equals(id)) showCompanionDialog();
         else if ("quran".equals(id)) showFaithRadioDialog();
         else if ("dua_safar".equals(id)) openTravelPrayerDialog();
@@ -10981,6 +11034,7 @@ public class Main extends Activity {
         if (gpsTv != null) gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "No permission" : gs == 2 ? "GPS off" : "Searching GPS"));
         if (gpsDot != null) gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
         updateMapTag();
+        feedAdasSpeed();
     }
 
     private View.OnClickListener mediaClick(final int code) {
@@ -13479,6 +13533,18 @@ public class Main extends Activity {
             row(ob, "Open vehicle panel", "Also via the edge tab or a dock button", null,
                 new Runnable() { public void run() { openVehiclePanel(); } });
         }
+        LinearLayout ad = section(body, "ADAS (Driver Assistance)");
+        boolean adasOn = prefs.getBoolean("adas_enabled", true);
+        toggle(ad, "Enable ADAS", "Forward collision, lane departure, pedestrian & traffic alerts", adasOn,
+            new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_enabled", i == 1).apply();
+                if (i == 0 && adasFullscreen != null) closeAdasPanel();
+                rebuild(); showSettings(settingsCat);
+            }});
+        rowIc(ad, "photo_camera", "Open ADAS Vision", "Fullscreen camera, 3D road & reality modes", null,
+            new Runnable() { public void run() { openAdasPanel(); } });
+        row(ad, "ADAS settings", "Mode, camera source, calibration, alerts & neural pack",
+            I18n.t(adasOn ? "Active" : "Off"), obdGo("adas"));
         LinearLayout mt = section(body, "Maintenance");
         row(mt, "Oil, filters, insurance and more", "They now have their own section", null, new Runnable() { public void run() { showSettings(C_MAINT); } });
     }
@@ -17680,7 +17746,8 @@ public class Main extends Activity {
     }
 
     private void settingsBack() {
-        if (settingsSub != null && settingsSub.startsWith("obd_guide:")) settingsSub = "obd_guide";
+        if ("adas".equals(settingsSub)) settingsSub = null;
+        else if (settingsSub != null && settingsSub.startsWith("obd_guide:")) settingsSub = "obd_guide";
         else if ("obd_guide".equals(settingsSub)) settingsSub = obdOn() ? "obd" : null;
         else settingsSub = "obd".equals(settingsSub) ? null : "obd";
         showSettings(C_VEHICLE);
@@ -17689,8 +17756,13 @@ public class Main extends Activity {
     /** Encabezado de una subpágina: volver y el título. */
     private void obdHeader(LinearLayout body) {
         String title = "", back = "Your vehicle";
-        for (String[] pg : OBD_PAGES) if (pg[0].equals(settingsSub)) title = pg[1];
-        if (!"obd".equals(settingsSub)) back = "OBD-II scanner";
+        if ("adas".equals(settingsSub)) {
+            title = "ADAS (Driver Assistance)";
+            back = "Your vehicle";
+        } else {
+            for (String[] pg : OBD_PAGES) if (pg[0].equals(settingsSub)) title = pg[1];
+            if (!"obd".equals(settingsSub)) back = "OBD-II scanner";
+        }
         boolean raw = false;
         if ("obd_guide".equals(settingsSub)) { title = "Scanner guide"; back = obdOn() ? "OBD-II scanner" : "Your vehicle"; }
         else if (settingsSub != null && settingsSub.startsWith("obd_guide:")) {
@@ -17710,6 +17782,7 @@ public class Main extends Activity {
     }
 
     private void obdPage(LinearLayout body, String sub) {
+        if ("adas".equals(sub)) { adasSettingsPage(body); return; }
         final ObdDialogs d = obdDialogs();
         if (sub.startsWith("obd_guide")) { guidePage(body, sub); return; }   // se lee también con el monitor apagado
         obdPageKey = obdStructure();
@@ -17976,5 +18049,280 @@ public class Main extends Activity {
         if ("panel".equals(action)) return new Runnable() { public void run() { openVehiclePanel(); } };
         if (action.startsWith("obd")) return obdGo(action);
         return null;
+    }
+
+    // ───────────────────────── ADAS (Driver Assistance) ─────────────────────────
+
+    private static final int REQ_ADAS_CAM = 710;
+    private AdasContainerView adasHomeCard;
+    private AdasContainerView adasFullscreen;
+    private FrameLayout adasOverlay;
+
+    private double adasLat() {
+        if (liveMap != null && !Double.isNaN(liveMap.currentLat())) return liveMap.currentLat();
+        return wLat;
+    }
+
+    private double adasLon() {
+        if (liveMap != null && !Double.isNaN(liveMap.currentLon())) return liveMap.currentLon();
+        return wLon;
+    }
+
+    private float adasHeading() {
+        if (liveMap != null && !Float.isNaN(liveMap.currentBearing())) return liveMap.currentBearing();
+        return curHeadingDeg;
+    }
+
+    private final AdasTypes.MapBridge adasMapBridge = new AdasTypes.MapBridge() {
+        @Override
+        public boolean hasMapFix() {
+            OfflineMap fm = LiveMapView.fileMap;
+            double la = adasLat(), lo = adasLon();
+            return fm != null && !Double.isNaN(la) && !Double.isNaN(lo) && fm.contains(la, lo);
+        }
+
+        @Override
+        public AdasTypes.RealityWay[] queryWays(float radiusM) {
+            OfflineMap fm = LiveMapView.fileMap;
+            double la = adasLat(), lo = adasLon();
+            if (fm == null || Double.isNaN(la) || Double.isNaN(lo)) return new AdasTypes.RealityWay[0];
+            return fm.queryRealityWays(la, lo, adasHeading(), radiusM);
+        }
+
+        @Override
+        public float[] activeRouteXZ() {
+            Nav.Route r = Nav.active;
+            double la = adasLat(), lo = adasLon();
+            if (r == null || r.pts == null || r.pts.length < 4 || Double.isNaN(la) || Double.isNaN(lo)) return null;
+            int start = Math.max(0, Math.min((r.pts.length / 2) - 1, Nav.curPtIdx));
+            int count = Math.min(36, (r.pts.length / 2) - start);
+            if (count < 2) return null;
+            double cosLat = Math.max(0.15, Math.cos(Math.toRadians(la)));
+            float hdg = adasHeading();
+            double hdgRad = Math.toRadians(Float.isNaN(hdg) ? 0.0 : hdg);
+            double fwdE = Math.sin(hdgRad), fwdN = Math.cos(hdgRad);
+            double rgtE = Math.cos(hdgRad), rgtN = -Math.sin(hdgRad);
+            float[] xz = new float[count * 2];
+            for (int i = 0; i < count; i++) {
+                int idx = (start + i) * 2;
+                double dxE = (r.pts[idx + 1] - lo) * 111320.0 * cosLat;
+                double dyN = (r.pts[idx] - la) * 111320.0;
+                xz[i * 2] = (float) (dxE * rgtE + dyN * rgtN);
+                xz[i * 2 + 1] = (float) (dxE * fwdE + dyN * fwdN);
+            }
+            return xz;
+        }
+
+        @Override
+        public String nextStreetSummary() {
+            Nav.Route r = Nav.active;
+            if (r != null && Nav.curStepIdx >= 0 && Nav.curStepIdx < r.steps.size()) {
+                Nav.Step st = r.steps.get(Nav.curStepIdx);
+                if (st.street != null && st.street.length() > 0) return st.street;
+                if (st.instruction != null && st.instruction.length() > 0) return st.instruction;
+            }
+            return RoadName.current();
+        }
+    };
+
+    private void feedAdasSpeed() {
+        if (adasFullscreen == null && adasHomeCard == null) return;
+        float ob = obdKmh();
+        float spd = testKmhOn && !Float.isNaN(testKmh) ? testKmh
+                : !Float.isNaN(ob) ? ob : (lastOk ? lastKmh : 0f);
+        int lim = Nav.active != null && Nav.curSpeedLimitKmh > 0 ? Nav.curSpeedLimitKmh : 0;
+        if (adasFullscreen != null) adasFullscreen.setSpeed(spd, lim);
+        if (adasHomeCard != null) adasHomeCard.setSpeed(spd, lim);
+    }
+
+    private void reloadAdasPrefs() {
+        if (adasFullscreen != null) adasFullscreen.reloadPrefs();
+        if (adasHomeCard != null) adasHomeCard.reloadPrefs();
+    }
+
+    private void openAdasPanel() {
+        if (root == null) return;
+        if (!prefs.getBoolean("adas_enabled", true)) {
+            toast("Enable ADAS in Vehicle settings");
+            settingsSub = "adas";
+            showSettings(C_VEHICLE);
+            return;
+        }
+        if (settingsView != null) closeSettings();
+        closeDrawer();
+        if (adasFullscreen != null && adasOverlay != null) {
+            adasOverlay.bringToFront();
+            feedAdasSpeed();
+            return;
+        }
+        if (adasHomeCard != null) adasHomeCard.stop();
+
+        adasOverlay = new FrameLayout(this);
+        adasOverlay.setClickable(true);
+        adasFullscreen = new AdasContainerView(this, false);
+        adasFullscreen.setMapBridge(adasMapBridge);
+        adasFullscreen.setHostCallbacks(new AdasContainerView.HostCallbacks() {
+            @Override public void onCloseRequested() { closeAdasPanel(); }
+            @Override public void onExpandRequested() { }
+            @Override public void onCameraPermissionRequested() {
+                if (SDK >= 23) requestPermissions(new String[]{android.Manifest.permission.CAMERA}, REQ_ADAS_CAM);
+            }
+        });
+        adasOverlay.addView(adasFullscreen, new FrameLayout.LayoutParams(-1, -1));
+        root.addView(adasOverlay, new FrameLayout.LayoutParams(-1, -1));
+        feedAdasSpeed();
+        adasFullscreen.start();
+    }
+
+    private void closeAdasPanel() {
+        if (adasFullscreen != null) {
+            adasFullscreen.release();
+            adasFullscreen = null;
+        }
+        if (adasOverlay != null) {
+            if (adasOverlay.getParent() instanceof ViewGroup) {
+                ((ViewGroup) adasOverlay.getParent()).removeView(adasOverlay);
+            }
+            adasOverlay = null;
+        }
+        if (adasHomeCard != null && resumed) {
+            adasHomeCard.reloadPrefs();
+            adasHomeCard.start();
+        }
+    }
+
+    private void adasSettingsPage(LinearLayout body) {
+        LinearLayout gen = section(body, "General");
+        boolean adasOn = prefs.getBoolean("adas_enabled", true);
+        toggle(gen, "Enable ADAS", "Forward collision, lane departure, pedestrian & traffic alerts", adasOn,
+            new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_enabled", i == 1).apply();
+                if (i == 0 && adasFullscreen != null) closeAdasPanel();
+                rebuild(); showSettings(C_VEHICLE);
+            }});
+
+        int defMode = Math.max(0, Math.min(2, prefs.getInt("adas_mode", AdasTypes.MODE_CAMERA)));
+        segmented(gen, "Default mode", "Camera HUD, pure 3D road, or offline map Reality fusion",
+            new String[]{"Camera", "3D Road", "Reality"}, defMode, new IntCb() { public void on(int i) {
+                prefs.edit().putInt("adas_mode", i).apply();
+                if (adasHomeCard != null) adasHomeCard.setMode(i);
+                showSettings(C_VEHICLE);
+            }});
+
+        final String[] srcIds = {
+            AdasTypes.SRC_AUTO, AdasTypes.SRC_UVC,
+            SDK >= 21 ? AdasTypes.SRC_CAM2 : AdasTypes.SRC_CAM1,
+            AdasTypes.SRC_DEMO
+        };
+        final String[] srcLabels = {"Auto", "USB UVC", "System Camera", "Demo Simulation"};
+        String curSrc = prefs.getString("adas_source", AdasTypes.SRC_AUTO);
+        int srcSel = 0;
+        if (AdasTypes.SRC_UVC.equals(curSrc)) srcSel = 1;
+        else if (AdasTypes.SRC_CAM2.equals(curSrc) || AdasTypes.SRC_CAM1.equals(curSrc)) srcSel = 2;
+        else if (AdasTypes.SRC_DEMO.equals(curSrc)) srcSel = 3;
+        choice(gen, "Camera source", "USB webcam/dashcam, built-in camera, or synthetic highway demo",
+            srcLabels, srcSel, new IntCb() { public void on(int i) {
+                String sId = srcIds[Math.max(0, Math.min(srcIds.length - 1, i))];
+                prefs.edit().putString("adas_source", sId).apply();
+                if (adasHomeCard != null) adasHomeCard.setSource(sId);
+                showSettings(C_VEHICLE);
+            }});
+
+        rowIc(gen, "photo_camera", "Open ADAS Fullscreen", "Launch live ADAS view", null,
+            new Runnable() { public void run() { openAdasPanel(); } });
+        rowIc(gen, "tune", "Calibrate horizon & hood", "Align horizon, hood line, center & FOV", null,
+            new Runnable() { public void run() {
+                openAdasPanel();
+                if (adasFullscreen != null) adasFullscreen.openCalibration();
+            }});
+        toggle(gen, "ADAS on home map card", "Embed live ADAS view inside the home map slot",
+            prefs.getBoolean("adas_home_card", false), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_home_card", i == 1).apply();
+                rebuild(); showSettings(C_VEHICLE);
+            }});
+
+        LinearLayout al = section(body, "Alerts");
+        toggle(al, "Forward collision warning", "Distance & time-to-collision alerts",
+            prefs.getBoolean("adas_fcw", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_fcw", i == 1).apply(); reloadAdasPrefs(); showSettings(C_VEHICLE);
+            }});
+        toggle(al, "Lane departure warning", "Active above 45 km/h when crossing lane lines",
+            prefs.getBoolean("adas_ldw", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_ldw", i == 1).apply(); reloadAdasPrefs(); showSettings(C_VEHICLE);
+            }});
+        toggle(al, "Pedestrian & cyclist alert", "Corridor hazard detection",
+            prefs.getBoolean("adas_ped", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_ped", i == 1).apply(); reloadAdasPrefs(); showSettings(C_VEHICLE);
+            }});
+        toggle(al, "Lead vehicle departure", "Alerts when stopped traffic ahead moves",
+            prefs.getBoolean("adas_lvda", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_lvda", i == 1).apply(); reloadAdasPrefs(); showSettings(C_VEHICLE);
+            }});
+        toggle(al, "Voice alerts", "Spoken ADAS warnings with audio ducking",
+            prefs.getBoolean("adas_voice", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_voice", i == 1).apply(); reloadAdasPrefs(); showSettings(C_VEHICLE);
+            }});
+
+        LinearLayout t2 = section(body, "Tier 2 Neural Pack");
+        final Runnable refreshAdasUi = new Runnable() {
+            public void run() {
+                if (settingsView != null && settingsCat == C_VEHICLE && "adas".equals(settingsSub)) {
+                    showSettings(C_VEHICLE);
+                }
+            }
+        };
+        String dlSub = AdasDownload.isRunning() ? "Tap to pause download"
+                : AdasDownload.isReady(this) ? "INT8 detection & lane models installed"
+                : AdasDownload.isPaused(this) ? "Tap to resume download"
+                : "Optional ~3 MB INT8 neural models (Android 5.0+)";
+        rowIc(t2, "download", "Neural model pack", dlSub, AdasDownload.status(this), new Runnable() {
+            public void run() {
+                if (AdasDownload.isRunning()) {
+                    AdasDownload.pause(Main.this);
+                    showSettings(C_VEHICLE);
+                } else if (AdasDownload.isReady(Main.this)) {
+                    new TB(Main.this, dlg())
+                            .setTitle("Delete neural models?")
+                            .setMessage("Removes downloaded ADAS neural models from internal storage.")
+                            .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int w) {
+                                    AdasDownload.deleteModels(Main.this);
+                                    prefs.edit().putBoolean("adas_tier2", false).apply();
+                                    reloadAdasPrefs();
+                                    showSettings(C_VEHICLE);
+                                }
+                            })
+                            .setNegativeButton("Cancel", null)
+                            .show();
+                } else {
+                    AdasDownload.start(Main.this, refreshAdasUi);
+                    showSettings(C_VEHICLE);
+                }
+            }
+        });
+        if (AdasDownload.isPaused(this) || AdasDownload.isReady(this)) {
+            row(t2, "Delete neural models", "Free internal storage in files/adas/", null, new Runnable() {
+                public void run() {
+                    AdasDownload.deleteModels(Main.this);
+                    prefs.edit().putBoolean("adas_tier2", false).apply();
+                    reloadAdasPrefs();
+                    showSettings(C_VEHICLE);
+                }
+            });
+        }
+        row(t2, "Companion engine", "Crux ADAS Engine APK (IPC + libuvc ISOC)", AdasNeuralClient.companionStatus(this), null);
+        boolean t2Ready = SDK >= 21 && AdasDownload.isReady(this) && AdasNeuralClient.isCompanionInstalled(this);
+        toggle(t2, "Enable Tier 2 neural detector",
+            t2Ready ? "Use companion neural inference instead of classical CV" : "Requires Android 5.0+, model pack & Companion Engine APK",
+            prefs.getBoolean("adas_tier2", false), new IntCb() { public void on(int i) {
+                if (i == 1 && !t2Ready) {
+                    toast("Download models and install Companion Engine APK first");
+                    return;
+                }
+                prefs.edit().putBoolean("adas_tier2", i == 1).apply();
+                reloadAdasPrefs();
+                showSettings(C_VEHICLE);
+            }});
+        dimLast(t2, t2Ready ? null : I18n.t("Requires Android 5.0+, model pack & Companion Engine APK"));
     }
 }

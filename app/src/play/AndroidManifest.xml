@@ -56,6 +56,8 @@
         <package android:name="com.syu.ms"/>
         <package android:name="com.syu.ms.toolkit"/>
         <package android:name="net.easyconn.carman"/>
+        <package android:name="com.crux.launcher.adas"/>
+        <package android:name="com.crux.launcher.adas.debug"/>
     </queries>
 
     <!-- requestLegacyExternalStorage: Android 10 sigue leyendo la memoria como antes (los .map, la copia de seguridad).

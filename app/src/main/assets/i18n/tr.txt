@@ -2314,3 +2314,50 @@ This theme isn't on sale on Google Play yet. Try again later.	Bu tema henüz Goo
 No connection to Google Play. Check the internet and try again.	Google Play bağlantısı yok. İnterneti kontrol edip tekrar deneyin.
 Google Play isn't available on this device or account. Open Play Store, sign in and try again.	Google Play bu cihazda veya hesapta kullanılamıyor. Play Store'u açın, oturum açın ve tekrar deneyin.
 Google Play couldn't complete the purchase. Try again; you weren't charged.	Google Play satın alımı tamamlayamadı. Tekrar deneyin; sizden ücret alınmadı.
+ADAS Vision	ADAS GÃ¶rÃ¼ÅŸÃ¼
+ADAS (Driver Assistance)	ADAS (SÃ¼rÃ¼cÃ¼ DesteÄŸi)
+Enable ADAS	ADAS'Ä± EtkinleÅŸtir
+Forward collision, lane departure, pedestrian & traffic alerts	Ã–n Ã§arpÄ±ÅŸma, ÅŸerit ihlali, yaya ve trafik uyarÄ±larÄ±
+Open ADAS Vision	ADAS GÃ¶rÃ¼ÅŸÃ¼nÃ¼ AÃ§
+Fullscreen camera, 3D road & reality modes	Tam ekran kamera, 3D yol ve gerÃ§eklik modlarÄ±
+ADAS settings	ADAS AyarlarÄ±
+Mode, camera source, calibration, alerts & neural pack	Mod, kamera kaynaÄŸÄ±, kalibrasyon, uyarÄ±lar ve nÃ¶ral paket
+3D Road	3D Yol
+Reality	GerÃ§eklik
+ADAS Â· Assist Only	ADAS Â· YalnÄ±zca Destek
+BRAKE!	FREN!
+Brake! Vehicle ahead	Fren yapÄ±n! Ã–nde araÃ§ var
+Pedestrian ahead	Ã–nde yaya var
+Lead vehicle moving	Ã–ndeki araÃ§ hareket etti
+Horizon	Ufuk
+Hood	Kaput
+Horizon updated	Ufuk gÃ¼ncellendi
+Horizon drift Â· Tap to calibrate	Ufuk kaymasÄ± Â· Kalibre etmek iÃ§in dokunun
+Drag horizon, hood & center to align	Hizalamak iÃ§in ufuk, kaput ve merkezi sÃ¼rÃ¼kleyin
+Camera Source	Kamera KaynaÄŸÄ±
+Camera source	Kamera kaynaÄŸÄ±
+Default mode	VarsayÄ±lan mod
+Open ADAS Fullscreen	ADAS Tam Ekran AÃ§
+Calibrate horizon & hood	Ufuk ve kaput kalibrasyonu
+ADAS on home map card	Ana harita kartÄ±nda ADAS
+Forward collision warning	Ã–n Ã§arpÄ±ÅŸma uyarÄ±sÄ±
+Lane departure warning	Åžerit takip uyarÄ±sÄ±
+Pedestrian & cyclist alert	Yaya ve bisikletli uyarÄ±sÄ±
+Lead vehicle departure	Ã–ndeki araÃ§ kalkÄ±ÅŸ uyarÄ±sÄ±
+Tier 2 Neural Pack	2. Kademe NÃ¶ral Paket
+Neural model pack	NÃ¶ral model paketi
+Companion engine	YardÄ±mcÄ± motor
+Offline map & GPS needed for 3D buildings	3D binalar iÃ§in Ã§evrimdÄ±ÅŸÄ± harita ve GPS gerekli
+ADAS paused: head unit hot	ADAS duraklatÄ±ldÄ±: Ã¼nite sÄ±cak
+ADAS alerts muted	ADAS uyarÄ±larÄ± sessize alÄ±ndÄ±
+ADAS alerts active	ADAS uyarÄ±larÄ± etkin
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	ADAS yalnÄ±zca bir sÃ¼rÃ¼ÅŸ desteÄŸidir. KÃ¶tÃ¼ hava, parlama veya gece koÅŸullarÄ±nda kamera araÃ§larÄ±, ÅŸeritleri veya yayalarÄ± kaÃ§Ä±rabilir. GÃ¶zÃ¼nÃ¼zÃ¼ daima yolda tutun ve aracÄ±n tam kontrolÃ¼nÃ¼ koruyun.
+I Understand	AnladÄ±m
+Demo Simulation	Demo SimÃ¼lasyon
+USB UVC	USB UVC
+System Camera	Sistem KamerasÄ±
+USB camera unplugged	USB kamera Ã§Ä±karÄ±ldÄ±
+Companion app not installed	YardÄ±mcÄ± uygulama yÃ¼klÃ¼ deÄŸil
+Requires Android 5.0+	Android 5.0+ gerektirir
+Not downloaded	Ä°ndirilmedi
+Enable Tier 2 neural detector	2. Kademe nÃ¶ral algÄ±layÄ±cÄ±yÄ± aÃ§

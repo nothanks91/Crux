@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+def ksPath = System.getenv('CRUX_KEYSTORE') ?: System.getenv('STRADAOS_KEYSTORE')
+
+android {
+    namespace 'com.crux.launcher.adas'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.crux.launcher.adas'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+
+        externalNativeBuild {
+            cmake {
+                cppFlags '-std=c++17 -O2 -fvisibility=hidden'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    signingConfigs {
+        if (ksPath) {
+            release {
+                storeFile file(ksPath)
+                storePassword(System.getenv('CRUX_KEYSTORE_PASSWORD') ?: System.getenv('STRADAOS_KEYSTORE_PASSWORD'))
+                keyAlias(System.getenv('CRUX_KEY_ALIAS') ?: System.getenv('STRADAOS_KEY_ALIAS'))
+                keyPassword(System.getenv('CRUX_KEY_PASSWORD') ?: System.getenv('STRADAOS_KEY_PASSWORD'))
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksPath) signingConfig signingConfigs.release
+        }
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-beta'
+            if (ksPath) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    // F-Droid reproducible build: omit Google Play dependency metadata block
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle false
+    }
+}

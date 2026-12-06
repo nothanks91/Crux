@@ -2314,3 +2314,50 @@ This theme isn't on sale on Google Play yet. Try again later.	Ce thème n'est pa
 No connection to Google Play. Check the internet and try again.	Pas de connexion à Google Play. Vérifiez Internet et réessayez.
 Google Play isn't available on this device or account. Open Play Store, sign in and try again.	Google Play n'est pas disponible sur cet appareil ou ce compte. Ouvrez le Play Store, connectez-vous et réessayez.
 Google Play couldn't complete the purchase. Try again; you weren't charged.	Google Play n'a pas pu terminer l'achat. Réessayez ; vous n'avez pas été débité.
+ADAS Vision	Vision ADAS
+ADAS (Driver Assistance)	ADAS (Aide Ã  la conduite)
+Enable ADAS	Activer ADAS
+Forward collision, lane departure, pedestrian & traffic alerts	Alertes de collision frontale, franchissement de ligne, piÃ©tons et trafic
+Open ADAS Vision	Ouvrir Vision ADAS
+Fullscreen camera, 3D road & reality modes	CamÃ©ra plein Ã©cran, route 3D et mode rÃ©alitÃ©
+ADAS settings	ParamÃ¨tres ADAS
+Mode, camera source, calibration, alerts & neural pack	Mode, source camÃ©ra, calibration, alertes et pack neuronal
+3D Road	Route 3D
+Reality	RÃ©alitÃ©
+ADAS Â· Assist Only	ADAS Â· Assistance seule
+BRAKE!	FREINEZ !
+Brake! Vehicle ahead	Freinez ! VÃ©hicule devant
+Pedestrian ahead	PiÃ©ton devant
+Lead vehicle moving	Le vÃ©hicule devant avance
+Horizon	Horizon
+Hood	Capot
+Horizon updated	Horizon mis Ã  jour
+Horizon drift Â· Tap to calibrate	DÃ©rive horizon Â· Appuyer pour calibrer
+Drag horizon, hood & center to align	Glissez horizon, capot et centre pour aligner
+Camera Source	Source camÃ©ra
+Camera source	Source camÃ©ra
+Default mode	Mode par dÃ©faut
+Open ADAS Fullscreen	Ouvrir ADAS plein Ã©cran
+Calibrate horizon & hood	Calibrer horizon et capot
+ADAS on home map card	ADAS sur la carte d'accueil
+Forward collision warning	Alerte collision frontale
+Lane departure warning	Alerte franchissement de ligne
+Pedestrian & cyclist alert	Alerte piÃ©tons et cyclistes
+Lead vehicle departure	DÃ©part vÃ©hicule devant
+Tier 2 Neural Pack	Pack neuronal Niveau 2
+Neural model pack	Pack de modÃ¨les neuronaux
+Companion engine	Moteur compagnon
+Offline map & GPS needed for 3D buildings	Carte hors ligne et GPS requis pour bÃ¢timents 3D
+ADAS paused: head unit hot	ADAS en pause : Ã©cran chaud
+ADAS alerts muted	Alertes ADAS coupÃ©es
+ADAS alerts active	Alertes ADAS actives
+ADAS is a driving aid only. Camera vision may miss vehicles, lanes, or pedestrians in poor weather, glare, or night conditions. Always keep your eyes on the road and stay in full control of your vehicle.	ADAS est uniquement une aide Ã  la conduite. La camÃ©ra peut manquer des vÃ©hicules, voies ou piÃ©tons par mauvais temps, Ã©blouissement ou de nuit. Gardez toujours les yeux sur la route et le contrÃ´le du vÃ©hicule.
+I Understand	J'ai compris
+Demo Simulation	Simulation dÃ©mo
+USB UVC	USB UVC
+System Camera	CamÃ©ra systÃ¨me
+USB camera unplugged	CamÃ©ra USB dÃ©branchÃ©e
+Companion app not installed	Application compagnon non installÃ©e
+Requires Android 5.0+	Requiert Android 5.0+
+Not downloaded	Non tÃ©lÃ©chargÃ©
+Enable Tier 2 neural detector	Activer dÃ©tecteur neuronal Niveau 2

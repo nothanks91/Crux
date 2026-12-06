@@ -410,6 +410,78 @@ public class OfflineMap {
         return out;
     }
 
+    /**
+     * Queries nearby buildings and roads from zoom-16 offline map tiles around (lat, lon)
+     * and transforms vertices into ego-relative meters (xRightM, zForwardM) using headingDeg.
+     */
+    AdasTypes.RealityWay[] queryRealityWays(double lat, double lon, float headingDeg, float radiusM) {
+        if (radiusM <= 0f || !contains(lat, lon)) return new AdasTypes.RealityWay[0];
+        final int z = 16;
+        double cosLat = Math.max(0.15, Math.cos(Math.toRadians(lat)));
+        double mPerPx = 40075016.686 * cosLat / (256.0 * (1 << z));
+        double dLat = radiusM / 111320.0;
+        double dLon = radiusM / (111320.0 * cosLat);
+        long tx0 = tileX(lon - dLon, z), tx1 = tileX(lon + dLon, z);
+        long ty0 = tileY(lat + dLat, z), ty1 = tileY(lat - dLat, z);
+        if (tx1 - tx0 > 2) tx1 = tx0 + 2;
+        if (ty1 - ty0 > 2) ty1 = ty0 + 2;
+
+        double egoGx = lonX(lon, z) * 256.0;
+        double egoGy = latY(lat, z) * 256.0;
+        double hdgRad = Math.toRadians(Float.isNaN(headingDeg) ? 0.0 : headingDeg);
+        double fwdE = Math.sin(hdgRad), fwdN = Math.cos(hdgRad);
+        double rgtE = Math.cos(hdgRad), rgtN = -Math.sin(hdgRad);
+        float maxRange2 = (radiusM + 55f) * (radiusM + 55f);
+
+        ArrayList<AdasTypes.RealityWay> out = new ArrayList<AdasTypes.RealityWay>(64);
+        for (long ty = ty0; ty <= ty1; ty++) {
+            for (long tx = tx0; tx <= tx1; tx++) {
+                if (!coversFast(z, (int) tx, (int) ty)) continue;
+                Data d;
+                try {
+                    d = read(z, (int) tx, (int) ty, 256f);
+                } catch (Throwable ignored) {
+                    continue;
+                }
+                for (W w : d.ways) {
+                    if (w.pts == null || (w.kind != BUILDING && w.kind < ROAD)) continue;
+                    boolean isBld = w.kind == BUILDING;
+                    int rc = isBld ? 0 : (w.kind - ROAD);
+                    String nm = w.name != null && w.name.trim().length() > 0 ? w.name.trim()
+                            : (w.ref != null && w.ref.trim().length() > 0 ? w.ref.trim() : null);
+                    for (float[] p : w.pts) {
+                        if (p == null || p.length < 4) continue;
+                        float[] xz = new float[p.length];
+                        float minR2 = Float.MAX_VALUE;
+                        for (int i = 0; i + 1 < p.length; i += 2) {
+                            double gx = tx * 256.0 + p[i];
+                            double gy = ty * 256.0 + p[i + 1];
+                            double dxE = (gx - egoGx) * mPerPx;
+                            double dyN = (egoGy - gy) * mPerPx;
+                            float xR = (float) (dxE * rgtE + dyN * rgtN);
+                            float zF = (float) (dxE * fwdE + dyN * fwdN);
+                            xz[i] = xR;
+                            xz[i + 1] = zF;
+                            float r2 = xR * xR + zF * zF;
+                            if (r2 < minR2) minR2 = r2;
+                        }
+                        if (minR2 > maxRange2) continue;
+                        AdasTypes.RealityWay rw = new AdasTypes.RealityWay();
+                        rw.isBuilding = isBld;
+                        rw.roadClass = rc;
+                        rw.name = nm;
+                        rw.xzMeters = xz;
+                        out.add(rw);
+                        if (out.size() >= 180) {
+                            return out.toArray(new AdasTypes.RealityWay[out.size()]);
+                        }
+                    }
+                }
+            }
+        }
+        return out.toArray(new AdasTypes.RealityWay[out.size()]);
+    }
+
     private void parseBlock(Buf b, Sub s, int qz, boolean useMask, int mask, double tLat, double tLon,
                        int z, int x, int y, float size, double scale, Data out) {
         if (debug) b.str(32);
