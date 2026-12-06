@@ -17,7 +17,20 @@ public class Modern {
         String[] all = android.os.Build.VERSION.SDK_INT >= 33
                 ? new String[]{Manifest.permission.ACCESS_FINE_LOCATION, "android.permission.READ_MEDIA_IMAGES"}
                 : new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.READ_EXTERNAL_STORAGE};
+        // Versión Play: en Android 11+ los archivos se eligen con el selector de Android (sin permisos de almacenamiento;
+        // Play no deja a un launcher los de fotos y videos). Android 6 a 10 sigue leyendo la memoria como siempre.
+        if (Canal.PLAY) all = android.os.Build.VERSION.SDK_INT >= 30
+                ? new String[]{Manifest.permission.ACCESS_FINE_LOCATION}
+                : new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.READ_EXTERNAL_STORAGE};
         for (String p : all) if (a.checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) need.add(p);
+        // Versión Play (targetSdk 36): Android 12+ pide aparte el Bluetooth (música, escáner OBD-II) y Android 13+ las
+        // notificaciones (la del monitor del vehículo). La de GitHub (targetSdk 28) los tiene al instalar.
+        if (Canal.PLAY) {
+            java.util.ArrayList<String> more = new java.util.ArrayList<String>();
+            if (android.os.Build.VERSION.SDK_INT >= 31) more.add("android.permission.BLUETOOTH_CONNECT");
+            if (android.os.Build.VERSION.SDK_INT >= 33) more.add("android.permission.POST_NOTIFICATIONS");
+            for (String p : more) if (a.checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) need.add(p);
+        }
         if (need.isEmpty()) return true;
         a.requestPermissions(need.toArray(new String[0]), req);
         return false;
@@ -72,5 +85,29 @@ public class Modern {
     /** 2.31: nombre del producto USB (Android 5+), para mostrar el cable del escáner. */
     static String usbProductName(android.hardware.usb.UsbDevice d) {
         return d.getProductName();
+    }
+
+    /** 2.35: la miniatura que Android ya tiene hecha de un video (Android 10+, API 29). */
+    static android.graphics.Bitmap videoThumb(android.content.Context c, long id, int w, int h) throws java.io.IOException {
+        return c.getContentResolver().loadThumbnail(android.content.ContentUris.withAppendedId(
+                android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id), new android.util.Size(w, h), null);
+    }
+
+    /** 2.35: cuadro de un video ya achicado (Android 8.1+, API 27): no arma la imagen a tamaño completo en memoria. */
+    static android.graphics.Bitmap scaledFrame(android.media.MediaMetadataRetriever r, long us, int w, int h) {
+        return r.getScaledFrameAtTime(us, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC, w, h);
+    }
+
+    /** 2.35 r5: tamaño máximo que declara un decodificador de video (Android 5+, API 21), p. ej. «≤1920×1088». */
+    static String videoMax(android.media.MediaCodecInfo.CodecCapabilities c) {
+        android.media.MediaCodecInfo.VideoCapabilities v = c.getVideoCapabilities();
+        if (v == null) return "";
+        return "≤" + v.getSupportedWidths().getUpper() + "×" + v.getSupportedHeights().getUpper();
+    }
+
+    /** 2.35 r5: ¿el decodificador declara que puede con ese tamaño? (Android 5+, API 21) */
+    static boolean videoSizeOk(android.media.MediaCodecInfo.CodecCapabilities c, int w, int h) {
+        android.media.MediaCodecInfo.VideoCapabilities v = c.getVideoCapabilities();
+        return v == null || w <= 0 || h <= 0 || v.isSizeSupported(w, h);
     }
 }

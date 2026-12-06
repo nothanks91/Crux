@@ -2053,3 +2053,264 @@ Modern beige	摩登米色
 Next service	下次保养
 The Carbono theme car, seen from above. You can also change it with a long press on the car.	Carbono 主题的车辆俯视图。长按车辆也可以更换。
 Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	质感碳纤维背景上的简洁卡片，光线从左下方柔和照亮（浅色模式为珍珠灰）。大尺寸的车辆、速度表和最近的两项保养，地图上悬浮着播放器和天气，以及胶囊形的应用栏。
+RPM next to the speedometer	车速表旁显示转速
+A small tachometer beside it, with the RPM from the OBD scanner (only while it's connected)	在旁边显示一个小转速表，使用 OBD 扫描仪的转速（仅在连接时）
+Car mileage (OBD scanner)	车辆里程（OBD 扫描仪）
+The car's odometer is {} and the oil change is due (every {}).	车辆里程为 {}，已到更换机油的时间（每 {} 更换一次）。
+In the center card	在中间卡片中
+Map and video: swipe the card to go from the map to the videos on the memory and USB drives	地图和视频：滑动卡片即可从地图切换到存储和U盘中的视频
+Map and video	地图和视频
+Video folder	视频文件夹
+Tap to choose. If you don't choose one, it searches the whole memory and the USB drives	点按选择。不选择时会在整个存储和 U 盘中搜索
+All	全部
+Video while moving	行驶中的视频
+Above 5 km/h. The law forbids watching video while driving	超过 5 km/h。法律禁止驾驶时观看视频
+Always cover	始终遮盖
+Without storage permission videos can't be searched	没有存储权限，无法搜索视频
+Searching for videos…	正在搜索视频…
+videos	个视频
+Can't play here	无法在这里播放
+open it in full screen	请全屏打开
+Searching for videos in the memory and USB drives…	正在存储和 U 盘中搜索视频…
+No videos. Copy videos (MP4 or MKV) to the memory or a USB drive, or choose the folder in Settings → Map & weather.	没有视频。请把视频（MP4 或 MKV）复制到存储或 U 盘，或在 设置 → 地图和天气 中选择文件夹。
+Watch in full screen	全屏观看
+No video app for full screen	没有可全屏播放的视频应用
+Do you want to keep watching the video?	要继续观看视频吗？
+Picture paused while driving · audio keeps playing	行驶中画面已暂停 · 声音继续播放
+Only shown when the car is stopped	仅在车辆停止时显示
+Without GPS or scanner, it's unknown whether the car is moving	没有GPS或扫描仪，无法判断车辆是否在行驶
+Choose video	选择视频
+Careful while driving	驾驶时请注意安全
+Keep your eyes on the road. Watching video while driving is dangerous and illegal in many countries. If you continue, you do so at your own risk.	请注视道路。驾驶时观看视频很危险，并且在许多国家是违法的。如果继续，责任由你自行承担。
+Keep watching	继续观看
+Storage	存储位置
+No videos in this folder	此文件夹中没有视频
+No videos	没有视频
+Playing	正在播放
+Thumbnail in progress: opening anyway	正在生成缩略图：仍然打开
+Open	打开
+retry	重试
+Ready	就绪
+First frame	第一帧
+no picture	无画面
+The screen can't show the picture of this video	屏幕无法显示此视频的画面
+Press and hold the full-screen button to open it in VLC or another app	长按全屏按钮，用 VLC 或其他应用打开
+None of the videos in the list could be opened	列表中的视频都无法打开
+no video	无视频
+Video diagnostics	视频诊断
+Format of each video and what the screen can decode	每个视频的格式以及屏幕能解码的内容
+Video decoders	视频解码器
+Latest videos	最近的视频
+No video has been opened yet	尚未打开任何视频
+Saved to StradaDiag/video.txt	已保存到 StradaDiag/video.txt
+read with the video stopped	在视频停止时读取
+the screen has no decoder for	屏幕没有此解码器
+asks for more than the screen can decode	超出屏幕的解码能力
+Not compatible with this screen	与此屏幕不兼容
+Convert it to H.264 at 720p or 1080p landscape, 30 frames per second	请转换为 H.264、720p 或 1080p 横屏、每秒 30 帧
+No thumbnail	无缩略图
+Read several values per request	每次查询读取多个数据
+Your scanner doesn't support it: Crux reads one value at a time. Turn it on to try again	你的扫描器不支持：Crux 逐个读取数据。打开以重新尝试
+Faster. Turn it off if your scanner keeps disconnecting	更快。如果扫描器频繁断开，请关闭
+Thumbnail taken from the video	从视频截取的缩略图
+Huge	超大
+«Extra large» and «Huge» also make the names bigger	“特大”和“超大”也会放大名称
+Find album art online	在网上查找专辑封面
+If a song arrives without album art (e.g. over Bluetooth), it is looked up on MusicBrainz and Cover Art Archive and, if not found, on iTunes or Deezer. Only the title and artist are sent	如果歌曲没有封面（例如通过蓝牙播放），会在 MusicBrainz 和 Cover Art Archive 中查找，找不到时再到 iTunes 或 Deezer 查找。只发送歌名和歌手
+Delete saved album art	删除已保存的封面
+Covers downloaded from the internet and saved on this unit	从网上下载并保存在设备上的封面
+Album art deleted	封面已删除
+Testing…	正在测试…
+Test the album art search	测试封面搜索
+Tests each server with the song that's playing and shows the exact error	用正在播放的歌曲测试每个服务器并显示确切错误
+Album art test	封面测试
+Saved to StradaDiag/caratulas.txt	保存在 StradaDiag/caratulas.txt
+Navigate here	导航到这里
+Car position	车辆位置
+Bottom: while navigating, see more of the road ahead (with the map in direction of travel)	底部：导航时可看到前方更多道路（地图按行驶方向显示时）
+Center	居中
+Bottom	底部
+Welcome at startup	开机欢迎
+A light glides behind the logo and the name, everything lights up and it greets you (about 7 seconds). Tap it to skip	一道光从标志和名称后方缓缓扫过，随后全部点亮并向你问候（约 7 秒）。轻触可跳过
+Voice greeting	语音问候
+Uses the screen's voice, no internet needed. If there's no voice for your language, only the text appears	使用屏幕自带的语音，无需联网。如果没有你所用语言的语音，只显示文字
+Watch the welcome	查看欢迎动画
+To be greeted by name, enter it in Your vehicle → Your name	若想按名字问候你，请在 你的车辆 → 你的名字 中填写
+No voice was found on this screen	此屏幕上未找到语音
+There's no voice for this language on this screen: only the text is shown	此屏幕没有该语言的语音：只显示文字
+Export the factory Bluetooth app	导出原厂蓝牙应用
+If Bluetooth music doesn't show on the home screen: save that app to a .zip file (on the screen or a USB drive) so you can send it and Crux can learn to read it. No ADB needed	如果主屏幕上不显示蓝牙音乐：把该应用保存为 .zip 文件（存到屏幕或 U 盘），发送出去，让 Crux 学会读取它。无需 ADB
+Export Bluetooth app	导出蓝牙应用
+No factory Bluetooth apps were found	未找到原厂蓝牙应用
+All factory Bluetooth and music apps (recommended)	所有原厂蓝牙和音乐应用（推荐）
+detected	已检测到
+Which app should be exported?	要导出哪个应用？
+Where should the file be saved?	文件保存到哪里？
+Couldn't export	导出失败
+Couldn't save the file	无法保存文件
+Attach that .zip file to your GitHub report (or to the message where you were asked for it). If it's larger than 25 MB, upload it to Google Drive and share the link.	请把这个 .zip 文件附加到你的 GitHub 报告中（或附在要求你提供它的消息里）。如果超过 25 MB，请上传到 Google Drive 并分享链接。
+Export ready	导出完成
+Clean cards in three columns with your accent color: a tall player with big cover art (it slides away to one side and the map grows), the map with your city, a large clock, the weather for the coming days and your next maintenance with three app shortcuts. The app bar goes at the bottom or on one side.	三栏简洁卡片，使用你的强调色：带大封面的高播放器（可滑到一侧隐藏，地图随之变大）、显示城市的地图、大号时钟、未来几天的天气，以及下一次保养和三个应用快捷方式。应用栏位于底部或一侧。
+Shortcut	快捷方式
+Change app	更换应用
+Remove shortcut	移除快捷方式
+Couldn't open the app. Long-press it to choose another one.	无法打开该应用。长按可选择其他应用。
+It's hidden in App bar → Bar layout. On the sides, the cards reach all the way down.	已在「应用栏 → 栏布局」中隐藏。放在两侧时，卡片会延伸到底部。
+On the sides, the cards reach all the way down.	放在两侧时，卡片会延伸到底部。
+A pill-shaped dashboard with your accent color: the sporty speedometer and the map in circles with the logo in the middle, plus the time, weather and date on its tab. Swipe the pill to enlarge the map or watch a video. Below, the player with round cover art and your upcoming maintenance (swap their sides). The app bar goes on one side or at the bottom.	胶囊形仪表盘，使用你的强调色：运动风速度表和地图呈圆形，标志居中，标签上显示时间、天气和日期。滑动胶囊可放大地图或观看视频。下方是带圆形封面的播放器和即将到来的保养项目（可交换左右位置）。应用栏可放在一侧或底部。
+Upcoming maintenance	即将到来的保养
+Maintenance goes on the other side.	保养项目放在另一侧。
+On one side or along the bottom.	放在一侧或最底部。
+It's hidden in App bar → Bar layout.	已在「应用栏 → 栏布局」中隐藏。
+Edit icon	编辑图标
+Same for both themes	两个主题相同
+One for each theme	每个主题各一个
+Tap an icon to change it. A square PNG with a transparent background works best	点击图标即可更换。最好使用透明背景的方形 PNG 图片
+Icon for both themes	两个主题的图标
+Icon for the light theme	浅色主题的图标
+Icon for the dark theme	深色主题的图标
+Original icon	原始图标
+Choose the image	选择图片
+Looking for images…	正在查找图片…
+Opening the image…	正在打开图片…
+No images found (.png/.jpg). Copy them to the USB drive or to Download.	未找到图片（.png/.jpg）。请将它们复制到 USB 存储设备或 Download 文件夹。
+Couldn't save the icon	无法保存图标
+Map mode	地图模式
+Separate from the interface theme. Auto: by schedule. System: follows the screen's dark mode	与界面主题分开。自动：按时间表。系统：跟随屏幕的深色模式
+Same as the interface	与界面相同
+Dark map from	地图深色开始于
+Light map from	地图浅色开始于
+Your dashboard's unit, for oil and maintenance (e.g. an imported car that shows miles)	仪表盘使用的单位，用于机油和保养（例如显示英里的进口车）
+Same as speed	与速度相同
+Play when opened	打开时播放
+Asks the app to start playing. Almost all music apps accept it; some factory radios don't	请应用开始播放。几乎所有音乐应用都支持；部分原厂收音机不支持
+You didn't choose an image: the icon stays as it was. Tap Light or Dark to choose one	你没有选择任何图片：图标保持不变。点按“浅色”或“深色”来选择一张
+Beware of scams	谨防诈骗
+Crux is free and not for sale. stradaos.com and similar sites are not ours: don't pay or download anything there. The only official sources are:	Crux 免费且不出售。stradaos.com 及类似网站不属于我们：请勿在那里付款或下载任何内容。唯一的官方来源是：
+If there is ever a new website, we'll announce it here and wherever we've always promoted Crux.	如果将来有新网站，我们会在这里以及我们一直推广 Crux 的地方公布。
+Official download	官方下载
+Crux is free. Only download it from GitHub or from our website	Crux 免费。请只从 GitHub 或我们的网站下载
+Crux is free and not for sale. The only official sources are GitHub (github.com/lordnordic-debug/Crux) and our website:	Crux 免费且不出售。唯一的官方来源是 GitHub（github.com/lordnordic-debug/Crux）和我们的网站：
+In {} the player sits on the map	在 {} 中播放器位于地图上
+In {} the cards have a fixed place	在 {} 中卡片位置固定
+{} always shows your vehicle	{} 始终显示你的车辆
+{} has no vehicle card	{} 没有车辆卡片
+{} has its own speedometer	{} 有自己的速度表
+In {} you navigate with “Go to…” on the map	在 {} 中通过地图上的“前往…”导航
+The {} bar has no room for names	{} 的栏没有空间显示名称
+{} has its own maintenance card	{} 有自己的保养卡片
+Theme in use: {}	当前主题：{}
+Dimmed options don't change anything with this theme. They work again if you change themes.	变暗的选项在此主题下不起作用。更换主题后会重新生效。
+Change theme	更换主题
+With a premium theme, the bar is either shown or hidden. Its side is below if the theme allows it	使用高级主题时，栏只能显示或隐藏。如果主题允许，位置设置在下方
+Shown	显示
+Bar position	栏的位置
+On the driver's side (right-hand drive: Right)	驾驶员一侧（右舵车：右）
+In {}, Extra large and Huge look like Large	在 {} 中，“特大”和“巨大”显示为“大”
+Map buttons	地图按钮
+{} settings	{} 设置
+Display	屏幕
+Your car	你的车
+Aurora and Cobalto are free. The others are unlocked with a donation of 5 USD, or 8 USD for two themes. All Crux features remain free.	Aurora 和 Cobalto 免费。其他主题通过捐赠 5 美元解锁，两个主题 8 美元。Crux 的所有功能仍然免费。
+Aurora and Cobalto are free. The others are unlocked with a donation. All Crux features remain free.	Aurora 和 Cobalto 免费。其他主题通过捐赠解锁。Crux 的所有功能仍然免费。
+Remove	移除
+Map view	地图视图
+3D: the map tilts so you see more road ahead (best with «Direction of travel»). If the screen gets slow, go back to 2D	3D：地图倾斜，可以看到前方更多道路（配合「行驶方向」效果最佳）。如果屏幕变卡，请切回 2D
+Street name	街道名称
+Below the car, like in Waze. With the offline map it comes from the .map file; otherwise it is looked up online	显示在车辆下方，就像 Waze。使用离线地图时从 .map 文件读取；否则通过网络查询
+3D (tilted) map and street name	3D（倾斜）地图和街道名称
+street name from the offline map	街道名称来自离线地图
+street name online (Photon)	街道名称通过网络查询（Photon）
+Phone screen	手机屏幕
+Enlarge	放大
+Phone screen settings	手机屏幕设置
+Off in Settings → Connection	已在 设置 → 连接 中关闭
+Looking for phones on the network…	正在网络中查找手机…
+This screen: %s	本屏幕：%s
+See and use your phone here: maps, music or any app you like	在这里查看并使用手机：地图、音乐或任何应用
+No network: connect the screen to Wi-Fi	无网络：请将屏幕连接到 Wi-Fi
+iPhone: not for now. With iPhone use CarPlay (adapter); with Android you can also use Android Auto.	iPhone：暂不支持。iPhone 请使用 CarPlay（适配器）；Android 也可以使用 Android Auto。
+Install Crux Link	安装 Crux Link
+On your Android phone (5 or newer): scan the code or go to the Crux website.	在你的 Android 手机上（5 或更新）：扫描二维码或访问 Crux 网页。
+Connect both to the same network	将两者连接到同一网络
+Easiest: the screen connects to the phone's hotspot.	最简单：让屏幕连接手机的热点。
+Tap “Cast” on the phone	在手机上点击“投屏”
+Android asks for permission every time. Sound keeps going through the car's Bluetooth.	Android 每次都会请求权限。声音仍通过车载蓝牙播放。
+Different Crux Link version: update both apps	Crux Link 版本不同：请更新两个应用
+That app is not the official Crux Link	该应用不是官方 Crux Link
+See your Android phone here with the Crux Link app, over Wi-Fi	通过 Wi-Fi 和 Crux Link 应用在这里查看你的 Android 手机
+Open the phone panel	打开手机面板
+Also with the edge tab or a “Phone” button on the bar	也可以用边缘的标签或底栏的“手机”按钮
+On the side opposite the vehicle panel	在车辆面板的另一侧
+This screen's address	本屏幕的地址
+In case the phone doesn't find it by itself: type it in Crux Link	如果手机找不到：在 Crux Link 中输入
+No network	无网络
+Download Crux Link	下载 Crux Link
+The free app for your phone (Android 5 or newer)	免费的手机应用（Android 5 或更新）
+Install Crux Link on your Android phone to see its screen here.	在 Android 手机上安装 Crux Link，即可在这里看到它的屏幕。
+Phone connected: open it with the edge tab	手机已连接：用边缘标签打开
+Turn on “Phone screen” to use Crux Link	打开“手机屏幕”以使用 Crux Link
+Cards next to the phone	手机旁的卡片
+Weather, speed and shortcuts next to the video	在视频旁显示天气、车速和快捷方式
+Switch sound to Bluetooth	把声音切换到蓝牙
+When the phone connects, briefly opens “Bluetooth Audio” so the sound plays through the car	手机连接时短暂打开“蓝牙音频”，让声音从车上播放
+While driving, use the phone screen only for maps, music and calls. Don't watch videos or play games: it's dangerous and illegal in many countries.	驾驶时，手机画面只用于地图、音乐和通话。请勿观看视频或玩游戏：这很危险，而且在许多国家是违法的。
+Recents	最近
+Update Crux Link to control your phone from here	请更新 Crux Link 以便在这里操作手机
+Your phone needs Android 7 or newer to be controlled from here	手机需要 Android 7 或更高版本才能在这里操作
+To control your phone from here, turn on touch control in Crux Link	要在这里操作手机，请在 Crux Link 中开启触控
+Rotate phone	旋转手机
+To rotate your phone from here, allow “Display over other apps” in Crux Link	要在这里旋转手机，请在 Crux Link 中允许“显示在其他应用上层”
+Phone in landscape: apps that only work in portrait may look odd	手机已横屏：只支持竖屏的应用可能显示异常
+Phone back to normal	手机已恢复原样
+No phone	未连接手机
+Mirage Glass wallpaper	Mirage Glass 壁纸
+It shows behind the glass. Pick one of ours or your own image.	显示在玻璃后面。可选择内置壁纸或你自己的图片。
+Liquid	流体
+Boreal	极光
+Ocean	海洋
+Dunes	沙丘
+Neon	霓虹
+Forest	森林
+Your image	你的图片
+Storage or USB	存储或 USB
+Choose image…	选择图片…
+Glass	玻璃
+Soft	轻
+Strong	强
+Darken the wallpaper	调暗壁纸
+A little	一点
+Wallpaper	壁纸
+Behind the glass. Also by long-pressing an empty spot on the home screen	在玻璃后面。也可以长按主屏幕的空白处
+Phone window	手机窗口
+With no phone connected it shows the live map	未连接手机时显示实时地图
+In {} the window shows the map or your phone	在 {} 中，窗口显示地图或你的手机
+Glass cards over the wallpaper you choose (9 included or your own image). The Crux Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.	玻璃卡片悬浮在你选择的壁纸上（9 张内置或你自己的图片）。Crux Link 的手机窗口在一侧，未连接手机时显示实时地图。时间、天气、三种样式的速度表，以及玻璃后面带专辑封面的播放器。长按壁纸的空白处即可更换。
+Aurora and Cobalto are free. The others are a one-time purchase on Google Play. All Crux features stay free.	Aurora 和 Cobalto 免费。其他主题在 Google Play 一次性购买。Crux 的所有功能仍然免费。
+Crux is free. Download it only from Google Play, GitHub or our website	Crux 是免费的。请只从 Google Play、GitHub 或我们的网站下载
+The only official sources of Crux are Google Play, GitHub (github.com/lordnordic-debug/Crux) and our website. This is Crux on Google Play:	Crux 的官方来源只有 Google Play、GitHub（github.com/lordnordic-debug/Crux）和我们的网站。这是 Google Play 上的 Crux：
+If you enjoy Crux, give it a star on GitHub.	如果你喜欢 Crux，请在 GitHub 上给它一颗星。
+To install it, open “{}” with the screen's file manager.	要安装，请用屏幕的文件管理器打开“{}”。
+Add folder…	添加文件夹…
+Choose your videos folder (in the memory or on a USB drive) in Settings → Map & weather → Video folder.	请在 设置 → 地图和天气 → 视频文件夹 中选择存放视频的文件夹（在内存或 U 盘中）。
+Tap to choose your videos folder (in the memory or on a USB drive)	点按以选择存放视频的文件夹（在内存或 U 盘中）
+Couldn't open the folder	无法打开文件夹
+Restore Google Play purchases	恢复 Google Play 购买
+Your payment is pending. When Google confirms it, the theme unlocks by itself.	你的付款正在处理中。Google 确认后，主题会自动解锁。
+Check now	立即检查
+Connecting to Google Play…	正在连接 Google Play…
+Buy {} once with Google Play. It's yours forever on every screen and phone with your Google account.	通过 Google Play 一次性购买 {}。使用你的 Google 账号，在所有屏幕和手机上永久可用。
+All Crux features are still free.	Crux 的所有功能仍然免费。
+Buy · {}	购买 · {}
+Buy	购买
+Restore purchases	恢复购买
+Payment pending	付款处理中
+{} is yours. Thanks for supporting Crux.	{} 已归你所有。感谢支持 Crux。
+Looking for your purchases on Google Play…	正在 Google Play 中查找你的购买…
+We didn't find any themes bought with this Google account.	此 Google 账号没有已购买的主题。
+Done: you have 1 theme purchased.	完成：你已购买 1 个主题。
+Done: you have {} themes purchased.	完成：你已购买 {} 个主题。
+This theme isn't on sale on Google Play yet. Try again later.	此主题尚未在 Google Play 上架。请稍后再试。
+No connection to Google Play. Check the internet and try again.	无法连接 Google Play。请检查网络后重试。
+Google Play isn't available on this device or account. Open Play Store, sign in and try again.	此设备或账号无法使用 Google Play。请打开 Play 商店，登录后重试。
+Google Play couldn't complete the purchase. Try again; you weren't charged.	Google Play 未能完成购买。请重试；没有扣费。

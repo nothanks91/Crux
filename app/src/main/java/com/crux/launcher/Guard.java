@@ -91,7 +91,7 @@ public class Guard {
         String entry = head + msg + "\n\n";
         append(new File(app.getFilesDir(), FILE), entry);
         try {
-            File d = new File(Environment.getExternalStorageDirectory(), "CruxDiag");
+            File d = new File(Canal.PLAY ? Store.root() : Environment.getExternalStorageDirectory(), "CruxDiag");
             if (d.isDirectory() || d.mkdirs()) append(new File(d, FILE), entry);
         } catch (Throwable ignored) { }
     }

@@ -10,10 +10,10 @@ import android.graphics.Canvas;
 final class Prem {
     private Prem() { }
 
-    static final String[] IDS = {Aurora.ID, Cobalto.ID, Faro.ID, Carbono.ID};
+    static final String[] IDS = {Aurora.ID, Cobalto.ID, Faro.ID, Carbono.ID, Cards.ID, Cockpit.ID, Mirage.ID};
     static String style = Aurora.ID;
 
-    static boolean known(String id) { return Aurora.ID.equals(id) || Cobalto.ID.equals(id) || Faro.ID.equals(id) || Carbono.ID.equals(id); }
+    static boolean known(String id) { return Aurora.ID.equals(id) || Cobalto.ID.equals(id) || Faro.ID.equals(id) || Carbono.ID.equals(id) || Cards.ID.equals(id) || Cockpit.ID.equals(id) || Mirage.ID.equals(id); }
 
     /** All bundled themes are unlocked in Crux. */
     static boolean free(String id) { return known(id); }
@@ -29,13 +29,23 @@ final class Prem {
     static boolean cob() { return Cobalto.ID.equals(style); }
     static boolean faro() { return Faro.ID.equals(style); }
     static boolean carb() { return Carbono.ID.equals(style); }
-    /** Faro y Carbono comparten el mapa limpio, el buscador de arriba y las piezas de las tarjetas. */
-    static boolean faroFam() { return faro() || carb(); }
+    static boolean cards() { return Cards.ID.equals(style); }
+    static boolean cockpit() { return Cockpit.ID.equals(style); }
+    /** Mirage Glass (2.46): vidrio sobre un fondo elegido; no es de la familia Faro (arma todo con sus propias piezas). */
+    static boolean mirage() { return Mirage.ID.equals(style); }
+    /** Faro, Carbono, Premium Cards y Sport Cockpit comparten el mapa limpio y las piezas de las tarjetas. */
+    static boolean faroFam() { return faro() || carb() || cards() || cockpit(); }
     /** Solo Aurora tiene «Solo mapa» (Cobalto y Faro son fijos). */
     static boolean mapOnlyOk() { return Aurora.ID.equals(style); }
 
-    static String name(String id) { return Cobalto.ID.equals(id) ? "Cobalto" : Faro.ID.equals(id) ? "Faro" : Carbono.ID.equals(id) ? "Carbono" : "Aurora"; }
+    static String name(String id) { return Cobalto.ID.equals(id) ? "Cobalto" : Faro.ID.equals(id) ? "Faro" : Carbono.ID.equals(id) ? "Carbono" : Cards.ID.equals(id) ? "Premium Cards" : Cockpit.ID.equals(id) ? "Sport Cockpit" : Mirage.ID.equals(id) ? "Mirage Glass" : "Aurora"; }
     static String desc(String id) {
+        if (Mirage.ID.equals(id))
+            return "Glass cards over the wallpaper you choose (9 included or your own image). The Crux Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.";
+        if (Cockpit.ID.equals(id))
+            return "A pill-shaped dashboard with your accent color: the sporty speedometer and the map in circles with the logo in the middle, plus the time, weather and date on its tab. Swipe the pill to enlarge the map or watch a video. Below, the player with round cover art and your upcoming maintenance (swap their sides). The app bar goes on one side or at the bottom.";
+        if (Cards.ID.equals(id))
+            return "Clean cards in three columns with your accent color: a tall player with big cover art (it slides away to one side and the map grows), the map with your city, a large clock, the weather for the coming days and your next maintenance with three app shortcuts. The app bar goes at the bottom or on one side.";
         if (Carbono.ID.equals(id))
             return "Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.";
         if (Faro.ID.equals(id))
@@ -45,7 +55,7 @@ final class Prem {
             : "Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.";
     }
 
-    static int base(boolean l) { return faroFam() ? Faro.base(l) : cob() ? Cobalto.base(l) : Aurora.base(l); }
+    static int base(boolean l) { return mirage() ? Mirage.base(l) : faroFam() ? Faro.base(l) : cob() ? Cobalto.base(l) : Aurora.base(l); }
     static int glass(boolean l) { return faroFam() ? Faro.glass(l) : cob() ? Cobalto.glassTop(l) : Aurora.glass(l); }
     static int glassEdge(boolean l) { return faroFam() ? Faro.glassEdge(l) : cob() ? Cobalto.glassEdge(l) : Aurora.glassEdge(l); }
     static int pill(boolean l) { return faroFam() ? Faro.pill(l) : cob() ? Cobalto.pill(l) : Aurora.pill(l); }
@@ -59,6 +69,15 @@ final class Prem {
 
     /** Fondo del tema en uso a media resolución, con grano; se guarda hasta que cambie el tamaño, el modo o el tema. */
     static Bitmap background(int w, int h, boolean light, int accent) {
+        if (mirage() && Mirage.app != null) {
+            // Mirage Glass: el fondo elegido casi a resolución completa (es lo que más se ve) y su copia desenfocada
+            String mk = style + ":" + w + "x" + h + ":" + light + ":" + Mirage.key();
+            if (cache != null && !cache.isRecycled() && mk.equals(cacheKey) && Mirage.blur != null) return cache;
+            Bitmap mb = Mirage.background(Math.max(64, w), Math.max(64, h), light);
+            cache = mb;
+            cacheKey = mk;
+            return mb;
+        }
         int bw = Math.max(64, w / 2), bh = Math.max(64, h / 2);
         String key = style + ":" + bw + "x" + bh + ":" + light + ":" + accent;
         if (cache != null && !cache.isRecycled() && key.equals(cacheKey)) return cache;
@@ -71,11 +90,15 @@ final class Prem {
             return b;
         }
         Canvas c = new Canvas(b);
-        if (carb()) Carbono.paint(c, bw, bh, light, accent);
+        if (cockpit()) Cockpit.paint(c, bw, bh, light, accent);
+        else if (cards()) Cards.paint(c, bw, bh, light, accent);
+        else if (carb()) Carbono.paint(c, bw, bh, light, accent);
         else if (faro()) Faro.paint(c, bw, bh, light, accent);
         else if (cob()) Cobalto.paint(c, bw, bh, light, accent);
         else Aurora.paint(c, bw, bh, light, accent);
-        if (carb()) Carbono.texture(b, light);
+        if (cockpit()) Aurora.grain(b, Cockpit.grain(light));
+        else if (cards()) Aurora.grain(b, Cards.grain(light));
+        else if (carb()) Carbono.texture(b, light);
         else if (faro()) Aurora.grain(b, Faro.grain(light)); else Aurora.grain(b, light);
         cache = b;
         cacheKey = key;

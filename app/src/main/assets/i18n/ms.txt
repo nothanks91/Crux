@@ -2053,3 +2053,264 @@ Modern beige	Kuning air moden
 Next service	Penyelenggaraan seterusnya
 The Carbono theme car, seen from above. You can also change it with a long press on the car.	Kereta tema Carbono, dilihat dari atas. Juga boleh ditukar dengan tekan lama pada kereta.
 Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	Kad yang kemas di atas latar karbon bertekstur dengan cahaya lembut dari bawah (atau kelabu mutiara dalam mod cerah). Kenderaan anda dalam saiz besar dengan meter laju dan dua penyelenggaraan terdekat, peta dengan pemain muzik dan cuaca terapung di atasnya, dan bar aplikasi berbentuk pil.
+RPM next to the speedometer	RPM di sebelah meter laju
+A small tachometer beside it, with the RPM from the OBD scanner (only while it's connected)	Meter RPM kecil di sebelahnya, dengan RPM daripada pengimbas OBD (hanya semasa disambungkan)
+Car mileage (OBD scanner)	Perbatuan kereta (pengimbas OBD)
+The car's odometer is {} and the oil change is due (every {}).	Odometer kereta ialah {} dan sudah tiba masa tukar minyak (setiap {}).
+In the center card	Dalam kad tengah
+Map and video: swipe the card to go from the map to the videos on the memory and USB drives	Peta dan video: leret kad untuk beralih dari peta ke video dalam memori dan pemacu USB
+Map and video	Peta dan video
+Video folder	Folder video
+Tap to choose. If you don't choose one, it searches the whole memory and the USB drives	Ketik untuk memilih. Jika tidak dipilih, ia mencari dalam seluruh memori dan pemacu USB
+All	Semua
+Video while moving	Video semasa bergerak
+Above 5 km/h. The law forbids watching video while driving	Melebihi 5 km/j. Undang-undang melarang menonton video semasa memandu
+Always cover	Sentiasa tutup
+Without storage permission videos can't be searched	Tanpa kebenaran storan, video tidak boleh dicari
+Searching for videos…	Mencari video…
+videos	video
+Can't play here	Tidak boleh dimainkan di sini
+open it in full screen	buka dalam skrin penuh
+Searching for videos in the memory and USB drives…	Mencari video dalam memori dan pemacu USB…
+No videos. Copy videos (MP4 or MKV) to the memory or a USB drive, or choose the folder in Settings → Map & weather.	Tiada video. Salin video (MP4 atau MKV) ke memori atau pemacu USB, atau pilih folder dalam Tetapan → Peta & cuaca.
+Watch in full screen	Tonton dalam skrin penuh
+No video app for full screen	Tiada aplikasi video untuk skrin penuh
+Do you want to keep watching the video?	Mahu terus menonton video?
+Picture paused while driving · audio keeps playing	Gambar dijeda semasa memandu · audio diteruskan
+Only shown when the car is stopped	Hanya dipaparkan ketika kereta berhenti
+Without GPS or scanner, it's unknown whether the car is moving	Tanpa GPS atau pengimbas, tidak diketahui sama ada kereta sedang bergerak
+Choose video	Pilih video
+Careful while driving	Berhati-hati semasa memandu
+Keep your eyes on the road. Watching video while driving is dangerous and illegal in many countries. If you continue, you do so at your own risk.	Pastikan mata anda di jalan. Menonton video semasa memandu adalah berbahaya dan dilarang di banyak negara. Jika anda teruskan, ia atas tanggungjawab anda sendiri.
+Keep watching	Terus menonton
+Storage	Storan
+No videos in this folder	Tiada video dalam folder ini
+No videos	Tiada video
+Playing	Sedang dimainkan
+Thumbnail in progress: opening anyway	Lakaran kecil sedang dibuat: dibuka juga
+Open	Buka
+retry	cuba semula
+Ready	Sedia
+First frame	Bingkai pertama
+no picture	tiada gambar
+The screen can't show the picture of this video	Skrin tidak dapat memaparkan gambar video ini
+Press and hold the full-screen button to open it in VLC or another app	Tekan lama butang skrin penuh untuk membukanya dalam VLC atau apl lain
+None of the videos in the list could be opened	Tiada video dalam senarai yang dapat dibuka
+no video	tiada video
+Video diagnostics	Diagnostik video
+Format of each video and what the screen can decode	Format setiap video dan apa yang skrin boleh nyahkod
+Video decoders	Penyahkod video
+Latest videos	Video terkini
+No video has been opened yet	Belum ada video yang dibuka
+Saved to StradaDiag/video.txt	Disimpan dalam StradaDiag/video.txt
+read with the video stopped	dibaca semasa video dihentikan
+the screen has no decoder for	skrin tiada penyahkod
+asks for more than the screen can decode	memerlukan lebih daripada yang skrin boleh nyahkod
+Not compatible with this screen	Tidak serasi dengan skrin ini
+Convert it to H.264 at 720p or 1080p landscape, 30 frames per second	Tukar kepada H.264 720p atau 1080p mendatar, 30 bingkai sesaat
+No thumbnail	Tiada lakaran kecil
+Read several values per request	Baca beberapa data setiap permintaan
+Your scanner doesn't support it: Crux reads one value at a time. Turn it on to try again	Pengimbas anda tidak menyokongnya: Crux membaca satu data pada satu masa. Hidupkan untuk mencuba semula
+Faster. Turn it off if your scanner keeps disconnecting	Lebih pantas. Matikan jika pengimbas anda kerap terputus
+Thumbnail taken from the video	Lakaran kecil diambil daripada video
+Huge	Sangat besar sekali
+«Extra large» and «Huge» also make the names bigger	«Sangat besar» dan «Sangat besar sekali» juga membesarkan nama
+Find album art online	Cari kulit album di internet
+If a song arrives without album art (e.g. over Bluetooth), it is looked up on MusicBrainz and Cover Art Archive and, if not found, on iTunes or Deezer. Only the title and artist are sent	Jika lagu tiba tanpa kulit album (cth. melalui Bluetooth), ia dicari di MusicBrainz dan Cover Art Archive, dan jika tiada, di iTunes atau Deezer. Hanya tajuk dan artis dihantar
+Delete saved album art	Padam kulit album tersimpan
+Covers downloaded from the internet and saved on this unit	Yang dimuat turun dari internet dan disimpan dalam peranti
+Album art deleted	Kulit album dipadam
+Testing…	Menguji…
+Test the album art search	Uji carian kulit album
+Tests each server with the song that's playing and shows the exact error	Menguji setiap pelayan dengan lagu yang sedang dimainkan dan menunjukkan ralat yang tepat
+Album art test	Ujian kulit album
+Saved to StradaDiag/caratulas.txt	Disimpan dalam StradaDiag/caratulas.txt
+Navigate here	Navigasi ke sini
+Car position	Kedudukan kereta
+Bottom: while navigating, see more of the road ahead (with the map in direction of travel)	Bawah: semasa navigasi, lihat lebih banyak jalan di hadapan (dengan peta ikut arah anda)
+Center	Tengah
+Bottom	Bawah
+Welcome at startup	Sambutan semasa dihidupkan
+A light glides behind the logo and the name, everything lights up and it greets you (about 7 seconds). Tap it to skip	Cahaya melintas di belakang logo dan nama, semuanya menyala dan anda disapa (kira-kira 7 saat). Ketik untuk langkau
+Voice greeting	Sapaan suara
+Uses the screen's voice, no internet needed. If there's no voice for your language, only the text appears	Menggunakan suara skrin, tanpa internet. Jika tiada suara untuk bahasa anda, hanya teks dipaparkan
+Watch the welcome	Lihat sambutan
+To be greeted by name, enter it in Your vehicle → Your name	Untuk disapa dengan nama, tulis nama anda di Kenderaan anda → Nama anda
+No voice was found on this screen	Tiada suara ditemui pada skrin ini
+There's no voice for this language on this screen: only the text is shown	Tiada suara untuk bahasa ini pada skrin ini: hanya teks dipaparkan
+Export the factory Bluetooth app	Eksport aplikasi Bluetooth kilang
+If Bluetooth music doesn't show on the home screen: save that app to a .zip file (on the screen or a USB drive) so you can send it and Crux can learn to read it. No ADB needed	Jika muzik Bluetooth tidak muncul di skrin utama: simpan aplikasi itu dalam fail .zip (pada skrin atau pemacu USB) untuk dihantar supaya Crux belajar membacanya. Tanpa ADB
+Export Bluetooth app	Eksport aplikasi Bluetooth
+No factory Bluetooth apps were found	Tiada aplikasi Bluetooth kilang ditemui
+All factory Bluetooth and music apps (recommended)	Semua aplikasi Bluetooth dan muzik kilang (disyorkan)
+detected	dikesan
+Which app should be exported?	Aplikasi mana hendak dieksport?
+Where should the file be saved?	Di mana hendak simpan fail?
+Couldn't export	Tidak dapat mengeksport
+Couldn't save the file	Tidak dapat menyimpan fail
+Attach that .zip file to your GitHub report (or to the message where you were asked for it). If it's larger than 25 MB, upload it to Google Drive and share the link.	Lampirkan fail .zip itu pada laporan GitHub anda (atau pada mesej yang memintanya). Jika melebihi 25 MB, muat naik ke Google Drive dan kongsi pautannya.
+Export ready	Eksport sedia
+Clean cards in three columns with your accent color: a tall player with big cover art (it slides away to one side and the map grows), the map with your city, a large clock, the weather for the coming days and your next maintenance with three app shortcuts. The app bar goes at the bottom or on one side.	Kad ringkas dalam tiga lajur dengan warna aksen anda: pemain muzik tinggi dengan kulit album besar (boleh disorok ke tepi dan peta membesar), peta dengan nama bandar, jam besar, cuaca beberapa hari akan datang dan penyelenggaraan seterusnya dengan tiga pintasan aplikasi. Bar aplikasi di bawah atau di tepi.
+Shortcut	Pintasan
+Change app	Tukar aplikasi
+Remove shortcut	Buang pintasan
+Couldn't open the app. Long-press it to choose another one.	Aplikasi tidak dapat dibuka. Tekan lama untuk memilih yang lain.
+It's hidden in App bar → Bar layout. On the sides, the cards reach all the way down.	Ia disembunyikan dalam Bar aplikasi → Reka letak bar. Di tepi, kad memanjang hingga ke bawah.
+On the sides, the cards reach all the way down.	Di tepi, kad memanjang hingga ke bawah.
+A pill-shaped dashboard with your accent color: the sporty speedometer and the map in circles with the logo in the middle, plus the time, weather and date on its tab. Swipe the pill to enlarge the map or watch a video. Below, the player with round cover art and your upcoming maintenance (swap their sides). The app bar goes on one side or at the bottom.	Papan pemuka berbentuk pil dengan warna aksen anda: meter laju sukan dan peta dalam bulatan dengan logo di tengah, serta masa, cuaca dan tarikh pada tabnya. Leret pil untuk membesarkan peta atau menonton video. Di bawah, pemain dengan kulit album bulat dan penyelenggaraan anda yang akan datang (tukar sisinya). Bar aplikasi boleh di sisi atau di bawah.
+Upcoming maintenance	Penyelenggaraan akan datang
+Maintenance goes on the other side.	Penyelenggaraan di sebelah yang satu lagi.
+On one side or along the bottom.	Di sisi atau di paling bawah.
+It's hidden in App bar → Bar layout.	Ia disembunyikan dalam Bar aplikasi → Reka letak bar.
+Edit icon	Edit ikon
+Same for both themes	Sama untuk kedua-dua tema
+One for each theme	Satu untuk setiap tema
+Tap an icon to change it. A square PNG with a transparent background works best	Ketik ikon untuk menukarnya. Paling baik imej PNG segi empat sama dengan latar belakang lutsinar
+Icon for both themes	Ikon untuk kedua-dua tema
+Icon for the light theme	Ikon untuk tema cerah
+Icon for the dark theme	Ikon untuk tema gelap
+Original icon	Ikon asal
+Choose the image	Pilih imej
+Looking for images…	Mencari imej…
+Opening the image…	Membuka imej…
+No images found (.png/.jpg). Copy them to the USB drive or to Download.	Tiada imej dijumpai (.png/.jpg). Salin ke pemacu USB atau ke Download.
+Couldn't save the icon	Tidak dapat menyimpan ikon
+Map mode	Mod peta
+Separate from the interface theme. Auto: by schedule. System: follows the screen's dark mode	Berasingan daripada tema antara muka. Auto: ikut jadual. Sistem: ikut mod gelap skrin
+Same as the interface	Sama seperti antara muka
+Dark map from	Peta gelap dari
+Light map from	Peta cerah dari
+Your dashboard's unit, for oil and maintenance (e.g. an imported car that shows miles)	Unit papan pemuka anda, untuk minyak dan penyelenggaraan (cth. kereta import yang menunjukkan batu)
+Same as speed	Sama seperti kelajuan
+Play when opened	Main apabila dibuka
+Asks the app to start playing. Almost all music apps accept it; some factory radios don't	Meminta aplikasi mula memainkan muzik. Hampir semua aplikasi muzik menerimanya; sesetengah radio kilang tidak
+You didn't choose an image: the icon stays as it was. Tap Light or Dark to choose one	Anda tidak memilih sebarang imej: ikon kekal seperti asal. Ketik Cerah atau Gelap untuk memilih satu
+Beware of scams	Awas penipuan
+Crux is free and not for sale. stradaos.com and similar sites are not ours: don't pay or download anything there. The only official sources are:	Crux adalah percuma dan tidak dijual. stradaos.com dan laman yang serupa bukan milik kami: jangan bayar atau muat turun apa-apa dari sana. Satu-satunya sumber rasmi ialah:
+If there is ever a new website, we'll announce it here and wherever we've always promoted Crux.	Jika ada laman web baharu suatu hari nanti, kami akan umumkan di sini dan di tempat kami selalu mempromosikan Crux.
+Official download	Muat turun rasmi
+Crux is free. Only download it from GitHub or from our website	Crux adalah percuma. Muat turun hanya dari GitHub atau dari laman web kami
+Crux is free and not for sale. The only official sources are GitHub (github.com/lordnordic-debug/Crux) and our website:	Crux adalah percuma dan tidak dijual. Satu-satunya sumber rasmi ialah GitHub (github.com/lordnordic-debug/Crux) dan laman web kami:
+In {} the player sits on the map	Dalam {} pemain muzik terletak di atas peta
+In {} the cards have a fixed place	Dalam {} kad mempunyai tempat tetap
+{} always shows your vehicle	{} sentiasa menunjukkan kenderaan anda
+{} has no vehicle card	{} tiada kad kenderaan
+{} has its own speedometer	{} mempunyai meter kelajuan sendiri
+In {} you navigate with “Go to…” on the map	Dalam {} navigasi dibuat dengan «Pergi ke…» pada peta
+The {} bar has no room for names	Bar {} tiada ruang untuk nama
+{} has its own maintenance card	{} mempunyai kad penyelenggaraan sendiri
+Theme in use: {}	Tema digunakan: {}
+Dimmed options don't change anything with this theme. They work again if you change themes.	Pilihan yang dimalapkan tidak mengubah apa-apa dengan tema ini. Ia berfungsi semula jika anda menukar tema.
+Change theme	Tukar tema
+With a premium theme, the bar is either shown or hidden. Its side is below if the theme allows it	Dengan tema premium, bar sama ada dipaparkan atau disembunyikan. Sisinya di bawah jika tema membenarkan
+Shown	Dipaparkan
+Bar position	Sisi bar
+On the driver's side (right-hand drive: Right)	Di sisi pemandu (pemanduan kanan: Kanan)
+In {}, Extra large and Huge look like Large	Dalam {}, Sangat besar dan Gergasi kelihatan seperti Besar
+Map buttons	Butang peta
+{} settings	Tetapan {}
+Display	Paparan
+Your car	Kereta anda
+Aurora and Cobalto are free. The others are unlocked with a donation of 5 USD, or 8 USD for two themes. All Crux features remain free.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma 5 USD, atau 8 USD untuk dua tema. Semua ciri Crux kekal percuma.
+Aurora and Cobalto are free. The others are unlocked with a donation. All Crux features remain free.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma. Semua ciri Crux kekal percuma.
+Remove	Buang
+Map view	Paparan peta
+3D: the map tilts so you see more road ahead (best with «Direction of travel»). If the screen gets slow, go back to 2D	3D: peta condong dan anda nampak lebih banyak jalan di hadapan (terbaik dengan «Ikut arah anda»). Jika skrin jadi perlahan, kembali ke 2D
+Street name	Nama jalan
+Below the car, like in Waze. With the offline map it comes from the .map file; otherwise it is looked up online	Di bawah kereta, seperti dalam Waze. Dengan peta luar talian ia datang dari fail .map; jika tidak, ia ditanya melalui internet
+3D (tilted) map and street name	Peta 3D (condong) dan nama jalan
+street name from the offline map	nama jalan daripada peta luar talian
+street name online (Photon)	nama jalan melalui internet (Photon)
+Phone screen	Skrin telefon
+Enlarge	Besarkan
+Phone screen settings	Tetapan skrin telefon
+Off in Settings → Connection	Dimatikan dalam Tetapan → Sambungan
+Looking for phones on the network…	Mencari telefon dalam rangkaian…
+This screen: %s	Skrin ini: %s
+See and use your phone here: maps, music or any app you like	Lihat dan guna telefon anda di sini: peta, muzik atau apa-apa aplikasi
+No network: connect the screen to Wi-Fi	Tiada rangkaian: sambungkan skrin ke Wi-Fi
+iPhone: not for now. With iPhone use CarPlay (adapter); with Android you can also use Android Auto.	iPhone: belum lagi. Dengan iPhone guna CarPlay (penyesuai); dengan Android anda juga boleh guna Android Auto.
+Install Crux Link	Pasang Crux Link
+On your Android phone (5 or newer): scan the code or go to the Crux website.	Pada telefon Android anda (5 atau lebih baharu): imbas kod atau layari laman Crux.
+Connect both to the same network	Sambungkan kedua-duanya ke rangkaian yang sama
+Easiest: the screen connects to the phone's hotspot.	Paling mudah: skrin disambungkan ke titik panas (hotspot) telefon.
+Tap “Cast” on the phone	Ketik «Pancar» pada telefon
+Android asks for permission every time. Sound keeps going through the car's Bluetooth.	Android meminta kebenaran setiap kali. Bunyi tetap melalui Bluetooth kereta.
+Different Crux Link version: update both apps	Versi Crux Link berbeza: kemas kini kedua-dua aplikasi
+That app is not the official Crux Link	Aplikasi itu bukan Crux Link rasmi
+See your Android phone here with the Crux Link app, over Wi-Fi	Lihat telefon Android anda di sini dengan aplikasi Crux Link, melalui Wi-Fi
+Open the phone panel	Buka panel telefon
+Also with the edge tab or a “Phone” button on the bar	Juga dengan tab di tepi atau butang «Telefon» pada bar
+On the side opposite the vehicle panel	Di sisi bertentangan panel kenderaan
+This screen's address	Alamat skrin ini
+In case the phone doesn't find it by itself: type it in Crux Link	Jika telefon tidak menemuinya sendiri: taipkan dalam Crux Link
+No network	Tiada rangkaian
+Download Crux Link	Muat turun Crux Link
+The free app for your phone (Android 5 or newer)	Aplikasi percuma untuk telefon (Android 5 atau lebih baharu)
+Install Crux Link on your Android phone to see its screen here.	Pasang Crux Link pada telefon Android anda untuk melihat skrinnya di sini.
+Phone connected: open it with the edge tab	Telefon disambungkan: buka dengan tab di tepi
+Turn on “Phone screen” to use Crux Link	Hidupkan «Skrin telefon» untuk menggunakan Crux Link
+Cards next to the phone	Kad di sebelah telefon
+Weather, speed and shortcuts next to the video	Cuaca, kelajuan dan pintasan di sebelah video
+Switch sound to Bluetooth	Tukar bunyi ke Bluetooth
+When the phone connects, briefly opens “Bluetooth Audio” so the sound plays through the car	Apabila telefon bersambung, buka «Audio Bluetooth» sebentar supaya bunyi keluar melalui kereta
+While driving, use the phone screen only for maps, music and calls. Don't watch videos or play games: it's dangerous and illegal in many countries.	Semasa memandu, gunakan skrin telefon hanya untuk peta, muzik dan panggilan. Jangan tonton video atau bermain permainan: ia berbahaya dan dilarang di banyak negara.
+Recents	Terkini
+Update Crux Link to control your phone from here	Kemas kini Crux Link untuk mengawal telefon dari sini
+Your phone needs Android 7 or newer to be controlled from here	Telefon anda perlu Android 7 atau lebih baharu untuk dikawal dari sini
+To control your phone from here, turn on touch control in Crux Link	Untuk mengawal telefon dari sini, hidupkan kawalan sentuh dalam Crux Link
+Rotate phone	Putar telefon
+To rotate your phone from here, allow “Display over other apps” in Crux Link	Untuk memutar telefon dari sini, benarkan «Papar di atas apl lain» dalam Crux Link
+Phone in landscape: apps that only work in portrait may look odd	Telefon dalam landskap: apl yang hanya berfungsi dalam potret mungkin kelihatan pelik
+Phone back to normal	Telefon seperti tadi
+No phone	Tiada telefon
+Mirage Glass wallpaper	Kertas dinding Mirage Glass
+It shows behind the glass. Pick one of ours or your own image.	Ia kelihatan di sebalik kaca. Pilih yang disertakan atau imej anda sendiri.
+Liquid	Cecair
+Boreal	Boreal
+Ocean	Lautan
+Dunes	Bukit pasir
+Neon	Neon
+Forest	Hutan
+Your image	Imej anda
+Storage or USB	Memori atau USB
+Choose image…	Pilih imej…
+Glass	Kaca
+Soft	Lembut
+Strong	Kuat
+Darken the wallpaper	Gelapkan latar
+A little	Sedikit
+Wallpaper	Kertas dinding
+Behind the glass. Also by long-pressing an empty spot on the home screen	Di sebalik kaca. Juga dengan menekan lama ruang kosong di skrin utama
+Phone window	Tetingkap telefon
+With no phone connected it shows the live map	Tanpa telefon disambung ia menunjukkan peta langsung
+In {} the window shows the map or your phone	Dalam {} tetingkap menunjukkan peta atau telefon anda
+Glass cards over the wallpaper you choose (9 included or your own image). The Crux Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.	Kad kaca di atas kertas dinding pilihan anda (9 disertakan atau imej anda sendiri). Tetingkap telefon Crux Link berada di satu sisi dan, tanpa telefon, menunjukkan peta langsung. Masa, cuaca, meter kelajuan dalam tiga gaya dan pemain dengan kulit album di sebalik kaca. Tekan lama ruang kosong pada kertas dinding untuk menukarnya.
+Aurora and Cobalto are free. The others are a one-time purchase on Google Play. All Crux features stay free.	Aurora dan Cobalto percuma. Yang lain dibeli sekali sahaja di Google Play. Semua ciri Crux kekal percuma.
+Crux is free. Download it only from Google Play, GitHub or our website	Crux adalah percuma. Muat turun hanya dari Google Play, GitHub atau laman web kami
+The only official sources of Crux are Google Play, GitHub (github.com/lordnordic-debug/Crux) and our website. This is Crux on Google Play:	Sumber rasmi Crux hanyalah Google Play, GitHub (github.com/lordnordic-debug/Crux) dan laman web kami. Ini Crux di Google Play:
+If you enjoy Crux, give it a star on GitHub.	Jika anda suka Crux, beri bintang di GitHub.
+To install it, open “{}” with the screen's file manager.	Untuk memasangnya, buka «{}» dengan pengurus fail skrin.
+Add folder…	Tambah folder…
+Choose your videos folder (in the memory or on a USB drive) in Settings → Map & weather → Video folder.	Pilih folder video anda (dalam memori atau pada USB) di Tetapan → Peta & cuaca → Folder video.
+Tap to choose your videos folder (in the memory or on a USB drive)	Ketik untuk memilih folder video anda (dalam memori atau pada USB)
+Couldn't open the folder	Tidak dapat membuka folder
+Restore Google Play purchases	Pulihkan pembelian Google Play
+Your payment is pending. When Google confirms it, the theme unlocks by itself.	Pembayaran anda belum selesai. Apabila Google mengesahkannya, tema dibuka sendiri.
+Check now	Semak sekarang
+Connecting to Google Play…	Menyambung ke Google Play…
+Buy {} once with Google Play. It's yours forever on every screen and phone with your Google account.	Beli {} sekali sahaja dengan Google Play. Ia milik anda selamanya di semua skrin dan telefon dengan akaun Google anda.
+All Crux features are still free.	Semua ciri Crux kekal percuma.
+Buy · {}	Beli · {}
+Buy	Beli
+Restore purchases	Pulihkan pembelian
+Payment pending	Pembayaran belum selesai
+{} is yours. Thanks for supporting Crux.	{} milik anda. Terima kasih kerana menyokong Crux.
+Looking for your purchases on Google Play…	Mencari pembelian anda di Google Play…
+We didn't find any themes bought with this Google account.	Tiada tema yang dibeli dengan akaun Google ini.
+Done: you have 1 theme purchased.	Selesai: anda ada 1 tema yang dibeli.
+Done: you have {} themes purchased.	Selesai: anda ada {} tema yang dibeli.
+This theme isn't on sale on Google Play yet. Try again later.	Tema ini belum dijual di Google Play. Cuba lagi nanti.
+No connection to Google Play. Check the internet and try again.	Tiada sambungan ke Google Play. Semak internet dan cuba lagi.
+Google Play isn't available on this device or account. Open Play Store, sign in and try again.	Google Play tidak tersedia pada peranti atau akaun ini. Buka Play Store, log masuk dan cuba lagi.
+Google Play couldn't complete the purchase. Try again; you weren't charged.	Google Play tidak dapat melengkapkan pembelian. Cuba lagi; anda tidak dicaj.

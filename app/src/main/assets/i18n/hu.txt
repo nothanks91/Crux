@@ -1799,3 +1799,264 @@ Modern beige	Modern bézs
 Next service	Következő karbantartás
 The Carbono theme car, seen from above. You can also change it with a long press on the car.	A Carbono téma autója felülnézetből. Az autón hosszan nyomva is megváltoztathatod.
 Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	Letisztult kártyák texturált karbon háttéren, alulról jövő lágy fénnyel (világos módban gyöngyszürke). A járműved nagyban a sebességmérővel és a két legközelebbi karbantartással, a térkép a lejátszóval és az időjárással felette, és egy kapszula alakú alkalmazássáv.
+RPM next to the speedometer	Fordulatszám a sebességmérő mellett
+A small tachometer beside it, with the RPM from the OBD scanner (only while it's connected)	Kis fordulatszámmérő mellette, az OBD-szkenner fordulatszámával (csak amíg csatlakoztatva van)
+Car mileage (OBD scanner)	Az autó futásteljesítménye (OBD-szkenner)
+The car's odometer is {} and the oil change is due (every {}).	Az autó kilométeróra-állása {}, és esedékes az olajcsere ({} gyakorisággal).
+In the center card	A középső kártyán
+Map and video: swipe the card to go from the map to the videos on the memory and USB drives	Térkép és videó: húzd el a kártyát, hogy a térképről a memória és az USB-meghajtók videóira válts
+Map and video	Térkép és videó
+Video folder	Videómappa
+Tap to choose. If you don't choose one, it searches the whole memory and the USB drives	Koppints a választáshoz. Ha nem választasz, a teljes memóriában és a pendrive-okon keres
+All	Összes
+Video while moving	Videó menet közben
+Above 5 km/h. The law forbids watching video while driving	5 km/h felett. A törvény tiltja a videónézést vezetés közben
+Always cover	Mindig takarja
+Without storage permission videos can't be searched	Tárhely-engedély nélkül nem lehet videókat keresni
+Searching for videos…	Videók keresése…
+videos	videó
+Can't play here	Itt nem játszható le
+open it in full screen	nyisd meg teljes képernyőn
+Searching for videos in the memory and USB drives…	Videók keresése a memóriában és a pendrive-okon…
+No videos. Copy videos (MP4 or MKV) to the memory or a USB drive, or choose the folder in Settings → Map & weather.	Nincsenek videók. Másolj videókat (MP4 vagy MKV) a memóriába vagy egy pendrive-ra, vagy válaszd ki a mappát itt: Beállítások → Térkép és időjárás.
+Watch in full screen	Megtekintés teljes képernyőn
+No video app for full screen	Nincs videóalkalmazás a teljes képernyőhöz
+Do you want to keep watching the video?	Szeretnéd tovább nézni a videót?
+Picture paused while driving · audio keeps playing	Kép szüneteltetve vezetés közben · a hang szól tovább
+Only shown when the car is stopped	Csak álló autónál látható
+Without GPS or scanner, it's unknown whether the car is moving	GPS és szkenner nélkül nem tudni, hogy az autó halad-e
+Choose video	Videó kiválasztása
+Careful while driving	Vigyázz vezetés közben
+Keep your eyes on the road. Watching video while driving is dangerous and illegal in many countries. If you continue, you do so at your own risk.	Figyeld az utat. Vezetés közben videót nézni veszélyes, és sok országban tilos. Ha folytatod, a saját felelősségedre teszed.
+Keep watching	Tovább nézem
+Storage	Tárolók
+No videos in this folder	Ebben a mappában nincs videó
+No videos	Nincs videó
+Playing	Lejátszás
+Thumbnail in progress: opening anyway	Bélyegkép készül: megnyitás mégis
+Open	Megnyitás
+retry	újrapróbálás
+Ready	Kész
+First frame	Első képkocka
+no picture	nincs kép
+The screen can't show the picture of this video	A kijelző nem tudja megjeleníteni ennek a videónak a képét
+Press and hold the full-screen button to open it in VLC or another app	Tartsd lenyomva a teljes képernyő gombot, hogy VLC-ben vagy más alkalmazásban nyisd meg
+None of the videos in the list could be opened	A lista egyik videóját sem sikerült megnyitni
+no video	nincs videó
+Video diagnostics	Videó diagnosztika
+Format of each video and what the screen can decode	Az egyes videók formátuma és amit a kijelző dekódolni tud
+Video decoders	Videó dekóderek
+Latest videos	Legutóbbi videók
+No video has been opened yet	Még nem nyílt meg videó
+Saved to StradaDiag/video.txt	Mentve: StradaDiag/video.txt
+read with the video stopped	leállított videónál olvasva
+the screen has no decoder for	a kijelzőnek nincs dekódere ehhez:
+asks for more than the screen can decode	többet kér, mint amit a kijelző dekódolni tud
+Not compatible with this screen	Nem kompatibilis ezzel a kijelzővel
+Convert it to H.264 at 720p or 1080p landscape, 30 frames per second	Alakítsd át H.264 formátumba, 720p vagy 1080p fekvő, 30 képkocka/másodperc
+No thumbnail	Nincs bélyegkép
+Read several values per request	Több adat lekérése egyszerre
+Your scanner doesn't support it: Crux reads one value at a time. Turn it on to try again	A szkenner nem támogatja: a Crux egyesével olvassa az adatokat. Kapcsold be az újrapróbáláshoz
+Faster. Turn it off if your scanner keeps disconnecting	Gyorsabb. Kapcsold ki, ha a szkenner folyton lecsatlakozik
+Thumbnail taken from the video	Bélyegkép a videóból
+Huge	Óriási
+«Extra large» and «Huge» also make the names bigger	Az «Extra nagy» és az «Óriási» a neveket is felnagyítja
+Find album art online	Albumborító keresése az interneten
+If a song arrives without album art (e.g. over Bluetooth), it is looked up on MusicBrainz and Cover Art Archive and, if not found, on iTunes or Deezer. Only the title and artist are sent	Ha a dal borító nélkül érkezik (pl. Bluetooth-on), a MusicBrainz és a Cover Art Archive oldalon, ha ott nincs, az iTunes-ban vagy a Deezeren keresi meg. Csak a cím és az előadó kerül elküldésre
+Delete saved album art	Mentett borítók törlése
+Covers downloaded from the internet and saved on this unit	Az internetről letöltött és az eszközön mentett borítók
+Album art deleted	Borítók törölve
+Testing…	Tesztelés…
+Test the album art search	Borítókeresés tesztelése
+Tests each server with the song that's playing and shows the exact error	Minden szervert tesztel az éppen szóló dallal, és megmutatja a pontos hibát
+Album art test	Borítóteszt
+Saved to StradaDiag/caratulas.txt	Mentve ide: StradaDiag/caratulas.txt
+Navigate here	Navigálás ide
+Car position	Az autó helyzete
+Bottom: while navigating, see more of the road ahead (with the map in direction of travel)	Lent: navigáció közben többet látsz az előtted lévő útból (haladási irányú térképpel)
+Center	Középen
+Bottom	Lent
+Welcome at startup	Üdvözlés indításkor
+A light glides behind the logo and the name, everything lights up and it greets you (about 7 seconds). Tap it to skip	Egy fény suhan el a logó és a név mögött, minden kivilágosodik, és köszönt (kb. 7 másodperc). Koppints a kihagyáshoz
+Voice greeting	Hangos köszöntés
+Uses the screen's voice, no internet needed. If there's no voice for your language, only the text appears	A kijelző hangjával, internet nélkül. Ha nincs hang a nyelvedhez, csak a szöveg jelenik meg
+Watch the welcome	Üdvözlés megtekintése
+To be greeted by name, enter it in Your vehicle → Your name	Hogy a neveden köszöntsön, írd be: Járműved → A neved
+No voice was found on this screen	Ezen a kijelzőn nem található hang
+There's no voice for this language on this screen: only the text is shown	Ehhez a nyelvhez nincs hang ezen a kijelzőn: csak a szöveg látszik
+Export the factory Bluetooth app	Gyári Bluetooth-alkalmazás exportálása
+If Bluetooth music doesn't show on the home screen: save that app to a .zip file (on the screen or a USB drive) so you can send it and Crux can learn to read it. No ADB needed	Ha a Bluetooth-zene nem jelenik meg a kezdőképernyőn: mentsd az alkalmazást egy .zip fájlba (a kijelzőre vagy pendrive-ra), küldd el, és a Crux megtanulja olvasni. ADB nélkül
+Export Bluetooth app	Bluetooth-alkalmazás exportálása
+No factory Bluetooth apps were found	Nem található gyári Bluetooth-alkalmazás
+All factory Bluetooth and music apps (recommended)	Minden gyári Bluetooth- és zenealkalmazás (ajánlott)
+detected	észlelve
+Which app should be exported?	Melyik alkalmazást exportáljam?
+Where should the file be saved?	Hová mentsem a fájlt?
+Couldn't export	Nem sikerült exportálni
+Couldn't save the file	Nem sikerült menteni a fájlt
+Attach that .zip file to your GitHub report (or to the message where you were asked for it). If it's larger than 25 MB, upload it to Google Drive and share the link.	Csatold ezt a .zip fájlt a GitHub-bejelentésedhez (vagy ahhoz az üzenethez, amelyben kérték). Ha nagyobb 25 MB-nál, töltsd fel a Google Drive-ra, és oszd meg a linket.
+Export ready	Az exportálás kész
+Clean cards in three columns with your accent color: a tall player with big cover art (it slides away to one side and the map grows), the map with your city, a large clock, the weather for the coming days and your next maintenance with three app shortcuts. The app bar goes at the bottom or on one side.	Letisztult kártyák három oszlopban a kiemelőszíneddel: magas lejátszó nagy borítóval (oldalra elrejthető, és a térkép megnő), a térkép a városoddal, nagy óra, a következő napok időjárása és a következő karbantartás három alkalmazás-parancsikonnal. Az alkalmazássáv alul vagy oldalt kap helyet.
+Shortcut	Parancsikon
+Change app	Alkalmazás cseréje
+Remove shortcut	Parancsikon eltávolítása
+Couldn't open the app. Long-press it to choose another one.	Nem sikerült megnyitni az alkalmazást. Tartsd lenyomva, és válassz másikat.
+It's hidden in App bar → Bar layout. On the sides, the cards reach all the way down.	El van rejtve: Alkalmazássáv → Sáv elrendezése. Oldalt a kártyák egészen lenyúlnak.
+On the sides, the cards reach all the way down.	Oldalt a kártyák egészen lenyúlnak.
+A pill-shaped dashboard with your accent color: the sporty speedometer and the map in circles with the logo in the middle, plus the time, weather and date on its tab. Swipe the pill to enlarge the map or watch a video. Below, the player with round cover art and your upcoming maintenance (swap their sides). The app bar goes on one side or at the bottom.	Tabletta alakú műszerfal a kiemelőszíneddel: a sportos sebességmérő és a térkép körökben, középen a logóval, a lapján pedig az idő, az időjárás és a dátum. Húzd el a tablettát a térkép nagyításához vagy egy videóhoz. Alul a lejátszó kerek borítóval és a következő karbantartásaid (oldaluk felcserélhető). Az alkalmazássáv oldalt vagy alul lehet.
+Upcoming maintenance	Következő karbantartások
+Maintenance goes on the other side.	A karbantartások a másik oldalra kerülnek.
+On one side or along the bottom.	Oldalt vagy legalul.
+It's hidden in App bar → Bar layout.	El van rejtve: Alkalmazássáv → Sáv elrendezése.
+Edit icon	Ikon szerkesztése
+Same for both themes	Ugyanaz mindkét témában
+One for each theme	Mindegyik témához külön
+Tap an icon to change it. A square PNG with a transparent background works best	Koppints egy ikonra a cseréjéhez. Legjobb egy négyzet alakú, átlátszó hátterű PNG-kép
+Icon for both themes	Ikon mindkét témához
+Icon for the light theme	Ikon a világos témához
+Icon for the dark theme	Ikon a sötét témához
+Original icon	Eredeti ikon
+Choose the image	Válaszd ki a képet
+Looking for images…	Képek keresése…
+Opening the image…	Kép megnyitása…
+No images found (.png/.jpg). Copy them to the USB drive or to Download.	Nem található kép (.png/.jpg). Másold őket a pendrive-ra vagy a Download mappába.
+Couldn't save the icon	Nem sikerült menteni az ikont
+Map mode	Térkép módja
+Separate from the interface theme. Auto: by schedule. System: follows the screen's dark mode	A felület témájától külön. Auto: időbeosztás szerint. Rendszer: a kijelző sötét módját követi
+Same as the interface	Mint a felület
+Dark map from	Sötét térkép ettől
+Light map from	Világos térkép ettől
+Your dashboard's unit, for oil and maintenance (e.g. an imported car that shows miles)	A műszerfalad egysége, az olajhoz és a karbantartásokhoz (pl. mérföldet mutató importautó)
+Same as speed	Mint a sebesség
+Play when opened	Lejátszás megnyitáskor
+Asks the app to start playing. Almost all music apps accept it; some factory radios don't	Megkéri az alkalmazást, hogy kezdjen lejátszani. Szinte minden zenealkalmazás elfogadja; néhány gyári rádió nem
+You didn't choose an image: the icon stays as it was. Tap Light or Dark to choose one	Nem választottál képet: az ikon marad a régi. Koppints a Világos vagy Sötét gombra, hogy válassz egyet
+Beware of scams	Vigyázz a csalásokkal
+Crux is free and not for sale. stradaos.com and similar sites are not ours: don't pay or download anything there. The only official sources are:	A Crux ingyenes, és nem eladó. A stradaos.com és a hasonló oldalak nem a mieink: ne fizess és ne tölts le onnan semmit. Az egyetlen hivatalos források:
+If there is ever a new website, we'll announce it here and wherever we've always promoted Crux.	Ha egyszer lesz új weboldal, itt jelentjük be, és ott, ahol mindig is népszerűsítettük a Crux-t.
+Official download	Hivatalos letöltés
+Crux is free. Only download it from GitHub or from our website	A Crux ingyenes. Csak a GitHubról vagy a weboldalunkról töltsd le
+Crux is free and not for sale. The only official sources are GitHub (github.com/lordnordic-debug/Crux) and our website:	A Crux ingyenes, és nem eladó. Az egyetlen hivatalos források a GitHub (github.com/lordnordic-debug/Crux) és a weboldalunk:
+In {} the player sits on the map	A(z) {} témában a lejátszó a térképen van
+In {} the cards have a fixed place	A(z) {} témában a kártyák helye rögzített
+{} always shows your vehicle	A(z) {} mindig mutatja a járművedet
+{} has no vehicle card	A(z) {} témában nincs járműkártya
+{} has its own speedometer	A(z) {} témának saját sebességmérője van
+In {} you navigate with “Go to…” on the map	A(z) {} témában a térkép „Ugrás ide…” mezőjével navigálsz
+The {} bar has no room for names	A(z) {} sávjában nincs hely a neveknek
+{} has its own maintenance card	A(z) {} témának saját karbantartási kártyája van
+Theme in use: {}	Használt téma: {}
+Dimmed options don't change anything with this theme. They work again if you change themes.	A halványított beállítások ennél a témánál nem változtatnak semmit. Témaváltás után újra működnek.
+Change theme	Téma cseréje
+With a premium theme, the bar is either shown or hidden. Its side is below if the theme allows it	Prémium témánál a sáv vagy látszik, vagy rejtve van. Az oldala lent van, ha a téma engedi
+Shown	Látható
+Bar position	A sáv oldala
+On the driver's side (right-hand drive: Right)	A vezető oldalán (jobbkormányos autó: Jobb)
+In {}, Extra large and Huge look like Large	A(z) {} témában a Nagyon nagy és az Óriási úgy néz ki, mint a Nagy
+Map buttons	Térkép gombjai
+{} settings	{} beállításai
+Display	Kijelző
+Your car	Az autód
+Aurora and Cobalto are free. The others are unlocked with a donation of 5 USD, or 8 USD for two themes. All Crux features remain free.	Az Aurora és a Cobalto ingyenes. A többi 5 USD adománnyal, vagy két téma esetén 8 USD-vel oldható fel. A Crux minden funkciója ingyenes marad.
+Aurora and Cobalto are free. The others are unlocked with a donation. All Crux features remain free.	Az Aurora és a Cobalto ingyenes. A többi adománnyal oldható fel. A Crux minden funkciója ingyenes marad.
+Remove	Eltávolítás
+Map view	Térképnézet
+3D: the map tilts so you see more road ahead (best with «Direction of travel»). If the screen gets slow, go back to 2D	3D: a térkép megdől, és több utat látsz magad előtt (legjobb a «Haladási irány» beállítással). Ha a kijelző lelassul, válts vissza 2D-re
+Street name	Utcanév
+Below the car, like in Waze. With the offline map it comes from the .map file; otherwise it is looked up online	Az autó alatt, mint a Waze-ben. Offline térképpel a .map fájlból jön, különben interneten kérdezi le
+3D (tilted) map and street name	3D (döntött) térkép és utcanév
+street name from the offline map	utcanév az offline térképből
+street name online (Photon)	utcanév interneten (Photon)
+Phone screen	Telefon képernyője
+Enlarge	Nagyítás
+Phone screen settings	Telefon képernyő beállításai
+Off in Settings → Connection	Kikapcsolva: Beállítások → Kapcsolat
+Looking for phones on the network…	Telefonok keresése a hálózaton…
+This screen: %s	Ez a képernyő: %s
+See and use your phone here: maps, music or any app you like	Lásd és használd itt a telefonodat: térkép, zene vagy bármely alkalmazás
+No network: connect the screen to Wi-Fi	Nincs hálózat: csatlakoztasd a képernyőt Wi-Fi-hez
+iPhone: not for now. With iPhone use CarPlay (adapter); with Android you can also use Android Auto.	iPhone: egyelőre nem. iPhone-nal használd a CarPlayt (adapter); Androiddal az Android Auto is jó.
+Install Crux Link	Telepítsd a Crux Linket
+On your Android phone (5 or newer): scan the code or go to the Crux website.	Android telefonodon (5 vagy újabb): olvasd be a kódot, vagy nyisd meg a Crux oldalát.
+Connect both to the same network	Csatlakoztasd mindkettőt ugyanahhoz a hálózathoz
+Easiest: the screen connects to the phone's hotspot.	A legegyszerűbb: a képernyő a telefon hotspotjára csatlakozik.
+Tap “Cast” on the phone	Koppints a telefonon a „Küldés” gombra
+Android asks for permission every time. Sound keeps going through the car's Bluetooth.	Az Android minden alkalommal engedélyt kér. A hang továbbra is az autó Bluetooth-án szól.
+Different Crux Link version: update both apps	Eltérő Crux Link-verzió: frissítsd mindkét alkalmazást
+That app is not the official Crux Link	Ez az alkalmazás nem a hivatalos Crux Link
+See your Android phone here with the Crux Link app, over Wi-Fi	Lásd itt Android telefonodat a Crux Link alkalmazással, Wi-Fin keresztül
+Open the phone panel	Telefonpanel megnyitása
+Also with the edge tab or a “Phone” button on the bar	A szélen lévő füllel vagy a sáv „Telefon” gombjával is
+On the side opposite the vehicle panel	A jármű panellel ellentétes oldalon
+This screen's address	A képernyő címe
+In case the phone doesn't find it by itself: type it in Crux Link	Ha a telefon nem találja meg magától: írd be a Crux Linkben
+No network	Nincs hálózat
+Download Crux Link	Crux Link letöltése
+The free app for your phone (Android 5 or newer)	Ingyenes alkalmazás a telefonra (Android 5 vagy újabb)
+Install Crux Link on your Android phone to see its screen here.	Telepítsd a Crux Linket Android telefonodra, hogy itt lásd a képernyőjét.
+Phone connected: open it with the edge tab	Telefon csatlakoztatva: nyisd meg a széli füllel
+Turn on “Phone screen” to use Crux Link	Kapcsold be a „Telefon képernyője” opciót a Crux Linkhez
+Cards next to the phone	Kártyák a telefon mellett
+Weather, speed and shortcuts next to the video	Időjárás, sebesség és parancsikonok a videó mellett
+Switch sound to Bluetooth	Hang átváltása Bluetoothra
+When the phone connects, briefly opens “Bluetooth Audio” so the sound plays through the car	A telefon csatlakozásakor rövid időre megnyitja a „Bluetooth audio” alkalmazást, hogy a hang az autóból szóljon
+While driving, use the phone screen only for maps, music and calls. Don't watch videos or play games: it's dangerous and illegal in many countries.	Vezetés közben a telefon képernyőjét csak térképhez, zenéhez és hívásokhoz használd. Ne nézz videót és ne játssz: veszélyes, és sok országban tilos.
+Recents	Legutóbbiak
+Update Crux Link to control your phone from here	Frissítsd a Crux Linket, hogy innen vezérelhesd a telefont
+Your phone needs Android 7 or newer to be controlled from here	A telefonnak Android 7 vagy újabb kell ahhoz, hogy innen vezérelhető legyen
+To control your phone from here, turn on touch control in Crux Link	Ha innen szeretnéd vezérelni a telefont, kapcsold be az érintéses vezérlést a Crux Linkben
+Rotate phone	Telefon elforgatása
+To rotate your phone from here, allow “Display over other apps” in Crux Link	Ha innen szeretnéd elforgatni a telefont, engedélyezd a Crux Linkben a „Megjelenítés más alkalmazások felett” lehetőséget
+Phone in landscape: apps that only work in portrait may look odd	Fekvő telefon: a csak álló módban működő appok furcsán nézhetnek ki
+Phone back to normal	Telefon az eredeti állásban
+No phone	Nincs telefon
+Mirage Glass wallpaper	Mirage Glass háttérkép
+It shows behind the glass. Pick one of ours or your own image.	Az üveg mögött látszik. Válassz egy beépítettet vagy saját képet.
+Liquid	Folyékony
+Boreal	Sarki fény
+Ocean	Óceán
+Dunes	Dűnék
+Neon	Neon
+Forest	Erdő
+Your image	Saját kép
+Storage or USB	Tárhely vagy USB
+Choose image…	Kép választása…
+Glass	Üveg
+Soft	Enyhe
+Strong	Erős
+Darken the wallpaper	Háttér sötétítése
+A little	Kicsit
+Wallpaper	Háttérkép
+Behind the glass. Also by long-pressing an empty spot on the home screen	Az üveg mögött. Hosszan nyomva a kezdőképernyő egy üres részét is
+Phone window	Telefon ablaka
+With no phone connected it shows the live map	Csatlakoztatott telefon nélkül az élő térképet mutatja
+In {} the window shows the map or your phone	A(z) {} ablaka a térképet vagy a telefonodat mutatja
+Glass cards over the wallpaper you choose (9 included or your own image). The Crux Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.	Üvegkártyák a választott háttérképen (9 beépített vagy saját kép). A Crux Link telefonablaka oldalt van, telefon nélkül az élő térképet mutatja. Az idő, az időjárás, a sebességmérő három stílusban és a lejátszó a borítóval az üveg mögött. Hosszan nyomd meg a háttér egy üres részét a cseréjéhez.
+Aurora and Cobalto are free. The others are a one-time purchase on Google Play. All Crux features stay free.	Az Aurora és a Cobalto ingyenes. A többit egyszer kell megvenni a Google Playen. A Crux minden funkciója ingyenes marad.
+Crux is free. Download it only from Google Play, GitHub or our website	A Crux ingyenes. Csak a Google Playről, a GitHubról vagy a weboldalunkról töltsd le
+The only official sources of Crux are Google Play, GitHub (github.com/lordnordic-debug/Crux) and our website. This is Crux on Google Play:	A Crux egyetlen hivatalos forrásai a Google Play, a GitHub (github.com/lordnordic-debug/Crux) és a weboldalunk. Ez a Crux a Google Playen:
+If you enjoy Crux, give it a star on GitHub.	Ha tetszik a Crux, adj neki egy csillagot a GitHubon.
+To install it, open “{}” with the screen's file manager.	A telepítéshez nyisd meg a(z) „{}” fájlt a kijelző fájlkezelőjével.
+Add folder…	Mappa hozzáadása…
+Choose your videos folder (in the memory or on a USB drive) in Settings → Map & weather → Video folder.	Válaszd ki a videóid mappáját (a memóriában vagy egy USB-n) itt: Beállítások → Térkép és időjárás → Videómappa.
+Tap to choose your videos folder (in the memory or on a USB drive)	Koppints a videóid mappájának kiválasztásához (a memóriában vagy egy USB-n)
+Couldn't open the folder	Nem sikerült megnyitni a mappát
+Restore Google Play purchases	Google Play-vásárlások visszaállítása
+Your payment is pending. When Google confirms it, the theme unlocks by itself.	A fizetésed függőben van. Amikor a Google megerősíti, a téma magától feloldódik.
+Check now	Ellenőrzés most
+Connecting to Google Play…	Csatlakozás a Google Playhez…
+Buy {} once with Google Play. It's yours forever on every screen and phone with your Google account.	Vásárold meg egyszer a(z) {} témát a Google Playen. Örökre a tiéd minden kijelzőn és telefonon a Google-fiókoddal.
+All Crux features are still free.	A Crux minden funkciója továbbra is ingyenes.
+Buy · {}	Vásárlás · {}
+Buy	Vásárlás
+Restore purchases	Vásárlások visszaállítása
+Payment pending	Függő fizetés
+{} is yours. Thanks for supporting Crux.	A(z) {} a tiéd. Köszönjük, hogy támogatod a Crux-t.
+Looking for your purchases on Google Play…	Vásárlásaid keresése a Google Playen…
+We didn't find any themes bought with this Google account.	Ezzel a Google-fiókkal nem vásároltál témát.
+Done: you have 1 theme purchased.	Kész: 1 megvásárolt témád van.
+Done: you have {} themes purchased.	Kész: {} megvásárolt témád van.
+This theme isn't on sale on Google Play yet. Try again later.	Ez a téma még nem kapható a Google Playen. Próbáld később.
+No connection to Google Play. Check the internet and try again.	Nincs kapcsolat a Google Playjel. Ellenőrizd az internetet, és próbáld újra.
+Google Play isn't available on this device or account. Open Play Store, sign in and try again.	A Google Play nem érhető el ezen az eszközön vagy fiókban. Nyisd meg a Play Áruházat, jelentkezz be, és próbáld újra.
+Google Play couldn't complete the purchase. Try again; you weren't charged.	A Google Play nem tudta befejezni a vásárlást. Próbáld újra; nem lett terhelés.

@@ -12,6 +12,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.LruCache;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
 import android.view.View;
 
 import java.io.File;
@@ -26,6 +29,11 @@ import java.util.LinkedList;
  *
  * Movimiento: el GPS da una posición por segundo; entre una y otra la posición y el rumbo se interpolan y el mapa
  * se redibuja a ~30 cuadros por segundo, para que la flecha avance suave y no a saltos.
+ *
+ * Dos modos (2.35): «Seguir» (centrado en el carro, como siempre) y «Explorar» (se entra tocando el mapa: se arrastra
+ * con el dedo, se acerca o aleja con dos dedos, doble toque o los botones + y −, del zoom 4 —todo el país— al máximo de
+ * la fuente). En «Explorar» el norte queda arriba; el botón de centrar vuelve a «Seguir», y con el carro andando vuelve
+ * solo tras {@link #RETURN_MS} sin tocarlo.
  */
 public class LiveMapView extends View {
     // proveedores en orden: si uno falla en esta pantalla (TLS antiguo, bloqueo), se prueba el siguiente
@@ -66,23 +74,51 @@ public class LiveMapView extends View {
 
     /** Abre (o cierra) el mapa sin conexión según el ajuste «map_file». */
     static void loadFile(Context c) {
+        if (Canal.PLAY) Store.init(c);
         String p = c.getSharedPreferences("launcher", 0).getString("map_file", "");
         if (p.length() == 0) {
             if (fileMap != null) { fileMap.close(); mem.evictAll(); }
             fileMap = null; fileErr = null;
             return;
         }
-        if (fileMap != null && fileMap.file.getAbsolutePath().equals(p)) return;
+        if (fileMap != null && fileMap.id.equals(p)) return;
         if (fileMap != null) fileMap.close();
         mem.evictAll();   // otro archivo: lo ya dibujado no sirve
         fileMap = null;
         try {
-            fileMap = OfflineMap.open(new File(p));
+            fileMap = Canal.PLAY && Store.isContent(p) ? OfflineMap.open(android.net.Uri.parse(p)) : OfflineMap.open(new File(p));
             fileErr = null;
         } catch (Throwable e) {
             fileErr = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
         }
     }
+
+    // ── «Explorar» (2.35) ──
+    /** Avisa al entrar o salir de «Explorar» (Carbono esconde el reproductor y el clima flotantes). */
+    interface Listener { void onExplore(boolean on); }
+    /** La velocidad de ahora en km/h (GPS o escáner); NaN si no se sabe. La pone Main. */
+    interface Speed { float kmh(); }
+    static Speed speedSrc;
+    static final int MINZ = 4;
+    /** Con el carro andando, vuelve a «Seguir» tras este tiempo sin tocar el mapa (decisión de Andrés: 10 a 15 s). */
+    static final long RETURN_MS = 12000;
+    Listener exploreListener;
+    private boolean exploring, ownButtons, dragExplores = true;
+    /** Centro explorado en coordenadas del mundo (0 a 1 en x y en y, Mercator). */
+    private double eX, eY;
+    private int savedZoom;
+    private boolean savedUserZoom;
+    private long lastTouch;
+    /** Pellizco en curso: escala sobre el zoom entero (entre 0,5 y 2) alrededor del punto entre los dedos. */
+    private float pinch = 1f, pinchX, pinchY;
+    private float ctlTop, ctlBottom, navTopY = -1, navReserve;
+    /** Lado del botón redondo del navegador: 1 derecha, -1 izquierda, 0 no hay. */
+    private int navSide;
+    private int pressedBtn = -1;
+    private final RectF[] btn = {new RectF(), new RectF(), new RectF()};   // +, −, centrar
+    private final Paint btnBg = new Paint(Paint.ANTI_ALIAS_FLAG), btnFg = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private GestureDetector gd;
+    private ScaleGestureDetector sgd;
 
     private final float s;
     private final float radius;
@@ -90,9 +126,15 @@ public class LiveMapView extends View {
     private final File dir;
     private final Handler ui = new Handler(Looper.getMainLooper());
     // compartida entre vistas: al reconstruir el inicio (cambiar un ajuste) no se vuelve a dibujar todo
-    private static final LruCache<Long, Bitmap> mem = new LruCache<Long, Bitmap>(20 * 1024 * 1024) {   // ~20 MB
+    // 2.43: ~20 MB como siempre; si la app tiene mucha memoria (pantallas densas, donde cada tesela del archivo pesa
+    // hasta 4 veces más), hasta 40 MB: la vista inclinada muestra más teselas a la vez
+    private static final LruCache<Long, Bitmap> mem = new LruCache<Long, Bitmap>(memBytes()) {
         @Override protected int sizeOf(Long k, Bitmap b) { return b.getRowBytes() * b.getHeight(); }
     };
+    private static int memBytes() {
+        long max = Runtime.getRuntime().maxMemory();
+        return (int) Math.max(20L * 1024 * 1024, Math.min(40L * 1024 * 1024, max / 8));
+    }
     private final HashSet<Long> pending = new HashSet<Long>();
     private final HashSet<Long> failed = new HashSet<Long>();
     private final LinkedList<Long> queue = new LinkedList<Long>();
@@ -106,6 +148,21 @@ public class LiveMapView extends View {
     private long aStart, aDur = 1, lastFixAt;
     private int zoom = 16;
     private int netErrors;
+
+    // Zoom suave (en «Seguir»): «zoom» es el nivel al que se va; zv es el que se ve, que llega a él en ZOOM_MS (antes
+    // saltaba de golpe, p. ej. al pasar de 70 km/h). Mientras cambia, se agrandan o achican las teselas que ya se estaban
+    // viendo y se piden las del nivel nuevo; lo que falte se cubre con lo que haya en memoria de otro nivel (drawFallback).
+    // En «Explorar» el zoom cambia como hasta ahora (zv = zoom): el pellizco y el doble toque llevan su propia escala.
+    private static final int ZOOM_MS = 800;
+    private float zv = 16, zFrom = 16;
+    private long zStart;
+    // Al terminar, las teselas que se veían se desvanecen encima de las nuevas en FADE_MS, para que los nombres no
+    // cambien de tamaño de golpe. Solo con el mapa opaco: con las teselas translúcidas (Aurora, Cobalto, Faro), dos
+    // capas juntas se verían más oscuras un momento.
+    private static final int FADE_MS = 250;
+    private int lastLv = -1, fadeLv = -1;
+    private long fadeAt;
+    private float lastKmh = Float.NaN;   // última velocidad (para volver al zoom según la velocidad)
 
     private final Paint tile = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final Paint grid = new Paint();
@@ -139,7 +196,23 @@ public class LiveMapView extends View {
 
     // Tema Faro (2.25): dónde va la atribución de OSM (px; alineada a la izquierda), si no se navega.
     private float attrX = -1, attrY = -1;
-    void setAttribution(float x, float y) { attrX = x; attrY = y; invalidate(); }
+    private boolean attrCenter;
+    void setAttribution(float x, float y) { attrX = x; attrY = y; attrCenter = false; attrMaxW = 0; invalidate(); }
+    /** Sport Cockpit: la atribución centrada en x (dentro del círculo o de la píldora). */
+    void setAttributionCentered(float x, float y) { setAttributionCentered(x, y, 0); }
+    /** Igual, pero sin pasar de maxW px: se achica o va en dos líneas (el círculo de Sport Cockpit, con el mapa sin conexión). */
+    void setAttributionCentered(float x, float y, float maxW) { attrX = x; attrY = y; attrCenter = true; attrMaxW = maxW; invalidate(); }
+    private float attrMaxW;
+
+    // Sport Cockpit (2.40): el mapa llena la píldora, pero en «Cabina» solo se ve por un hueco redondo. El carro se
+    // centra en ese hueco (focus, en px); el hueco crece hasta la píldora y el centro lo sigue cuadro a cuadro.
+    private boolean focusOn;
+    private float fL, fT, fR, fB;
+    void setHoleFocus(float l, float t, float r, float b) {
+        focusOn = true; fL = l; fT = t; fR = r; fB = b;
+        invalidate();
+    }
+    void clearHoleFocus() { if (focusOn) { focusOn = false; invalidate(); } }
 
     // Tema Cobalto: el mapa se difumina hacia un borde (1 = derecha, 2 = abajo) hasta quedar en el fondo.
     private int fadeEdge;
@@ -201,9 +274,9 @@ public class LiveMapView extends View {
         deleteOld(new File(c.getCacheDir(), "tiles"));
         deleteOld(new File(c.getCacheDir(), "tiles_v2"));
         bright = c.getSharedPreferences("launcher", 0).getInt("map_bright", 1);
-        grid.setColor(Main.LIGHT ? 0xFFD5D9E0 : 0xFF22252C);
+        grid.setColor(Main.MAP_LIGHT ? 0xFFD5D9E0 : 0xFF22252C);
         grid.setStrokeWidth(Math.max(1, s));
-        text.setColor(Main.LIGHT ? 0x99000000 : 0x99FFFFFF);
+        text.setColor(Main.MAP_LIGHT ? 0x99000000 : 0x99FFFFFF);
         text.setTextSize(10 * s);
         corner.setColor(Main.BG);
         routeOut.setStyle(Paint.Style.STROKE);
@@ -231,26 +304,144 @@ public class LiveMapView extends View {
             if (saved > 0 && saved < URLS.length) provider = saved;
         }
         loadFile(c);
+        tilt3d = sp.getBoolean("map_tilt", false);
+        roadLabel = sp.getBoolean("map_road_name", true);
+        RoadName.onChange = new Runnable() { public void run() { invalidate(); } };
+        roadBg.setStyle(Paint.Style.FILL);
+        roadTxt.setTextSize(14 * s);
+        roadTxt.setFakeBoldText(true);
     }
 
     private final android.content.SharedPreferences sp;
 
+    // ── 2.43 (#62): vista inclinada («3D») ──
+    // El plano del mapa se inclina hacia atrás alrededor del carro (perspectiva con una Matrix: la GPU la dibuja igual
+    // que el giro, sin capas por software). Solo siguiendo al carro: explorando queda plano. En Sport Cockpit se
+    // inclina también dentro del círculo de Cabina y de la píldora (la cámara se mide con el hueco, no con la vista). Al entrar y salir se inclina poco a poco. Con la vista inclinada el carro baja
+    // un poco (se ve más camino por delante) y arriba el mapa se desvanece hacia el fondo, donde las teselas lejanas
+    // se ven chicas.
+    static boolean tilt3d;
+    static final float TILT = 42f;
+    private float tiltV;          // inclinación que se ve ahora (0..TILT)
+    private long tiltAt;
+    private boolean tiltMoving;
+    private final android.graphics.Matrix tiltM = new android.graphics.Matrix(), tiltInv = new android.graphics.Matrix();
+    private final float[] tiltVals = new float[9], tiltPts = new float[8];
+    private boolean viewTilt;
+    private final Paint horizon = new Paint();
+    private int horizonColor, horizonH;
+
+    /** Matriz de la inclinación t (grados) alrededor de (cx, cy), con la cámara a d px. */
+    private void tiltMatrix(float t, float cx, float cy, float d) {
+        double r = Math.toRadians(t);
+        tiltVals[0] = 1; tiltVals[1] = 0; tiltVals[2] = 0;
+        tiltVals[3] = 0; tiltVals[4] = (float) Math.cos(r); tiltVals[5] = 0;
+        tiltVals[6] = 0; tiltVals[7] = (float) (-Math.sin(r) / d); tiltVals[8] = 1;
+        tiltM.setValues(tiltVals);
+        tiltM.preTranslate(-cx, -cy);
+        tiltM.postTranslate(cx, cy);
+    }
+
+    /** Inclinación de este cuadro: va hacia «want» con un deslizamiento suave (tiltMoving = hace falta otro cuadro). */
+    private float stepTilt(boolean want, long now) {
+        float target = want ? TILT : 0;
+        long dt = Math.min(50, Math.max(0, now - tiltAt));
+        tiltAt = now;
+        tiltV += (target - tiltV) * (1f - (float) Math.exp(-dt / 140.0));
+        if (Math.abs(target - tiltV) < 0.3f) tiltV = target;
+        tiltMoving = tiltV != target;
+        return tiltV;
+    }
+
+    // ── 2.43 (#85): nombre de la calle debajo de la flecha ──
+    static boolean roadLabel = true;
+    private final Paint roadBg = new Paint(Paint.ANTI_ALIAS_FLAG), roadTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF roadR = new RectF();
+
+    /**
+     * Etiqueta con el nombre de la vía, centrada debajo del carro (x, y). Si abajo no cabe (panel de Android Auto,
+     * el reproductor de Carbono, el borde del hueco de Cabina) va encima; si tampoco, no se dibuja.
+     */
+    private void drawRoadName(Canvas c, float x, float y, float w, float h) {
+        String n = RoadName.current();
+        if (n == null) return;
+        float l = leftInset + 8 * s, r = w - rightInset - 8 * s;
+        float bottom = h - Math.max(coverB, ctlBottom) - 6 * s, top = 6 * s;
+        if (fadeEdge == 2 && fadeLen > 0) bottom = Math.min(bottom, h - fadeLen * 0.55f);
+        if (focusOn) { l = Math.max(l, fL + 6 * s); r = Math.min(r, fR - 6 * s); top = fT + 6 * s; bottom = Math.min(bottom, fB - 6 * s); }
+        float maxW = Math.min(r - l, Math.min(380 * s, (w - leftInset - rightInset) * 0.7f));
+        float padX = 12 * s, ph = 28 * s;
+        if (maxW < 90 * s) return;
+        roadTxt.setTextSize(14 * s);
+        String t = android.text.TextUtils.ellipsize(n, new android.text.TextPaint(roadTxt), maxW - 2 * padX, android.text.TextUtils.TruncateAt.END).toString();
+        if (t.length() == 0) return;
+        float tw = roadTxt.measureText(t), pw = tw + 2 * padX;
+        float py = y + 27 * s;
+        if (py + ph > bottom) py = y - 30 * s - ph;   // abajo no cabe: encima del carro
+        if (py < top || py + ph > bottom) return;
+        float px = Math.max(l, Math.min(r - pw, x - pw / 2f));
+        roadR.set(px, py, px + pw, py + ph);
+        boolean light = Main.MAP_LIGHT;
+        roadBg.setColor(light ? 0xF2FFFFFF : 0xEB1C1E23);
+        c.drawRoundRect(roadR, ph / 2f, ph / 2f, roadBg);
+        roadBg.setColor(light ? 0x22000000 : 0x33FFFFFF);
+        roadBg.setStyle(Paint.Style.STROKE);
+        roadBg.setStrokeWidth(Math.max(1, s));
+        c.drawRoundRect(roadR, ph / 2f, ph / 2f, roadBg);
+        roadBg.setStyle(Paint.Style.FILL);
+        roadTxt.setColor(light ? 0xFF1A1D24 : 0xFFFFFFFF);
+        Paint.FontMetrics fm = roadTxt.getFontMetrics();
+        c.drawText(t, px + padX, py + ph / 2f - (fm.ascent + fm.descent) / 2f, roadTxt);
+    }
+
     @Override
     protected void onSizeChanged(int w, int h, int ow, int oh) {
         super.onSizeChanged(w, h, ow, oh);
+        buildCorners(w, h);
+    }
+
+    private void buildCorners(float w, float h) {
         corners.reset();
         corners.setFillType(Path.FillType.EVEN_ODD);
         corners.addRect(-2, -2, w + 2, h + 2, Path.Direction.CW);
-        corners.addRoundRect(new RectF(0, 0, w, h), radius, radius, Path.Direction.CW);
+        float l = Math.min(leftInset, Math.max(0, w - 2 * radius));
+        float r = Math.max(l + 2 * radius, w - Math.min(rightInset, Math.max(0, w - 2 * radius)));
+        corners.addRoundRect(new RectF(l, 0, Math.min(w, r), h), radius, radius, Path.Direction.CW);
+    }
+
+    // Premium Cards (2.39): el reproductor tapa la parte izquierda del mapa. Ahí no se ve el mapa (queda el fondo del
+    // tema, con su esquina redonda en el borde nuevo) y el carro se centra en lo que sí se ve. Al esconder el
+    // reproductor, Main baja el valor cuadro a cuadro y el mapa «crece» hacia la izquierda sin rearmar la vista.
+    private float leftInset;
+
+    void setLeftInset(float px) {
+        px = Math.max(0, px);
+        if (px == leftInset) return;
+        leftInset = px;
+        buildCorners(getWidth(), getHeight());
+        invalidate();
+    }
+
+    float leftInset() { return leftInset; }
+
+    // 2.42 (#91): Premium Cards con el reproductor a la derecha: lo mismo, tapando la parte derecha del mapa
+    private float rightInset;
+
+    void setRightInset(float px) {
+        px = Math.max(0, px);
+        if (px == rightInset) return;
+        rightInset = px;
+        buildCorners(getWidth(), getHeight());
+        invalidate();
     }
 
     private File tileFile(int pv, int layer, int z, int x, int y) {
-        return new File(dir, pv + "_" + layer + "_" + z + "_" + x + "_" + y + (Main.LIGHT && pv == 5 ? "L" : "") + ".png");
+        return new File(dir, pv + "_" + layer + "_" + z + "_" + x + "_" + y + (Main.MAP_LIGHT && pv == 5 ? "L" : "") + ".png");
     }
 
     /** Clave de una tesela: capa, estilo (claro/oscuro y brillo), fuente, zoom, x, y. */
     private long key(int layer, int pv, int z, int x, int y) {
-        int style = (Main.LIGHT ? 4 : 0) | (bright & 3);
+        int style = (Main.MAP_LIGHT ? 4 : 0) | (bright & 3);
         return ((long) layer << 61) | ((long) style << 58) | ((long) pv << 55) | ((long) z << 48) | ((long) x << 24) | (long) y;
     }
 
@@ -305,6 +496,17 @@ public class LiveMapView extends View {
         }}).start();
     }
 
+    // 2.43: fluidez medida en la pantalla (cuadros seguidos mientras el mapa se mueve), para comparar 2D y 3D
+    private final long[] fpsMs = new long[2];
+    private final int[] fpsN = new int[2];
+    private long lastDrawAt;
+    private int lastTiles;
+
+    private String fps(int i, String name) {
+        if (fpsN[i] < 30) return "";
+        return "\nFrames per second moving (" + name + "): " + Math.round(1000.0 * fpsN[i] / Math.max(1, fpsMs[i]));
+    }
+
     public String diag() {
         int cached = 0;
         File[] fs = dir.listFiles();
@@ -319,6 +521,8 @@ public class LiveMapView extends View {
                 + "\nProvider: " + NAMES[provider]
                 + (okCount == 0 && rounds > 0 ? " · no source responded (" + rounds + " rounds)" : "")
                 + "\nLive traffic: " + (trafficTpl() != null ? "active" : "inactive")
+                + "\nView: " + (tilt3d ? "3D" : "2D") + " · tiles in last frame: " + lastTiles
+                + fps(0, "2D") + fps(1, "3D")
                 + "\nDownloaded tiles: " + okCount + " · cached: " + cached
                 + "\nConsecutive errors: " + netErrors + "\nLast error: " + lastError
                 + "\n\nSources tried:" + sources()
@@ -365,9 +569,50 @@ public class LiveMapView extends View {
         }
         aStart = now;
         lastFixAt = now;
-        if (!userZoom) zoom = speedKmh > 70 ? 15 : speedKmh > 35 ? 16 : 17;
+        lastKmh = speedKmh;
+        // si la posición saltó (primera lectura, sin GPS un rato) el zoom también va directo
+        if (!userZoom && !exploring) zoomTo(autoLevel(speedKmh), !snap);
         trimDisk();
         invalidate();
+    }
+
+    /**
+     * Zoom según la velocidad: 17 en ciudad, 16 desde 35 km/h y 15 desde 70. Para volver a acercar hay que bajar de
+     * 30 y 65 (5 km/h menos): así, andando justo alrededor de un límite (35 en ciudad), el zoom no va y viene.
+     */
+    /** Sport Cockpit: en el círculo de «Cabina» el zoom automático va un nivel más lejos (se ven más calles). */
+    private int zoomBias;
+    void setZoomBias(int b) {
+        if (b == zoomBias) return;
+        zoomBias = b;
+        if (!userZoom && !exploring && !Double.isNaN(tLat)) { zoomTo(autoLevel(lastKmh), true); invalidate(); }
+    }
+
+    private int autoLevel(float kmh) {
+        int near = (kmh > 70 ? 15 : kmh > 35 ? 16 : 17) + zoomBias;   // lo más cerca que puede estar a esta velocidad
+        int far = (kmh > 65 ? 15 : kmh > 30 ? 16 : 17) + zoomBias;    // lo más lejos (con el margen); entre los dos, se queda
+        return Math.max(far, Math.min(zoom, near));
+    }
+
+    /** Va al nivel z: con anim, desde el zoom que se ve ahora (también si iba a medio camino); si no, de golpe. */
+    private void zoomTo(int z, boolean anim) {
+        if (z == zoom && (anim || zv == z)) return;   // ya va hacia ahí: no se reinicia (el GPS llama cada segundo)
+        long now = SystemClock.uptimeMillis();
+        stepZoom(now);
+        zoom = z;
+        zFrom = anim ? zv : z;
+        if (!anim) zv = z;
+        zStart = now;
+        lastLv = fadeLv = -1;
+        invalidate();
+    }
+
+    /** Calcula el zoom que se ve ahora. Devuelve true si todavía va en camino. */
+    private boolean stepZoom(long now) {
+        if (zv == zoom) return false;
+        float t = Math.min(1f, Math.max(0f, (now - zStart) / (float) ZOOM_MS));
+        zv = t >= 1f ? zoom : zFrom + (zoom - zFrom) * t * t * (3 - 2 * t);   // arranca y frena suave
+        return zv != zoom;
     }
 
     /** Calcula la posición que se muestra ahora. Devuelve true si todavía va en camino. */
@@ -388,6 +633,54 @@ public class LiveMapView extends View {
     /** true: el mapa gira según la dirección del carro (arriba = hacia donde vas). false: norte arriba. */
     static boolean headingUp;
 
+    // ── Posición del carro «Abajo» (#68) ──
+    // Durante la navegación y con el mapa según tu dirección, el carro baja hasta ~78 % de lo que se ve del mapa (sin el
+    // panel de abajo ni el letrero de la guía arriba): se ve más camino por delante que por detrás. Sin ruta o con norte
+    // arriba queda donde estuvo siempre (con norte arriba «adelante» puede ser cualquier lado); en «Explorar», como
+    // siempre. Con «Centro», todo como antes. Al empezar o terminar la ruta, o al abrir o cerrar el panel, el carro se
+    // desliza a su nuevo sitio.
+    static boolean carLow;
+    private static final float LOW_AT = 0.78f;
+    private float coverB, lowY = -1;
+    private long lowAt;
+    private boolean lowMoving;   // todavía deslizándose: hace falta otro cuadro
+    private boolean holdLow;     // ruta recién empezada sin seguir al carro: la altura queda quieta hasta autoZoom()
+
+    /**
+     * Main: al empezar una ruta explorando o con zoom a mano, la altura del carro queda quieta para que la vista no se
+     * mueva; baja («Abajo») recién cuando vuelve a «Seguir» (autoZoom).
+     */
+    void holdLow(boolean hold) {
+        holdLow = hold;
+        invalidate();
+    }
+
+    /** Main: px de abajo del mapa que tapa el panel (Android Auto/CarPlay, o el reproductor y el clima de Carbono). */
+    void setBottomCover(float px) {
+        coverB = px;
+        invalidate();
+    }
+
+    /** Altura del carro en pantalla con «Abajo»; cy0 = la de siempre (nunca sube más que ella). */
+    private float lowCy(float cy0, boolean low, float h, long now) {
+        float t = cy0;
+        if (low) {
+            float cover = Math.max(coverB, fadeEdge == 2 ? fadeLen * 0.5f : 0);   // Cobalto vertical: se difumina abajo
+            float top = 84 * s, bottom = h - cover;   // arriba, el letrero de la guía
+            t = Math.max(cy0, Math.min(top + (bottom - top) * LOW_AT, h - 40 * s));
+        }
+        if (holdLow && lowY >= 0) t = lowY;   // esperando a autoZoom(): la vista no se mueve hasta que vuelve a seguir
+        if (lowY < 0) lowY = t;
+        else {   // deslizar: tras un rato sin dibujar, se cuenta como un cuadro (empieza a moverse desde donde estaba)
+            long dt = Math.min(50, Math.max(0, now - lowAt));
+            lowY += (t - lowY) * (1f - (float) Math.exp(-dt / 110.0));
+            if (Math.abs(t - lowY) < 0.5f) lowY = t;
+        }
+        lowAt = now;
+        lowMoving = lowY != t;
+        return lowY;
+    }
+
     /** Toque: cambia el nivel de zoom (14→17). */
     public void cycleZoom() {
         userZoom = true;
@@ -395,45 +688,481 @@ public class LiveMapView extends View {
         invalidate();
     }
 
-    /** Faro: acercar (+1) o alejar (-1) con los botones del mapa. */
-    void zoomBy(int d) { userZoom = true; zoom = Math.max(11, Math.min(18, zoom + d)); invalidate(); }
+    /** Acercar (+1) o alejar (-1) con los botones del mapa (Faro y Carbono, y los de «Explorar»). */
+    void zoomBy(int d) {
+        if (exploring) { lastTouch = SystemClock.uptimeMillis(); zoom = Math.max(MINZ, Math.min(maxZoom(), zoom + d)); invalidate(); return; }
+        userZoom = true; zoomTo(Math.max(11, Math.min(18, zoom + d)), true);
+    }
 
-    /** Faro: botón de centrar: vuelve al zoom automático según la velocidad. */
-    void autoZoom() { userZoom = false; zoom = 16; invalidate(); }
+    /**
+     * Botón de centrar (Faro y Carbono) y al empezar una ruta (backToCar): vuelve a «Seguir» y al zoom según la
+     * velocidad (el que tendría ahora, aunque antes se hubiera alejado o acercado a mano; se desliza hasta él).
+     */
+    void autoZoom() {
+        holdLow = false;   // con «Abajo», el carro baja ahora, al volver a seguirlo
+        if (exploring) follow();
+        userZoom = false;
+        zoomTo(hasFix() ? autoLevel(lastKmh) : 16, true);
+    }
 
-    /** Pruebas: fija el zoom (14–18). */
-    void setZoom(int z) { userZoom = true; zoom = Math.max(10, Math.min(18, z)); invalidate(); }
+    /** true si la vista sigue al carro con el zoom según la velocidad (ni explorando ni con zoom a mano). */
+    boolean isFollowing() { return !exploring && !userZoom; }
+
+    // ── Vuelta suave al carro al empezar una ruta ──
+    // Explorando cerca del carro (p. ej. alejado para elegir el destino con el toque largo), la vista vuelve a él
+    // deslizándose en BACK_MS (posición, giro y altura; el zoom en ZOOM_MS) en vez de saltar. Lejos (más de dos pantallas
+    // o muchos niveles de zoom) salta como follow(): por el camino no habría teselas. El botón de centrar y la vuelta
+    // sola de «Explorar» siguen saltando como siempre.
+    private static final int BACK_MS = 500;
+    private boolean backing;
+    private double backX, backY;   // desfase vista − carro al empezar, en Mercator (0..1)
+    private float backBr, backCy;  // giro de la vista respecto al rumbo y altura del centro, al empezar
+    private long backAt;
+
+    /** Main, al empezar una ruta: como autoZoom(), pero explorando cerca del carro vuelve a él deslizándose. */
+    void backToCar() {
+        if (!exploring || Double.isNaN(dLat)) { autoZoom(); return; }
+        double ox = eX - wx(dLon), oy = eY - wy(dLat);
+        ox -= Math.floor(ox + 0.5);   // por el camino corto (el mundo da la vuelta)
+        int z0 = zoom;
+        double px = Math.hypot(ox, oy) * 256 * s * (1 << z0);   // a cuántos px del centro estaba el carro
+        autoZoom();
+        if (px > 2 * Math.max(getWidth(), getHeight()) || Math.abs(zoom - z0) > 5) return;   // lejos: de golpe
+        long now = SystemClock.uptimeMillis();
+        zFrom = zv = z0; zStart = now; lastLv = fadeLv = -1;   // el zoom, desde el que se exploraba
+        backX = ox; backY = oy;
+        backBr = Float.isNaN(dBr) ? 0 : ((0 - dBr) % 360 + 540) % 360 - 180;   // explorando, norte arriba
+        backCy = getHeight() / 2f;
+        lowY = -1;   // «Abajo»: la altura final ya; el deslizamiento lo lleva backCy
+        backing = true;
+        backAt = now;
+        invalidate();
+    }
+
+    // ── «Navegar hasta aquí» (toque largo) ──
+    private float pressX, pressY;
+    // la vista tal como se dibujó por última vez (para pasar un punto de la pantalla a coordenadas)
+    private double viewFx, viewFy;
+    private int viewN = 1;
+    private float viewTs = 1, viewCx, viewCy = -1, viewBr, viewPinch = 1f, viewPX, viewPY;
+    private boolean viewRot;
+    // alfiler del punto elegido (mientras se pregunta si navegar hasta allí)
+    private double pinLat = Double.NaN, pinLon;
+    private final Paint pinPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path pinPath = new Path();
+    private final RectF rf = new RectF();
+
+    /** Dónde fue el último toque largo, en px de la vista. */
+    float pressX() { return pressX; }
+    float pressY() { return pressY; }
+
+    /** Coordenadas {lat, lon} del último toque largo; null si el mapa aún no se dibujó. */
+    double[] pressedLatLon() { return latLonAt(pressX, pressY); }
+
+    /** Coordenadas {lat, lon} del punto (x, y) de la vista tal como se dibujó por última vez (zoom, giro, pellizco). */
+    double[] latLonAt(float x, float y) {
+        if (viewCy < 0) return null;
+        if (viewPinch != 1f) {   // pellizco en curso: se deshace la escala
+            x = viewPX + (x - viewPX) / viewPinch;
+            y = viewPY + (y - viewPY) / viewPinch;
+        }
+        if (viewTilt) {   // vista inclinada: el punto de la pantalla, llevado al plano del mapa
+            float[] pt = {x, y};
+            tiltInv.mapPoints(pt);
+            x = pt[0]; y = pt[1];
+        }
+        double dx = x - viewCx, dy = y - viewCy;
+        if (viewRot) {   // el mapa está girado -viewBr alrededor del centro: se deshace el giro
+            double r = Math.toRadians(viewBr), cos = Math.cos(r), sin = Math.sin(r);
+            double ux = dx * cos - dy * sin, uy = dx * sin + dy * cos;
+            dx = ux;
+            dy = uy;
+        }
+        double mx = (viewFx + dx / viewTs) / viewN, my = Math.max(0, Math.min(1, (viewFy + dy / viewTs) / viewN));
+        mx -= Math.floor(mx);
+        return new double[]{lat(my), lon(mx)};
+    }
+
+    /** Muestra el alfiler en (lat, lon); NaN lo quita. */
+    void setPin(double lat, double lon) {
+        pinLat = lat;
+        pinLon = lon;
+        invalidate();
+    }
+
+    // ───────────────────────── «Explorar» ─────────────────────────
+
+    boolean isExploring() { return exploring; }
+
+    /** Faro y Carbono traen sus propios botones de zoom y de centrar: el mapa no dibuja los suyos. */
+    void setOwnButtons(boolean own) { ownButtons = own; invalidate(); }
+
+    /** Sin carrusel, arrastrar el mapa también entra a «Explorar»; en el carrusel, arrastrar de lado cambia de página. */
+    void setDragExplores(boolean on) { dragExplores = on; }
+
+    /**
+     * Lo que tapan otras cosas del tema (px), para ubicar los botones de «Explorar»: arriba, abajo (el panel de Android
+     * Auto y CarPlay) y el botón redondo del navegador (lado, dónde empieza y el ancho que ocupa con su margen).
+     */
+    void setControlsInset(float top, float bottom, int navSide, float navTop, float navReserve) {
+        ctlTop = top; ctlBottom = bottom; this.navSide = navSide; navTopY = navTop; this.navReserve = navReserve;
+        invalidate();
+    }
+
+    /** Entra a «Explorar» desde donde está el carro (sin ubicación todavía no hay nada que explorar). */
+    void explore() {
+        if (exploring) return;
+        double la = !Double.isNaN(dLat) ? dLat : tLat, lo = !Double.isNaN(dLon) ? dLon : tLon;
+        if (Double.isNaN(la)) return;
+        eX = wx(lo); eY = wy(la);
+        savedZoom = zoom; savedUserZoom = userZoom;
+        exploring = true;
+        lastTouch = SystemClock.uptimeMillis();
+        ui.removeCallbacks(returnCheck);
+        ui.postDelayed(returnCheck, 1000);
+        if (exploreListener != null) exploreListener.onExplore(true);
+        invalidate();
+    }
+
+    /** Vuelve a «Seguir»: centrado en el carro y con el zoom que tenía antes de explorar. */
+    void follow() {
+        if (!exploring) return;
+        exploring = false;
+        pinch = 1f;
+        zoom = savedZoom; userZoom = savedUserZoom;
+        zv = zFrom = zoom; lastLv = fadeLv = -1;   // la vista salta al carro: el zoom también, sin deslizarse
+        ui.removeCallbacks(returnCheck);
+        if (exploreListener != null) exploreListener.onExplore(false);
+        invalidate();
+    }
+
+    private final Runnable returnCheck = new Runnable() { public void run() {
+        if (!exploring) return;
+        Speed sp = speedSrc;
+        float v = sp != null ? sp.kmh() : Float.NaN;
+        if (!Float.isNaN(v) && v > 5 && SystemClock.uptimeMillis() - lastTouch > RETURN_MS) { follow(); return; }
+        ui.postDelayed(this, 1000);
+    }};
+
+    @Override protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ui.removeCallbacks(returnCheck);
+    }
+
+    private int maxZoom() {
+        OfflineMap fm = fileMap;
+        if (fm != null && (exploring ? fm.contains(lat(eY), lon(eX)) : !Double.isNaN(dLat) && fm.contains(dLat, dLon))) return 18;
+        return MAXZ[provider];
+    }
+
+    static double wx(double lon) { return (lon + 180.0) / 360.0; }
+    static double wy(double lat) {
+        double r = Math.toRadians(Math.max(-85.0511, Math.min(85.0511, lat)));
+        return (1.0 - Math.log(Math.tan(r) + 1.0 / Math.cos(r)) / Math.PI) / 2.0;
+    }
+    static double lon(double x) { return x * 360.0 - 180.0; }
+    static double lat(double y) { return Math.toDegrees(Math.atan(Math.sinh(Math.PI * (1 - 2 * y)))); }
+
+    /** Mueve el centro explorado (px de pantalla, en el sentido contrario al dedo). */
+    private void pan(float dx, float dy) {
+        double k = 256 * s * (double) (1 << zoom) * pinch;
+        eX += dx / k; eY += dy / k;
+        eX -= Math.floor(eX);
+        eY = Math.max(0, Math.min(1, eY));
+        invalidate();
+    }
+
+    /** Cambia el zoom dejando quieto lo que está bajo (px, py). */
+    private void zoomAt(int dz, float px, float py) {
+        int nz = Math.max(MINZ, Math.min(maxZoom(), zoom + dz));
+        if (nz == zoom) return;
+        float cx = leftInset + (getWidth() - leftInset - rightInset) / 2f, cy = getHeight() / 2f;
+        double k0 = 256 * s * (double) (1 << zoom), k1 = 256 * s * (double) (1 << nz);
+        double wxp = eX + (px - cx) / k0, wyp = eY + (py - cy) / k0;
+        eX = wxp - (px - cx) / k1; eY = wyp - (py - cy) / k1;
+        eX -= Math.floor(eX);
+        eY = Math.max(0, Math.min(1, eY));
+        zoom = nz;
+        invalidate();
+    }
+
+    /** Termina el pellizco: queda en el zoom entero más cercano. */
+    private void endPinch() {
+        if (pinch == 1f) return;
+        int dz = pinch >= 1.41f ? 1 : pinch <= 0.71f ? -1 : 0;
+        float p = pinch;
+        pinch = 1f;
+        if (dz != 0) zoomAt(dz, pinchX, pinchY);
+        else invalidate();
+        if (p != 1f) lastTouch = SystemClock.uptimeMillis();
+    }
+
+    private void initGestures() {
+        gd = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
+            @Override public boolean onDown(MotionEvent e) { return true; }
+            @Override public boolean onSingleTapConfirmed(MotionEvent e) { if (!exploring) explore(); return true; }
+            @Override public boolean onDoubleTap(MotionEvent e) {
+                if (!exploring) explore();
+                if (exploring) zoomAt(1, e.getX(), e.getY());
+                return true;
+            }
+            @Override public boolean onScroll(MotionEvent a, MotionEvent b, float dx, float dy) {
+                if (sgd != null && sgd.isInProgress()) return true;
+                if (!exploring) {
+                    if (!dragExplores) return false;
+                    explore();
+                    if (!exploring) return false;
+                    if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                pan(dx, dy);
+                return true;
+            }
+            @Override public void onLongPress(MotionEvent e) {
+                if (sgd != null && sgd.isInProgress()) return;
+                pressX = e.getX(); pressY = e.getY();   // para «Navegar hasta aquí» (Main)
+                performLongClick();
+            }
+        });
+        gd.setIsLongpressEnabled(true);
+        sgd = new ScaleGestureDetector(getContext(), new ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            @Override public boolean onScaleBegin(ScaleGestureDetector d) {
+                if (!exploring) explore();
+                if (!exploring) return false;
+                if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+                pinchX = d.getFocusX(); pinchY = d.getFocusY(); pinch = 1f;
+                return true;
+            }
+            @Override public boolean onScale(ScaleGestureDetector d) {
+                pinch *= d.getScaleFactor();
+                int mz = maxZoom();
+                // pasa de zoom entero sobre la marcha: la escala queda entre 0,5 y 2 (pocas teselas a la vez)
+                while (pinch >= 2f && zoom < mz) { zoomAt(1, pinchX, pinchY); pinch /= 2f; }
+                while (pinch <= 0.5f && zoom > MINZ) { zoomAt(-1, pinchX, pinchY); pinch *= 2f; }
+                if (zoom >= mz) pinch = Math.min(pinch, 1.25f);
+                if (zoom <= MINZ) pinch = Math.max(pinch, 0.8f);
+                lastTouch = SystemClock.uptimeMillis();
+                invalidate();
+                return true;
+            }
+            @Override public void onScaleEnd(ScaleGestureDetector d) { endPinch(); }
+        });
+    }
+
+    private int hitButton(float x, float y) {
+        if (!exploring || ownButtons) return -1;
+        float pad = 6 * s;
+        for (int i = 0; i < btn.length; i++) {
+            RectF r = btn[i];
+            if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) return i;
+        }
+        return -1;
+    }
+
+    @Override public boolean onTouchEvent(MotionEvent e) {
+        if (gd == null) initGestures();
+        int a = e.getActionMasked();
+        lastTouch = SystemClock.uptimeMillis();
+        // explorando, el carrusel no se lleva el arrastre (el mapa se mueve con el dedo)
+        if (a == MotionEvent.ACTION_DOWN && exploring && getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+        if (a == MotionEvent.ACTION_DOWN) { pressedBtn = hitButton(e.getX(), e.getY()); if (pressedBtn >= 0) { invalidate(); return true; } }
+        if (pressedBtn >= 0) {
+            if (a == MotionEvent.ACTION_UP && hitButton(e.getX(), e.getY()) == pressedBtn) {
+                if (pressedBtn == 0) zoomBy(1); else if (pressedBtn == 1) zoomBy(-1); else follow();
+            }
+            if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) { pressedBtn = -1; invalidate(); }
+            return true;
+        }
+        sgd.onTouchEvent(e);
+        gd.onTouchEvent(e);
+        if ((a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) && !sgd.isInProgress()) endPinch();
+        return true;
+    }
+
+    /** Botones de «Explorar» (+, −, centrar), a la derecha y antes del difuminado de Cobalto. */
+    private void drawButtons(Canvas c, float w, float h) {
+        if (!exploring || ownButtons) return;
+        float b = 40 * s, gap = 8 * s, total = 3 * b + 2 * gap;
+        // Cobalto (el mapa se difumina a la derecha): a la izquierda, para no tapar la flecha del carro
+        boolean left = fadeEdge == 1 && fadeLen > 0;
+        int side = left ? -1 : 1;
+        float edge = left ? 12 * s : w - 12 * s;          // borde exterior de la columna
+        float top = ctlTop + 8 * s, bottom = h - ctlBottom - 8 * s;
+        if (fadeEdge == 2 && fadeLen > 0) bottom = Math.min(bottom, h - fadeLen * 0.6f);
+        boolean navHere = navSide == side && navTopY >= 0;
+        float above = navHere ? Math.min(bottom, navTopY - 8 * s) : bottom;
+        float x0, y0;
+        boolean row = false;
+        if (above - top >= total) { x0 = edge; y0 = top + (above - top - total) / 2f; }
+        else if (navHere && bottom - top >= total) { x0 = edge - side * navReserve; y0 = top + (bottom - top - total) / 2f; }
+        else {
+            // tarjeta baja (Aurora): en fila, arriba, corrida al lado del botón del navegador si quedaría a su altura
+            row = true;
+            y0 = top;
+            x0 = navHere && navTopY < y0 + b + 8 * s ? edge - side * navReserve : edge;
+        }
+        for (int i = 0; i < 3; i++) {
+            float bx = row ? x0 - side * i * (b + gap) : x0, by = row ? y0 : y0 + i * (b + gap);
+            if (side > 0) btn[i].set(bx - b, by, bx, by + b); else btn[i].set(bx, by, bx + b, by + b);
+        }
+        btnBg.setColor(Main.MAP_LIGHT ? 0xF2FFFFFF : 0xEB1C1E23);
+        int fg = Main.MAP_LIGHT ? 0xFF1A1D24 : 0xFFFFFFFF;
+        btnFg.setStrokeWidth(2.4f * s);
+        btnFg.setStrokeCap(Paint.Cap.ROUND);
+        for (int i = 0; i < 3; i++) {
+            RectF r = btn[i];
+            btnBg.setAlpha(pressedBtn == i ? 150 : 255);
+            c.drawRoundRect(r, b / 2, b / 2, btnBg);
+            float mx = r.centerX(), my = r.centerY(), l = 8 * s;
+            btnFg.setColor(i == 2 ? Main.RED : fg);
+            btnFg.setStyle(Paint.Style.STROKE);
+            if (i < 2) {
+                c.drawLine(mx - l, my, mx + l, my, btnFg);
+                if (i == 0) c.drawLine(mx, my - l, mx, my + l, btnFg);
+            } else {
+                c.drawCircle(mx, my, 7 * s, btnFg);
+                c.drawLine(mx, my - 11 * s, mx, my - 8 * s, btnFg);
+                c.drawLine(mx, my + 8 * s, mx, my + 11 * s, btnFg);
+                c.drawLine(mx - 11 * s, my, mx - 8 * s, my, btnFg);
+                c.drawLine(mx + 8 * s, my, mx + 11 * s, my, btnFg);
+                btnFg.setStyle(Paint.Style.FILL);
+                c.drawCircle(mx, my, 3 * s, btnFg);
+            }
+        }
+    }
+
+    /** Pruebas: fija el zoom (14–18), de golpe para que la captura salga ya en ese nivel. */
+    void setZoom(int z) { userZoom = true; zoomTo(Math.max(10, Math.min(18, z)), false); }
 
     @Override
     protected void onDraw(Canvas c) {
         float w = getWidth(), h = getHeight();
         boolean bd = syncBackdrop();
         if (bd) c.drawRect(0, 0, w, h, back);
-        else c.drawColor(Main.LIGHT ? 0xFFE8EBF0 : 0xFF15171C);
-        boolean moving = step(SystemClock.uptimeMillis());
+        else c.drawColor(Main.MAP_LIGHT ? 0xFFE8EBF0 : 0xFF15171C);
+        long now = SystemClock.uptimeMillis();
+        if (lastDrawAt > 0 && now - lastDrawAt < 250) {   // cuadro seguido del anterior: cuenta para la fluidez
+            int k = viewTilt ? 1 : 0;
+            fpsMs[k] += now - lastDrawAt; fpsN[k]++;
+            if (fpsN[k] > 600) { fpsMs[k] /= 2; fpsN[k] /= 2; }
+        }
+        lastDrawAt = now;
+        boolean moving = step(now);
+        final boolean ex = exploring;
+        if (ex) { zv = zFrom = zoom; fadeLv = -1; backing = false; }   // explorando, el zoom cambia de golpe como siempre
+        boolean wasZooming = zv != zoom;
+        boolean zooming = stepZoom(now), fading = false;
+        viewCy = -1;
 
-        if (!Double.isNaN(dLat)) {
+        if (ex || !Double.isNaN(dLat)) {
             OfflineMap fm = fileMap;
-            boolean fileHere = fm != null && fm.contains(dLat, dLon);
-            if (!fileHere && zoom > MAXZ[provider]) zoom = MAXZ[provider];
-            int n = 1 << zoom;
-            double fx = (dLon + 180.0) / 360.0 * n;
-            double latR = Math.toRadians(dLat);
-            double fy = (1.0 - Math.log(Math.tan(latR) + 1.0 / Math.cos(latR)) / Math.PI) / 2.0 * n;
-            float ts = 256 * s;                                    // tamaño de tesela en pantalla
-            boolean rot = headingUp && !Float.isNaN(dBr);
-            float cx = w / 2f, cy = Nav.active != null ? (rot ? h * 0.54f : h * 0.50f) : h * 0.42f;
-            int tx0 = (int) Math.floor(fx - cx / ts) - 1, tx1 = (int) Math.floor(fx + (w - cx) / ts) + 1;
-            int ty0 = (int) Math.floor(fy - cy / ts) - 1, ty1 = (int) Math.floor(fy + (h - cy) / ts) + 1;
-            if (rot) {
+            int mz = maxZoom();
+            if (zoom > mz) {
+                zoom = mz;
+                zFrom = zv = Math.min(zv, zoom);   // sigue desde lo que se ve, sin pasar del máximo de la fuente
+                zStart = now;
+                zooming = zv != zoom;
+            }
+            // nivel de las teselas: mientras cambia el zoom, el del lado de donde se viene (al acercar, el de abajo
+            // agrandado hasta 2×; al alejar, el de arriba achicado hasta ½), que son las que ya están y se ven nítidas.
+            // Las del nivel nuevo se piden aparte (prefetch) y se ven al terminar.
+            int lv = zv > zoom ? (int) Math.ceil(zv - 0.001f) : (int) Math.floor(zv + 0.001f);
+            boolean ask = !zooming;
+            if (zooming) lastLv = lv;
+            else if (wasZooming) {   // acaba de llegar: lo que se veía se desvanece encima
+                fadeLv = lastLv != zoom && tile.getAlpha() == 255 ? lastLv : -1;
+                fadeAt = now;
+            }
+            int n = 1 << lv;
+            // volviendo al carro deslizándose (backToCar): bk va de 1 (lo que se exploraba) a 0 (el carro)
+            float bk = 0;
+            if (backing) {
+                float t = (now - backAt) / (float) BACK_MS;
+                if (t >= 1f) backing = false;
+                else bk = 1 - t * t * (3 - 2 * t);
+            }
+            double fx, fy;
+            if (ex) { fx = eX * n; fy = eY * n; }
+            else {
+                fx = ((dLon + 180.0) / 360.0 + backX * bk) * n;
+                double latR = Math.toRadians(dLat);
+                fy = ((1.0 - Math.log(Math.tan(latR) + 1.0 / Math.cos(latR)) / Math.PI) / 2.0 + backY * bk) * n;
+            }
+            float ts = 256 * s * (float) Math.pow(2, zv - lv);   // tamaño de tesela en pantalla
+            boolean rot = !ex && headingUp && !Float.isNaN(dBr);   // explorando: norte arriba
+            float mapBr = rot ? dBr + backBr * bk : 0;             // al volver al carro, el giro también se desliza
+            float cx = leftInset + (w - leftInset - rightInset) / 2f, cy = ex ? h / 2f : Nav.active != null ? (rot ? h * 0.54f : h * 0.50f) : h * 0.42f;
+            if (focusOn && !ex) {
+                float fh = fB - fT;
+                cx = (fL + fR) / 2f;
+                cy = fT + (Nav.active != null ? (rot ? fh * 0.54f : fh * 0.50f) : fh * 0.46f);
+            }
+            // eligiendo entre varias rutas (Nav.altRoutes) todavía no se navega: el carro baja al elegir una
+            if (carLow && !ex) cy = lowCy(cy, rot && Nav.active != null && Nav.altRoutes == null, h, now);
+            // 2.43 (#62): vista inclinada solo siguiendo al carro (explorando, plana al instante: el dedo mueve el mapa plano)
+            float tv;
+            if (ex) { tiltV = 0; tiltMoving = false; tv = 0; }
+            else tv = stepTilt(tilt3d, now);
+            boolean tilted = tv > 0.05f;
+            // lo que se ve del mapa: toda la vista o, en Sport Cockpit, el hueco (círculo de Cabina o píldora de Mapa)
+            float vT = focusOn ? fT : 0, vB = focusOn ? fB : h, vL = focusOn ? fL : 0, vR = focusOn ? fR : w;
+            if (tilted) {
+                // el carro baja (más camino por delante), pero sin meterse detrás del panel de abajo (Android Auto y
+                // CarPlay, el reproductor de Carbono…): queda espacio para el nombre de la calle debajo
+                float target;
+                if (focusOn) target = vT + (vB - vT) * 0.64f;
+                else {
+                    float bot = h - Math.max(coverB, ctlBottom);
+                    if (fadeEdge == 2 && fadeLen > 0) bot = Math.min(bot, h - fadeLen * 0.5f);
+                    target = Math.min(h * 0.64f, bot * 0.74f);
+                }
+                cy += (Math.max(cy, target) - cy) * (tv / TILT);
+            }
+            if (bk > 0) cy += (backCy - cy) * bk;
+            viewFx = fx; viewFy = fy; viewN = n; viewTs = ts; viewCx = cx; viewCy = cy;   // para latLonAt (toque largo)
+            viewRot = rot; viewBr = mapBr;
+            viewPinch = ex ? pinch : 1f; viewPX = pinchX; viewPY = pinchY;
+            // pellizco en curso: lo que se ve de la pantalla, antes de la escala
+            float vl = 0, vr = w, vt = 0, vb = h;
+            if (ex && pinch != 1f) {
+                vl = pinchX - pinchX / pinch; vr = pinchX + (w - pinchX) / pinch;
+                vt = pinchY - pinchY / pinch; vb = pinchY + (h - pinchY) / pinch;
+                c.save();
+                c.scale(pinch, pinch, pinchX, pinchY);
+            }
+            viewTilt = tilted;
+            if (tilted) {
+                // lo que se ve de la pantalla, llevado al plano del mapa (antes del giro): un trapecio, ancho arriba
+                // la cámara, a 1,2 veces el alto de lo que se ve: así la inclinación se nota igual en una vista chica
+                // (el círculo de Cabina) que en una grande; nunca se ve el horizonte
+                float dCam = 1.2f * (vB - vT);
+                tiltMatrix(tv, cx, cy, dCam);
+                tiltM.invert(tiltInv);
+                quadM.set(tiltM);
+                if (rot) quadM.preRotate(-mapBr, cx, cy);
+                quadM.invert(quadInv);
+                float qT = Math.max(vT, cy - 0.9f * dCam / (float) Math.tan(Math.toRadians(tv)));   // por debajo del horizonte
+                quad[0] = vL; quad[1] = qT; quad[2] = vR; quad[3] = qT; quad[4] = vR; quad[5] = vB; quad[6] = vL; quad[7] = vB;
+                quadInv.mapPoints(quad);
+                quadPrep();
+            }
+            int tx0 = (int) Math.floor(fx + (vl - cx) / ts) - 1, tx1 = (int) Math.floor(fx + (vr - cx) / ts) + 1;
+            int ty0 = (int) Math.floor(fy + (vt - cy) / ts) - 1, ty1 = (int) Math.floor(fy + (vb - cy) / ts) + 1;
+            if (tilted) {
+                tx0 = (int) Math.floor(fx + (qMinX - cx) / ts); tx1 = (int) Math.floor(fx + (qMaxX - cx) / ts);
+                ty0 = (int) Math.floor(fy + (qMinY - cy) / ts); ty1 = (int) Math.floor(fy + (qMaxY - cy) / ts);
+                c.save();
+                c.concat(tiltM);
+                if (rot) { c.save(); c.rotate(-mapBr, cx, cy); }
+            } else if (rot) {
                 // al girar hacen falta teselas en un círculo alrededor de la posición (hasta la esquina más lejana)
                 float rr = (float) Math.sqrt(Math.max(cx, w - cx) * Math.max(cx, w - cx) + Math.max(cy, h - cy) * Math.max(cy, h - cy)) / ts;
                 tx0 = (int) Math.floor(fx - rr); tx1 = (int) Math.floor(fx + rr);
                 ty0 = (int) Math.floor(fy - rr); ty1 = (int) Math.floor(fy + rr);
                 c.save();
-                c.rotate(-dBr, cx, cy);
+                c.rotate(-mapBr, cx, cy);
             }
             boolean anyFile = false;
+            int tiles = 0;
             String trTpl = trafficTpl();
             int trPv = trTpl != null ? trafficEpochPv() : 0;
             for (int tx = tx0; tx <= tx1; tx++) {
@@ -441,49 +1170,252 @@ public class LiveMapView extends View {
                     if (ty < 0 || ty >= n) continue;
                     int wx = ((tx % n) + n) % n;
                     float left = cx + (float) ((tx - fx) * ts), top = cy + (float) ((ty - fy) * ts);
+                    if (tilted && !inQuad(left + ts / 2f, top + ts / 2f, ts * 0.71f)) continue;   // fuera de lo que se ve
                     dst.set(Math.round(left), Math.round(top), Math.round(left + ts) + 1, Math.round(top + ts) + 1);
-                    boolean fromFile = fm != null && fm.coversFast(zoom, wx, ty);
-                    Bitmap b = get(zoom, wx, ty, fromFile ? L_FILE : L_BASE);
+                    tiles++;
+                    // explorando lejos (zoom < 9) el archivo no se dibuja: serían teselas enormes y lentas
+                    boolean fromFile = fm != null && (!ex || lv >= 9) && fm.coversFast(lv, wx, ty);
+                    Bitmap b = get(lv, wx, ty, fromFile ? L_FILE : L_BASE, ask);   // al cambiar el zoom, solo de memoria
                     if (b != null) {
-                        tile.setFilterBitmap(rot || b.getWidth() != dst.width());
+                        tile.setFilterBitmap(rot || tilted || b.getWidth() != dst.width());
                         Paint tp = tile;
                         if (toned) { tileTone.setAlpha(tile.getAlpha()); tileTone.setFilterBitmap(tile.isFilterBitmap()); tp = tileTone; }
                         c.drawBitmap(b, null, dst, tp);
-                        if (trTpl != null && zoom >= 11) {
-                            Bitmap tr = getTraffic(zoom, wx, ty, trPv);
+                        if (trTpl != null && lv >= 11) {
+                            Bitmap tr = getTraffic(lv, wx, ty, trPv, ask);
                             if (tr != null) c.drawBitmap(tr, null, dst, tile);
                         }
                         if (fromFile) anyFile = true;
                         else if (LABELS[provider] != null) {
-                            Bitmap l = get(zoom, wx, ty, L_LABELS);
+                            Bitmap l = get(lv, wx, ty, L_LABELS, ask);
                             if (l != null) c.drawBitmap(l, null, dst, toned ? tileTone : tile);
                         }
-                    } else {
+                    } else if (!drawFallback(c, fm, lv, wx, ty, left, top, ts, zv > zoom)) {
                         c.drawLine(dst.left, dst.top, dst.right, dst.top, grid);
                         c.drawLine(dst.left, dst.top, dst.left, dst.bottom, grid);
                     }
                 }
             }
+            lastTiles = tiles;
+            if (zooming) prefetch(fm, fx, fy, lv, cx, cy, w, h, rot || tilted);
+            else if (fadeLv >= 0) {
+                float t = (now - fadeAt) / (float) FADE_MS;
+                if (t >= 1f) fadeLv = -1;
+                else { drawOld(c, fm, fx, fy, lv, cx, cy, w, h, rot || tilted, 1f - t); fading = true; }
+            }
             drawRoute(c, fx, fy, cx, cy, ts, n);
+            if (!Double.isNaN(pinLat)) drawPin(c, mapX(pinLon, fx, cx, ts, n), mapY(pinLat, fy, cy, ts, n), mapBr);
+            // volviendo al carro: la flecha en su sitio del mapa, dentro del giro (apunta según el rumbo)
+            if (bk > 0) drawMarker(c, mapX(dLon, fx, cx, ts, n), mapY(dLat, fy, cy, ts, n), false);
             if (rot) c.restore();
-            drawMarker(c, cx, cy, rot);
+            if (tilted) {
+                c.restore();
+                // arriba, lo lejano se desvanece hacia el fondo del mapa
+                if (!bd) drawHorizon(c, vL, vT, vR, vB - vT, tv / TILT);
+            }
+            if (!ex) {
+                if (bk == 0) drawMarker(c, cx, cy, rot);
+                if (bk == 0 && roadLabel) drawRoadName(c, cx, cy, w, h);
+            }
+            else if (!Double.isNaN(dLat)) drawMarker(c, mapX(dLon, fx, cx, ts, n), mapY(dLat, fy, cy, ts, n), false);
+            if (ex && pinch != 1f) c.restore();
             if (bd) drawFade(c, w, h);
             String attr = anyFile ? I18n.t("© OpenStreetMap contributors") + " · mapsforge"
                     : provider == 5 ? "© Esri, HERE, Garmin, © OpenStreetMap" : provider == 4 ? "© OpenStreetMap, SRTM · © OpenTopoMap" : I18n.t("© OpenStreetMap contributors");
             float ax = w - text.measureText(attr) - 10 * s, ay = (Nav.active != null ? 96 : 14) * s;
-            if (attrY >= 0 && Nav.active == null) { ax = attrX; ay = attrY; }
+            if (attrY >= 0 && (Nav.active == null || attrCenter)) { ax = attrCenter ? attrX - text.measureText(attr) / 2f : attrX + leftInset; ay = attrY; }
             if (bd && fadeEdge == 1 && fadeLen > 0) {
                 ax = Math.max(12 * s, w - fadeLen * 0.72f - text.measureText(attr));
                 if (Nav.active == null) ay = 13 * s;
             }
-            c.drawText(attr, ax, ay, text);
+            if (attrCenter && attrMaxW > 0 && attrY >= 0 && text.measureText(attr) > attrMaxW) drawAttrFit(c, attr, ay);
+            else c.drawText(attr, ax, ay, text);
         }
         if (bd) c.drawPath(corners, back);
         else {
             corner.setColor(Main.BG);
             c.drawPath(corners, corner);
         }
-        if (moving) postInvalidateDelayed(FRAME_MS);
+        drawButtons(c, w, h);
+        if (moving || zooming || fading || backing || (carLow && !ex && lowMoving) || tiltMoving) postInvalidateDelayed(FRAME_MS);
+    }
+
+    /**
+     * Atribución centrada que no cabe en attrMaxW (2.41, Sport Cockpit con «© colaboradores de OpenStreetMap ·
+     * mapsforge»): se achica hasta un 62 %; si aun así no cabe y tiene « · », va en dos líneas (la primera más
+     * arriba, donde el círculo es más ancho). El tamaño de la letra se devuelve al terminar.
+     */
+    private void drawAttrFit(Canvas c, String attr, float ay) {
+        float ts0 = text.getTextSize(), tw = text.measureText(attr);
+        try {
+            int cut = attr.indexOf(" · ");
+            if (attrMaxW / tw < 0.8f && cut > 0) {
+                String a1 = attr.substring(0, cut), a2 = attr.substring(cut + 3);
+                float k = Math.max(0.62f, Math.min(1f, attrMaxW / Math.max(text.measureText(a1), text.measureText(a2))));
+                text.setTextSize(ts0 * k);
+                float lh = ts0 * k * 1.15f;
+                c.drawText(a1, attrX - text.measureText(a1) / 2f, ay - lh, text);
+                c.drawText(a2, attrX - text.measureText(a2) / 2f, ay, text);
+            } else {
+                text.setTextSize(ts0 * Math.max(0.62f, attrMaxW / tw));
+                c.drawText(attr, attrX - text.measureText(attr) / 2f, ay, text);
+            }
+        } finally { text.setTextSize(ts0); }
+    }
+
+    private final Rect src = new Rect(), sub = new Rect();
+
+    /**
+     * La tesela (z, x, y) todavía no está: se dibuja con lo que ya hay en memoria, sin pedir nada. El trozo que le
+     * toca de la de 1 a 3 niveles más arriba (más borrosa) y, si no hay o si se está alejando (out), encima las 4 del
+     * nivel de abajo (al alejar, las que se estaban viendo: más nítidas). Así, al cambiar el zoom no aparecen cuadros
+     * vacíos mientras llegan las nuevas. Devuelve false si no hay nada que dibujar.
+     */
+    private boolean drawFallback(Canvas c, OfflineMap fm, int z, int x, int y, float left, float top, float ts, boolean out) {
+        Paint tp = tile;
+        tile.setFilterBitmap(true);
+        if (toned) { tileTone.setAlpha(tile.getAlpha()); tileTone.setFilterBitmap(true); tp = tileTone; }
+        boolean any = false;
+        for (int d = 1; d <= 3 && d <= z; d++) {
+            Bitmap p = peek(fm, z - d, x >> d, y >> d);
+            if (p == null) continue;
+            int m = (1 << d) - 1, pw = p.getWidth() >> d, ph = p.getHeight() >> d;
+            if (pw < 1 || ph < 1) continue;
+            src.set((x & m) * pw, (y & m) * ph, (x & m) * pw + pw, (y & m) * ph + ph);
+            c.drawBitmap(p, src, dst, tp);
+            any = true;
+            break;
+        }
+        if (any && !out) return true;
+        float half = ts / 2f;
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                Bitmap ch = peek(fm, z + 1, x * 2 + i, y * 2 + j);
+                if (ch == null) continue;
+                float l = left + i * half, t = top + j * half;
+                sub.set(Math.round(l), Math.round(t), Math.round(l + half) + 1, Math.round(t + half) + 1);
+                c.drawBitmap(ch, null, sub, tp);
+                any = true;
+            }
+        }
+        return any;
+    }
+
+    private final Rect oldDst = new Rect();
+
+    /** Fin del cambio de zoom: las teselas del nivel fadeLv (las que se veían) encima, con opacidad a. Solo de memoria. */
+    private void drawOld(Canvas c, OfflineMap fm, double fx, double fy, int lv, float cx, float cy, float w, float h, boolean rot, float a) {
+        double m = Math.pow(2, fadeLv - lv), gx = fx * m, gy = fy * m;   // posición en teselas de ese nivel
+        float ts = (float) (256 * s / m);
+        int n = 1 << fadeLv;
+        int[] r = range(gx, gy, ts, cx, cy, w, h, rot);
+        Paint p = toned ? tileTone : tile;
+        int alpha = p.getAlpha();
+        p.setAlpha(Math.round(alpha * a));
+        p.setFilterBitmap(true);
+        for (int tx = r[0]; tx <= r[1]; tx++) {
+            for (int ty = r[2]; ty <= r[3]; ty++) {
+                if (ty < 0 || ty >= n) continue;
+                Bitmap b = peek(fm, fadeLv, ((tx % n) + n) % n, ty);
+                if (b == null) continue;
+                float left = cx + (float) ((tx - gx) * ts), top = cy + (float) ((ty - gy) * ts);
+                oldDst.set(Math.round(left), Math.round(top), Math.round(left + ts) + 1, Math.round(top + ts) + 1);
+                c.drawBitmap(b, null, oldDst, p);
+            }
+        }
+        p.setAlpha(alpha);
+    }
+
+    private final int[] rng = new int[4];
+
+    /** Teselas que cubren la vista {x0, x1, y0, y1}, con la posición (gx, gy) en teselas de ts px en pantalla. */
+    private int[] range(double gx, double gy, float ts, float cx, float cy, float w, float h, boolean rot) {
+        if (viewTilt) {   // vista inclinada: el trapecio de lo que se ve (ya con el giro)
+            rng[0] = (int) Math.floor(gx + (qMinX - cx) / ts); rng[1] = (int) Math.floor(gx + (qMaxX - cx) / ts);
+            rng[2] = (int) Math.floor(gy + (qMinY - cy) / ts); rng[3] = (int) Math.floor(gy + (qMaxY - cy) / ts);
+            return rng;
+        }
+        if (rot) {
+            // al girar, un círculo alrededor de la posición (hasta la esquina más lejana)
+            float rr = (float) Math.sqrt(Math.max(cx, w - cx) * Math.max(cx, w - cx) + Math.max(cy, h - cy) * Math.max(cy, h - cy)) / ts;
+            rng[0] = (int) Math.floor(gx - rr); rng[1] = (int) Math.floor(gx + rr);
+            rng[2] = (int) Math.floor(gy - rr); rng[3] = (int) Math.floor(gy + rr);
+        } else {
+            rng[0] = (int) Math.floor(gx - cx / ts); rng[1] = (int) Math.floor(gx + (w - cx) / ts);
+            rng[2] = (int) Math.floor(gy - cy / ts); rng[3] = (int) Math.floor(gy + (h - cy) / ts);
+        }
+        return rng;
+    }
+
+    /** Tesela que ya está en memoria (si no está, no la pide). */
+    private Bitmap peek(OfflineMap fm, int z, int x, int y) {
+        boolean f = fm != null && fm.coversFast(z, x, y);
+        return get(z, x, y, f ? L_FILE : L_BASE, false);
+    }
+
+    /** Mientras cambia el zoom: pide ya las teselas del nivel nuevo que se verán al terminar. */
+    private void prefetch(OfflineMap fm, double fx, double fy, int lv, float cx, float cy, float w, float h, boolean rot) {
+        double m = Math.pow(2, zoom - lv), gx = fx * m, gy = fy * m;   // posición en teselas del nivel nuevo
+        int n = 1 << zoom;
+        int[] r = range(gx, gy, 256 * s, cx, cy, w, h, rot);
+        for (int tx = r[0]; tx <= r[1]; tx++) {
+            for (int ty = r[2]; ty <= r[3]; ty++) {
+                if (ty < 0 || ty >= n) continue;
+                if (viewTilt) {
+                    float ts1 = 256 * s;
+                    if (!inQuad(cx + (float) ((tx - gx) * ts1) + ts1 / 2f, cy + (float) ((ty - gy) * ts1) + ts1 / 2f, ts1 * 0.71f)) continue;
+                }
+                int wx = ((tx % n) + n) % n;
+                boolean f = fm != null && fm.coversFast(zoom, wx, ty);
+                get(zoom, wx, ty, f ? L_FILE : L_BASE, true);
+                if (!f && LABELS[provider] != null) get(zoom, wx, ty, L_LABELS, true);
+            }
+        }
+    }
+
+    // trapecio de lo que se ve con la vista inclinada, en coordenadas de dibujo antes del giro (4 puntos x,y)
+    private final android.graphics.Matrix quadM = new android.graphics.Matrix(), quadInv = new android.graphics.Matrix();
+    private final float[] quad = new float[8];
+    private float qMinX, qMaxX, qMinY, qMaxY, qSign = 1;
+
+    private void quadPrep() {
+        qMinX = qMaxX = quad[0]; qMinY = qMaxY = quad[1];
+        float area = 0;
+        for (int i = 0; i < 4; i++) {
+            float x = quad[i * 2], y = quad[i * 2 + 1];
+            qMinX = Math.min(qMinX, x); qMaxX = Math.max(qMaxX, x); qMinY = Math.min(qMinY, y); qMaxY = Math.max(qMaxY, y);
+            int j = (i + 1) % 4;
+            area += x * quad[j * 2 + 1] - quad[j * 2] * y;
+        }
+        qSign = area >= 0 ? 1 : -1;
+    }
+
+    /** ¿El punto (x, y) cae dentro del trapecio, con margen m (px)? Sirve para no pedir ni dibujar teselas que no se ven. */
+    private boolean inQuad(float x, float y, float m) {
+        for (int i = 0; i < 4; i++) {
+            int j = (i + 1) % 4;
+            float ax = quad[i * 2], ay = quad[i * 2 + 1], ex = quad[j * 2] - ax, ey = quad[j * 2 + 1] - ay;
+            float len = (float) Math.sqrt(ex * ex + ey * ey);
+            if (len < 1e-3f) continue;
+            float side = qSign * (ex * (y - ay) - ey * (x - ax)) / len;   // > 0 adentro
+            if (side < -m) return false;
+        }
+        return true;
+    }
+
+    /** Degradado arriba: del color del fondo del mapa (con la opacidad a) a transparente, en el 30 % de arriba. */
+    private void drawHorizon(Canvas c, float l, float top, float r, float h, float a) {
+        int col = Main.MAP_LIGHT ? 0xFFE8EBF0 : 0xFF15171C;
+        int hh = Math.round(h * 0.30f);
+        if (col != horizonColor || hh != horizonH || horizon.getShader() == null) {
+            horizonColor = col; horizonH = hh;
+            horizon.setShader(new android.graphics.LinearGradient(0, 0, 0, hh, col, col & 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP));
+        }
+        horizon.setAlpha(Math.round(255 * Math.max(0, Math.min(1, a))));
+        c.save();
+        c.translate(0, top);
+        c.drawRect(l, 0, r, hh, horizon);
+        c.restore();
     }
 
     private void drawMarker(Canvas c, float x, float y, boolean rotated) {
@@ -507,6 +1439,32 @@ public class LiveMapView extends View {
         c.restore();
     }
 
+    /** Alfiler con la punta en (x, y); br deshace el giro del mapa para que quede derecho. */
+    private void drawPin(Canvas c, float x, float y, float br) {
+        float r = 12 * s, hh = 30 * s, cy = y - hh;
+        float a = (float) Math.toDegrees(Math.acos(r / hh));   // tangentes desde la punta hasta la cabeza
+        c.save();
+        if (br != 0) c.rotate(br, x, y);
+        pinPaint.setStyle(Paint.Style.FILL);
+        pinPaint.setColor(0x40000000);
+        rf.set(x - 7 * s, y - 2.5f * s, x + 7 * s, y + 2.5f * s);
+        c.drawOval(rf, pinPaint);
+        pinPath.reset();
+        pinPath.moveTo(x, y);
+        rf.set(x - r, cy - r, x + r, cy + r);
+        pinPath.arcTo(rf, 90 - a, -(360 - 2 * a), false);
+        pinPath.close();
+        pinPaint.setColor(Main.RED);
+        c.drawPath(pinPath, pinPaint);
+        pinPaint.setStyle(Paint.Style.STROKE);
+        pinPaint.setStrokeWidth(2.5f * s);
+        pinPaint.setColor(0xFFFFFFFF);
+        c.drawPath(pinPath, pinPaint);
+        pinPaint.setStyle(Paint.Style.FILL);
+        c.drawCircle(x, cy, 4.5f * s, pinPaint);
+        c.restore();
+    }
+
     private float mapX(double lon, double fx, float cx, float ts, int n) {
         double dx = (lon + 180.0) / 360.0 * n - fx;
         if (dx > n * 0.5) dx -= n;
@@ -524,7 +1482,7 @@ public class LiveMapView extends View {
     private void drawRoute(Canvas c, double fx, double fy, float cx, float cy, float ts, int n) {
         java.util.List<Nav.Route> alts = Nav.altRoutes;
         if (alts != null && alts.size() > 1) {
-            routeBack.setColor(Main.LIGHT ? 0x554A5568 : 0x779AA2B1);
+            routeBack.setColor(Main.MAP_LIGHT ? 0x554A5568 : 0x779AA2B1);
             for (int ai = 0; ai < alts.size(); ai++) {
                 Nav.Route ar = alts.get(ai);
                 if (ar == null || ar == Nav.active || ar.pts == null || ar.pts.length < 4) continue;
@@ -549,13 +1507,17 @@ public class LiveMapView extends View {
         int nPts = r.pts.length / 2;
         int start = Math.max(0, Math.min(nPts - 1, Nav.curPtIdx));
         boolean offRoute = Nav.offlineOffRoute;
-        float startX = offRoute ? mapX(r.pts[start * 2 + 1], fx, cx, ts, n) : cx;
-        float startY = offRoute ? mapY(r.pts[start * 2], fy, cy, ts, n) : cy;
+        // dónde está el carro en pantalla: en «Seguir» es el centro; explorando, donde cae su posición (si no, la ruta
+        // salía del centro de la vista y la raya seguía al dedo)
+        float carX = cx, carY = cy;
+        if ((exploring || backing) && !Double.isNaN(dLat)) { carX = mapX(dLon, fx, cx, ts, n); carY = mapY(dLat, fy, cy, ts, n); }
+        float startX = offRoute ? mapX(r.pts[start * 2 + 1], fx, cx, ts, n) : carX;
+        float startY = offRoute ? mapY(r.pts[start * 2], fy, cy, ts, n) : carY;
         if (offRoute) {
             routePath.reset();
-            routePath.moveTo(cx, cy);
+            routePath.moveTo(carX, carY);
             routePath.lineTo(startX, startY);
-            routeBack.setColor(Main.LIGHT ? 0xAA000000 : 0xCCFFFFFF);
+            routeBack.setColor(Main.MAP_LIGHT ? 0xAA000000 : 0xCCFFFFFF);
             c.drawPath(routePath, routeBack);
         }
         routePath.reset();
@@ -582,7 +1544,7 @@ public class LiveMapView extends View {
                 lastY = sy;
             }
         }
-        routeOut.setColor(Main.LIGHT ? 0x66000000 : 0xCC0D0E11);
+        routeOut.setColor(Main.MAP_LIGHT ? 0x66000000 : 0xCC0D0E11);
         routeIn.setColor(Main.RED);
         c.drawPath(routePath, routeOut);
         c.drawPath(routePath, routeIn);
@@ -641,21 +1603,24 @@ public class LiveMapView extends View {
 
     // ── teselas ──
 
-    private Bitmap get(int z, int x, int y, int layer) {
-        return getKeyed(key(layer, layer == L_FILE ? 0 : provider, z, x, y));
+    /** ask: si no está en memoria, pedirla (false = solo mirar). */
+    private Bitmap get(int z, int x, int y, int layer, boolean ask) {
+        return getKeyed(key(layer, layer == L_FILE ? 0 : provider, z, x, y), ask);
     }
 
-    private Bitmap getTraffic(int z, int x, int y, int tpv) {
-        return getKeyed(key(L_TRAFFIC, tpv, z, x, y));
+    private Bitmap getTraffic(int z, int x, int y, int tpv, boolean ask) {
+        return getKeyed(key(L_TRAFFIC, tpv, z, x, y), ask);
     }
 
-    private Bitmap getKeyed(long k) {
+    private Bitmap getKeyed(long k, boolean ask) {
         Bitmap b = mem.get(k);
-        if (b != null) return b;
+        if (b != null || !ask) return b;
         synchronized (queue) {
             if (!pending.contains(k) && !failed.contains(k)) {
                 pending.add(k);
                 queue.addFirst(k);
+                // explorando se piden muchas teselas seguidas: las más viejas (ya fuera de la vista) se descartan
+                while (queue.size() > 64) pending.remove(queue.removeLast());
                 if (workers < 2) { workers++; new Thread(worker).start(); }
             }
         }
@@ -675,7 +1640,7 @@ public class LiveMapView extends View {
         try {
             String ek = java.net.URLEncoder.encode(key, "UTF-8");
             return "https://api.tomtom.com/traffic/map/4/tile/flow/"
-                    + (Main.LIGHT ? "relative0" : "relative0-dark")
+                    + (Main.MAP_LIGHT ? "relative0" : "relative0-dark")
                     + "/{z}/{x}/{y}.png?tileSize=256&key=" + ek;
         } catch (Throwable e) {
             return null;
@@ -686,7 +1651,7 @@ public class LiveMapView extends View {
         String tpl = trafficTpl();
         if (tpl == null) return null;
         int tag = tpl.hashCode() & 0xFFFF;
-        File f = new File(dir, "tr_" + (Main.LIGHT ? "l" : "d") + "_" + tag + "_" + z + "_" + x + "_" + y + ".png");
+        File f = new File(dir, "tr_" + (Main.MAP_LIGHT ? "l" : "d") + "_" + tag + "_" + z + "_" + x + "_" + y + ".png");
         long now = System.currentTimeMillis();
         if (f.exists() && Math.abs(now - f.lastModified()) < TRAFFIC_TTL_MS) {
             Bitmap b = BitmapFactory.decodeFile(f.getAbsolutePath());
@@ -722,7 +1687,7 @@ public class LiveMapView extends View {
                 try {
                     if (layer == L_FILE) {
                         OfflineMap fm = fileMap;
-                        if (fm != null) b = fm.render(z, x, y, fileTile, Main.LIGHT, bright);
+                        if (fm != null) b = fm.render(z, x, y, fileTile, Main.MAP_LIGHT, bright);
                     } else if (layer == L_TRAFFIC) {
                         b = fetchTrafficTile(z, x, y);
                     } else {
@@ -735,7 +1700,7 @@ public class LiveMapView extends View {
                         }
                         if (b == null) {
                             String tpl = layer == 1 ? LABELS[pv] : URLS[pv];
-                            if (Main.LIGHT) tpl = tpl.replace("Dark_Gray", "Light_Gray");
+                            if (Main.MAP_LIGHT) tpl = tpl.replace("Dark_Gray", "Light_Gray");
                             String url = tpl.replace("{z}", String.valueOf(z)).replace("{x}", String.valueOf(x)).replace("{y}", String.valueOf(y));
                             byte[] data;
                             try {
@@ -751,7 +1716,7 @@ public class LiveMapView extends View {
                                     if (any != null) {
                                         netErrors++;
                                         netOffline = netErrors >= 3;
-                                        final Bitmap ab = DARKEN[(Integer) any[1]] && !Main.LIGHT ? darken((Bitmap) any[0], bright) : (Bitmap) any[0];
+                                        final Bitmap ab = DARKEN[(Integer) any[1]] && !Main.MAP_LIGHT ? darken((Bitmap) any[0], bright) : (Bitmap) any[0];
                                         final long fk0 = k;
                                         ui.post(new Runnable() { public void run() {
                                             synchronized (queue) { pending.remove(fk0); }
@@ -779,7 +1744,7 @@ public class LiveMapView extends View {
                                 netOffline = false;
                             }
                         }
-                        if (b != null && DARKEN[pv] && layer == 0 && !Main.LIGHT) b = darken(b, bright);
+                        if (b != null && DARKEN[pv] && layer == 0 && !Main.MAP_LIGHT) b = darken(b, bright);
                     }
                 } catch (Throwable e) {
                     if (layer != L_FILE && layer != L_TRAFFIC) { netErrors++; netOffline = netErrors >= 3; }
