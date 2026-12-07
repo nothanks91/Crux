@@ -156,9 +156,19 @@ final class AdasCameraSource {
         list.add(new SourceChoice(AdasTypes.SRC_AUTO,
                 I18n.t("Auto (USB UVC → System)"), true));
 
-        String uvcLabel = hasUvc
-                ? I18n.t("USB UVC") + " · " + AdasUvcStream.label(uvcDevs.get(0))
-                : I18n.t("USB UVC Camera");
+        String uvcLabel;
+        if (hasUvc) {
+            uvcLabel = I18n.t("USB UVC") + " · " + AdasUvcStream.label(uvcDevs.get(0));
+        } else {
+            List<UsbDevice> allUsb = AdasUvcStream.listAllUsbDevices(c);
+            if (!allUsb.isEmpty()) {
+                uvcLabel = I18n.t("USB UVC Camera") + " [" + AdasUvcStream.debugDescribe(allUsb.get(0)) + "]";
+            } else if (!hasCameraPermission(c)) {
+                uvcLabel = I18n.t("USB UVC Camera") + " (" + I18n.t("Grant Camera permission") + ")";
+            } else {
+                uvcLabel = I18n.t("USB UVC Camera") + " (0 USB)";
+            }
+        }
         list.add(new SourceChoice(AdasTypes.SRC_UVC, uvcLabel, hasUvc));
 
         if (Build.VERSION.SDK_INT >= 21) {
@@ -271,9 +281,20 @@ final class AdasCameraSource {
     }
 
     private void startUvc(boolean explicit) {
+        if (Build.VERSION.SDK_INT >= 28 && !hasCameraPermission(ctx)) {
+            proxySink.onCameraStatus(I18n.t("Camera permission required for USB camera"), true);
+            PermissionListener pl = permissionListener;
+            if (pl != null) pl.onCameraPermissionNeeded();
+            return;
+        }
         List<UsbDevice> uvcDevs = AdasUvcStream.findDevices(ctx);
         if (uvcDevs.isEmpty()) {
-            proxySink.onCameraStatus(I18n.t("No USB UVC camera connected"), true);
+            List<UsbDevice> allUsb = AdasUvcStream.listAllUsbDevices(ctx);
+            if (!allUsb.isEmpty()) {
+                proxySink.onCameraStatus("USB seen (non-UVC): " + AdasUvcStream.debugDescribe(allUsb.get(0)), true);
+            } else {
+                proxySink.onCameraStatus(I18n.t("No USB UVC camera connected"), true);
+            }
             return;
         }
         UsbDevice dev = uvcDevs.get(0);

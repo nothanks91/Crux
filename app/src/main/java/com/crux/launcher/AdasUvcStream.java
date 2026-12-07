@@ -3,6 +3,7 @@ package com.crux.launcher;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.hardware.usb.UsbConfiguration;
 import android.hardware.usb.UsbConstants;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbDeviceConnection;
@@ -90,10 +91,7 @@ final class AdasUvcStream {
     }
 
     /**
-     * Returns true if the USB device exposes a Video class (0x0E) interface.
-     * Many aftermarket car USB dashcams (e.g. XCDVR1/eOWLRCDMARE, Novatek, Generalplus, Sunplus)
-     * advertise deviceClass 0xFF (vendor-specific) or 0x08 (composite mass storage + UVC) while
-     * still exposing a standard Video (0x0E) interface, so we inspect every interface directly.
+     * Returns true if the USB device exposes a Video class (0x0E) interface on any configuration.
      */
     static boolean isUvcDevice(UsbDevice d) {
         if (d == null) return false;
@@ -101,7 +99,47 @@ final class AdasUvcStream {
             UsbInterface iface = d.getInterface(i);
             if (iface.getInterfaceClass() == USB_CLASS_VIDEO) return true;
         }
+        if (Build.VERSION.SDK_INT >= 21) {
+            try {
+                int cfgCount = d.getConfigurationCount();
+                for (int c = 0; c < cfgCount; c++) {
+                    UsbConfiguration cfg = d.getConfiguration(c);
+                    if (cfg == null) continue;
+                    for (int i = 0; i < cfg.getInterfaceCount(); i++) {
+                        if (cfg.getInterface(i).getInterfaceClass() == USB_CLASS_VIDEO) return true;
+                    }
+                }
+            } catch (Throwable ignored) { }
+        }
         return false;
+    }
+
+    /** Returns all USB devices visible to Android's UsbManager (excluding USB hubs). */
+    static List<UsbDevice> listAllUsbDevices(Context c) {
+        List<UsbDevice> out = new ArrayList<UsbDevice>();
+        try {
+            UsbManager m = (UsbManager) c.getSystemService(Context.USB_SERVICE);
+            if (m == null || m.getDeviceList() == null) return out;
+            for (UsbDevice d : m.getDeviceList().values()) {
+                if (d != null && d.getDeviceClass() != UsbConstants.USB_CLASS_HUB) {
+                    out.add(d);
+                }
+            }
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    /** Compact diagnostic string: ProductName (VVVV:PPPP c=XX i=AA,BB) */
+    static String debugDescribe(UsbDevice d) {
+        if (d == null) return "none";
+        StringBuilder sb = new StringBuilder();
+        sb.append(label(d));
+        sb.append(String.format(Locale.US, " c=%02X i=", d.getDeviceClass() & 0xFF));
+        for (int i = 0; i < d.getInterfaceCount(); i++) {
+            if (i > 0) sb.append(',');
+            sb.append(String.format(Locale.US, "%02X", d.getInterface(i).getInterfaceClass() & 0xFF));
+        }
+        return sb.toString();
     }
 
     static List<UsbDevice> findDevices(Context c) {
