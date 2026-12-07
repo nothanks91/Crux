@@ -9,6 +9,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <mutex>
 #include <string>
@@ -92,6 +93,7 @@ struct EngineState {
     ncnn::UnlockedPoolAllocator blobPool;
     ncnn::PoolAllocator workspacePool;
     std::string ncnnParamCopy;
+    void* ncnnBinAligned = nullptr;
     bool ncnnReady = false;
 #endif
 
@@ -599,6 +601,10 @@ Java_com_crux_launcher_adas_NativeBridge_nativeInit(JNIEnv*, jclass,
     #ifdef CRUX_HAS_NCNN
     gEngine.ncnnDetNet.clear();
     gEngine.ncnnParamCopy.clear();
+    if (gEngine.ncnnBinAligned) {
+        free(gEngine.ncnnBinAligned);
+        gEngine.ncnnBinAligned = nullptr;
+    }
     gEngine.ncnnReady = false;
 #endif
     gEngine.detModel.reset();
@@ -611,6 +617,10 @@ Java_com_crux_launcher_adas_NativeBridge_nativeInit(JNIEnv*, jclass,
     gEngine.initialized = true;
 #ifdef CRUX_HAS_NCNN
     gEngine.ncnnDetNet.clear();
+    if (gEngine.ncnnBinAligned) {
+        free(gEngine.ncnnBinAligned);
+        gEngine.ncnnBinAligned = nullptr;
+    }
     gEngine.ncnnReady = false;
     if (gEngine.detModel.addr && gEngine.detModel.size > 16 &&
         std::memcmp(gEngine.detModel.addr, "CRUXNCN1", 8) == 0) {
@@ -626,21 +636,27 @@ Java_com_crux_launcher_adas_NativeBridge_nativeInit(JNIEnv*, jclass,
         if (paramLen > 0 && binLen > 0 &&
             16ULL + paramLen + binLen <= static_cast<uint64_t>(gEngine.detModel.size)) {
             gEngine.ncnnParamCopy.assign(reinterpret_cast<const char*>(base + 16), paramLen);
-            gEngine.blobPool.clear();
-            gEngine.workspacePool.clear();
-            gEngine.blobPool.set_size_compare_ratio(0.f);
-            gEngine.workspacePool.set_size_compare_ratio(0.f);
-            gEngine.ncnnDetNet.opt = ncnn::Option();
-            gEngine.ncnnDetNet.opt.num_threads = 2; // Balanced for 2 GB quad-core head units
-            gEngine.ncnnDetNet.opt.use_fp16_packed = true;
-            gEngine.ncnnDetNet.opt.use_fp16_storage = true;
-            gEngine.ncnnDetNet.opt.use_fp16_arithmetic = false;
-            gEngine.ncnnDetNet.opt.blob_allocator = &gEngine.blobPool;
-            gEngine.ncnnDetNet.opt.workspace_allocator = &gEngine.workspacePool;
-            int rp = gEngine.ncnnDetNet.load_param_mem(gEngine.ncnnParamCopy.c_str());
-            size_t rb = (rp == 0) ? gEngine.ncnnDetNet.load_model(base + 16 + paramLen) : 0;
-            gEngine.ncnnReady = (rp == 0 && rb > 0);
-            LOGI("NCNN NanoDet init: rp=%d rb=%zu ready=%d", rp, rb, gEngine.ncnnReady ? 1 : 0);
+            // 64-byte aligned copy of .bin weights prevents ARM32 NEON SIGBUS on odd paramLen offsets
+            void* alignedBuf = nullptr;
+            if (posix_memalign(&alignedBuf, 64, binLen) == 0 && alignedBuf != nullptr) {
+                std::memcpy(alignedBuf, base + 16 + paramLen, binLen);
+                gEngine.ncnnBinAligned = alignedBuf;
+                gEngine.blobPool.clear();
+                gEngine.workspacePool.clear();
+                gEngine.blobPool.set_size_compare_ratio(0.f);
+                gEngine.workspacePool.set_size_compare_ratio(0.f);
+                gEngine.ncnnDetNet.opt = ncnn::Option();
+                gEngine.ncnnDetNet.opt.num_threads = 2; // Balanced for 2 GB quad-core head units
+                gEngine.ncnnDetNet.opt.use_fp16_packed = false;
+                gEngine.ncnnDetNet.opt.use_fp16_storage = false;
+                gEngine.ncnnDetNet.opt.use_fp16_arithmetic = false;
+                gEngine.ncnnDetNet.opt.blob_allocator = &gEngine.blobPool;
+                gEngine.ncnnDetNet.opt.workspace_allocator = &gEngine.workspacePool;
+                int rp = gEngine.ncnnDetNet.load_param_mem(gEngine.ncnnParamCopy.c_str());
+                size_t rb = (rp == 0) ? gEngine.ncnnDetNet.load_model(static_cast<const unsigned char*>(alignedBuf)) : 0;
+                gEngine.ncnnReady = (rp == 0 && rb > 0);
+                LOGI("NCNN NanoDet init: rp=%d rb=%zu ready=%d", rp, rb, gEngine.ncnnReady ? 1 : 0);
+            }
         }
     }
 #endif
@@ -780,6 +796,10 @@ Java_com_crux_launcher_adas_NativeBridge_nativeRelease(JNIEnv*, jclass) {
 #ifdef CRUX_HAS_NCNN
     gEngine.ncnnDetNet.clear();
     gEngine.ncnnParamCopy.clear();
+    if (gEngine.ncnnBinAligned) {
+        free(gEngine.ncnnBinAligned);
+        gEngine.ncnnBinAligned = nullptr;
+    }
     gEngine.ncnnReady = false;
 #endif
     gEngine.detModel.reset();
