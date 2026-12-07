@@ -8,6 +8,13 @@ final class AdasTracker {
 
     private static final int MAX_TRACKS = 12;
     private static final float MATCH_IOU_MIN = 0.22f;
+    private static final float DEDUP_IOU_MAX = 0.55f;
+    private static final int MIN_CONFIRM_HITS = 3;
+    private static final float FAST_CONFIRM_SCORE = 0.72f;
+    private static final float MIN_SCORE_NEURAL = 0.42f;
+    private static final float MIN_SCORE_CLASSIC = 0.52f;
+    private static final float MAX_LATERAL_M = 14.0f;
+    private static final float MAX_RANGE_M = 75.0f;
     private static final float POS_EMA_ALPHA = 0.42f;
     private static final float DIST_EMA_ALPHA = 0.35f;
     private static final float VEL_EMA_ALPHA = 0.30f;
@@ -116,12 +123,27 @@ final class AdasTracker {
             }
         }
 
-        // 3. Create new tracks for unmatched detections
+        // 3. Create new tracks for unmatched detections (filtered by score, geometry & duplicate IoU)
+        float minScore = tier2Active ? MIN_SCORE_NEURAL : MIN_SCORE_CLASSIC;
         for (int r = 0; r < rawCount; r++) {
-            if (rawMatched[r] || rawObjs[r] == null) continue;
+            AdasTypes.DetectedObject ro = rawObjs[r];
+            if (rawMatched[r] || ro == null) continue;
+            if (ro.score < minScore) continue;
+            if (Math.abs(ro.xMeters) > MAX_LATERAL_M || ro.zMeters <= 0.8f || ro.zMeters > MAX_RANGE_M) continue;
+            // Skip duplicates overlapping an existing active track
+            boolean dup = false;
+            for (int t = 0; t < MAX_TRACKS; t++) {
+                if (!tracks[t].active) continue;
+                if (iou(tracks[t].x1, tracks[t].y1, tracks[t].x2, tracks[t].y2,
+                        ro.x1, ro.y1, ro.x2, ro.y2) > DEDUP_IOU_MAX) {
+                    dup = true;
+                    break;
+                }
+            }
+            if (dup) continue;
             int slot = findFreeTrackSlot();
             if (slot < 0) break;
-            initTrack(tracks[slot], rawObjs[r], cal, nowMs);
+            initTrack(tracks[slot], ro, cal, nowMs);
         }
 
         // 4. Build immutable FrameState snapshot
@@ -147,10 +169,10 @@ final class AdasTracker {
             out.lane.curvature = raw.lane.curvature;
         }
 
-        // Count active tracks that are matched or coasting (require >=1 hit; emit immediately on hit)
+        // Count confirmed active tracks (require >=3 hits, or >=2 hits for high-confidence neural)
         int emitCount = 0;
         for (int t = 0; t < MAX_TRACKS; t++) {
-            if (tracks[t].active && tracks[t].missed <= 1) {
+            if (isConfirmedTrack(tracks[t], tier2Active)) {
                 emitCount++;
             }
         }
@@ -161,7 +183,7 @@ final class AdasTracker {
 
         for (int t = 0; t < MAX_TRACKS; t++) {
             Track tr = tracks[t];
-            if (!tr.active || tr.missed > 1) continue;
+            if (!isConfirmedTrack(tr, tier2Active)) continue;
 
             AdasTypes.DetectedObject o = new AdasTypes.DetectedObject();
             o.id = tr.id;
@@ -245,6 +267,13 @@ final class AdasTracker {
         }
 
         return out;
+    }
+
+    private static boolean isConfirmedTrack(Track tr, boolean tier2Active) {
+        if (!tr.active || tr.missed > 1) return false;
+        if (Math.abs(tr.xMeters) > MAX_LATERAL_M || tr.zMeters <= 0.8f || tr.zMeters > MAX_RANGE_M) return false;
+        int minHits = (tier2Active && tr.score >= FAST_CONFIRM_SCORE) ? 2 : MIN_CONFIRM_HITS;
+        return tr.hits >= minHits;
     }
 
     /** Returns true if any pedestrian or cyclist is inside the active safety corridor at >= 8 km/h. */

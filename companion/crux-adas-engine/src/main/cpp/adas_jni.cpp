@@ -11,10 +11,12 @@
 #include <cstdint>
 #include <cstring>
 #include <mutex>
+#include <string>
 #include <vector>
 
 #ifdef CRUX_HAS_NCNN
 #include "net.h"
+#include "cpu.h"
 #endif
 
 #ifdef CRUX_HAS_LIBUVC
@@ -87,7 +89,9 @@ struct EngineState {
 
 #ifdef CRUX_HAS_NCNN
     ncnn::Net ncnnDetNet;
-    ncnn::Net ncnnLaneNet;
+    ncnn::UnlockedPoolAllocator blobPool;
+    ncnn::PoolAllocator workspacePool;
+    std::string ncnnParamCopy;
     bool ncnnReady = false;
 #endif
 
@@ -335,6 +339,220 @@ jfloatArray packResult(JNIEnv* env, int status, float procMs,
     return arr;
 }
 
+#ifdef CRUX_HAS_NCNN
+struct RawBox {
+    int cls;
+    float score;
+    float x1, y1, x2, y2; // in 0..320 input space
+};
+
+static inline int mapCocoToAdasClass(int cocoId, float& minScore, float& nominalWidthM) {
+    switch (cocoId) {
+        case 0: minScore = 0.48f; nominalWidthM = 0.58f; return CLS_PERSON;
+        case 1: minScore = 0.48f; nominalWidthM = 0.72f; return CLS_BICYCLE;
+        case 2: minScore = 0.42f; nominalWidthM = 1.80f; return CLS_CAR;
+        case 3: minScore = 0.45f; nominalWidthM = 0.85f; return CLS_MOTORCYCLE;
+        case 5: minScore = 0.45f; nominalWidthM = 2.50f; return CLS_BUS;
+        case 7: minScore = 0.45f; nominalWidthM = 2.35f; return CLS_TRUCK;
+        default: return -1;
+    }
+}
+
+static void decodeNanoDetStride(const ncnn::Mat& clsPred, const ncnn::Mat& disPred,
+                                int stride, int inW, int inH, std::vector<RawBox>& out) {
+    if (clsPred.empty() || disPred.empty()) return;
+    const int numGridX = inW / stride;
+    const int numGridY = clsPred.h / std::max(1, numGridX);
+    const int numClass = clsPred.w;
+    const int regMax1 = disPred.w / 4;
+    if (numGridX <= 0 || numGridY <= 0 || numClass < 8 || regMax1 < 2 || regMax1 > 32) return;
+
+    static const int kRoadCocoIds[6] = {0, 1, 2, 3, 5, 7};
+
+    for (int i = 0; i < numGridY; ++i) {
+        for (int j = 0; j < numGridX; ++j) {
+            const int idx = i * numGridX + j;
+            const float* scores = clsPred.row(idx);
+
+            int bestCoco = -1;
+            int bestAdas = -1;
+            float bestScore = 0.0f;
+            for (int c = 0; c < 6; ++c) {
+                int cocoId = kRoadCocoIds[c];
+                if (cocoId >= numClass) continue;
+                float minS = 0.5f, nomW = 1.8f;
+                int adasCls = mapCocoToAdasClass(cocoId, minS, nomW);
+                float s = scores[cocoId];
+                if (s >= minS && s > bestScore) {
+                    bestScore = s;
+                    bestCoco = cocoId;
+                    bestAdas = adasCls;
+                }
+            }
+            if (bestCoco < 0 || bestAdas < 0) continue;
+
+            // Pure C++ DFL softmax over 4 sides x regMax1 bins
+            const float* disRow = disPred.row(idx);
+            float ltrb[4];
+            for (int k = 0; k < 4; ++k) {
+                const float* side = disRow + k * regMax1;
+                float maxV = side[0];
+                for (int l = 1; l < regMax1; ++l) {
+                    if (side[l] > maxV) maxV = side[l];
+                }
+                float sumExp = 0.0f;
+                float expected = 0.0f;
+                for (int l = 0; l < regMax1; ++l) {
+                    float e = std::exp(side[l] - maxV);
+                    sumExp += e;
+                    expected += l * e;
+                }
+                ltrb[k] = (sumExp > 1e-6f ? (expected / sumExp) : 0.0f) * stride;
+            }
+
+            float cx = (j + 0.5f) * stride;
+            float cy = (i + 0.5f) * stride;
+            RawBox b {};
+            b.cls = bestAdas;
+            b.score = bestScore;
+            b.x1 = clampf(cx - ltrb[0], 0.0f, static_cast<float>(inW));
+            b.y1 = clampf(cy - ltrb[1], 0.0f, static_cast<float>(inH));
+            b.x2 = clampf(cx + ltrb[2], 0.0f, static_cast<float>(inW));
+            b.y2 = clampf(cy + ltrb[3], 0.0f, static_cast<float>(inH));
+            if (b.x2 > b.x1 + 4.0f && b.y2 > b.y1 + 4.0f) {
+                out.push_back(b);
+            }
+        }
+    }
+}
+
+static float boxIou(const RawBox& a, const RawBox& b) {
+    float ix1 = std::max(a.x1, b.x1);
+    float iy1 = std::max(a.y1, b.y1);
+    float ix2 = std::min(a.x2, b.x2);
+    float iy2 = std::min(a.y2, b.y2);
+    float iw = std::max(0.0f, ix2 - ix1);
+    float ih = std::max(0.0f, iy2 - iy1);
+    float inter = iw * ih;
+    if (inter <= 0.0f) return 0.0f;
+    float areaA = std::max(1.0f, (a.x2 - a.x1) * (a.y2 - a.y1));
+    float areaB = std::max(1.0f, (b.x2 - b.x1) * (b.y2 - b.y1));
+    return inter / (areaA + areaB - inter);
+}
+
+void analyzeNcnnNanoDet(const uint8_t* src, int byteLen, int w, int h, int format,
+                        float horizonY, float hoodY, float centerX, int fovDeg,
+                        std::vector<Detection>& detections,
+                        bool& laneValid, float& laneConf,
+                        float& leftTopX, float& leftBotX,
+                        float& rightTopX, float& rightBotX,
+                        float& curvature) {
+    // Run lightweight lane scan first (keeps lane geometry active alongside neural objects)
+    analyzeBaseline(src, byteLen, w, h, format,
+                    horizonY, hoodY, centerX, fovDeg,
+                    detections, laneValid, laneConf,
+                    leftTopX, leftBotX, rightTopX, rightBotX, curvature);
+    detections.clear();
+
+    if (!src || byteLen <= 0 || w < 32 || h < 32) return;
+
+    constexpr int kTarget = 320;
+    ncnn::Mat in;
+    if (format == FMT_RGB888 && byteLen >= w * h * 3) {
+        in = (w == kTarget && h == kTarget)
+                ? ncnn::Mat::from_pixels(src, ncnn::Mat::PIXEL_RGB2BGR, w, h)
+                : ncnn::Mat::from_pixels_resize(src, ncnn::Mat::PIXEL_RGB2BGR, w, h, kTarget, kTarget);
+    } else if (byteLen >= w * h) {
+        in = (w == kTarget && h == kTarget)
+                ? ncnn::Mat::from_pixels(src, ncnn::Mat::PIXEL_GRAY2BGR, w, h)
+                : ncnn::Mat::from_pixels_resize(src, ncnn::Mat::PIXEL_GRAY2BGR, w, h, kTarget, kTarget);
+    } else {
+        return;
+    }
+
+    const float meanVals[3] = {103.53f, 116.28f, 123.675f};
+    const float normVals[3] = {1.0f / 57.375f, 1.0f / 57.12f, 1.0f / 58.395f};
+    in.substract_mean_normalize(meanVals, normVals);
+
+    ncnn::Extractor ex = gEngine.ncnnDetNet.create_extractor();
+    ex.input("input.1", in);
+
+    std::vector<RawBox> proposals;
+    proposals.reserve(64);
+    const int strides[3] = {8, 16, 32};
+    const char* clsNames[3] = {"cls_pred_stride_8", "cls_pred_stride_16", "cls_pred_stride_32"};
+    const char* disNames[3] = {"dis_pred_stride_8", "dis_pred_stride_16", "dis_pred_stride_32"};
+
+    for (int s = 0; s < 3; ++s) {
+        ncnn::Mat clsPred, disPred;
+        ex.extract(clsNames[s], clsPred);
+        ex.extract(disNames[s], disPred);
+        decodeNanoDetStride(clsPred, disPred, strides[s], kTarget, kTarget, proposals);
+    }
+
+    std::sort(proposals.begin(), proposals.end(),
+              [](const RawBox& a, const RawBox& b) { return a.score > b.score; });
+
+    // Class-agnostic NMS (IoU > 0.45) + road-plane sanity check
+    std::vector<RawBox> kept;
+    for (const auto& cand : proposals) {
+        bool suppressed = false;
+        for (const auto& k : kept) {
+            if (boxIou(cand, k) > 0.45f) {
+                suppressed = true;
+                break;
+            }
+        }
+        if (suppressed) continue;
+
+        float nx1 = cand.x1 / kTarget;
+        float ny1 = cand.y1 / kTarget;
+        float nx2 = cand.x2 / kTarget;
+        float ny2 = cand.y2 / kTarget;
+        float bw = nx2 - nx1;
+        float bh = ny2 - ny1;
+        if (bw < 0.025f || bh < 0.025f) continue;
+        // Reject detections floating completely in the sky above horizon
+        if (ny2 < clampf(horizonY, 0.15f, 0.75f) - 0.06f) continue;
+
+        kept.push_back(cand);
+        if (static_cast<int>(kept.size()) >= MAX_OBJECTS) break;
+    }
+
+    const float fPx = focalPx(kTarget, fovDeg);
+    for (const auto& b : kept) {
+        float nx1 = b.x1 / kTarget;
+        float ny1 = b.y1 / kTarget;
+        float nx2 = b.x2 / kTarget;
+        float ny2 = b.y2 / kTarget;
+        float nomW = 1.80f;
+        if (b.cls == CLS_PERSON) nomW = 0.58f;
+        else if (b.cls == CLS_BICYCLE) nomW = 0.72f;
+        else if (b.cls == CLS_MOTORCYCLE) nomW = 0.85f;
+        else if (b.cls == CLS_BUS) nomW = 2.50f;
+        else if (b.cls == CLS_TRUCK) nomW = 2.35f;
+
+        float boxPxW = std::max(6.0f, b.x2 - b.x1);
+        float zMeters = clampf((nomW * fPx) / boxPxW, 2.0f, 80.0f);
+        float midX = 0.5f * (nx1 + nx2);
+        float xMeters = ((midX - centerX) * kTarget * zMeters) / std::max(20.0f, fPx);
+
+        Detection d {};
+        d.id = gEngine.nextTrackId++;
+        if (gEngine.nextTrackId > 100000) gEngine.nextTrackId = 1;
+        d.cls = b.cls;
+        d.score = b.score;
+        d.x1 = nx1;
+        d.y1 = ny1;
+        d.x2 = nx2;
+        d.y2 = ny2;
+        d.xMeters = xMeters;
+        d.zMeters = zMeters;
+        detections.push_back(d);
+    }
+}
+#endif
+
 jfloatArray runInferenceOnPointer(JNIEnv* env, const uint8_t* ptr, int byteLen,
                                   int width, int height, int format,
                                   float horizonY, float hoodY, float centerX,
@@ -346,10 +564,9 @@ jfloatArray runInferenceOnPointer(JNIEnv* env, const uint8_t* ptr, int byteLen,
 
 #ifdef CRUX_HAS_NCNN
     if (gEngine.ncnnReady) {
-        // NCNN inference hook when vendored third_party/ncnn + model param/bin format is active
-        analyzeBaseline(ptr, byteLen, width, height, format,
-                        horizonY, hoodY, centerX, fovDeg,
-                        dets, laneValid, laneConf, ltx, lbx, rtx, rbx, curv);
+        analyzeNcnnNanoDet(ptr, byteLen, width, height, format,
+                           horizonY, hoodY, centerX, fovDeg,
+                           dets, laneValid, laneConf, ltx, lbx, rtx, rbx, curv);
     } else
 #endif
     {
@@ -379,7 +596,12 @@ Java_com_crux_launcher_adas_NativeBridge_nativeInit(JNIEnv*, jclass,
     bool detOk = gEngine.detModel.mapFd(detFd);
     bool laneOk = gEngine.laneModel.mapFd(laneFd);
     if (!detOk || !laneOk) {
-        gEngine.detModel.reset();
+    #ifdef CRUX_HAS_NCNN
+    gEngine.ncnnDetNet.clear();
+    gEngine.ncnnParamCopy.clear();
+    gEngine.ncnnReady = false;
+#endif
+    gEngine.detModel.reset();
         gEngine.laneModel.reset();
         gEngine.initialized = false;
         LOGW("nativeInit failed: detOk=%d laneOk=%d", detOk ? 1 : 0, laneOk ? 1 : 0);
@@ -387,6 +609,41 @@ Java_com_crux_launcher_adas_NativeBridge_nativeInit(JNIEnv*, jclass,
     }
 
     gEngine.initialized = true;
+#ifdef CRUX_HAS_NCNN
+    gEngine.ncnnDetNet.clear();
+    gEngine.ncnnReady = false;
+    if (gEngine.detModel.addr && gEngine.detModel.size > 16 &&
+        std::memcmp(gEngine.detModel.addr, "CRUXNCN1", 8) == 0) {
+        const auto* base = static_cast<const uint8_t*>(gEngine.detModel.addr);
+        uint32_t paramLen = static_cast<uint32_t>(base[8])
+                | (static_cast<uint32_t>(base[9]) << 8)
+                | (static_cast<uint32_t>(base[10]) << 16)
+                | (static_cast<uint32_t>(base[11]) << 24);
+        uint32_t binLen = static_cast<uint32_t>(base[12])
+                | (static_cast<uint32_t>(base[13]) << 8)
+                | (static_cast<uint32_t>(base[14]) << 16)
+                | (static_cast<uint32_t>(base[15]) << 24);
+        if (paramLen > 0 && binLen > 0 &&
+            16ULL + paramLen + binLen <= static_cast<uint64_t>(gEngine.detModel.size)) {
+            gEngine.ncnnParamCopy.assign(reinterpret_cast<const char*>(base + 16), paramLen);
+            gEngine.blobPool.clear();
+            gEngine.workspacePool.clear();
+            gEngine.blobPool.set_size_compare_ratio(0.f);
+            gEngine.workspacePool.set_size_compare_ratio(0.f);
+            gEngine.ncnnDetNet.opt = ncnn::Option();
+            gEngine.ncnnDetNet.opt.num_threads = 2; // Balanced for 2 GB quad-core head units
+            gEngine.ncnnDetNet.opt.use_fp16_packed = true;
+            gEngine.ncnnDetNet.opt.use_fp16_storage = true;
+            gEngine.ncnnDetNet.opt.use_fp16_arithmetic = false;
+            gEngine.ncnnDetNet.opt.blob_allocator = &gEngine.blobPool;
+            gEngine.ncnnDetNet.opt.workspace_allocator = &gEngine.workspacePool;
+            int rp = gEngine.ncnnDetNet.load_param_mem(gEngine.ncnnParamCopy.c_str());
+            size_t rb = (rp == 0) ? gEngine.ncnnDetNet.load_model(base + 16 + paramLen) : 0;
+            gEngine.ncnnReady = (rp == 0 && rb > 0);
+            LOGI("NCNN NanoDet init: rp=%d rb=%zu ready=%d", rp, rb, gEngine.ncnnReady ? 1 : 0);
+        }
+    }
+#endif
     LOGI("nativeInit ok: detBytes=%zu laneBytes=%zu %dx%dx%d",
          gEngine.detModel.size, gEngine.laneModel.size,
          gEngine.frameW, gEngine.frameH, gEngine.channels);
@@ -520,6 +777,11 @@ Java_com_crux_launcher_adas_NativeBridge_nativeRelease(JNIEnv*, jclass) {
         gEngine.uvcCtx = nullptr;
     }
 #endif
+#ifdef CRUX_HAS_NCNN
+    gEngine.ncnnDetNet.clear();
+    gEngine.ncnnParamCopy.clear();
+    gEngine.ncnnReady = false;
+#endif
     gEngine.detModel.reset();
     gEngine.laneModel.reset();
     gEngine.lumaWork.clear();
@@ -530,7 +792,7 @@ Java_com_crux_launcher_adas_NativeBridge_nativeRelease(JNIEnv*, jclass) {
 JNIEXPORT jstring JNICALL
 Java_com_crux_launcher_adas_NativeBridge_nativeGetBackend(JNIEnv* env, jclass) {
 #ifdef CRUX_HAS_NCNN
-    return env->NewStringUTF("ncnn-int8");
+    return env->NewStringUTF(gEngine.ncnnReady ? "ncnn-nanodet-m" : "ncnn-baseline");
 #elif defined(CRUX_HAS_LITERT)
     return env->NewStringUTF("litert-int8");
 #else

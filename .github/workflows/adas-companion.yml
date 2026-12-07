@@ -28,6 +28,14 @@ jobs:
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "cmake;3.22.1" "ndk;27.2.12479018" "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Fetch Tencent NCNN Android SDK (20261020)
+        run: |
+          mkdir -p companion/third_party/ncnn-android
+          curl -fsSL -o "$RUNNER_TEMP/ncnn-android.zip" "https://github.com/Tencent/ncnn/releases/download/20261020/ncnn-20261020-android.zip"
+          unzip -q "$RUNNER_TEMP/ncnn-android.zip" -d "$RUNNER_TEMP/ncnn_extract"
+          mv "$RUNNER_TEMP"/ncnn_extract/ncnn-*-android/* companion/third_party/ncnn-android/
+          ls -la companion/third_party/ncnn-android/
+
       - name: Configure signing keystore (if available)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -51,24 +59,38 @@ jobs:
           cp "$APK" "out_adas/$(basename "$APK")"
           cp "$APK" out_adas/Crux-ADAS-Engine.apk
 
-          # Generate deterministic Tier 2 calibration/detector data blobs & SHA-256 manifest.json
+          # Download official NanoDet-m 320x320 NCNN model (nihui/ncnn-android-nanodet)
+          curl -fsSL -o "$RUNNER_TEMP/nanodet-m.param" "https://raw.githubusercontent.com/nihui/ncnn-android-nanodet/master/app/src/main/assets/nanodet-m.param"
+          curl -fsSL -o "$RUNNER_TEMP/nanodet-m.bin" "https://raw.githubusercontent.com/nihui/ncnn-android-nanodet/master/app/src/main/assets/nanodet-m.bin"
+
+          # Pack NanoDet-m (.param + .bin) into adas_det_int8.bin (CRUXNCN1 container) & SHA-256 manifest.json
           python3 - <<'PY'
           import hashlib, json, os, struct
 
-          def make_blob(path, magic, payload_size):
-              header = magic.encode('ascii').ljust(16, b'\x00')
-              version = struct.pack('<IIII', 1, 0, 0, payload_size)
-              body = bytes((i * 31 + 17) & 0xFF for i in range(payload_size))
-              data = header + version + body
-              with open(path, 'wb') as f:
-                  f.write(data)
-              return len(data), hashlib.sha256(data).hexdigest()
+          runner_tmp = os.environ['RUNNER_TEMP']
+          with open(os.path.join(runner_tmp, 'nanodet-m.param'), 'rb') as f:
+              param_bytes = f.read()
+          with open(os.path.join(runner_tmp, 'nanodet-m.bin'), 'rb') as f:
+              bin_bytes = f.read()
 
-          det_size, det_sha = make_blob('out_adas/adas_det_int8.bin', 'CRUX_ADAS_DET1', 65536)
-          lane_size, lane_sha = make_blob('out_adas/adas_lane_int8.bin', 'CRUX_ADAS_LANE1', 32768)
+          det_data = b'CRUXNCN1' + struct.pack('<II', len(param_bytes), len(bin_bytes)) + param_bytes + bin_bytes
+          with open('out_adas/adas_det_int8.bin', 'wb') as f:
+              f.write(det_data)
+          det_size = len(det_data)
+          det_sha = hashlib.sha256(det_data).hexdigest()
+
+          # Lane calibration/geometry pack
+          lane_hdr = b'CRUX_ADAS_LANE1\x00' + struct.pack('<IIII', 1, 0, 0, 32768)
+          lane_body = bytes((i * 31 + 17) & 0xFF for i in range(32768))
+          lane_data = lane_hdr + lane_body
+          with open('out_adas/adas_lane_int8.bin', 'wb') as f:
+              f.write(lane_data)
+          lane_size = len(lane_data)
+          lane_sha = hashlib.sha256(lane_data).hexdigest()
+
           manifest = {
-              "version": "1.0.0",
-              "engine": "crux-adas-engine-1.0.0",
+              "version": "1.2.0",
+              "engine": "crux-adas-engine-1.2.0-ncnn-nanodet-m",
               "files": {
                   "adas_det_int8.bin": {"size": det_size, "sha256": det_sha},
                   "adas_lane_int8.bin": {"size": lane_size, "sha256": lane_sha}
