@@ -36,33 +36,43 @@ public class AdasNeuralClient implements AdasTypes.Detector {
 
     private volatile IBinder binder;
     private volatile boolean bound;
+    private volatile boolean connecting;
     private volatile boolean initialized;
     private volatile boolean unavailable;
     private volatile String engineLabel = "";
+    private volatile String lastDiag = "init";
 
     private AdasNeuralIpc.SharedFrameBuffer sharedBuf;
     private CountDownLatch connectLatch;
 
     private final ServiceConnection conn = new ServiceConnection() {
         @Override
-        public void onServiceConnected(ComponentName name, IBinder service) {
+        public void onServiceConnected(ComponentName name, final IBinder service) {
             synchronized (lock) {
                 binder = service;
+                lastDiag = "connected";
             }
-            boolean ok = initRemoteSession(service);
-            synchronized (lock) {
-                initialized = ok;
-                unavailable = !ok;
-                if (connectLatch != null) connectLatch.countDown();
-            }
+            new Thread(new Runnable() {
+                @Override public void run() {
+                    boolean ok = initRemoteSession(service);
+                    synchronized (lock) {
+                        connecting = false;
+                        initialized = ok;
+                        unavailable = !ok;
+                        if (connectLatch != null) connectLatch.countDown();
+                    }
+                }
+            }, "AdasNeuralInit").start();
         }
 
         @Override
         public void onServiceDisconnected(ComponentName name) {
             synchronized (lock) {
                 binder = null;
+                connecting = false;
                 initialized = false;
                 unavailable = true;
+                lastDiag = "disconnected";
                 if (connectLatch != null) connectLatch.countDown();
             }
         }
@@ -127,40 +137,46 @@ public class AdasNeuralClient implements AdasTypes.Detector {
         return c != null && isSupported() && isCompanionInstalled(c) && AdasDownload.isReady(c);
     }
 
+    public String getDiag() {
+        return lastDiag;
+    }
+
+    public boolean isConnecting() {
+        return connecting;
+    }
+
     private void startBindAndWaitIfOffMain() {
         String pkg = findCompanionPackage(app);
         if (pkg == null) {
+            lastDiag = "no-pkg";
             unavailable = true;
             return;
         }
-        CountDownLatch latch;
         synchronized (lock) {
             if (bound && binder != null && binder.isBinderAlive()) return;
-            latch = new CountDownLatch(1);
-            connectLatch = latch;
+            connecting = true;
+            unavailable = false;
+            lastDiag = "binding";
             Intent intent = new Intent(ACTION_ENGINE);
-            intent.setPackage(pkg);
+            intent.setComponent(new ComponentName(pkg, "com.crux.launcher.adas.AdasEngineService"));
+            intent.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
             try {
                 boolean requested = app.bindService(intent, conn, Context.BIND_AUTO_CREATE);
                 bound = requested;
                 if (!requested) {
+                    connecting = false;
                     unavailable = true;
-                    latch.countDown();
+                    lastDiag = "bind=false";
                     return;
                 }
             } catch (Throwable e) {
                 Guard.log("AdasNeuralClient bind failed: " + e);
                 bound = false;
+                connecting = false;
                 unavailable = true;
-                latch.countDown();
+                lastDiag = "bind-ex:" + e.getClass().getSimpleName();
                 return;
             }
-        }
-
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            try {
-                latch.await(BIND_WAIT_MS, TimeUnit.MILLISECONDS);
-            } catch (InterruptedException ignored) { }
         }
     }
 
@@ -197,12 +213,15 @@ public class AdasNeuralClient implements AdasTypes.Detector {
                     sharedBuf
             );
             if (initRes.status != 0) {
+                lastDiag = "init=" + initRes.status + "(" + initRes.engineInfo + ")";
                 Guard.log("AdasNeuralClient TX_INIT error status=" + initRes.status + " info=" + initRes.engineInfo);
                 return false;
             }
             engineLabel = initRes.engineInfo != null ? initRes.engineInfo : "companion";
+            lastDiag = "ok:" + engineLabel;
             return true;
         } catch (Throwable e) {
+            lastDiag = "init-ex:" + e.getClass().getSimpleName();
             Guard.log("AdasNeuralClient initRemoteSession failed: " + e);
             return false;
         } finally {
@@ -264,6 +283,7 @@ public class AdasNeuralClient implements AdasTypes.Detector {
                     service, buf, byteLen, w, h, fmt, cal, speedKmh, frame.timestampMs
             );
             if (res.status != 0) {
+                lastDiag = "det=" + res.status;
                 unavailable = true;
                 out.tier2Active = false;
                 return;
@@ -286,6 +306,7 @@ public class AdasNeuralClient implements AdasTypes.Detector {
                 out.statusNote = engineLabel;
             }
         } catch (Throwable e) {
+            lastDiag = "det-ex:" + e.getClass().getSimpleName();
             Guard.log("AdasNeuralClient detect failed: " + e);
             unavailable = true;
             out.tier2Active = false;

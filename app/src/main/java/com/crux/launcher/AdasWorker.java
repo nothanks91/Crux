@@ -314,13 +314,17 @@ public final class AdasWorker implements AdasTypes.FrameSink {
             if (neuralDetector != null && neuralDetector.isAvailable()) {
                 neuralDetector.detect(frame, cal, speedKmh, rawScratch);
                 usedNeural = rawScratch.tier2Active;
-            } else if (nowWall - lastNeuralRetryMs >= 5000L) {
+            } else if ((neuralDetector == null || !neuralDetector.isConnecting())
+                    && nowWall - lastNeuralRetryMs >= 6000L) {
                 lastNeuralRetryMs = nowWall;
                 reloadDetectorOnWorker();
             }
         }
         if (!usedNeural) {
             liteDetector.detect(frame, cal, speedKmh, rawScratch);
+            if (tier2Desired && neuralDetector != null) {
+                rawScratch.statusNote = "T2:" + neuralDetector.getDiag();
+            }
         }
 
         long dtProc = Math.max(1L, SystemClock.elapsedRealtime() - t0);
