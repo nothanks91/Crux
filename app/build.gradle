@@ -21,8 +21,8 @@ android {
         minSdk play ? 23 : 16
         // 28 intentionally: preserves proven behavior across old and modern head units (Play requires 36).
         targetSdk play ? 36 : 28
-        versionCode 57
-        versionName '3.3.0'
+        versionCode 58
+        versionName '3.3.1'
         manifestPlaceholders = [appLabel: 'Crux']
     }
 

@@ -18310,7 +18310,30 @@ public class Main extends Activity {
                 }
             });
         }
-        row(t2, "Companion engine", "Crux ADAS Engine APK (IPC + libuvc ISOC)", AdasNeuralClient.companionStatus(this), null);
+        final boolean compInstalled = AdasNeuralClient.isCompanionInstalled(this);
+        rowIc(t2, "android", "Companion engine",
+            compInstalled ? "Crux ADAS Engine APK installed (IPC + libuvc ISOC)" : "Tap to download Crux ADAS Engine APK",
+            AdasNeuralClient.companionStatus(this), new Runnable() {
+                public void run() {
+                    final String apkUrl = AdasDownload.DEFAULT_BASE_URL + "Crux-ADAS-Engine.apk";
+                    new TB(Main.this, dlg())
+                        .setTitle(compInstalled ? "Companion engine installed" : "Install Crux ADAS Engine")
+                        .setMessage(compInstalled
+                            ? "Crux ADAS Engine is installed (" + AdasNeuralClient.companionStatus(Main.this) + "). You can also download the latest APK from GitHub Releases."
+                            : "Tier 2 ADAS uses the separate open-source Crux ADAS Engine APK for native C++/neural inference and ISOC USB cameras. Tap Download to get the APK.")
+                        .setPositiveButton("Download APK", new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface d, int w) {
+                                try {
+                                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                                } catch (Throwable e) {
+                                    toast("Open in browser: " + apkUrl);
+                                }
+                            }
+                        })
+                        .setNegativeButton("Close", null)
+                        .show();
+                }
+            });
         boolean t2Ready = SDK >= 21 && AdasDownload.isReady(this) && AdasNeuralClient.isCompanionInstalled(this);
         toggle(t2, "Enable Tier 2 neural detector",
             t2Ready ? "Use companion neural inference instead of classical CV" : "Requires Android 5.0+, model pack & Companion Engine APK",

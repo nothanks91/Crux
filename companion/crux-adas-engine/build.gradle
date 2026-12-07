@@ -68,4 +68,10 @@ android {
         includeInApk false
         includeInBundle false
     }
+
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach {
+            outputFileName = "Crux-ADAS-Engine-${variant.versionName}.apk"
+        }
+    }
 }
