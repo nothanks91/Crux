@@ -49,6 +49,13 @@ final class AdasUvcStream {
         void onIsocOnlyCamera(UsbDevice device);
     }
 
+    static final class IsocAlt {
+        int ifaceNum;
+        int altSetting;
+        int epAddr;
+        int maxPacketSize;
+    }
+
     static final class Mode {
         int formatIndex;
         int frameIndex;
@@ -82,13 +89,14 @@ final class AdasUvcStream {
         this.isocListener = listener;
     }
 
-    /** Returns true if the USB device exposes a Video class (0x0E) interface (or IAD + Video) and is NOT a serial adapter. */
+    /**
+     * Returns true if the USB device exposes a Video class (0x0E) interface.
+     * Many aftermarket car USB dashcams (e.g. XCDVR1/eOWLRCDMARE, Novatek, Generalplus, Sunplus)
+     * advertise deviceClass 0xFF (vendor-specific) or 0x08 (composite mass storage + UVC) while
+     * still exposing a standard Video (0x0E) interface, so we inspect every interface directly.
+     */
     static boolean isUvcDevice(UsbDevice d) {
         if (d == null) return false;
-        if (UsbSerial.chip(d) != 0) return false;
-        int devClass = d.getDeviceClass();
-        boolean classHint = devClass == USB_CLASS_VIDEO || devClass == USB_CLASS_MISC_IAD || devClass == 0;
-        if (!classHint) return false;
         for (int i = 0; i < d.getInterfaceCount(); i++) {
             UsbInterface iface = d.getInterface(i);
             if (iface.getInterfaceClass() == USB_CLASS_VIDEO) return true;
@@ -346,7 +354,7 @@ final class AdasUvcStream {
         }
     }
 
-    private void decodeAndEmit(byte[] data, int len, Mode mode) {
+    void decodeAndEmit(byte[] data, int len, Mode mode) {
         if (sink == null || len <= 0) return;
         long ts = SystemClock.elapsedRealtime();
 
@@ -430,6 +438,10 @@ final class AdasUvcStream {
         return bmp;
     }
 
+    void releaseDecoders() {
+        recycleMjpegBitmaps();
+    }
+
     private void recycleMjpegBitmaps() {
         for (int i = 0; i < mjpegReuse.length; i++) {
             if (mjpegReuse[i] != null && !mjpegReuse[i].isRecycled()) {
@@ -439,13 +451,18 @@ final class AdasUvcStream {
         }
     }
 
-    private boolean negotiateProbeCommit(UsbDeviceConnection conn, int vsIfaceId, Mode mode) {
+    static int negotiateProbeCommitPayload(UsbDeviceConnection conn, int vsIfaceId, Mode mode) {
         // UVC 1.1 uses 34-byte probe/commit; UVC 1.0 uses 26-byte. Try 34 then 26.
-        if (tryProbeCommit(conn, vsIfaceId, mode, 34)) return true;
-        return tryProbeCommit(conn, vsIfaceId, mode, 26);
+        int p = tryProbeCommitPayload(conn, vsIfaceId, mode, 34);
+        if (p >= 0) return p;
+        return tryProbeCommitPayload(conn, vsIfaceId, mode, 26);
     }
 
-    private boolean tryProbeCommit(UsbDeviceConnection conn, int vsIfaceId, Mode mode, int structLen) {
+    private boolean negotiateProbeCommit(UsbDeviceConnection conn, int vsIfaceId, Mode mode) {
+        return negotiateProbeCommitPayload(conn, vsIfaceId, mode) >= 0;
+    }
+
+    private static int tryProbeCommitPayload(UsbDeviceConnection conn, int vsIfaceId, Mode mode, int structLen) {
         byte[] probe = new byte[structLen];
         probe[0] = 0x01; // bmHint: dwFrameInterval
         probe[1] = 0x00;
@@ -458,11 +475,17 @@ final class AdasUvcStream {
         probe[7] = (byte) ((interval >> 24) & 0xFF);
 
         int r = conn.controlTransfer(0x21, UVC_SET_CUR, VS_PROBE_CONTROL, vsIfaceId, probe, structLen, 1000);
-        if (r < 0) return false;
+        if (r < 0) return -1;
         int g = conn.controlTransfer(0xA1, UVC_GET_CUR, VS_PROBE_CONTROL, vsIfaceId, probe, structLen, 1000);
-        if (g < 26) return false;
+        if (g < 26) return -1;
         int c = conn.controlTransfer(0x21, UVC_SET_CUR, VS_COMMIT_CONTROL, vsIfaceId, probe, g, 1000);
-        return c >= 0;
+        if (c < 0) return -1;
+        // dwMaxPayloadTransferSize is at bytes 22..25 (little-endian)
+        int maxPayload = (probe[22] & 0xFF)
+                | ((probe[23] & 0xFF) << 8)
+                | ((probe[24] & 0xFF) << 16)
+                | ((probe[25] & 0xFF) << 24);
+        return Math.max(0, maxPayload);
     }
 
     private static UsbEndpoint findBulkIn(UsbInterface iface) {
@@ -506,9 +529,37 @@ final class AdasUvcStream {
 
     static final class DescriptorInfo {
         final List<Mode> modes = new ArrayList<Mode>();
+        final List<IsocAlt> isocAlts = new ArrayList<IsocAlt>();
         boolean sawBulkIn;
         boolean sawIsocIn;
         boolean sawIsocOnly;
+
+        /** Picks the smallest ISOC alt-setting that fits maxPayload (or largest available). */
+        IsocAlt pickIsocAlt(int vsIfaceNum, int maxPayloadBytes) {
+            IsocAlt smallestFit = null;
+            IsocAlt largest = null;
+            for (IsocAlt a : isocAlts) {
+                if (vsIfaceNum >= 0 && a.ifaceNum != vsIfaceNum) continue;
+                if (a.maxPacketSize <= 0 || a.altSetting <= 0) continue;
+                if (largest == null || a.maxPacketSize > largest.maxPacketSize) {
+                    largest = a;
+                }
+                if (maxPayloadBytes > 0 && a.maxPacketSize >= maxPayloadBytes) {
+                    if (smallestFit == null || a.maxPacketSize < smallestFit.maxPacketSize) {
+                        smallestFit = a;
+                    }
+                }
+            }
+            if (smallestFit != null) return smallestFit;
+            if (largest != null) return largest;
+            // Fallback across any VS interface if vsIfaceNum didn't match
+            for (IsocAlt a : isocAlts) {
+                if (a.maxPacketSize > 0 && a.altSetting > 0) {
+                    if (largest == null || a.maxPacketSize > largest.maxPacketSize) largest = a;
+                }
+            }
+            return largest;
+        }
 
         Mode pickBestMode() {
             Mode best = null;
@@ -542,6 +593,7 @@ final class AdasUvcStream {
         if (raw == null || raw.length < 4) return info;
 
         int curClass = 0, curSubClass = 0;
+        int curIfaceNum = -1, curAltSetting = 0;
         int curFormatIdx = 0;
         boolean curFormatMjpeg = false;
         boolean curFormatYuy2 = false;
@@ -553,14 +605,31 @@ final class AdasUvcStream {
             int type = raw[off + 1] & 0xFF;
 
             if (type == 0x04 && len >= 9) {
+                curIfaceNum = raw[off + 2] & 0xFF;
+                curAltSetting = raw[off + 3] & 0xFF;
                 curClass = raw[off + 5] & 0xFF;
                 curSubClass = raw[off + 6] & 0xFF;
             } else if (type == 0x05 && len >= 7 && curClass == USB_CLASS_VIDEO && curSubClass == VS_SUBCLASS_STREAMING) {
                 int addr = raw[off + 2] & 0xFF;
                 int xfer = raw[off + 3] & 0x03;
+                int rawMax = (raw[off + 4] & 0xFF) | ((raw[off + 5] & 0xFF) << 8);
                 if ((addr & 0x80) != 0) {
-                    if (xfer == 2) info.sawBulkIn = true;
-                    else if (xfer == 1) info.sawIsocIn = true;
+                    if (xfer == 2) {
+                        info.sawBulkIn = true;
+                    } else if (xfer == 1) {
+                        info.sawIsocIn = true;
+                        int baseSz = rawMax & 0x07FF;
+                        int mult = 1 + ((rawMax >> 11) & 0x03);
+                        int pktSz = baseSz * mult;
+                        if (pktSz > 0) {
+                            IsocAlt alt = new IsocAlt();
+                            alt.ifaceNum = curIfaceNum;
+                            alt.altSetting = curAltSetting;
+                            alt.epAddr = addr;
+                            alt.maxPacketSize = pktSz;
+                            info.isocAlts.add(alt);
+                        }
+                    }
                 }
             } else if (type == CS_INTERFACE && len >= 4 && curClass == USB_CLASS_VIDEO && curSubClass == VS_SUBCLASS_STREAMING) {
                 int subType = raw[off + 2] & 0xFF;

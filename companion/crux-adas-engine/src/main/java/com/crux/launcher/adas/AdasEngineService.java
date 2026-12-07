@@ -21,7 +21,7 @@ import java.nio.ByteBuffer;
 public class AdasEngineService extends Service {
     private static final String DESCRIPTOR = "com.crux.launcher.adas.IAdasEngine";
     private static final int PROTOCOL_VERSION = 1;
-    private static final int ENGINE_VERSION_CODE = 1;
+    private static final int ENGINE_VERSION_CODE = 2;
     private static final String ENGINE_NAME = "Crux ADAS Engine";
 
     private static final int TX_INIT = 1;
@@ -29,6 +29,8 @@ public class AdasEngineService extends Service {
     private static final int TX_OPEN_UVC_ISOC = 3;
     private static final int TX_RELEASE = 4;
     private static final int TX_GET_INFO = 5;
+    private static final int TX_START_UVC_ISOC = 6;
+    private static final int TX_STOP_UVC_ISOC = 7;
 
     private static final int BUF_INLINE = 0;
     private static final int BUF_SHARED_MEMORY = 1;
@@ -65,6 +67,10 @@ public class AdasEngineService extends Service {
                     return handleRelease(data, reply);
                 case TX_GET_INFO:
                     return handleGetInfo(data, reply);
+                case TX_START_UVC_ISOC:
+                    return handleStartUvcIsoc(data, reply);
+                case TX_STOP_UVC_ISOC:
+                    return handleStopUvcIsoc(data, reply);
                 default:
                     return super.onTransact(code, data, reply, flags);
             }
@@ -289,6 +295,50 @@ public class AdasEngineService extends Service {
         reply.writeNoException();
         reply.writeInt(status);
         reply.writeString(msg);
+        return true;
+    }
+
+    private boolean handleStartUvcIsoc(Parcel data, Parcel reply) {
+        data.enforceInterface(DESCRIPTOR);
+        ParcelFileDescriptor usbPfd = data.readInt() != 0
+                ? ParcelFileDescriptor.CREATOR.createFromParcel(data) : null;
+        ParcelFileDescriptor pipePfd = data.readInt() != 0
+                ? ParcelFileDescriptor.CREATOR.createFromParcel(data) : null;
+        int vsIface = data.readInt();
+        int altSetting = data.readInt();
+        int epAddr = data.readInt();
+        int maxPktSize = data.readInt();
+        int isMjpeg = data.readInt();
+
+        int status;
+        String msg;
+        try {
+            if (!NativeBridge.isLoaded() || usbPfd == null || pipePfd == null) {
+                status = -1;
+                msg = "Invalid USB/pipe FD or native library";
+            } else {
+                status = NativeBridge.nativeStartUvcIsoc(
+                        usbPfd.getFd(), pipePfd.getFd(), vsIface, altSetting, epAddr, maxPktSize, isMjpeg);
+                msg = status == 0 ? "ISOC stream started" : ("ISOC start error (" + status + ")");
+            }
+        } finally {
+            if (usbPfd != null) try { usbPfd.close(); } catch (Throwable ignored) { }
+            if (pipePfd != null) try { pipePfd.close(); } catch (Throwable ignored) { }
+        }
+
+        reply.writeNoException();
+        reply.writeInt(status);
+        reply.writeString(msg);
+        return true;
+    }
+
+    private boolean handleStopUvcIsoc(Parcel data, Parcel reply) {
+        data.enforceInterface(DESCRIPTOR);
+        if (NativeBridge.isLoaded()) {
+            NativeBridge.nativeStopUvcIsoc();
+        }
+        reply.writeNoException();
+        reply.writeInt(0);
         return true;
     }
 

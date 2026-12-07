@@ -3,6 +3,7 @@ project("crux_adas_engine" LANGUAGES CXX)
 
 add_library(crux_adas_engine SHARED
     adas_jni.cpp
+    uvc_isoc.cpp
 )
 
 target_compile_features(crux_adas_engine PRIVATE cxx_std_17)

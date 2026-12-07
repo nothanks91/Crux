@@ -25,7 +25,7 @@ import java.util.List;
  */
 final class AdasCameraSource {
     static final String ACTION_USB_PERMISSION = "com.crux.launcher.ADAS_USB_PERMISSION";
-    private static final long USB_PERMISSION_COOLDOWN_MS = 600000L; // 10 min, modeled on UsbSerial
+    private static final long USB_PERMISSION_COOLDOWN_MS = 5000L;
 
     private static long usbAskedAt;
 
@@ -64,6 +64,7 @@ final class AdasCameraSource {
     private String requestedSource = AdasTypes.SRC_AUTO;
     private String activeSource = "";
     private volatile boolean started;
+    private volatile boolean isocActive;
     private boolean receiverRegistered;
 
     private SurfaceTexture curTex;
@@ -215,7 +216,7 @@ final class AdasCameraSource {
     }
 
     boolean isRunning() {
-        return started && (uvcStream.isRunning() || cam1Source.isRunning()
+        return started && (uvcStream.isRunning() || isocActive || cam1Source.isRunning()
                 || (cam2Source != null && cam2Source.isRunning()) || demoSource.isRunning());
     }
 
@@ -336,6 +337,7 @@ final class AdasCameraSource {
         if (iso != null) {
             try { iso.stop(); } catch (Throwable ignored) { }
         }
+        isocActive = false;
         activeSource = "";
     }
 
@@ -343,14 +345,20 @@ final class AdasCameraSource {
         if (!started) return;
         IsocOpener iso = isocOpener;
         if (iso != null && iso.openIsoc(device, proxySink)) {
+            isocActive = true;
             activeSource = AdasTypes.SRC_UVC;
             return;
         }
         if (AdasTypes.SRC_AUTO.equals(requestedSource)) {
             if (tryStartSystemCameraQuiet()) return;
         }
-        proxySink.onCameraStatus(
-                I18n.t("USB camera uses ISOC — try System Camera or Companion ADAS Engine"), true);
+        if (Build.VERSION.SDK_INT >= 21 && !AdasNeuralClient.isCompanionInstalled(ctx)) {
+            proxySink.onCameraStatus(
+                    I18n.t("USB camera needs Crux ADAS Engine APK (Settings → ADAS)"), true);
+        } else {
+            proxySink.onCameraStatus(
+                    I18n.t("USB camera uses ISOC — update Crux ADAS Engine APK"), true);
+        }
     }
 
     private void askUsbPermission(UsbDevice dev, boolean force) {
@@ -413,8 +421,9 @@ final class AdasCameraSource {
                 }
             } else if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(act)) {
                 UsbDevice cur = uvcStream.getActiveDevice();
-                if (cur != null && dev != null && cur.getDeviceId() == dev.getDeviceId()) {
-                    uvcStream.stop();
+                if ((cur != null && dev != null && cur.getDeviceId() == dev.getDeviceId())
+                        || (isocActive && dev != null && AdasUvcStream.isUvcDevice(dev))) {
+                    stopActiveStream();
                     if (AdasTypes.SRC_AUTO.equals(requestedSource)) {
                         if (!tryStartSystemCameraQuiet()) {
                             proxySink.onCameraStatus(I18n.t("USB camera unplugged"), true);

@@ -11,6 +11,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
@@ -304,6 +305,9 @@ public class AdasContainerView extends FrameLayout {
         // 4. Core worker + camera source wiring
         worker = new AdasWorker(context);
         cameraSource = new AdasCameraSource(context);
+        if (Build.VERSION.SDK_INT >= 21) {
+            cameraSource.setIsocOpener(new AdasIsocBridge(context, cameraSource.getPool()));
+        }
         cameraSource.setFrameSink(worker);
 
         cameraView.setCalibration(calibrationView.getCalibration());
@@ -631,6 +635,7 @@ public class AdasContainerView extends FrameLayout {
             @Override
             public void run() {
                 if (released || msg == null || msg.length() == 0) return;
+                updateSourcePill();
                 lastErrorStatus = error;
                 statusTv.setText(msg);
                 statusTv.setTextColor(error ? 0xFFFFD6D6 : 0xFFF2F3F5);

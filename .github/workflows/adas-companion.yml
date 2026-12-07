@@ -48,7 +48,7 @@ jobs:
         run: |
           mkdir -p out_adas
           APK=$(ls companion/crux-adas-engine/build/outputs/apk/release/*.apk | head -n 1)
-          cp "$APK" out_adas/Crux-ADAS-Engine-1.0.0.apk
+          cp "$APK" "out_adas/$(basename "$APK")"
           cp "$APK" out_adas/Crux-ADAS-Engine.apk
 
           # Generate deterministic Tier 2 calibration/detector data blobs & SHA-256 manifest.json

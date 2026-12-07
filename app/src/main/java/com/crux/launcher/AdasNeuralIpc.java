@@ -29,6 +29,8 @@ final class AdasNeuralIpc {
     static final int TX_OPEN_UVC_ISOC = 3;
     static final int TX_RELEASE = 4;
     static final int TX_GET_INFO = 5;
+    static final int TX_START_UVC_ISOC = 6;
+    static final int TX_STOP_UVC_ISOC = 7;
 
     static final int BUF_INLINE = 0;
     static final int BUF_SHARED_MEMORY = 1;
@@ -358,6 +360,58 @@ final class AdasNeuralIpc {
             res.status = reply.readInt();
             res.message = reply.readString();
             return res;
+        } finally {
+            reply.recycle();
+            data.recycle();
+        }
+    }
+
+    static IsocResult transactStartUvcIsoc(IBinder binder, ParcelFileDescriptor usbPfd,
+                                           ParcelFileDescriptor pipeWritePfd, int vsIface,
+                                           int altSetting, int epAddr, int maxPktSize,
+                                           boolean isMjpeg) throws RemoteException {
+        Parcel data = Parcel.obtain();
+        Parcel reply = Parcel.obtain();
+        try {
+            data.writeInterfaceToken(DESCRIPTOR);
+            if (usbPfd != null) {
+                data.writeInt(1);
+                usbPfd.writeToParcel(data, 0);
+            } else {
+                data.writeInt(0);
+            }
+            if (pipeWritePfd != null) {
+                data.writeInt(1);
+                pipeWritePfd.writeToParcel(data, 0);
+            } else {
+                data.writeInt(0);
+            }
+            data.writeInt(vsIface);
+            data.writeInt(altSetting);
+            data.writeInt(epAddr);
+            data.writeInt(maxPktSize);
+            data.writeInt(isMjpeg ? 1 : 0);
+
+            binder.transact(TX_START_UVC_ISOC, data, reply, 0);
+            reply.readException();
+            IsocResult res = new IsocResult();
+            res.status = reply.readInt();
+            res.message = reply.readString();
+            return res;
+        } finally {
+            reply.recycle();
+            data.recycle();
+        }
+    }
+
+    static int transactStopUvcIsoc(IBinder binder) throws RemoteException {
+        Parcel data = Parcel.obtain();
+        Parcel reply = Parcel.obtain();
+        try {
+            data.writeInterfaceToken(DESCRIPTOR);
+            binder.transact(TX_STOP_UVC_ISOC, data, reply, 0);
+            reply.readException();
+            return reply.readInt();
         } finally {
             reply.recycle();
             data.recycle();

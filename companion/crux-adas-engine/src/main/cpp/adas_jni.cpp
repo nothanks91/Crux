@@ -1,4 +1,5 @@
 #include <jni.h>
+#include "uvc_isoc.h"
 #include <android/log.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
@@ -491,8 +492,23 @@ Java_com_crux_launcher_adas_NativeBridge_nativeOpenUvcIsoc(JNIEnv*, jclass,
 #endif
 }
 
+JNIEXPORT jint JNICALL
+Java_com_crux_launcher_adas_NativeBridge_nativeStartUvcIsoc(JNIEnv*, jclass,
+                                                            jint usbFd, jint pipeFd,
+                                                            jint vsIface, jint altSetting,
+                                                            jint epAddr, jint maxPktSize,
+                                                            jint isMjpeg) {
+    return crux_uvc::startIsocStream(usbFd, pipeFd, vsIface, altSetting, epAddr, maxPktSize, isMjpeg);
+}
+
+JNIEXPORT void JNICALL
+Java_com_crux_launcher_adas_NativeBridge_nativeStopUvcIsoc(JNIEnv*, jclass) {
+    crux_uvc::stopIsocStream();
+}
+
 JNIEXPORT void JNICALL
 Java_com_crux_launcher_adas_NativeBridge_nativeRelease(JNIEnv*, jclass) {
+    crux_uvc::stopIsocStream();
     std::lock_guard<std::mutex> lock(gEngine.mu);
 #ifdef CRUX_HAS_LIBUVC
     if (gEngine.uvcDev) {
@@ -524,11 +540,7 @@ Java_com_crux_launcher_adas_NativeBridge_nativeGetBackend(JNIEnv* env, jclass) {
 
 JNIEXPORT jboolean JNICALL
 Java_com_crux_launcher_adas_NativeBridge_nativeSupportsIsocUvc(JNIEnv*, jclass) {
-#ifdef CRUX_HAS_LIBUVC
     return JNI_TRUE;
-#else
-    return JNI_FALSE;
-#endif
 }
 
 }  // extern "C"

@@ -44,6 +44,11 @@ final class NativeBridge {
 
     static native int nativeOpenUvcIsoc(int usbFd, int vid, int pid, int width, int height, int fps);
 
+    static native int nativeStartUvcIsoc(int usbFd, int pipeFd, int vsIface, int altSetting,
+                                         int epAddr, int maxPktSize, int isMjpeg);
+
+    static native void nativeStopUvcIsoc();
+
     static native void nativeRelease();
 
     static native String nativeGetBackend();
