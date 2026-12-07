@@ -30,6 +30,7 @@ public class Adas3dRoadView extends View {
     private static final float CAM_H = 1.48f;
     private static final float LANE_HALF_W = 1.85f;
     private static final float Z_MIN = 2.6f;
+    private static final float Z_CHASE_OFFSET = 7.5f;
     private static final float Z_MAX = 95f;
 
     private static final class TrackedSlot {
@@ -532,7 +533,7 @@ public class Adas3dRoadView extends View {
 
     private void drawTrackedObject(Canvas c, TrackedSlot s, AdasTypes.FrameState fs) {
         float x = s.xCur;
-        float z = Math.max(Z_MIN + 0.5f, s.zCur);
+        float z = Math.max(Z_MIN + 0.5f, s.zCur) + Z_CHASE_OFFSET;
         int a255 = Math.max(0, Math.min(255, (int) (s.alpha * 255f)));
 
         if (s.cls == AdasTypes.CLS_PERSON) {
@@ -546,10 +547,10 @@ public class Adas3dRoadView extends View {
     }
 
     private void drawVehicle3D(Canvas c, float x, float z, int cls, boolean inCorridor, boolean braking, int a255, String distLabel, int fcw) {
-        float halfW = (cls == AdasTypes.CLS_TRUCK || cls == AdasTypes.CLS_BUS) ? 1.15f : 0.92f;
-        float len = (cls == AdasTypes.CLS_TRUCK || cls == AdasTypes.CLS_BUS) ? 4.2f : 2.6f;
-        float bodyH = cls == AdasTypes.CLS_BUS ? 2.55f : cls == AdasTypes.CLS_TRUCK ? 2.35f : 0.86f;
-        float roofH = (cls == AdasTypes.CLS_TRUCK || cls == AdasTypes.CLS_BUS) ? bodyH + 0.15f : 1.46f;
+        float halfW = (cls == AdasTypes.CLS_TRUCK || cls == AdasTypes.CLS_BUS) ? 0.96f : 0.74f;
+        float len = (cls == AdasTypes.CLS_TRUCK || cls == AdasTypes.CLS_BUS) ? 3.8f : 2.4f;
+        float bodyH = cls == AdasTypes.CLS_BUS ? 2.15f : cls == AdasTypes.CLS_TRUCK ? 2.00f : 0.74f;
+        float roofH = (cls == AdasTypes.CLS_TRUCK || cls == AdasTypes.CLS_BUS) ? bodyH + 0.14f : 1.24f;
 
         // Ground shadow
         project(x - halfW * 1.1f, 0f, z, ptBuf);
@@ -644,9 +645,10 @@ public class Adas3dRoadView extends View {
         float lightY = tlY + bh * 0.25f;
 
         if (braking) {
-            pFill.setColor(((a255 * 140 / 255) << 24) | 0xFF2D20);
-            c.drawCircle(tlX + lightW * 0.55f, lightY + lightH * 0.5f, lightW * 0.9f, pFill);
-            c.drawCircle(trX - lightW * 0.55f, lightY + lightH * 0.5f, lightW * 0.9f, pFill);
+            float glowR = Math.min(12f * dp, lightW * 0.65f);
+            pFill.setColor(((a255 * 110 / 255) << 24) | 0xFF2D20);
+            c.drawCircle(tlX + bw * 0.06f + lightW * 0.5f, lightY + lightH * 0.5f, glowR, pFill);
+            c.drawCircle(trX - bw * 0.06f - lightW * 0.5f, lightY + lightH * 0.5f, glowR, pFill);
         }
         pFill.setColor((a255 << 24) | (braking ? 0xFF3B30 : 0x991B1B));
         rect.set(tlX + bw * 0.06f, lightY, tlX + bw * 0.06f + lightW, lightY + lightH);

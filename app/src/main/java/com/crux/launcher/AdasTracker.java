@@ -11,7 +11,7 @@ final class AdasTracker {
     private static final float DEDUP_IOU_MAX = 0.55f;
     private static final int MIN_CONFIRM_HITS = 3;
     private static final float FAST_CONFIRM_SCORE = 0.72f;
-    private static final float MIN_SCORE_NEURAL = 0.42f;
+    private static final float MIN_SCORE_NEURAL = 0.34f;
     private static final float MIN_SCORE_CLASSIC = 0.52f;
     private static final float MAX_LATERAL_M = 14.0f;
     private static final float MAX_RANGE_M = 75.0f;
@@ -159,14 +159,20 @@ final class AdasTracker {
         out.lvdaDeparted = raw != null && raw.lvdaDeparted;
         out.autoHorizonSuggestionY = raw != null ? raw.autoHorizonSuggestionY : Float.NaN;
 
-        if (raw != null && raw.lane != null) {
-            out.lane.valid = raw.lane.valid;
-            out.lane.confidence = raw.lane.confidence;
-            out.lane.leftTopX = raw.lane.leftTopX;
-            out.lane.leftBotX = raw.lane.leftBotX;
-            out.lane.rightTopX = raw.lane.rightTopX;
-            out.lane.rightBotX = raw.lane.rightBotX;
-            out.lane.curvature = raw.lane.curvature;
+        if (raw != null && raw.lane != null && raw.lane.valid) {
+            float ltx = raw.lane.leftTopX, lbx = raw.lane.leftBotX;
+            float rtx = raw.lane.rightTopX, rbx = raw.lane.rightBotX;
+            boolean geomOk = (rtx - ltx >= 0.05f) && (rbx - lbx >= 0.16f)
+                    && (lbx < ltx + 0.02f) && (rbx > rtx - 0.02f);
+            out.lane.valid = geomOk;
+            if (geomOk) {
+                out.lane.confidence = raw.lane.confidence;
+                out.lane.leftTopX = ltx;
+                out.lane.leftBotX = lbx;
+                out.lane.rightTopX = rtx;
+                out.lane.rightBotX = rbx;
+                out.lane.curvature = raw.lane.curvature;
+            }
         }
 
         // Count confirmed active tracks (require >=3 hits, or >=2 hits for high-confidence neural)

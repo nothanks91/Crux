@@ -76,6 +76,7 @@ public final class AdasWorker implements AdasTypes.FrameSink {
     private long lastStepAdjustMs;
     private long lastProcessedMs;
     private long lastPauseHeartbeatMs;
+    private long lastNeuralRetryMs;
     private float avgProcMs;
     private float measuredFps;
     private int lastTempTenths;
@@ -309,9 +310,14 @@ public final class AdasWorker implements AdasTypes.FrameSink {
         final long t0 = SystemClock.elapsedRealtime();
 
         boolean usedNeural = false;
-        if (tier2Desired && neuralDetector != null && neuralDetector.isAvailable()) {
-            neuralDetector.detect(frame, cal, speedKmh, rawScratch);
-            usedNeural = rawScratch.tier2Active;
+        if (tier2Desired) {
+            if (neuralDetector != null && neuralDetector.isAvailable()) {
+                neuralDetector.detect(frame, cal, speedKmh, rawScratch);
+                usedNeural = rawScratch.tier2Active;
+            } else if (nowWall - lastNeuralRetryMs >= 5000L) {
+                lastNeuralRetryMs = nowWall;
+                reloadDetectorOnWorker();
+            }
         }
         if (!usedNeural) {
             liteDetector.detect(frame, cal, speedKmh, rawScratch);

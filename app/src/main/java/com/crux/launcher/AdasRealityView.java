@@ -799,7 +799,7 @@ public class AdasRealityView extends View {
 
     private void drawTrackedObject(Canvas c, TrackedSlot s, AdasTypes.FrameState fs) {
         float x = s.xCur;
-        float z = Math.max(Z_NEAR + 0.5f, s.zCur);
+        float z = Math.max(Z_NEAR + 0.5f, s.zCur) + 7.5f;
         int a255 = Math.max(0, Math.min(255, (int) (s.alpha * 255f)));
 
         if (s.cls == AdasTypes.CLS_PERSON) {
@@ -829,9 +829,9 @@ public class AdasRealityView extends View {
         }
 
         // Vehicle box
-        float halfW = (s.cls == AdasTypes.CLS_TRUCK || s.cls == AdasTypes.CLS_BUS) ? 1.15f : 0.92f;
-        float bodyH = s.cls == AdasTypes.CLS_BUS ? 2.55f : s.cls == AdasTypes.CLS_TRUCK ? 2.35f : 1.35f;
-        float zF = z + 2.4f;
+        float halfW = (s.cls == AdasTypes.CLS_TRUCK || s.cls == AdasTypes.CLS_BUS) ? 0.96f : 0.74f;
+        float bodyH = s.cls == AdasTypes.CLS_BUS ? 2.15f : s.cls == AdasTypes.CLS_TRUCK ? 2.00f : 1.12f;
+        float zF = z + 2.2f;
 
         projectRoad(x - halfW, 0f, z, ptBuf); float blX = ptBuf[0], blY = ptBuf[1];
         projectRoad(x + halfW, 0f, z, ptBuf); float brX = ptBuf[0];

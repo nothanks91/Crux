@@ -29,7 +29,7 @@ public class AdasNeuralClient implements AdasTypes.Detector {
     static final String ACTION_ENGINE = "com.crux.launcher.adas.ENGINE";
 
     private static final int SHM_CAPACITY = AdasTypes.VisionFrame.NN_W * AdasTypes.VisionFrame.NN_H * 3;
-    private static final long BIND_WAIT_MS = 800L;
+    private static final long BIND_WAIT_MS = 3000L;
 
     private final Context app;
     private final Object lock = new Object();
@@ -159,11 +159,7 @@ public class AdasNeuralClient implements AdasTypes.Detector {
 
         if (Looper.myLooper() != Looper.getMainLooper()) {
             try {
-                if (!latch.await(BIND_WAIT_MS, TimeUnit.MILLISECONDS)) {
-                    synchronized (lock) {
-                        if (!initialized) unavailable = true;
-                    }
-                }
+                latch.await(BIND_WAIT_MS, TimeUnit.MILLISECONDS);
             } catch (InterruptedException ignored) { }
         }
     }

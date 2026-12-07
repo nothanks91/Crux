@@ -1,5 +1,7 @@
 package com.crux.launcher;
 
+import android.os.Build;
+
 import android.graphics.Bitmap;
 
 final class AdasTypes {
@@ -83,7 +85,7 @@ final class AdasTypes {
         public static final int W = 160, H = 120;
         public static final int NN_W = 320, NN_H = 320;
         public final byte[] y8 = new byte[W * H];
-        public byte[] rgb320;
+        public byte[] rgb320 = Build.VERSION.SDK_INT >= 21 ? new byte[NN_W * NN_H * 3] : null;
         public int srcW = 640, srcH = 480;
         public long timestampMs;
     }

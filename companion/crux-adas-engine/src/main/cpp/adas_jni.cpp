@@ -348,12 +348,12 @@ struct RawBox {
 
 static inline int mapCocoToAdasClass(int cocoId, float& minScore, float& nominalWidthM) {
     switch (cocoId) {
-        case 0: minScore = 0.48f; nominalWidthM = 0.58f; return CLS_PERSON;
-        case 1: minScore = 0.48f; nominalWidthM = 0.72f; return CLS_BICYCLE;
-        case 2: minScore = 0.42f; nominalWidthM = 1.80f; return CLS_CAR;
-        case 3: minScore = 0.45f; nominalWidthM = 0.85f; return CLS_MOTORCYCLE;
-        case 5: minScore = 0.45f; nominalWidthM = 2.50f; return CLS_BUS;
-        case 7: minScore = 0.45f; nominalWidthM = 2.35f; return CLS_TRUCK;
+        case 0: minScore = 0.38f; nominalWidthM = 0.58f; return CLS_PERSON;
+        case 1: minScore = 0.36f; nominalWidthM = 0.72f; return CLS_BICYCLE;
+        case 2: minScore = 0.36f; nominalWidthM = 1.80f; return CLS_CAR;
+        case 3: minScore = 0.35f; nominalWidthM = 0.85f; return CLS_MOTORCYCLE;
+        case 5: minScore = 0.38f; nominalWidthM = 2.50f; return CLS_BUS;
+        case 7: minScore = 0.38f; nominalWidthM = 2.35f; return CLS_TRUCK;
         default: return -1;
     }
 }

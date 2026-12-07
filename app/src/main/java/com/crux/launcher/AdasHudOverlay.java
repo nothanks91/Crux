@@ -138,15 +138,16 @@ public class AdasHudOverlay extends View {
             limitStr = "";
         }
 
-        // Pre-format lead TTC & distance pill
+        // Pre-format lead TTC & distance pill with AI/CV mode tag
+        String modeTag = fs.tier2Active ? "AI · " : "CV · ";
         if (!Float.isNaN(fs.leadDistM) && fs.leadDistM > 0f && fs.leadDistM < 250f) {
             if (!Float.isNaN(fs.leadTtcS) && fs.leadTtcS > 0f && fs.leadTtcS < 30f) {
-                pillText = String.format(Locale.US, "%.1f m · TTC %.1f s", fs.leadDistM, fs.leadTtcS);
+                pillText = modeTag + String.format(Locale.US, "%.1f m · TTC %.1f s", fs.leadDistM, fs.leadTtcS);
             } else {
-                pillText = String.format(Locale.US, "%.1f m", fs.leadDistM);
+                pillText = modeTag + String.format(Locale.US, "%.1f m", fs.leadDistM);
             }
         } else {
-            pillText = I18n.t("Clear");
+            pillText = modeTag + I18n.t("Clear");
         }
 
         noteStr = fs.statusNote != null ? fs.statusNote : "";
