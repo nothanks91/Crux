@@ -26,6 +26,9 @@ import java.util.Locale;
 final class AdasUvcStream {
     static final int USB_CLASS_VIDEO = 0x0E;
     static final int USB_CLASS_MISC_IAD = 0xEF;
+    static final int USB_CLASS_MASS_STORAGE = 0x08;
+    private static final int VID_GENERALPLUS = 0x1B3F;
+    private static final int PID_GENERALPLUS_MSDC = 0x8301;
     private static final int VS_SUBCLASS_CONTROL = 0x01;
     private static final int VS_SUBCLASS_STREAMING = 0x02;
 
@@ -112,6 +115,97 @@ final class AdasUvcStream {
             } catch (Throwable ignored) { }
         }
         return false;
+    }
+
+    /**
+     * Returns true if the USB device is a known dual-mode USB DVR currently stuck in Mass Storage
+     * (virtual CD-ROM / MSDC) mode (e.g. Generalplus 1B3F:8301 / eOWLRCDMARE-ASMC).
+     */
+    static boolean isModeSwitchDvr(UsbDevice d) {
+        if (d == null || isUvcDevice(d)) return false;
+        if (d.getVendorId() == VID_GENERALPLUS && d.getProductId() == PID_GENERALPLUS_MSDC) {
+            for (int i = 0; i < d.getInterfaceCount(); i++) {
+                if (d.getInterface(i).getInterfaceClass() == USB_CLASS_MASS_STORAGE) return true;
+            }
+        }
+        return false;
+    }
+
+    static UsbDevice findModeSwitchDvr(Context c) {
+        try {
+            UsbManager m = (UsbManager) c.getSystemService(Context.USB_SERVICE);
+            if (m == null || m.getDeviceList() == null) return null;
+            for (UsbDevice d : m.getDeviceList().values()) {
+                if (isModeSwitchDvr(d)) return d;
+            }
+        } catch (Throwable ignored) { }
+        return null;
+    }
+
+    /**
+     * Sends a standard SCSI START STOP UNIT (Eject: 0x1B 00 00 00 02 00) CBW over Bulk-Only
+     * Transport to switch a dual-mode USB DVR out of Mass Storage / virtual CD-ROM mode into UVC.
+     * Returns the CSW status byte (0 = success), or negative on transport error.
+     */
+    static int sendScsiEjectModeSwitch(Context c, UsbDevice d) {
+        if (c == null || d == null) return -1;
+        UsbManager m = (UsbManager) c.getSystemService(Context.USB_SERVICE);
+        if (m == null || !m.hasPermission(d)) return -2;
+
+        UsbInterface msIface = null;
+        UsbEndpoint epOut = null;
+        UsbEndpoint epIn = null;
+        for (int i = 0; i < d.getInterfaceCount(); i++) {
+            UsbInterface iface = d.getInterface(i);
+            if (iface.getInterfaceClass() != USB_CLASS_MASS_STORAGE) continue;
+            for (int e = 0; e < iface.getEndpointCount(); e++) {
+                UsbEndpoint ep = iface.getEndpoint(e);
+                if (ep.getType() == UsbConstants.USB_ENDPOINT_XFER_BULK) {
+                    if (ep.getDirection() == UsbConstants.USB_DIR_OUT && epOut == null) epOut = ep;
+                    else if (ep.getDirection() == UsbConstants.USB_DIR_IN && epIn == null) epIn = ep;
+                }
+            }
+            if (epOut != null && epIn != null) {
+                msIface = iface;
+                break;
+            }
+            epOut = null;
+            epIn = null;
+        }
+        if (msIface == null || epOut == null || epIn == null) return -3;
+
+        UsbDeviceConnection conn = null;
+        try {
+            conn = m.openDevice(d);
+            if (conn == null) return -4;
+            if (!conn.claimInterface(msIface, true)) return -5;
+
+            // 31-byte USB Mass Storage CBW: SCSI START STOP UNIT (0x1B) with LoEj=1, Start=0 (0x02)
+            byte[] cbw = new byte[31];
+            cbw[0] = 0x55; cbw[1] = 0x53; cbw[2] = 0x42; cbw[3] = 0x43; // "USBC"
+            cbw[4] = 0x01; // dCBWTag
+            cbw[14] = 0x06; // bCBWCBLength = 6
+            cbw[15] = 0x1B; // SCSI START STOP UNIT
+            cbw[19] = 0x02; // LoEj=1, Start=0 (Eject)
+
+            int sent = conn.bulkTransfer(epOut, cbw, cbw.length, 1500);
+            if (sent < 0) return -6;
+
+            byte[] csw = new byte[13];
+            int recvd = conn.bulkTransfer(epIn, csw, csw.length, 1500);
+            int cswStatus = (recvd == 13 && csw[0] == 0x55 && csw[1] == 0x53 && csw[2] == 0x42 && csw[3] == 0x53)
+                    ? (csw[12] & 0xFF) : 0;
+            Guard.log("AdasUvcStream: SCSI eject sent to " + label(d) + " sent=" + sent + " recvd=" + recvd + " status=" + cswStatus);
+            return cswStatus;
+        } catch (Throwable t) {
+            Guard.log("AdasUvcStream: SCSI eject error: " + t);
+            return -7;
+        } finally {
+            if (conn != null) {
+                try { conn.releaseInterface(msIface); } catch (Throwable ignored) { }
+                try { conn.close(); } catch (Throwable ignored) { }
+            }
+        }
     }
 
     /** Returns all USB devices visible to Android's UsbManager (excluding USB hubs). */

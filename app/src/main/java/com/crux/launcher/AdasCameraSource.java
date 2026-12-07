@@ -149,7 +149,8 @@ final class AdasCameraSource {
     static List<SourceChoice> listSources(Context c) {
         List<SourceChoice> list = new ArrayList<SourceChoice>();
         List<UsbDevice> uvcDevs = AdasUvcStream.findDevices(c);
-        boolean hasUvc = !uvcDevs.isEmpty();
+        UsbDevice switchDvr = uvcDevs.isEmpty() ? AdasUvcStream.findModeSwitchDvr(c) : null;
+        boolean hasUvc = !uvcDevs.isEmpty() || switchDvr != null;
         boolean hasCam2 = Build.VERSION.SDK_INT >= 21 && AdasCam2Source.hasAnyCamera(c);
         boolean hasCam1 = AdasCam1Source.hasAnyCamera();
 
@@ -157,8 +158,10 @@ final class AdasCameraSource {
                 I18n.t("Auto (USB UVC → System)"), true));
 
         String uvcLabel;
-        if (hasUvc) {
+        if (!uvcDevs.isEmpty()) {
             uvcLabel = I18n.t("USB UVC") + " · " + AdasUvcStream.label(uvcDevs.get(0));
+        } else if (switchDvr != null) {
+            uvcLabel = I18n.t("USB DVR") + " · " + AdasUvcStream.label(switchDvr);
         } else {
             List<UsbDevice> allUsb = AdasUvcStream.listAllUsbDevices(c);
             if (!allUsb.isEmpty()) {
@@ -247,6 +250,12 @@ final class AdasCameraSource {
                 if (tryStartSystemCameraQuiet()) return;
                 return;
             }
+        } else {
+            UsbDevice switchDvr = AdasUvcStream.findModeSwitchDvr(ctx);
+            if (switchDvr != null) {
+                startModeSwitchDvr(switchDvr, false);
+                return;
+            }
         }
         if (tryStartSystemCameraQuiet()) return;
 
@@ -289,6 +298,11 @@ final class AdasCameraSource {
         }
         List<UsbDevice> uvcDevs = AdasUvcStream.findDevices(ctx);
         if (uvcDevs.isEmpty()) {
+            UsbDevice switchDvr = AdasUvcStream.findModeSwitchDvr(ctx);
+            if (switchDvr != null) {
+                startModeSwitchDvr(switchDvr, explicit);
+                return;
+            }
             List<UsbDevice> allUsb = AdasUvcStream.listAllUsbDevices(ctx);
             if (!allUsb.isEmpty()) {
                 proxySink.onCameraStatus("USB seen (non-UVC): " + AdasUvcStream.debugDescribe(allUsb.get(0)), true);
@@ -311,6 +325,37 @@ final class AdasCameraSource {
         if (uvcStream.start(dev)) {
             activeSource = AdasTypes.SRC_UVC;
         }
+    }
+
+    private void startModeSwitchDvr(final UsbDevice dev, boolean explicit) {
+        UsbManager m = (UsbManager) ctx.getSystemService(Context.USB_SERVICE);
+        if (m == null) {
+            proxySink.onCameraStatus(I18n.t("USB host unavailable"), true);
+            return;
+        }
+        if (!m.hasPermission(dev)) {
+            askUsbPermission(dev, explicit);
+            proxySink.onCameraStatus(I18n.t("Allow USB access to switch dashcam to video mode…"), false);
+            return;
+        }
+        proxySink.onCameraStatus(I18n.t("Switching USB dashcam from storage to video mode…"), false);
+        new Thread(new Runnable() {
+            @Override public void run() {
+                int st = AdasUvcStream.sendScsiEjectModeSwitch(ctx, dev);
+                for (int i = 0; i < 12 && started; i++) {
+                    try { Thread.sleep(400); } catch (InterruptedException e) { return; }
+                    List<UsbDevice> uvc = AdasUvcStream.findDevices(ctx);
+                    if (!uvc.isEmpty()) {
+                        start(requestedSource);
+                        return;
+                    }
+                }
+                if (started) {
+                    proxySink.onCameraStatus(
+                            "Dashcam stayed in storage mode (1B3F:8301, csw=" + st + ") — uses proprietary XCDVR protocol", true);
+                }
+            }
+        }, "AdasUsbSwitch").start();
     }
 
     private void startCam2() {
@@ -431,6 +476,9 @@ final class AdasCameraSource {
                         && (AdasTypes.SRC_AUTO.equals(requestedSource) || AdasTypes.SRC_UVC.equals(requestedSource))) {
                     stopActiveStream();
                     if (uvcStream.start(dev)) activeSource = AdasTypes.SRC_UVC;
+                } else if (granted && dev != null && AdasUvcStream.isModeSwitchDvr(dev)
+                        && (AdasTypes.SRC_AUTO.equals(requestedSource) || AdasTypes.SRC_UVC.equals(requestedSource))) {
+                    startModeSwitchDvr(dev, true);
                 } else if (!granted && AdasTypes.SRC_UVC.equals(requestedSource)) {
                     proxySink.onCameraStatus(I18n.t("USB camera permission denied"), true);
                 }
