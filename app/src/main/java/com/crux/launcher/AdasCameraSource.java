@@ -57,6 +57,7 @@ final class AdasCameraSource {
     private volatile IsocOpener isocOpener;
 
     private final AdasUvcStream uvcStream;
+    private final AdasXufsStream xufsStream;
     private final AdasCam1Source cam1Source;
     private final AdasCam2Source cam2Source;
     private final AdasDemoSource demoSource;
@@ -96,6 +97,7 @@ final class AdasCameraSource {
     AdasCameraSource(Context context) {
         this.ctx = context.getApplicationContext();
         this.uvcStream = new AdasUvcStream(ctx, pool, proxySink);
+        this.xufsStream = new AdasXufsStream(ctx, pool, proxySink);
         this.cam1Source = new AdasCam1Source(proxySink);
         this.cam2Source = Build.VERSION.SDK_INT >= 21 ? new AdasCam2Source(ctx, proxySink) : null;
         this.demoSource = new AdasDemoSource(pool, proxySink);
@@ -229,7 +231,7 @@ final class AdasCameraSource {
     }
 
     boolean isRunning() {
-        return started && (uvcStream.isRunning() || isocActive || cam1Source.isRunning()
+        return started && (uvcStream.isRunning() || xufsStream.isRunning() || isocActive || cam1Source.isRunning()
                 || (cam2Source != null && cam2Source.isRunning()) || demoSource.isRunning());
     }
 
@@ -335,27 +337,12 @@ final class AdasCameraSource {
         }
         if (!m.hasPermission(dev)) {
             askUsbPermission(dev, explicit);
-            proxySink.onCameraStatus(I18n.t("Allow USB access to switch dashcam to video mode…"), false);
+            proxySink.onCameraStatus(I18n.t("Allow USB dashcam access…"), false);
             return;
         }
-        proxySink.onCameraStatus(I18n.t("Switching USB dashcam from storage to video mode…"), false);
-        new Thread(new Runnable() {
-            @Override public void run() {
-                int st = AdasUvcStream.sendScsiEjectModeSwitch(ctx, dev);
-                for (int i = 0; i < 12 && started; i++) {
-                    try { Thread.sleep(400); } catch (InterruptedException e) { return; }
-                    List<UsbDevice> uvc = AdasUvcStream.findDevices(ctx);
-                    if (!uvc.isEmpty()) {
-                        start(requestedSource);
-                        return;
-                    }
-                }
-                if (started) {
-                    proxySink.onCameraStatus(
-                            "Dashcam stayed in storage mode (1B3F:8301, csw=" + st + ") — uses proprietary XCDVR protocol", true);
-                }
-            }
-        }, "AdasUsbSwitch").start();
+        if (xufsStream.start(dev)) {
+            activeSource = AdasTypes.SRC_UVC;
+        }
     }
 
     private void startCam2() {
@@ -396,6 +383,7 @@ final class AdasCameraSource {
 
     private void stopActiveStream() {
         uvcStream.stop();
+        xufsStream.stop();
         cam1Source.stop();
         if (cam2Source != null && Build.VERSION.SDK_INT >= 21) cam2Source.stop();
         demoSource.stop();
@@ -490,7 +478,9 @@ final class AdasCameraSource {
                 }
             } else if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(act)) {
                 UsbDevice cur = uvcStream.getActiveDevice();
+                UsbDevice curXufs = xufsStream.getActiveDevice();
                 if ((cur != null && dev != null && cur.getDeviceId() == dev.getDeviceId())
+                        || (curXufs != null && dev != null && curXufs.getDeviceId() == dev.getDeviceId())
                         || (isocActive && dev != null && AdasUvcStream.isUvcDevice(dev))) {
                     stopActiveStream();
                     if (AdasTypes.SRC_AUTO.equals(requestedSource)) {
