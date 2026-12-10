@@ -333,7 +333,8 @@ class VideoPicker extends LinearLayout {
             File r = roots.get(i);
             int kind = kinds.get(i);
             String label = kind == 1 ? I18n.t("Screen storage") : kind == 3 ? r.getName() : I18n.t("USB drive") + " · " + r.getName();
-            Node rn = new Node(r, label, kind == 3 ? 2 : kind, top);
+            // Folder chosen via picker: USB icon only if on USB/SD card (not internal storage)
+            Node rn = new Node(r, label, kind == 3 ? (Store.isRemovable(r) ? 2 : 0) : kind, top);
             top.kids.put(String.format(Locale.US, "%03d", i), rn);
             String base = r.getAbsolutePath();
             for (File f : all.values()) {

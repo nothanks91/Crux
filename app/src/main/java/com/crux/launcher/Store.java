@@ -120,6 +120,18 @@ final class Store {
         return out;
     }
 
+    /**
+     * Is the picked folder on a USB drive or SD card? In Android's ExternalStorageProvider the docId starts with
+     * the volume: "primary:Movies" is internal storage and "1A2B-3C4D:Videos" is removable USB/SD.
+     */
+    static boolean isRemovable(File f) {
+        if (!(f instanceof DocFile)) return false;
+        Uri t = ((DocFile) f).tree;
+        if (t == null || !"com.android.externalstorage.documents".equals(t.getAuthority())) return false;
+        String id = ((DocFile) f).docId;
+        return id != null && id.indexOf(':') > 0 && !id.startsWith("primary:") && !id.startsWith("home:");
+    }
+
     /** ¿Hay alguna carpeta elegida? (sin preguntarle nada al proveedor: sirve en el hilo de la pantalla) */
     static boolean hasTrees() {
         try {

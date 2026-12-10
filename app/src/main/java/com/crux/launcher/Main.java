@@ -480,11 +480,17 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
+        try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause no longer stops GPS immediately
         if (Canal.PLAY) Pay.end();
         removeWelcome();
         try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
-        try { getContentResolver().unregisterContentObserver(brightObs); } catch (Throwable ignored) { }
-        try { getContentResolver().unregisterContentObserver(lightsObs); } catch (Throwable ignored) { }
+        // Off main thread: unregistering observers can block on newer Android versions
+        final android.content.ContentResolver cres = getContentResolver();
+        final android.database.ContentObserver o1 = brightObs, o2 = lightsObs;
+        new Thread(new Runnable() { public void run() {
+            try { if (o1 != null) cres.unregisterContentObserver(o1); } catch (Throwable ignored) { }
+            try { if (o2 != null) cres.unregisterContentObserver(o2); } catch (Throwable ignored) { }
+        }}, "CruxObsOff").start();
         h.removeCallbacks(themeRecheck);
         stopFyt();
         try { unregisterReceiver(screenReceiver); } catch (Throwable ignored) { }
@@ -723,7 +729,8 @@ public class Main extends Activity {
         Obd.removeListener(obdWatch);
         if (obdDlg != null) obdDlg.stopDiscovery();
         h.removeCallbacks(idleRun);
-        stopGps();
+        h.removeCallbacks(gpsStopRun);
+        h.postDelayed(gpsStopRun, 4000);   // 2.47.2: delayed GPS stop (see startGps)
         h.removeCallbacks(ticker);
         h.removeCallbacks(progressTick);
     }
@@ -2382,7 +2389,7 @@ public class Main extends Activity {
     /** El escáner está entregando la velocidad ahora (lectura de hace menos de 3 s). */
     private boolean obdDistOn() {
         return obdOn() && Obd.status == Obd.LIVE && Obd.SPEED.has()
-            && SystemClock.elapsedRealtime() - Obd.SPEED.at <= 3000 && !obdDemoAddr();
+            && SystemClock.elapsedRealtime() - Obd.SPEED.at <= Obd.DIST_GAP_MS && !obdDemoAddr();
     }
 
     /** El odómetro del auto llegó por el escáner hace poco (PID A6): el kilometraje es el del tablero, no estimado. */
@@ -3620,7 +3627,7 @@ public class Main extends Activity {
         speedSignTv.setVisibility(View.GONE);
         float sdx = gaugeTopLeft ? mapW - 58 : 12;
         place(card, speedSignTv, sdx, 92, 46, 46);
-        if (faroT) speedSignTv = null;   // Faro: el límite va en el velocímetro
+        // Faro & Sport Cockpit show the speed limit in their gauge (paintLimitSign hides speedSignTv there); Carbono & Cards use speedSignTv
 
         camBadgeTv = tv("", 11, Color.WHITE, true);
         camBadgeTv.setBackground(round(0xFFD92B2B, 10));
@@ -4023,6 +4030,8 @@ public class Main extends Activity {
                 });
                 updateNavHud();
             }
+            // 2.48 (#93, #96, #101): live road speed limit & road alerts, with or without route
+            try { if (RoadInfo.update(this, l)) { paintLimitSign(); paintRoadAlert(); } } catch (Throwable ignored) { }
         }
         if (liveMap == null || l == null) return;
         float kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0;
@@ -4095,7 +4104,8 @@ public class Main extends Activity {
             + "\nHead unit GPS: " + (!hasGps ? "not found" : gpsOn ? "on" : "off")
             + " · network location: " + (netOn ? "on" : "off")
             + "\nLast signal: " + (ago < 0 ? "none since Crux opened" : ago < 120 ? "hace " + ago + " s" : "hace " + (ago / 60) + " min")
-            + (gpsStartAt > 0 ? "\nSearching for " + ((SystemClock.elapsedRealtime() - gpsStartAt) / 60000) + " min" : "");
+            + (gpsStartAt > 0 ? "\nSearching for " + ((SystemClock.elapsedRealtime() - gpsStartAt) / 60000) + " min" : "")
+            + (hasGps ? "\n" + Sats.line() : "");
         return I18n.lines(head + "\n\n" + (liveMap != null ? liveMap.diag() : "Live map off"));
     }
 
@@ -4197,7 +4207,7 @@ public class Main extends Activity {
         if (r == null) {
             navHud.setVisibility(View.GONE);
             if (navLaneBox != null) navLaneBox.setVisibility(View.GONE);
-            if (speedSignTv != null) speedSignTv.setVisibility(View.GONE);
+            paintLimitSign();   // 2.48: speed limit is also shown without an active route
             if (camBadgeTv != null) camBadgeTv.setVisibility(View.GONE);
             mapTagBox.setVisibility(View.VISIBLE);
             return;
@@ -4226,26 +4236,7 @@ public class Main extends Activity {
                 navLaneBox.setVisibility(View.GONE);
             }
         }
-        if (speedSignTv != null) {
-            if (Nav.curSpeedLimitKmh > 0 && prefs.getBoolean("nav_speed_alert", false)) {
-                int val = mph ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh;
-                GradientDrawable sg = new GradientDrawable();
-                sg.setShape(GradientDrawable.OVAL);
-                if (Nav.speedingAlert) {
-                    sg.setColor(0xFFD92B2B);
-                    speedSignTv.setTextColor(Color.WHITE);
-                } else {
-                    sg.setColor(0xFFFDFDFE);
-                    sg.setStroke(Math.max(2, (int) (4 * s)), 0xFFD92B2B);
-                    speedSignTv.setTextColor(0xFF181A1F);
-                }
-                speedSignTv.setBackground(sg);
-                speedSignTv.setText(String.valueOf(val));
-                speedSignTv.setVisibility(View.VISIBLE);
-            } else {
-                speedSignTv.setVisibility(View.GONE);
-            }
-        }
+        paintLimitSign();
         if (camBadgeTv != null) {
             if (Nav.nearbyCamera != null && Nav.nearbyCameraDistM >= 0 && prefs.getBoolean("nav_speed_cams", true)) {
                 camBadgeTv.setText(I18n.t("Speed camera") + " · " + Nav.fmtStepDist(Nav.nearbyCameraDistM, mph));
@@ -5915,6 +5906,7 @@ public class Main extends Activity {
         buildAaCard();
         if (!cdRight && navHud != null) cdMapShift.add(navHud);
         if (!cdRight && camBadgeTv != null) cdMapShift.add(camBadgeTv);
+        if (!cdRight && speedSignTv != null) cdMapShift.add(speedSignTv);   // 2.48: shift speed limit sign with player
         if (navLaneBox != null) cdMapShiftHalf.add(navLaneBox);
         cdPlayerOpen = cdPlW > 0 && prefs.getBoolean("cards_player_open", true)
             && !(centerPager != null && centerPager.page() == 1);
@@ -10941,19 +10933,54 @@ public class Main extends Activity {
         public void onProviderDisabled(String p) { }
     };
 
+    /**
+     * 2.47.2: passive locations obtained for other apps (Google Maps, Waze…). A GPS fix that hasn't arrived
+     * via gpsListener yet counts as GPS; other providers locate the map while waiting for GPS.
+     */
+    private final LocationListener passiveListener = new LocationListener() {
+        public void onLocationChanged(Location l) {
+            try {
+                if (l == null) return;
+                if (LocationManager.GPS_PROVIDER.equals(l.getProvider())) {
+                    if (lastFix == 0 || SystemClock.elapsedRealtime() - lastFix > 1500) gpsListener.onLocationChanged(l);
+                } else netListener.onLocationChanged(l);
+            } catch (Throwable ignored) { }
+        }
+        public void onStatusChanged(String p, int st, Bundle e) { }
+        public void onProviderEnabled(String p) { }
+        public void onProviderDisabled(String p) { }
+    };
+
+    /**
+     * 2.47.2: on pause, GPS stops 4 s later (gpsStopRun) so quick focus changes don't cycle GPS on/off
+     * (prevents Android 14 location service stalls).
+     */
+    private boolean gpsOn;
+    private final Runnable gpsStopRun = new Runnable() { public void run() { stopGps(); } };
+
     private void startGps() {
+        h.removeCallbacks(gpsStopRun);
+        if (gpsOn) return;
+        gpsOn = true;
         if (gpsStartAt == 0) gpsStartAt = SystemClock.elapsedRealtime();
         try {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener);
             try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener); } catch (Throwable ignored) { }
+            if (prefs.getBoolean("gps_passive", true))
+                try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener); } catch (Throwable ignored) { }
+            if (prefs.getBoolean("gps_sats", true)) Sats.start(lm);
         } catch (Exception e) {
             setGps(false, 0);
         }
     }
 
     private void stopGps() {
+        h.removeCallbacks(gpsStopRun);
+        gpsOn = false;
         try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
+        try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
+        Sats.stop();
     }
 
     private float lastKmh;
@@ -10996,12 +11023,156 @@ public class Main extends Activity {
         if (carbRpm != null) carbRpm.set(r);
     }
 
+    // ── 2.47.2 (#121): adjustable speeding warning ──
+    static final int[] WARN_KMH = {0, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130};
+    static final int[] WARN_MPH = {0, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80};
+    private TextView speedWarnTv;
+    private boolean speedWarnOn;
+    private long speedWarnBeepAt;
+
+    /** Selected speed warning threshold in the displayed unit (0 = off). Stored in km/h. */
+    private int speedWarnLimit() {
+        float km = prefs.getFloat("speed_warn_kmh", 0);
+        if (km <= 0) return 0;
+        return useMph() ? Math.round(km * 0.621371f / 5f) * 5 : Math.round(km);
+    }
+
+    private void speedWarn(float v) {
+        int lim = speedWarnLimit();
+        boolean over = lim > 0 && (speedWarnOn ? v >= lim - 3 : v >= lim);
+        if (!over) {
+            speedWarnOn = false;
+            if (speedWarnTv != null) speedWarnTv.setVisibility(View.GONE);
+            return;
+        }
+        if (root == null) return;
+        if (speedWarnTv == null || speedWarnTv.getParent() != root) {
+            if (speedWarnTv != null && speedWarnTv.getParent() instanceof ViewGroup) ((ViewGroup) speedWarnTv.getParent()).removeView(speedWarnTv);
+            speedWarnTv = tv("", 26, Color.WHITE, true);
+            speedWarnTv.setGravity(Gravity.CENTER);
+            speedWarnTv.setPadding(Math.round(22 * s), Math.round(10 * s), Math.round(22 * s), Math.round(10 * s));
+            GradientDrawable bg = round(0xF0D92B2B, 26);
+            bg.setStroke(Math.max(2, Math.round(2 * s)), Color.WHITE);
+            speedWarnTv.setBackground(bg);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            lp.topMargin = Math.round(64 * s);
+            root.addView(speedWarnTv, lp);
+        }
+        speedWarnTv.setText("⚠ " + I18n.t("Over {}").replace("{}", lim + (useMph() ? " mph" : " km/h")));
+        speedWarnTv.setVisibility(View.VISIBLE);
+        speedWarnTv.bringToFront();
+        long now = SystemClock.elapsedRealtime();
+        if ((!speedWarnOn || now - speedWarnBeepAt > 15000) && prefs.getBoolean("speed_warn_sound", true)) {
+            speedWarnBeepAt = now;
+            try {
+                final android.media.ToneGenerator tg = new android.media.ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
+                tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 260);
+                h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, 420);
+            } catch (Throwable ignored) { }
+        }
+        if (!speedWarnOn) speedWarnBeepAt = now;
+        speedWarnOn = true;
+    }
+
+    // ── 2.48 (#93, #96, #101): live road speed limit and road alerts, with or without route ──
+    private TextView roadAlertTv;
+    private boolean limitOver;
+    private long limitBeepAt;
+
+    /** Speed limit in km/h (0 = unknown or disabled). */
+    private int roadLimitKmh() {
+        if (!prefs.getBoolean("road_limit", true)) return 0;
+        if (Nav.active != null && Nav.curSpeedLimitKmh > 0) return Nav.curSpeedLimitKmh;
+        return RoadInfo.limit();
+    }
+
+    /** Speed limit in the displayed unit (mph rounded to nearest 5). */
+    private int limitShown() {
+        int k = roadLimitKmh();
+        if (k <= 0) return 0;
+        return useMph() ? Math.max(5, (int) (Math.round((k / 1.60934) / 5.0) * 5)) : k;
+    }
+
+    private void limitCheck(float v) {
+        int lim = limitShown();
+        boolean over = lim > 0 && (limitOver ? v >= lim : v >= lim + 1);
+        int snd = prefs.getInt("road_limit_sound", 0);   // 0 silent, 1 single beep, 2 repeated beep
+        long now = SystemClock.elapsedRealtime();
+        if (over && snd > 0) {
+            int margin = prefs.getInt("road_limit_margin", 5);
+            if (!limitOver && now - limitBeepAt > 8000) { limitBeepAt = now; limitTone(android.media.ToneGenerator.TONE_PROP_BEEP, 220); }
+            else if (snd == 2 && v >= lim + margin && now - limitBeepAt > 5000) { limitBeepAt = now; limitTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 280); }
+        }
+        if (over != limitOver) { limitOver = over; paintLimitSign(); }
+        if (RoadInfo.alert != null || (roadAlertTv != null && roadAlertTv.getVisibility() == View.VISIBLE)) paintRoadAlert();
+    }
+
+    private void limitTone(int tone, int ms) {
+        try {
+            final android.media.ToneGenerator tg = new android.media.ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
+            tg.startTone(tone, ms);
+            h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, ms + 160);
+        } catch (Throwable ignored) { }
+    }
+
+    /** Round speed limit sign on the map (with or without active route). */
+    private void paintLimitSign() {
+        if (speedSignTv == null) return;
+        int val = limitShown();
+        if (val <= 0 || ckGauge != null || faroGauge != null) { speedSignTv.setVisibility(View.GONE); return; }
+        GradientDrawable sg = new GradientDrawable();
+        sg.setShape(GradientDrawable.OVAL);
+        if (limitOver) {
+            sg.setColor(0xFFD92B2B);
+            speedSignTv.setTextColor(Color.WHITE);
+        } else {
+            sg.setColor(0xFFFDFDFE);
+            sg.setStroke(Math.max(2, (int) (4 * s)), 0xFFD92B2B);
+            speedSignTv.setTextColor(0xFF181A1F);
+        }
+        speedSignTv.setBackground(sg);
+        speedSignTv.setText(String.valueOf(val));
+        speedSignTv.setVisibility(View.VISIBLE);
+    }
+
+    /** Upcoming road alert banner (top center) with distance remaining. */
+    private void paintRoadAlert() {
+        RoadInfo.Poi a = RoadInfo.current();
+        if (a == null || root == null) { if (roadAlertTv != null) roadAlertTv.setVisibility(View.GONE); return; }
+        if (roadAlertTv == null || roadAlertTv.getParent() != root) {
+            if (roadAlertTv != null && roadAlertTv.getParent() instanceof ViewGroup) ((ViewGroup) roadAlertTv.getParent()).removeView(roadAlertTv);
+            roadAlertTv = tv("", 20, Color.WHITE, true);
+            roadAlertTv.setGravity(Gravity.CENTER);
+            roadAlertTv.setSingleLine(true);
+            roadAlertTv.setPadding(Math.round(20 * s), Math.round(8 * s), Math.round(20 * s), Math.round(8 * s));
+            GradientDrawable bg = round(0xF0202227, 22);
+            bg.setStroke(Math.max(2, Math.round(2 * s)), 0xFFF5A623);
+            roadAlertTv.setBackground(bg);
+            root.addView(roadAlertTv, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+        }
+        boolean warn = speedWarnTv != null && speedWarnTv.getVisibility() == View.VISIBLE && speedWarnTv.getParent() == root;
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) roadAlertTv.getLayoutParams();
+        int top = Math.round((warn ? 126 : 64) * s);
+        if (lp.topMargin != top) { lp.topMargin = top; roadAlertTv.setLayoutParams(lp); }
+        boolean mph = useMph();
+        String txt = "⚠ " + I18n.t(RoadInfo.label(a.type));
+        if (a.type == RoadInfo.CAM && a.sp > 0)
+            txt += " · " + (mph ? Math.max(5, (int) (Math.round((a.sp / 1.60934) / 5.0) * 5)) + " mph" : a.sp + " km/h");
+        txt += " · " + Nav.fmtStepDist(RoadInfo.alertDist, mph);
+        roadAlertTv.setText(txt);
+        roadAlertTv.setVisibility(View.VISIBLE);
+        roadAlertTv.bringToFront();
+    }
+
+    private float speedSim = Float.NaN;
+
     private void showSpeed() {
         float ob = obdKmh();
         boolean fromObd = !Float.isNaN(ob);
         speedFromObd = fromObd;
         boolean ok = fromObd || lastOk;
         float kmh = fromObd ? ob : lastKmh;
+        if (!Float.isNaN(speedSim)) { ok = true; kmh = speedSim; fromObd = false; }
         float conv = useMph() ? kmh * 0.621371f : kmh;
         if (!fromObd) conv = speedFix(conv);
         String spdStr = ok ? String.valueOf(Math.round(kmh < 2 ? 0 : conv)) : "--";
@@ -11011,6 +11182,8 @@ public class Main extends Activity {
         }
         if (afnonSpeedTv != null) afnonSpeedTv.setText(spdStr + " " + (useMph() ? "mph" : "km/h"));
         if (ppanel != null) ppanel.setSpeed(kmh < 2 ? 0 : conv, ok);
+        try { speedWarn(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
+        try { limitCheck(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(spdStr);
@@ -11018,16 +11191,13 @@ public class Main extends Activity {
         if (mapGauge != null) mapGauge.setSpeed(kmh < 2 ? 0 : v, ok);
         if (faroGauge != null) {
             faroGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-            int lim = Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0;
-            faroGauge.setLimit(lim);
+            faroGauge.setLimit(limitShown());
         }
         if (mgGauge != null) mgGauge.setSpeed(kmh < 2 ? 0 : v, ok);
         if (mgSpeedHead != null) mgSpeedHead.setText(I18n.t("Speed") + " · " + (fromObd ? "OBD" : "GPS"));
         if (ckGauge != null) {
             ckGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-            ckGauge.setLimit(Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
+            ckGauge.setLimit(limitShown());
         }
         if (topSpeedTv != null) topSpeedTv.setText(spdStr + " " + (useMph() ? "mph" : "km/h"));
         int gs = ok ? 0 : gpsState();
@@ -11111,6 +11281,8 @@ public class Main extends Activity {
             h.postDelayed(new Runnable() { public void run() { if (bt != null) bt.refresh(); } }, 700);
             return true;
         }
+        // 2.47: Topway (com.tw.bt) head units: route media commands via Tw service
+        if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         if (!clwBt) return false; // sin la app de Clinkway (issue #30)
         String a = code == KeyEvent.KEYCODE_MEDIA_NEXT ? "com.clw.btmusic.next"
                 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? "com.clw.btmusic.previous" : "com.clw.btmusic.togglepause";
@@ -11464,6 +11636,7 @@ public class Main extends Activity {
                     + "\nSystem music audio active: " + (((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive() ? "yes" : "no")
                     + "\nMedia sessions: " + MediaWatcher.report())
                 + "\n\n" + Hcn.report()
+                + "\n" + Tw.report()
                 + "\nSystem Bluetooth (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "no events"
                     : NowPlaying.avrcpCount + " events, last " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
                     + " s ago: " + NowPlaying.avrcpLast)
@@ -11604,6 +11777,32 @@ public class Main extends Activity {
         String msg = I18n.t("Saved to:") + "\n" + where + "\n" + r.apps + " apps · " + mb(size) + "\n\n"
             + I18n.t("Attach that .zip file to your GitHub report (or to the message where you were asked for it). If it's larger than 25 MB, upload it to Google Drive and share the link.");
         new TB(Main.this, dlg()).raw().setTitle(I18n.t("Export ready")).setMessage(msg).setPositiveButton("OK", null).show();
+    }
+
+    /** "Display over other apps" permission for auto-launch on boot (Android 10+). */
+    private void askOverlay() {
+        new TB(this, dlg()).setTitle("Open Crux at startup")
+            .setMessage("On Android 10 and newer, an app can only auto-launch on boot if it has the “Display over other apps” permission. Crux uses it only for that.\n\nIn the screen that opens, find Crux and enable it.")
+            .setPositiveButton("Open setting", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                try {
+                    startActivity(new Intent("android.settings.action.MANAGE_OVERLAY_PERMISSION", Uri.parse("package:" + getPackageName()))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Throwable e) {
+                    try { startActivity(new Intent("android.settings.action.MANAGE_OVERLAY_PERMISSION").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                    catch (Throwable e2) { toast("This head unit does not have that setting"); }
+                }
+            }})
+            .setNegativeButton("Not now", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(settingsCat); } })
+            .show();
+    }
+
+    /** Returning to Crux on Home tap uses Crux's Accessibility service. */
+    private void askGuardAccess() {
+        new TB(this, dlg()).setTitle("Return to Crux on Home tap")
+            .setMessage("Some head units jump back to their factory menu on boot or when tapping Home even if Crux is the default launcher. With this enabled, Crux returns automatically whenever that menu appears.\n\nAndroid requires enabling Crux's Accessibility service (“Android Auto album art”). It never reads what you type or sends any data. To open the factory menu intentionally: Settings → System → Open factory launcher.")
+            .setPositiveButton("Open Accessibility", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { openAccessibility(); } })
+            .setNegativeButton("Not now", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(settingsCat); } })
+            .show();
     }
 
     private void openAccessibility() {
@@ -13482,6 +13681,22 @@ public class Main extends Activity {
             offLbl, Math.max(0, java.util.Arrays.asList(SPEED_OFFSETS).indexOf(prefs.getString("speed_offset", "0"))), new IntCb() { public void on(int i) {
                 prefs.edit().putString("speed_offset", SPEED_OFFSETS[i]).apply(); rebuild(); showSettings(settingsCat);
             }});
+        // 2.47.2 (#121): adjustable speeding alert
+        final int[] warnOpts = useMph() ? WARN_MPH : WARN_KMH;
+        String[] warnLbl = new String[warnOpts.length];
+        int warnSel = 0, warnNow = speedWarnLimit();
+        for (int i = 0; i < warnOpts.length; i++) {
+            warnLbl[i] = i == 0 ? I18n.t("Off") : warnOpts[i] + unitLbl;
+            if (warnOpts[i] == warnNow) warnSel = i;
+        }
+        choice(un, "Speed alert", "Red banner on screen when reaching this speed, with or without a route",
+            warnLbl, warnSel, new IntCb() { public void on(int i) {
+                float km = i == 0 ? 0 : useMph() ? warnOpts[i] / 0.621371f : warnOpts[i];
+                prefs.edit().putFloat("speed_warn_kmh", km).apply(); showSpeed(); showSettings(settingsCat);
+            }});
+        if (warnNow > 0)
+            toggle(un, "Speed alert sound", "A beep when crossing the speed and every 15 s while above it", prefs.getBoolean("speed_warn_sound", true),
+                new IntCb() { public void on(int i) { prefs.edit().putBoolean("speed_warn_sound", i == 1).apply(); showSettings(settingsCat); }});
         ensureTripLoaded();
         LinearLayout tr = section(body, "Trip");
         rowIc(tr, "speed", "Trip computer", "GPS trip distance, driving time, and speeds", fmtTripDist(tripDistM),
@@ -14136,7 +14351,7 @@ public class Main extends Activity {
                 if (i == 0) RoadName.clear();
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
-        segmented(mo, "Car position", "Low: when navigating you see more road ahead (with Direction of travel)",
+        segmented(mo, "Car position", "Low: see more road ahead, with or without a route (with Direction of travel)",
             new String[]{"Center", "Low"}, prefs.getInt("map_car_pos", 0) == 1 ? 1 : 0, new IntCb() { public void on(int i) {
                 prefs.edit().putInt("map_car_pos", i).apply(); LiveMapView.carLow = i == 1;
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
@@ -14215,6 +14430,7 @@ public class Main extends Activity {
         toggle(nvp, "Offline speed camera alerts", "Alert when approaching speed cameras in the local .map file", prefs.getBoolean("nav_speed_cams", true), new IntCb() { public void on(int i) {
             prefs.edit().putBoolean("nav_speed_cams", i == 1).apply(); updateNavHud(); showSettings(settingsCat);
         }});
+        secRoadInfo(body);   // 2.48 (#93, #96, #101)
         LinearLayout off = section(body, "Offline map");
         LiveMapView.loadFile(this);
         String mf = prefs.getString("map_file", "");
@@ -14250,6 +14466,57 @@ public class Main extends Activity {
             prefs.getBoolean("nav_tls_compat", false), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("nav_tls_compat", i == 1).apply(); showSettings(settingsCat);
             }});
+    }
+
+    /** 2.48: Map & weather → Road speed limits & alerts. */
+    private void secRoadInfo(LinearLayout body) {
+        LinearLayout v = section(body, "Road speed limits & alerts");
+        final boolean limOn = prefs.getBoolean("road_limit", true);
+        toggle(v, "Road speed limit", "Shows the speed limit of the road you're on, with or without a route. Uses OpenStreetMap data (cached after first visit)",
+            limOn, new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("road_limit", i == 1).apply(); paintLimitSign(); showSpeed(); showSettings(settingsCat);
+            }});
+        if (limOn) {
+            final int snd = prefs.getInt("road_limit_sound", 0);
+            choice(v, "Speed limit alert sound", "The speed limit sign turns red when exceeding it", new String[]{"Silent", "Single beep", "Repeated beep"},
+                snd, new IntCb() { public void on(int i) { prefs.edit().putInt("road_limit_sound", i).apply(); showSettings(settingsCat); }});
+            if (snd == 2) {
+                final int[] mg = {3, 5, 10};
+                String u = useMph() ? " mph" : " km/h";
+                String[] ml = new String[mg.length];
+                int sel = 1, cur = prefs.getInt("road_limit_margin", 5);
+                for (int i = 0; i < mg.length; i++) { ml[i] = "+" + mg[i] + u; if (mg[i] == cur) sel = i; }
+                choice(v, "Repeat beep above", "Beeps every 5 s while exceeding the limit by this margin", ml, sel, new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("road_limit_margin", mg[i]).apply(); showSettings(settingsCat);
+                }});
+            }
+        }
+        final boolean alOn = prefs.getBoolean("road_alerts", false);
+        toggle(v, "Road alerts", "Alert before speed cameras, railway crossings, speed bumps, tolls, and tunnels, with or without a route (OpenStreetMap)",
+            alOn, new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("road_alerts", i == 1).apply(); if (i == 0) paintRoadAlert(); showSettings(settingsCat);
+            }});
+        if (alOn) {
+            String[][] types = {{"ra_cam", "Speed cameras", "1"}, {"ra_rail", "Railway crossings", "1"},
+                {"ra_bump", "Speed bumps", "1"}, {"ra_toll", "Toll booths", "0"}, {"ra_tunnel", "Tunnels", "0"}};
+            for (final String[] t : types) {
+                toggle(v, t[1], "ra_bump".equals(t[0]) ? (useMph() ? "Only when driving over 15 mph" : "Only when driving over 25 km/h") : null, prefs.getBoolean(t[0], "1".equals(t[2])),
+                    new IntCb() { public void on(int i) { prefs.edit().putBoolean(t[0], i == 1).apply(); showSettings(settingsCat); }});
+            }
+            choice(v, "Alert method", "The alert banner is always shown on screen", new String[]{"Screen only", "With a beep", "Spoken"},
+                prefs.getInt("ra_how", 1), new IntCb() { public void on(int i) { prefs.edit().putInt("ra_how", i).apply(); showSettings(settingsCat); }});
+            segmented(v, "Alert distance", "Adjusted to your speed: a few seconds ahead", new String[]{"Normal", "Early"},
+                prefs.getBoolean("ra_early", false) ? 1 : 0, new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("ra_early", i == 1).apply(); showSettings(settingsCat);
+                }});
+        }
+        if (limOn || alOn) {
+            int n = RoadInfo.cachedTiles(this);
+            if (n > 0) row(v, "Saved road data", "Cached for offline use. Tap to clear", n == 1 ? I18n.t("1 area") : I18n.t("{} areas").replace("{}", String.valueOf(n)),
+                new Runnable() { public void run() {
+                    RoadInfo.clearCache(Main.this); paintLimitSign(); paintRoadAlert(); toast("Done"); showSettings(settingsCat);
+                }});
+        }
     }
 
     private TextView dlStatusTv;
@@ -14771,9 +15038,28 @@ public class Main extends Activity {
         row(hm, "Default launcher", "The one that shows at startup and when you tap Home", def ? "Crux ✓" : "Another · tap to change", new Runnable() { public void run() {
             if (isDefaultHome()) homeHelp(); else makeDefaultHome();
         }});
-        toggle(hm, "Open Crux at startup", "For screens that always start on their factory menu (Android 4 to 9)", prefs.getBoolean("boot_open", false), new IntCb() { public void on(int i) {
-            prefs.edit().putBoolean("boot_open", i == 1).apply(); showSettings(settingsCat);
-        }});
+        // 2.47: on Android 10+, auto-launching on boot requires "Display over other apps"
+        final boolean needOverlay = !Canal.PLAY && SDK >= 29 && !Modern.canOverlay(this);
+        toggle(hm, "Open Crux at startup", !Canal.PLAY && SDK >= 29
+                ? (prefs.getBoolean("boot_open", false) && needOverlay ? "Missing “Display over other apps” permission: tap to grant"
+                    : "For screens that always start on their factory menu. On Android 10+ requires “Display over other apps”")
+                : SDK >= 29 ? "For screens that always start on their factory menu (Android 4 to 9)"
+                : "For screens that always start on their factory menu",
+            prefs.getBoolean("boot_open", false), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("boot_open", i == 1).apply();
+                if (i == 1 && needOverlay) askOverlay(); else showSettings(settingsCat);
+            }});
+        if (!Canal.PLAY) {
+            final boolean gOn = prefs.getBoolean("home_guard", false);
+            toggle(hm, "Return to Crux on Home tap", gOn && !NotifArt.running
+                    ? "Enable Crux's Accessibility service: tap to open"
+                    : "For head units that jump back to their factory menu even when Crux is default. Uses Crux Accessibility",
+                gOn, new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("home_guard", i == 1).apply();
+                    NotifArt.refresh();
+                    if (i == 1 && !NotifArt.running) askGuardAccess(); else showSettings(settingsCat);
+                }});
+        }
         // 2.21 (rvilonen-spec, #15): abrir una app al encender (la radio, para que empiece a sonar) y volver al inicio
         String bootApp = prefs.getString("boot_app", "");
         row(hm, "Open an app at startup", "Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home",
@@ -16290,6 +16576,10 @@ public class Main extends Activity {
         });
     }
 
+    // 2.47: with "Return to Crux on Home tap", launching the factory launcher from Crux is respected
+    @Override public void startActivity(Intent intent) { NotifArt.noteLaunch(intent); super.startActivity(intent); }
+    @Override public void startActivity(Intent intent, Bundle options) { NotifArt.noteLaunch(intent); super.startActivity(intent, options); }
+
     private boolean launchPkg(String pkg) {
         Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
         if (i == null) return false;
@@ -16406,6 +16696,8 @@ public class Main extends Activity {
      */
     private void disableSelf(ResolveInfo home) {
         PackageManager pm = getPackageManager();
+        prefs.edit().putBoolean("home_guard", false).putBoolean("boot_open", false).apply();
+        NotifArt.refresh();
         try { pm.clearPackagePreferredActivities(getPackageName()); } catch (Throwable ignored) { }
         goHome(home);
         for (Class<?> c : new Class<?>[]{BootReceiver.class, FakeHome.class, Main.class}) {
@@ -17872,7 +18164,8 @@ public class Main extends Activity {
                     new Runnable() { public void run() { d.showCode(code); } });
             }
             if (Obd.mil) row(c, "Check engine light on", "The engine computer confirmed a fault", null, null);
-            if (!Obd.dtcs.isEmpty()) {
+            // 2.47: also show Clear when only pending codes exist; mode 04 clears both confirmed and pending
+            if (!codes.isEmpty() || Obd.mil) {
                 LinearLayout b = section(body, "Clear");
                 row(b, "Clear codes", "With the engine off and the ignition on. Write the codes down first: it can't be undone", null,
                     new Runnable() { public void run() { d.confirmClear(); } });
@@ -18130,7 +18423,7 @@ public class Main extends Activity {
         float ob = obdKmh();
         float spd = testKmhOn && !Float.isNaN(testKmh) ? testKmh
                 : !Float.isNaN(ob) ? ob : (lastOk ? lastKmh : 0f);
-        int lim = Nav.active != null && Nav.curSpeedLimitKmh > 0 ? Nav.curSpeedLimitKmh : 0;
+        int lim = roadLimitKmh();
         if (adasFullscreen != null) adasFullscreen.setSpeed(spd, lim);
         if (adasHomeCard != null) adasHomeCard.setSpeed(spd, lim);
     }
