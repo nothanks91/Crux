@@ -1,0 +1,6 @@
+2026-12-10 10:54:32 · v3.4.0-beta · Android 4.4.2 (API 19) · unknown Android SDK built for x86
+TEST verify-apk: own=true other=false
+
+2026-12-10 10:56:03 · v3.4.0-beta · Android 4.4.2 (API 19) · unknown Android SDK built for x86
+TEST odo-sim: ok=true sumo=7.4257813 esperado=7.450246
+

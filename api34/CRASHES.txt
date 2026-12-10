@@ -1,0 +1,31 @@
+12-10 11:16:02.803  4541  4541 E AndroidRuntime: FATAL EXCEPTION: main
+12-10 11:16:02.803  4541  4541 E AndroidRuntime: Process: com.crux.launcher.debug, PID: 4541
+12-10 11:16:02.803  4541  4541 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-10 11:16:02.805  3425  3425 I wpa_supplicant: p2p-dev-wlan0: CTRL-EVENT-TERMINATING 
+12-10 11:16:02.807  3544  3715 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 16 down
+12-10 11:16:02.987     0     0 I wlan0   : deauthenticating from 02:15:b2:00:00:01 by local choice (Reason: 3=DEAUTH_LEAVING)
+12-10 11:16:02.987     0     0 I init    : ... started service 'bootanim' has pid 5018
+12-10 11:16:02.990     0     0 I init    : Control message: Processed ctl.start for 'bootanim' from pid: 390 (/system/bin/surfaceflinger)
+12-10 11:16:02.809  4541  4541 E IPCThreadState: Binder transaction failure: 256228/29189/-22
+12-10 11:16:02.810  4541  4541 I Process : Sending signal. PID: 4541 SIG: 9
+12-10 11:16:02.997     0     0 I init    : Service 'zygote' (pid 3185) received signal 9
+12-10 11:16:02.998     0     0 I init    : Sending signal 9 to service 'zygote' (pid 3185) process group...
+12-10 11:16:03.008     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 3185 in 8ms
+12-10 11:16:03.020     0     0 I init    : starting service 'exec 27 (/system/bin/vdc volume abort_fuse)'...
+12-10 11:16:03.022     0     0 I init    : ... started service 'exec 27 (/system/bin/vdc volume abort_fuse)' has pid 5029
+12-10 11:16:03.027     0     0 I init    : Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+12-10 11:16:03.030     0     0 I init    : Sending signal 9 to service 'audioserver' (pid 3186) process group...
+12-10 11:16:03.053     0     0 I libprocessgroup: Successfully killed process cgroup uid 1041 pid 3186 in 10ms
+12-10 11:16:03.055     0     0 I init    : Sending signal 9 to service 'cameraserver' (pid 3187) process group...
+12-10 11:16:03.063     0     0 I libprocessgroup: Successfully killed process cgroup uid 1047 pid 3187 in 6ms
+12-10 11:16:03.064     0     0 I init    : Sending signal 9 to service 'media' (pid 3188) process group...
+12-10 11:16:02.865   145   145 D vold    : Aborting fuse connection entry /sys/fs/fuse/connections/39/abort
+12-10 11:16:02.865   145   145 W vold    : Skip fsync /sys/fs/fuse/connections/39/abort on a file system does not support synchronization: Invalid argument
+12-10 11:16:02.868  3191  3226 I r_submix: adev_close()
+12-10 11:16:02.878  3425  3425 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:15:b2:00:00:01 reason=3 locally_generated=1
+12-10 11:16:02.878  3425  3425 E wpa_supplicant: Failed to invoke AIDL iface callback
+12-10 11:16:02.878  3425  3425 I wpa_supplicant: assoc key_mgmt 0x4 network key_mgmt 0x4
+12-10 11:16:02.878  3425  3425 E wpa_supplicant: Failed to invoke AIDL iface callback
+12-10 11:16:02.878  3425  3425 E wpa_supplicant: Failed to invoke AIDL iface callback
+12-10 11:16:02.878  3425  3425 I wpa_supplicant: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+12-10 11:16:02.879  3190  3190 I wificond: Regulatory domain changed to country: 00 on wiphy_index: 1

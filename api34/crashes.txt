@@ -1,0 +1,94 @@
+2026-12-10 11:12:46 · v3.4.0-beta · Android 14 (API 34) · unknown Android SDK built for x86_64
+FREEZE: Crux UI unresponsive for 10 s. Stack:
+    at android.os.BinderProxy.transactNative(Native Method)
+    at android.os.BinderProxy.transact(BinderProxy.java:584)
+    at android.location.ILocationManager$Stub$Proxy.unregisterGnssStatusCallback(ILocationManager.java:1606)
+    at android.location.LocationManager$GnssStatusTransportManager.unregisterTransport(LocationManager.java:3095)
+    at android.location.LocationManager$GnssStatusTransportManager.unregisterTransport(LocationManager.java:3077)
+    at com.android.internal.listeners.ListenerTransportManager.removeListener(ListenerTransportManager.java:95)
+    at android.location.LocationManager.unregisterGnssStatusCallback(LocationManager.java:2530)
+    at com.crux.launcher.SatsN.stop(SatsN.java:27)
+    at com.crux.launcher.Sats.stop(Sats.java:54)
+    at com.crux.launcher.Main.stopGps(Main.java:10983)
+    at com.crux.launcher.Main.onDestroy(Main.java:483)
+    at android.app.Activity.performDestroy(Activity.java:8876)
+    at android.app.Instrumentation.callActivityOnDestroy(Instrumentation.java:1491)
+    at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5600)
+    at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5645)
+    at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5923)
+    at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5842)
+    at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:76)
+    at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+    at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+    at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+    at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+    at android.os.Handler.dispatchMessage(Handler.java:106)
+    at android.os.Looper.loopOnce(Looper.java:205)
+    at android.os.Looper.loop(Looper.java:294)
+    at android.app.ActivityThread.main(ActivityThread.java:8177)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+    at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+
+
+2026-12-10 11:14:38 · v3.4.0-beta · Android 14 (API 34) · unknown Android SDK built for x86_64
+FREEZE: Crux UI unresponsive for 10 s. Stack:
+    at android.os.BinderProxy.transactNative(Native Method)
+    at android.os.BinderProxy.transact(BinderProxy.java:584)
+    at android.location.ILocationManager$Stub$Proxy.unregisterGnssStatusCallback(ILocationManager.java:1606)
+    at android.location.LocationManager$GnssStatusTransportManager.unregisterTransport(LocationManager.java:3095)
+    at android.location.LocationManager$GnssStatusTransportManager.unregisterTransport(LocationManager.java:3077)
+    at com.android.internal.listeners.ListenerTransportManager.removeListener(ListenerTransportManager.java:95)
+    at android.location.LocationManager.unregisterGnssStatusCallback(LocationManager.java:2530)
+    at com.crux.launcher.SatsN.stop(SatsN.java:27)
+    at com.crux.launcher.Sats.stop(Sats.java:54)
+    at com.crux.launcher.Main.stopGps(Main.java:10983)
+    at com.crux.launcher.Main.onDestroy(Main.java:483)
+    at android.app.Activity.performDestroy(Activity.java:8876)
+    at android.app.Instrumentation.callActivityOnDestroy(Instrumentation.java:1491)
+    at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5600)
+    at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5645)
+    at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5923)
+    at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5842)
+    at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:76)
+    at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+    at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+    at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+    at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+    at android.os.Handler.dispatchMessage(Handler.java:106)
+    at android.os.Looper.loopOnce(Looper.java:205)
+    at android.os.Looper.loop(Looper.java:294)
+    at android.app.ActivityThread.main(ActivityThread.java:8177)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+    at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+
+
+2026-12-10 11:16:02 · v3.4.0-beta · Android 14 (API 34) · unknown Android SDK built for x86_64
+CRASH on thread "main"
+android.os.DeadSystemRuntimeException: android.os.DeadSystemException
+	at android.app.ActivityClient.getDisplayId(ActivityClient.java:227)
+	at android.app.ActivityThread.createBaseContextForActivity(ActivityThread.java:3866)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3672)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3922)
+	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5946)
+	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5842)
+	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:76)
+	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at android.app.ActivityThread.main(ActivityThread.java:8177)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+Caused by: android.os.DeadSystemException
+	... 18 more
+
+
+2026-12-10 11:17:22 · v3.4.0-beta · Android 14 (API 34) · unknown Android SDK built for x86_64
+TEST odo-sim: ok=true sumo=7.4257812 esperado=7.450246
+
