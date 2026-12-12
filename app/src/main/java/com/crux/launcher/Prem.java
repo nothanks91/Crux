@@ -79,7 +79,7 @@ final class Prem {
             return mb;
         }
         int bw = Math.max(64, w / 2), bh = Math.max(64, h / 2);
-        String key = style + ":" + bw + "x" + bh + ":" + light + ":" + accent;
+        String key = style + ":" + bw + "x" + bh + ":" + light + ":" + accent + ":" + Cobalto.acc;   // 2.50 (#130)
         if (cache != null && !cache.isRecycled() && key.equals(cacheKey)) return cache;
         Bitmap b;
         try {

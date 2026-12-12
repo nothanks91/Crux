@@ -89,8 +89,9 @@ go inicio 8;       shot 25-wide-1920x720-home
 go ajustes:2;      shot 26-wide-1920x720-settings
 go inicio 3
 if [ "$API" -ge 18 ]; then adb shell wm size 1024x600; adb shell wm density 160; else adb shell am display-size 1024x600; adb shell am display-density 160; fi
-sleep 5
-go verificar-apk 4
+sleep 6
+go inicio 4
+go verificar-apk 8
 # Languages: home and settings in English, Portuguese, Italian, German
 go idioma:en 6;    shot 12-en-home
 go ajustes:4;      shot 13-en-settings-shortcuts
@@ -137,9 +138,9 @@ go inicio 3
 
 adb logcat -d > "$OUT/logcat.txt"
 adb shell "run-as $PKG cat files/crashes.txt" > "$OUT/crashes.txt" 2>/dev/null || true
-grep -E "FATAL EXCEPTION|ANR in com.crux" -A 30 "$OUT/logcat.txt" > "$OUT/CRASHES.txt"
-if grep -q "com.crux" "$OUT/CRASHES.txt"; then
-  echo "::error::API $API: Crux crashed or hit ANR (see CRASHES.txt)"
+grep -E "FATAL EXCEPTION|ANR in com.crux" -A 30 "$OUT/logcat.txt" > "$OUT/fatal_crashes.txt"
+if grep -q "com.crux" "$OUT/fatal_crashes.txt"; then
+  echo "::error::API $API: Crux crashed or hit ANR (see fatal_crashes.txt)"
   exit 1
 fi
 if ! grep -q "TEST verify-apk: own=true other=false" "$OUT/crashes.txt"; then
@@ -148,5 +149,5 @@ fi
 if ! grep -q "TEST odo-sim: ok=true" "$OUT/crashes.txt"; then
   echo "::error::API $API: GPS odometer simulation did not accumulate distance properly"; grep "odo-sim" "$OUT/crashes.txt" || true; exit 1
 fi
-rm -f "$OUT/CRASHES.txt"
+rm -f "$OUT/fatal_crashes.txt"
 echo "API $API: no crashes"

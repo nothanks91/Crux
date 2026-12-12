@@ -369,7 +369,66 @@ public class OfflineMap {
 
     private static final class Data {
         final ArrayList<W> ways = new ArrayList<W>();
-        final ArrayList<Object[]> places = new ArrayList<Object[]>();   // {nombre, x, y, rango}
+        final ArrayList<Object[]> places = new ArrayList<Object[]>();   // {nombre, x, y, rango} o {…, Boolean.TRUE} si es un POI
+    }
+
+    // ── 2.50 (PR #107 de small2cats, a prueba): nombres en la pantalla, siempre al derecho ──
+    // Con «Nombres siempre al derecho» (LiveMapView.screenLabels) la tesela se dibuja sin nombres y se devuelven aparte,
+    // en coordenadas de la tesela (0..1), para que LiveMapView los dibuje derechos al girar o inclinar el mapa.
+    static volatile boolean wantPois;   // también los POI principales (hospitales, gasolineras, parques…)
+
+    static final class RoadLabel {
+        final String name;
+        final int roadClass;
+        final float[] pts;   // coordenadas normalizadas [0..1] de la tesela (x0,y0,x1,y1...)
+        // 2.50: punto fijo del nombre sobre la vía (tramo ak, fracción af): la mitad del trozo que cae dentro de la
+        // tesela. Así el nombre queda pegado a la calle y no «camina» por ella al avanzar.
+        int ak = -2;
+        float af;
+        RoadLabel(String name, int roadClass, float[] pts) { this.name = name; this.roadClass = roadClass; this.pts = pts; }
+
+        void anchor() {
+            if (ak != -2) return;
+            int n = pts.length / 2;
+            float total = 0;
+            float[] len = new float[Math.max(1, n - 1)];
+            boolean[] in = new boolean[Math.max(1, n - 1)];
+            for (int q = 0; q + 1 < n; q++) {
+                float x0 = pts[q * 2], y0 = pts[q * 2 + 1], x1 = pts[q * 2 + 2], y1 = pts[q * 2 + 3];
+                float mx = (x0 + x1) * 0.5f, my = (y0 + y1) * 0.5f;
+                len[q] = (float) Math.hypot(x1 - x0, y1 - y0);
+                in[q] = mx >= 0f && mx <= 1f && my >= 0f && my <= 1f;
+                if (in[q]) total += len[q];
+            }
+            if (total <= 0) { ak = -1; return; }
+            float half = total * 0.5f, acc = 0;
+            for (int q = 0; q + 1 < n; q++) {
+                if (!in[q]) continue;
+                if (acc + len[q] >= half) { ak = q; af = len[q] > 0 ? (half - acc) / len[q] : 0f; return; }
+                acc += len[q];
+            }
+            ak = -1;
+        }
+    }
+
+    static final class PlaceLabel {
+        final String name;
+        final float x, y;    // coordenadas normalizadas [0..1] de la tesela
+        final int rank;
+        final boolean isPoi;
+        PlaceLabel(String name, float x, float y, int rank, boolean isPoi) { this.name = name; this.x = x; this.y = y; this.rank = rank; this.isPoi = isPoi; }
+    }
+
+    static final class TileLabels {
+        final RoadLabel[] roads;
+        final PlaceLabel[] places;
+        TileLabels(RoadLabel[] roads, PlaceLabel[] places) { this.roads = roads; this.places = places; }
+    }
+
+    static final class RenderResult {
+        final Bitmap bitmap;
+        final TileLabels labels;
+        RenderResult(Bitmap bitmap, TileLabels labels) { this.bitmap = bitmap; this.labels = labels; }
     }
 
     private Data read(int z, int x, int y, float size) throws IOException {
@@ -501,7 +560,8 @@ public class OfflineMap {
             double la = tLat + b.svar() / 1e6, lo = tLon + b.svar() / 1e6;
             int sp = b.byte8();
             int nt = sp & 0x0f;
-            int rank = 0;
+            int rank = 0, poiRank = 0, poiMinZ = 0;
+            boolean withPois = wantPois;
             for (int t = 0; t < nt; t++) {
                 int id = b.uvar();
                 if (id < 0 || id >= poiK.length) return;
@@ -514,6 +574,22 @@ public class OfflineMap {
                     String v = poiV[id];
                     rank = "city".equals(v) ? 5 : "town".equals(v) ? 4 : "village".equals(v) || "suburb".equals(v) ? 3
                             : "neighbourhood".equals(v) || "quarter".equals(v) ? 2 : "hamlet".equals(v) ? 1 : 0;
+                } else if (withPois && rank == 0) {   // PR #107: POI principales (solo con los nombres al derecho)
+                    String k = poiK[id], v = poiV[id];
+                    if (("amenity".equals(k) && ("hospital".equals(v) || "fuel".equals(v)
+                            || "place_of_worship".equals(v) || "university".equals(v) || "college".equals(v)))
+                            || ("shop".equals(k) && ("mall".equals(v) || "supermarket".equals(v)))
+                            || ("leisure".equals(k) && ("park".equals(v) || "stadium".equals(v) || "garden".equals(v)))) {
+                        poiRank = 1;
+                        poiMinZ = 15;
+                    } else if (poiMinZ == 0 && (("amenity".equals(k) && ("school".equals(v) || "restaurant".equals(v)
+                            || "cafe".equals(v) || "fast_food".equals(v) || "bank".equals(v) || "pharmacy".equals(v)
+                            || "cinema".equals(v) || "police".equals(v)))
+                            || ("shop".equals(k) && "department_store".equals(v))
+                            || ("tourism".equals(k) && ("hotel".equals(v) || "attraction".equals(v) || "museum".equals(v))))) {
+                        poiRank = 0;
+                        poiMinZ = 16;
+                    }
                 }
             }
             int fb = b.byte8();
@@ -523,6 +599,8 @@ public class OfflineMap {
             if (rank > 0 && name != null) {
                 int minZ = rank >= 4 ? 0 : rank == 3 ? 13 : 15;
                 if (z >= minZ) out.places.add(new Object[]{name, (float) ((lonX(lo, z) - x) * size), (float) ((latY(la, z) - y) * size), rank});
+            } else if (name != null && poiMinZ > 0 && z >= poiMinZ) {
+                out.places.add(new Object[]{name, (float) ((lonX(lo, z) - x) * size), (float) ((latY(la, z) - y) * size), poiRank, Boolean.TRUE});
             }
         }
         if (b.p > firstWay) return;
@@ -663,9 +741,55 @@ public class OfflineMap {
     static final class Palette {
         int land, sea, urban, green, forest, building, rail, text, halo, casing, minor;
         int[] road = new int[ROADS.length];
+        float wk = 1f, tk = 1f, hk = 1f;   // 2.50: ancho de las vías, tamaño de los nombres y de su borde (×)
     }
 
-    static Palette palette(boolean light, int bright) {
+    static Palette palette(boolean light, int bright) { return palette(light, bright, MapStyle.CLASSIC); }
+
+    /** 2.50 (#100): paleta de cada estilo. Clásico = la de siempre (sin cambios). */
+    static Palette palette(boolean light, int bright, int style) {
+        if (style == MapStyle.CLEAN && light) {
+            // Limpio (día): gris muy claro, calles blancas, agua gris azulada, casi sin color (idea de Positron)
+            Palette p = new Palette();
+            p.land = 0xFFF6F6F4; p.sea = 0xFFD3DCE0; p.urban = 0xFFF0F0EE; p.green = 0xFFE7ECE4; p.forest = 0xFFDFE6DC;
+            p.building = 0xFFE6E5E2; p.rail = 0xFFC2C2C2; p.text = 0xFF4E535A; p.halo = 0xF2FFFFFF; p.casing = 0xFFDCDCD8;
+            p.road = new int[]{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+                    0xFFFFFFFF, 0xFFFFFFFF, 0xFFFDFBF6, 0xFFFBF6EC, 0xFFF8F0E2};
+            p.minor = p.road[0];
+            return p;
+        }
+        if (style == MapStyle.MIDNIGHT && !light) {
+            // Medianoche (noche): casi negro, calles grises, nombres gris claro, sin brillos (idea de Dark Matter)
+            Palette p = new Palette();
+            p.land = 0xFF111214; p.sea = 0xFF1B2026; p.urban = 0xFF141518; p.green = 0xFF141816; p.forest = 0xFF131715;
+            p.building = 0xFF1A1B1E; p.rail = 0xFF33353A; p.text = 0xFFA9ADB3; p.halo = 0xE60A0B0C; p.casing = 0xFF0A0B0C;
+            int[] r = {0xFF26282C, 0xFF2A2C31, 0xFF2E3035, 0xFF33363B, 0xFF33363B, 0xFF33363B,
+                    0xFF3D4046, 0xFF454950, 0xFF4E525A, 0xFF575B63, 0xFF60656D};
+            p.road = r;
+            lift(p, bright);
+            p.minor = p.road[0];
+            return p;
+        }
+        if (style == MapStyle.CONTRAST) {
+            // Contraste (día y noche): calles más gruesas y marcadas, nombres más grandes, para pantallas baratas
+            Palette p = new Palette();
+            p.wk = 1.35f; p.tk = 1.2f; p.hk = 1.25f;
+            if (light) {
+                p.land = 0xFFEFECE6; p.sea = 0xFF8EC3DA; p.urban = 0xFFE6E1D9; p.green = 0xFFB9DFA6; p.forest = 0xFF9ACB86;
+                p.building = 0xFFD2C7BD; p.rail = 0xFF6E6E6E; p.text = 0xFF000000; p.halo = 0xFFFFFFFF; p.casing = 0xFF7A808A;
+                p.road = new int[]{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+                        0xFFFFFFFF, 0xFFFFF27A, 0xFFFFC266, 0xFFFF9A7A, 0xFFF0708A};
+            } else {
+                p.land = 0xFF0C0E12; p.sea = 0xFF163652; p.urban = 0xFF12151A; p.green = 0xFF142A1C; p.forest = 0xFF12281A;
+                p.building = 0xFF22262E; p.rail = 0xFF6A717D; p.text = 0xFFFFFFFF; p.halo = 0xF5000000; p.casing = 0xFF000000;
+                int[] r = {0xFF4A505B, 0xFF545B67, 0xFF5E6573, 0xFF68707E, 0xFF68707E, 0xFF68707E,
+                        0xFF828A99, 0xFF9AA2B0, 0xFFC99A50, 0xFFE0A048, 0xFFF0AE45};
+                p.road = r;
+                lift(p, bright);
+            }
+            p.minor = p.road[0];
+            return p;
+        }
         Palette p = new Palette();
         if (light) {
             p.land = 0xFFF2EFE9; p.sea = 0xFFAAD3DF; p.urban = 0xFFE9E5DF; p.green = 0xFFCDEBC0; p.forest = 0xFFB5D9A4;
@@ -690,6 +814,15 @@ public class OfflineMap {
         return p;
     }
 
+    /** Brillo del mapa oscuro (0 bajo, 1 medio, 2 alto), como en Clásico. */
+    private static void lift(Palette p, int bright) {
+        float lift = bright <= 0 ? 0f : bright == 1 ? 0.06f : 0.13f;
+        if (lift <= 0) return;
+        p.land = mix(p.land, lift); p.urban = mix(p.urban, lift); p.green = mix(p.green, lift); p.forest = mix(p.forest, lift);
+        p.building = mix(p.building, lift); p.sea = mix(p.sea, lift);
+        for (int i = 0; i < p.road.length; i++) p.road[i] = mix(p.road[i], lift * 1.6f);
+    }
+
     private static int mix(int c, float t) {
         int r = (c >> 16) & 0xff, g = (c >> 8) & 0xff, b = c & 0xff;
         r += (int) ((255 - r) * t); g += (int) ((255 - g) * t); b += (int) ((255 - b) * t);
@@ -701,9 +834,34 @@ public class OfflineMap {
 
     /** Dibuja la tesela z/x/y en un mapa de bits de size×size. */
     Bitmap render(int z, int x, int y, int size, boolean light, int bright) throws IOException {
+        return render(z, x, y, size, light, bright, MapStyle.CLASSIC);
+    }
+
+    /** 2.50 (#100): con el estilo del mapa. */
+    Bitmap render(int z, int x, int y, int size, boolean light, int bright, int style) throws IOException {
         long t0 = System.currentTimeMillis();
         Data d = read(z, x, y, size);
-        Palette pal = palette(light, bright);
+        Palette pal = palette(light, bright, style);
+        Bitmap bmp = renderGeometry(d, z, size, pal);
+        drawLabels(new Canvas(bmp), d, z, size, size / 256f, pal);
+        rendered++;
+        renderMs += System.currentTimeMillis() - t0;
+        return bmp;
+    }
+
+    /** PR #107: la geometría en el mapa de bits y los nombres aparte (para dibujarlos al derecho en la pantalla). */
+    RenderResult renderWithLabels(int z, int x, int y, int size, boolean light, int bright, int style) throws IOException {
+        long t0 = System.currentTimeMillis();
+        Data d = read(z, x, y, size);
+        Palette pal = palette(light, bright, style);
+        Bitmap bmp = renderGeometry(d, z, size, pal);
+        TileLabels labels = buildTileLabels(d, z, size);
+        rendered++;
+        renderMs += System.currentTimeMillis() - t0;
+        return new RenderResult(bmp, labels);
+    }
+
+    private Bitmap renderGeometry(Data d, int z, int size, Palette pal) {
         Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565);
         Canvas c = new Canvas(bmp);
         c.drawColor(pal.land);
@@ -760,11 +918,11 @@ public class OfflineMap {
                 for (int q = i; q < j; q++) {
                     W w = roads.get(q);
                     int rc = w.kind - ROAD;
-                    float wd = Math.max(rc <= 1 ? 0.8f : 1.1f, ROAD_W[rc] * k * zf);
+                    float wd = Math.max(rc <= 1 ? 0.8f : 1.1f, ROAD_W[rc] * k * zf * pal.wk);
                     if (pass == 0) {
                         if (rc == 0) continue;   // las trochas van sin borde
                         line.setColor(pal.casing);
-                        line.setStrokeWidth(wd + Math.max(1.2f, 1.6f * k));
+                        line.setStrokeWidth(wd + Math.max(1.2f, 1.6f * k * pal.hk));
                     } else {
                         line.setColor(pal.road[rc]);
                         line.setStrokeWidth(wd);
@@ -778,11 +936,87 @@ public class OfflineMap {
             i = j;
         }
         line.setAlpha(255);
-
-        drawLabels(c, d, z, size, k, pal);
-        rendered++;
-        renderMs += System.currentTimeMillis() - t0;
         return bmp;
+    }
+
+    /** PR #107 (small2cats): nombres de calles (hasta 2 tramos por nombre), lugares, POI y parques de la tesela, en 0..1. */
+    private TileLabels buildTileLabels(Data d, int z, int size) {
+        float inv = 1f / size;
+        ArrayList<RoadLabel> roadList = new ArrayList<RoadLabel>();
+        if (z >= 14) {
+            final ArrayList<Object[]> cands = new ArrayList<Object[]>(); // {name, roadClass, len, pts}
+            float minB = -0.15f * size, maxB = 1.15f * size;
+            float minLen = 0.14f * size;
+            for (W w : d.ways) {
+                if (w.kind < ROAD || w.name == null) continue;
+                int rc = w.kind - ROAD;
+                if (z < 15 && rc < 6) continue;
+                for (float[] p : w.pts) {
+                    if (p.length < 4) continue;
+                    float len = 0f;
+                    int nPts = p.length / 2;
+                    for (int q = 1; q < nPts; q++) {
+                        float x0 = p[q * 2 - 2], y0 = p[q * 2 - 1];
+                        float x1 = p[q * 2], y1 = p[q * 2 + 1];
+                        boolean in0 = x0 >= minB && x0 <= maxB && y0 >= minB && y0 <= maxB;
+                        boolean in1 = x1 >= minB && x1 <= maxB && y1 >= minB && y1 <= maxB;
+                        if (in0 || in1) len += (float) Math.hypot(x1 - x0, y1 - y0);
+                    }
+                    if (len >= minLen) cands.add(new Object[]{w.name, rc, len, p});
+                }
+            }
+            Collections.sort(cands, new Comparator<Object[]>() {
+                public int compare(Object[] a, Object[] b) {
+                    int rcDiff = (Integer) b[1] - (Integer) a[1];
+                    if (rcDiff != 0) return rcDiff;
+                    return Float.compare((Float) b[2], (Float) a[2]);
+                }
+            });
+            HashMap<String, Integer> counts = new HashMap<String, Integer>();
+            for (Object[] cnd : cands) {
+                String name = (String) cnd[0];
+                Integer cnt = counts.get(name);
+                int n = cnt == null ? 0 : cnt;
+                if (n >= 2) continue;
+                counts.put(name, n + 1);
+                float[] raw = (float[]) cnd[3];
+                float[] norm = new float[raw.length];
+                for (int q = 0; q < raw.length; q++) norm[q] = raw[q] * inv;
+                roadList.add(new RoadLabel(name, (Integer) cnd[1], norm));
+            }
+        }
+        ArrayList<PlaceLabel> placeList = new ArrayList<PlaceLabel>();
+        for (Object[] pl : d.places) {
+            float px = (Float) pl[1], py = (Float) pl[2];
+            if (px < 0f || px >= size || py < 0f || py >= size) continue;
+            boolean isPoi = pl.length > 4 && Boolean.TRUE.equals(pl[4]);
+            placeList.add(new PlaceLabel((String) pl[0], px * inv, py * inv, (Integer) pl[3], isPoi));
+        }
+        if (z >= 15) {
+            float minSpan = 0.08f * size;
+            for (W w : d.ways) {
+                if (w.kind != GREEN || w.name == null || w.pts.length == 0 || w.pts[0].length < 6) continue;
+                float[] ring = w.pts[0];
+                float minx = Float.MAX_VALUE, miny = Float.MAX_VALUE, maxx = -Float.MAX_VALUE, maxy = -Float.MAX_VALUE;
+                for (int q = 0; q < ring.length; q += 2) {
+                    float vx = ring[q], vy = ring[q + 1];
+                    if (vx < minx) minx = vx;
+                    if (vx > maxx) maxx = vx;
+                    if (vy < miny) miny = vy;
+                    if (vy > maxy) maxy = vy;
+                }
+                if (maxx - minx < minSpan && maxy - miny < minSpan) continue;
+                float cx = (minx + maxx) * 0.5f, cy = (miny + maxy) * 0.5f;
+                if (cx >= 0f && cx < size && cy >= 0f && cy < size) placeList.add(new PlaceLabel(w.name, cx * inv, cy * inv, 1, true));
+            }
+        }
+        Collections.sort(placeList, new Comparator<PlaceLabel>() {
+            public int compare(PlaceLabel a, PlaceLabel b) {
+                if (a.isPoi != b.isPoi) return a.isPoi ? 1 : -1;
+                return b.rank - a.rank;
+            }
+        });
+        return new TileLabels(roadList.toArray(new RoadLabel[0]), placeList.toArray(new PlaceLabel[0]));
     }
 
     private static void addPoly(Path path, float[] p, boolean close) {
@@ -803,9 +1037,9 @@ public class OfflineMap {
 
         // nombres de calles, siguiendo la vía (solo si caben enteros dentro de la tesela)
         if (z >= 14) {
-            txt.setTextSize((z >= 16 ? 11f : 10f) * k);
+            txt.setTextSize((z >= 16 ? 11f : 10f) * k * pal.tk);
             halo.setTextSize(txt.getTextSize());
-            halo.setStrokeWidth(3f * k);
+            halo.setStrokeWidth(3f * k * pal.hk);
             HashSet<String> done = new HashSet<String>();
             ArrayList<W> named = new ArrayList<W>();
             for (W w : d.ways) if (w.kind >= ROAD && w.name != null && (z >= 15 || w.kind - ROAD >= 6)) named.add(w);
@@ -868,11 +1102,12 @@ public class OfflineMap {
         Paint bhalo = new Paint(halo);
         bhalo.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         for (Object[] pl : d.places) {
+            if (pl.length > 4) continue;   // POI (PR #107): solo con los nombres al derecho
             String name = (String) pl[0];
             float px = (Float) pl[1], py = (Float) pl[2];
             int rank = (Integer) pl[3];
-            float ts = (rank >= 5 ? 15f : rank == 4 ? 13.5f : rank == 3 ? 12f : 11f) * k;
-            bold.setTextSize(ts); bhalo.setTextSize(ts); bhalo.setStrokeWidth(3.5f * k);
+            float ts = (rank >= 5 ? 15f : rank == 4 ? 13.5f : rank == 3 ? 12f : 11f) * k * pal.tk;
+            bold.setTextSize(ts); bhalo.setTextSize(ts); bhalo.setStrokeWidth(3.5f * k * pal.hk);
             float tw = bold.measureText(name);
             RectF box = new RectF(px - tw / 2 - 2 * k, py - ts, px + tw / 2 + 2 * k, py + ts * 0.35f);
             if (box.left < pad || box.top < pad || box.right > size - pad || box.bottom > size - pad) continue;
@@ -916,7 +1151,7 @@ public class OfflineMap {
         if (!contains(lat, lon)) return null;
         final int z = 16;
         int x = (int) tileX(lon, z), y = (int) tileY(lat, z);
-        Data d = read(z, x, y, 256f);
+        Data d = roadTile(x, y);
         double px = (lonX(lon, z) - x) * 256, py = (latY(lat, z) - y) * 256;
         double mpp = 40075016.686 * Math.cos(Math.toRadians(lat)) / (256.0 * (1 << z));   // metros por px
         boolean hasBr = !Float.isNaN(br);
@@ -942,6 +1177,63 @@ public class OfflineMap {
                         score += 22 * Math.abs(Math.sin(diff));   // de lado: hasta 22 m «más lejos» (doble sentido: da igual ida o vuelta)
                     }
                     if (score < best) { best = score; out = nm; }
+                }
+            }
+        }
+        return out;
+    }
+
+    // ── 2.49: vías con nombre de las teselas z16 (nombre de la calle y calles que cruzan) ──
+    // Leer una tesela z16 en una pantalla lenta tarda (Picanto: hasta segundos con el mapa dibujándose a la vez); se
+    // guardan las últimas 9 ya leídas, solo con las vías, para que las consultas siguientes en la misma zona sean al momento.
+    private final LinkedHashMap<Long, Data> roadTiles = new LinkedHashMap<Long, Data>(12, 0.75f, true) {
+        protected boolean removeEldestEntry(Map.Entry<Long, Data> e) { return size() > 9; }
+    };
+
+    private Data roadTile(int x, int y) throws IOException {
+        long k = ((long) x << 32) | (y & 0xffffffffL);
+        synchronized (roadTiles) { Data d = roadTiles.get(k); if (d != null) return d; }
+        Data all = read(16, x, y, 256f), d = new Data();
+        for (W w : all.ways) if (w.kind >= ROAD && w.pts != null) d.ways.add(w);
+        synchronized (roadTiles) { roadTiles.put(k, d); }
+        return d;
+    }
+
+    /** Vía con nombre en grados: p = lat0, lon0, lat1, lon1… (una por tramo de la geometría). */
+    static final class Named {
+        String name;
+        double[] p;
+    }
+
+    /** Vías con nombre (o número) a menos de r metros, sin caminos ni vías de servicio. */
+    ArrayList<Named> namedWaysNear(double lat, double lon, double r) throws IOException {
+        ArrayList<Named> out = new ArrayList<Named>();
+        if (!contains(lat, lon)) return out;
+        final int z = 16;
+        double dLa = r / 111320.0, dLo = r / (111320.0 * Math.max(0.2, Math.cos(Math.toRadians(lat))));
+        int x0 = (int) tileX(lon - dLo, z), x1 = (int) tileX(lon + dLo, z);
+        int y0 = (int) tileY(lat + dLa, z), y1 = (int) tileY(lat - dLa, z);
+        double n = 1 << z;
+        for (int x = x0; x <= x1; x++) {
+            for (int y = y0; y <= y1; y++) {
+                Data d = roadTile(x, y);
+                for (W w : d.ways) {
+                    if (w.kind < ROAD + 2) continue;   // track y service: casi nunca tienen nombre y estorban
+                    String nm = w.name != null ? w.name.trim() : "";
+                    if (nm.length() == 0 && w.ref != null) nm = w.ref.trim();
+                    if (nm.length() == 0) continue;
+                    for (float[] p : w.pts) {
+                        if (p.length < 4) continue;
+                        Named a = new Named();
+                        a.name = nm;
+                        a.p = new double[p.length];
+                        for (int i = 0; i + 1 < p.length; i += 2) {
+                            double gx = x + p[i] / 256.0, gy = y + p[i + 1] / 256.0;
+                            a.p[i] = Math.toDegrees(Math.atan(Math.sinh(Math.PI * (1 - 2 * gy / n))));
+                            a.p[i + 1] = gx / n * 360 - 180;
+                        }
+                        out.add(a);
+                    }
                 }
             }
         }

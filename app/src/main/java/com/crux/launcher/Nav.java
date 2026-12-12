@@ -2281,7 +2281,7 @@ public class Nav {
             if (over && (!speedingAlert || nowSp - lastSpeedChimeAt > 18000L)) {
                 lastSpeedChimeAt = nowSp;
                 if (sp != null && sp.getBoolean("nav_speed_sound", false)) {
-                    playAlertTone(ToneGenerator.TONE_PROP_BEEP2, 240);
+                    playAlertTone(c, Beep.TWO, 240);
                 }
             }
             speedingAlert = over;
@@ -2309,7 +2309,7 @@ public class Nav {
         if (foundCam != null && (foundCamIdx != lastCamIdx || nowSp - lastCamChimeAt > 35000L)) {
             lastCamIdx = foundCamIdx;
             lastCamChimeAt = nowSp;
-            playAlertTone(ToneGenerator.TONE_PROP_ACK, 260);
+            playAlertTone(c, Beep.UP, 260);
             if (c != null) speakRaw(c, I18n.t("Speed camera ahead"));
         }
 
@@ -2362,16 +2362,8 @@ public class Nav {
         }
     }
 
-    private static void playAlertTone(final int tone, final int ms) {
-        try {
-            final ToneGenerator tg = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 75);
-            tg.startTone(tone, ms);
-            UI.postDelayed(new Runnable() {
-                public void run() {
-                    try { tg.release(); } catch (Throwable ignored) { }
-                }
-            }, ms + 120);
-        } catch (Throwable ignored) { }
+    private static void playAlertTone(Context c, int kind, int ms) {
+        Beep.play(c, kind, ms);   // 2.49 (#129): audio focus via Beep
     }
 
     private static double[] closestOnRange(double[] pts, double lat, double lon, int lo, int hi) {

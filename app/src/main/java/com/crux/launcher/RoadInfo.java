@@ -43,7 +43,7 @@ final class RoadInfo {
     static final String TAG = "StradaVias";
     static final int CAM = 1, RAIL = 2, BUMP = 3, TOLL = 4, TUNNEL = 5;
     private static final double T = 0.015;               // lado de la tesela en grados (~1,6 km)
-    private static final int FMT = 1;
+    private static final int FMT = 2;   // 2.49: + road name (for cross-street labels)
     private static final long MAX_AGE = 21L * 86400000L;  // las teselas guardadas se renuevan a las 3 semanas
     private static final int MAX_FILES = 400;
     private static final String[] SERVERS = {
@@ -59,6 +59,7 @@ final class RoadInfo {
         double[] p;                    // lat0, lon0, lat1, lon1…
         double minLa, maxLa, minLo, maxLo;
         short all, fwd, bwd;           // km/h; 0 = no se sabe
+        String name;                   // 2.49: road name or ref; null if unnamed
     }
 
     static final class Poi {
@@ -136,12 +137,15 @@ final class RoadInfo {
         if (c == null || l == null) return false;
         SharedPreferences sp = c.getSharedPreferences("launcher", 0);
         boolean wantLim = sp.getBoolean("road_limit", true), wantAl = sp.getBoolean("road_alerts", false);
+        // 2.49: cross streets also come from these tiles when offline .map doesn't cover the area
+        OfflineMap fm = LiveMapView.fileMap;
+        boolean wantNames = LiveMapView.crossLabels && (fm == null || !fm.contains(l.getLatitude(), l.getLongitude()));
         int oldLim = limitKmh;
         Poi oldAl = alert;
         double oldD = alertDist;
         if (!wantLim) { limitKmh = 0; curId = -1; }
         if (!wantAl && !demoAlert) alert = null;
-        if (!wantLim && !wantAl) return oldLim != limitKmh || oldAl != alert;
+        if (!wantLim && !wantAl && !wantNames) return oldLim != limitKmh || oldAl != alert;
         if (l.hasAccuracy() && l.getAccuracy() > 60) return false;
         if (app == null) server = Math.max(0, Math.min(SERVERS.length - 1, sp.getInt("vias_server", 0)));   // el último que funcionó
         app = c.getApplicationContext();
@@ -217,6 +221,22 @@ final class RoadInfo {
             }
         }
         return best == null ? null : new Object[]{best, bestFwd};
+    }
+
+    /** 2.49: named roads within r meters from already-cached tiles (no network). */
+    static ArrayList<OfflineMap.Named> namedNear(double la, double lo, double r) {
+        ArrayList<OfflineMap.Named> out = new ArrayList<OfflineMap.Named>();
+        double dLa = r / 111320.0, dLo = r / (111320.0 * Math.max(0.2, Math.cos(Math.toRadians(la))));
+        for (Tile t : around(la, lo)) {
+            for (Way w : t.ways) {
+                if (w.name == null) continue;
+                if (la < w.minLa - dLa || la > w.maxLa + dLa || lo < w.minLo - dLo || lo > w.maxLo + dLo) continue;
+                OfflineMap.Named a = new OfflineMap.Named();
+                a.name = w.name; a.p = w.p;
+                out.add(a);
+            }
+        }
+        return out;
     }
 
     // ───────────── alertas ─────────────
@@ -310,13 +330,7 @@ final class RoadInfo {
             try { Nav.speakRaw(c, I18n.t(voice(p.type))); return; } catch (Throwable ignored) { }
         }
         if (how >= 1) {
-            try {
-                final android.media.ToneGenerator tg = new android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 80);
-                tg.startTone(android.media.ToneGenerator.TONE_PROP_ACK, 300);
-                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
-                    public void run() { try { tg.release(); } catch (Throwable ignored) { } }
-                }, 480);
-            } catch (Throwable ignored) { }
+            Beep.play(c, Beep.UP, 300);   // 2.49 (#129): see Beep
         }
     }
 
@@ -470,7 +484,7 @@ final class RoadInfo {
             + "(way.r[maxspeed];way.r[\"maxspeed:forward\"];way.r[\"maxspeed:backward\"];way.r[tunnel=yes];)->.t;"
             + ".t out geom qt;"
             + "(.r; - .t;)->.u;"
-            + ".u out skel geom qt;"
+            + ".u out geom qt;"
             + "(node[highway=speed_camera]" + b + ";node[railway=level_crossing]" + b
             + ";node[traffic_calming~\"^(bump|hump|table|cushion)$\"]" + b + ";node[barrier=toll_booth]" + b + ";);"
             + "out qt;";
@@ -529,6 +543,9 @@ final class RoadInfo {
                 w.p = n == p.length ? p : Arrays.copyOf(p, n);
                 bounds(w);
                 if (tg != null) {
+                    String nm = tg.optString("name", "").trim();
+                    if (nm.length() == 0) nm = tg.optString("ref", "").trim();
+                    if (nm.length() > 0) w.name = nm;
                     w.all = parseSpeed(tg.optString("maxspeed", null));
                     w.fwd = parseSpeed(tg.optString("maxspeed:forward", null));
                     w.bwd = parseSpeed(tg.optString("maxspeed:backward", null));
@@ -616,6 +633,7 @@ final class RoadInfo {
             out.writeInt(t.ways.length);
             for (Way w : t.ways) {
                 out.writeLong(w.id); out.writeShort(w.all); out.writeShort(w.fwd); out.writeShort(w.bwd);
+                out.writeUTF(w.name == null ? "" : w.name);
                 out.writeInt(w.p.length / 2);
                 for (int i = 0; i + 1 < w.p.length; i += 2) {
                     out.writeInt((int) Math.round(w.p[i] * 1e6)); out.writeInt((int) Math.round(w.p[i + 1] * 1e6));
@@ -643,6 +661,8 @@ final class RoadInfo {
             for (int i = 0; i < nw; i++) {
                 Way w = new Way();
                 w.id = in.readLong(); w.all = in.readShort(); w.fwd = in.readShort(); w.bwd = in.readShort();
+                String nm = in.readUTF();
+                w.name = nm.length() == 0 ? null : nm;
                 int np = in.readInt();
                 if (np < 2 || np > 100000) throw new Exception("puntos");
                 w.p = new double[np * 2];

@@ -284,6 +284,11 @@ final class Welcome extends View {
          * and request transient audio focus while speaking.
          */
         private static final long WAIT_MS = 20000;
+        /** 2.50 (#118): 0 = music stream (default), 1 = navigation stream (Android 5+). Set by Main. */
+        static int route;
+        /** 2.50 (#118): last voice status for Settings diagnostics. */
+        static volatile String lastState;
+        static volatile long lastStartAt, lastEndAt;
 
         Voice(Context c, String text, Locale loc) {
             this.text = text;
@@ -346,7 +351,23 @@ final class Welcome extends View {
                 } catch (Throwable ignored) { }
                 HashMap<String, String> p = new HashMap<String, String>();
                 p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, p);
+                if (route == 1 && android.os.Build.VERSION.SDK_INT >= 21) {
+                    try { VoiceModern.nav(tts); } catch (Throwable ignored) { }
+                }
+                try {
+                    tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                        public void onStart(String id) { if ("saludo".equals(id)) { lastState = "started"; lastStartAt = System.currentTimeMillis(); } }
+                        public void onDone(String id) { if ("saludo".equals(id)) { lastState = "finished"; lastEndAt = System.currentTimeMillis(); } }
+                        public void onError(String id) { if ("saludo".equals(id)) lastState = "TTS engine error"; }
+                    });
+                } catch (Throwable ignored) { }
+                lastState = "sent to TTS engine, no response";
+                lastStartAt = lastEndAt = 0;
+                // 2.50 (#118): 450 ms lead-in silence so head units switching audio channels don't clip the start
+                tts.playSilence(450, TextToSpeech.QUEUE_FLUSH, p);
+                HashMap<String, String> ps = new HashMap<String, String>(p);
+                ps.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, "saludo");
+                tts.speak(text, TextToSpeech.QUEUE_ADD, ps);
                 // un silencio detrás: en algunas radios el sonido se corta al terminar y se comía el final del nombre
                 tts.playSilence(900, TextToSpeech.QUEUE_ADD, p);
             } catch (Throwable ignored) { }

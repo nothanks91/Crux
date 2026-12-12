@@ -66,6 +66,13 @@
             android:excludeFromRecents="true" android:screenOrientation="unspecified"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
         <service android:name="com.crux.launcher.ObdService" android:exported="false"/>
+        <!-- 2.49 (#127, #128): FYT USB music (com.syu.music) notifies the launcher via this service -->
+        <service android:name="com.crux.launcher.FytMusicService" android:exported="true">
+            <intent-filter>
+                <action android:name="com.fyt.launcher.music"/>
+                <action android:name="com.syu.widget.BtavService"/>
+            </intent-filter>
+        </service>
         <receiver android:name="com.crux.launcher.BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>

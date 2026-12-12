@@ -107,7 +107,74 @@ public class NowPlaying {
             ui.removeCallbacks(twAsk);
             ui.postDelayed(twAsk, 1500);
         }
+        // 2.49 (#128, #127): pantallas FYT (com.syu.bt): la canción del Bluetooth por com.syu.ms (ver FytBt)
+        active = this;
+        if (FytBt.check(ctx)) FytBt.start(ctx, new FytBt.Listener() { public void onFytBt() { handleFytBt(); } });
     }
+
+    /** 2.49: el NowPlaying que está escuchando (para FytMusicService). */
+    static volatile NowPlaying active;
+    private boolean fytShown;
+
+    /** Bluetooth FYT: título/artista/tiempos/estado de com.syu.bt (ver FytBt). */
+    private void handleFytBt() {
+        Track t = new Track();
+        t.origin = "bt";
+        t.source = "Bluetooth";
+        if (!FytBt.hasSong()) {
+            if (!fytShown) return;
+            fytShown = false;
+            btTitle = null; btArtist = null;
+            t.clear = true;
+            t.playing = false;
+            emit(t);
+            return;
+        }
+        fytShown = true;
+        t.title = FytBt.title;
+        t.artist = FytBt.artist;
+        t.album = FytBt.album;
+        btTitle = t.title; btArtist = t.artist;
+        if (FytBt.durMs > 0) t.durationMs = FytBt.durMs;
+        if (FytBt.posMs >= 0) t.positionMs = FytBt.posMs;
+        if (FytBt.playState >= 0) t.playing = FytBt.playState == 1;
+        emit(t);
+    }
+
+    /** 2.49 r3: la canción del Bluetooth FYT llegó por el servicio del launcher (FytMusicService). */
+    static void fytBtChanged() {
+        NowPlaying n = active;
+        if (n != null) n.handleFytBt();
+    }
+
+    /** 2.49: música USB/tarjeta de las FYT (com.syu.music → FytMusicService, acción com.fyt.launcher.music). */
+    static void fromFytMusic(Bundle x) {
+        NowPlaying n = active;
+        if (n == null || x == null) return;
+        Track t = new Track();
+        t.origin = "unit";
+        t.source = "Equipo";
+        t.title = str(x, "title");
+        t.artist = str(x, "play_artist");
+        t.album = str(x, "play_album");
+        if (t.title == null) {
+            String path = str(x, "play_path");
+            if (path != null) { int k = path.lastIndexOf('/'); t.title = k >= 0 ? path.substring(k + 1) : path; }
+        }
+        long cur = num(x, "play_cur"), tot = num(x, "play_total");
+        if (tot > 0) t.durationMs = tot;
+        if (cur >= 0) t.positionMs = cur;
+        if (x.containsKey("play_state")) t.playing = x.getBoolean("play_state", false);
+        if (t.title == null && t.artist == null) { if (Boolean.FALSE.equals(t.playing)) { t.clear = true; } else return; }
+        fytMusicGot++;
+        fytMusicAt = android.os.SystemClock.elapsedRealtime();
+        fytMusicLast = "«" + t.title + "» — " + t.artist + (t.playing == null ? "" : t.playing ? " · sonando" : " · en pausa");
+        n.emit(t);
+    }
+
+    static volatile int fytMusicGot;
+    static volatile long fytMusicAt;
+    static volatile String fytMusicLast = "ninguno";
 
     /** Pide la canción a com.tw.bt al arrancar y cada 90 s (si su proceso se reinicia, deja de avisar). */
     private final Runnable twAsk = new Runnable() { public void run() {
@@ -117,6 +184,8 @@ public class NowPlaying {
     }};
 
     public void stop() {
+        if (active == this) active = null;
+        FytBt.stop();
         ui.removeCallbacks(twAsk);
         ui.removeCallbacks(twPause);
         if (registered) { try { ctx.unregisterReceiver(receiver); } catch (Throwable ignored) { } registered = false; }

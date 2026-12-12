@@ -76,6 +76,7 @@ public class Main extends Activity {
     static boolean LIGHT;
     /** #86: modo del mapa (Ajustes → Mapa y clima → «Modo del mapa»); de fábrica igual que la interfaz. */
     static boolean MAP_LIGHT;
+    static int MAP_STYLE;   // 2.50 (#100): active map style (MapStyle) for day or night
     static int RED_DARK = 0xFF2A1416;
 
     static final String PKG_HUR = "com.andrerinas.headunitrevived";
@@ -190,6 +191,8 @@ public class Main extends Activity {
     private long btPosMs = -1, btPosAt;
     private boolean posKnown;
     private String curOrigin;
+    private long otherAt;
+    static int btSameSkips;   // Player diagnostics (2.50 #103)
     private BtBridge bt;
     private View gpsDot;
     private ImageView playIc;
@@ -214,6 +217,10 @@ public class Main extends Activity {
         Mirage.init(this, prefs);
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
+        LiveMapView.speedZoom = prefs.getInt("map_speed_zoom", 0);
+        LiveMapView.crossLabels = prefs.getBoolean("map_cross_names", true);
+        LiveMapView.fileBackup = prefs.getBoolean("map_file_backup", false);
+        LiveMapView.setScreenLabels(prefs.getBoolean("map_upright_names", false));
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
         if (getPackageName().endsWith(".debug") && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
             prefs.edit().putBoolean("setup_done", true).apply();
@@ -525,6 +532,7 @@ public class Main extends Activity {
     protected void onResume() {
         super.onResume();
         resumed = true;
+        front = true;
         if (videoCard != null) videoCard.onResume();
         if (adasFullscreen != null) { adasFullscreen.reloadPrefs(); adasFullscreen.start(); }
         else if (adasHomeCard != null) { adasHomeCard.reloadPrefs(); adasHomeCard.start(); }
@@ -723,6 +731,7 @@ public class Main extends Activity {
     protected void onPause() {
         super.onPause();
         resumed = false;
+        front = false;
         if (videoCard != null) videoCard.onPause();
         if (adasFullscreen != null) adasFullscreen.stop();
         if (adasHomeCard != null) adasHomeCard.stop();
@@ -757,6 +766,9 @@ public class Main extends Activity {
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         closeDrawer();
+        // 2.49 (#125): Home button while Crux is already in front returns to dashboard (closes Settings & panels)
+        if (i != null && Intent.ACTION_MAIN.equals(i.getAction()) && i.hasCategory(Intent.CATEGORY_HOME)
+                && !i.getBooleanExtra("vehiculo", false) && !i.getBooleanExtra("celular", false) && i.getStringExtra("prueba") == null) goDashboard();
         if (i != null && i.getBooleanExtra("vehiculo", false)) h.post(new Runnable() { public void run() { openVehiclePanel(); } });
         if (i != null && i.getBooleanExtra("celular", false)) h.post(new Runnable() { public void run() { openPhonePanel(); } });
         testHook(i);
@@ -1304,7 +1316,7 @@ public class Main extends Activity {
                     openAdasPanel();
                     if (adasFullscreen != null) adasFullscreen.openCalibration();
                 }
-                else if ("adas-ajustes".equals(v)) { settingsSub = "adas"; showSettings(C_VEHICLE); }
+                else if ("adas-ajustes".equals(v)) showSettings(C_ADAS);
             } catch (Throwable e) {
                 Guard.log("Test “" + v + "” failed: " + e);
             }
@@ -1326,6 +1338,8 @@ public class Main extends Activity {
         if (ppanel != null && ppanel.isOpen()) { if (ppanel.isExpanded()) ppanel.setExpanded(false); else ppanel.close(); return; }
         if (settingsView != null) {
             if (settingsSub != null && settingsCat == C_VEHICLE) { settingsBack(); return; }
+            int pcat = parentCat(settingsCat);
+            if (pcat > 0) { showSettings(pcat); return; }
             closeSettings(); return;
         }
         closeDrawer(); // es la pantalla de inicio: atrás no la cierra
@@ -1620,7 +1634,7 @@ public class Main extends Activity {
         ckClock = false; ckGauge = null; ckLogo = null; ckRing = null; ckHoleMask = null; ckTap = null; ckDot = null;
         ckMapUi = null; ckMaintBox = null; ckWxIc = null; ckWxTv = null; ckCityTv = null;
         if (ckAnim != null) { ckAnim.cancel(); ckAnim = null; }
-        if (liveMap != null) liveMap.clearHoleFocus();
+        if (liveMap != null) { liveMap.clearHoleFocus(); liveMap.clearBottomBlock(); }
         if (premium) buildPremium();
         else {
             buildTop();
@@ -3453,7 +3467,9 @@ public class Main extends Activity {
         if (faroT && Prem.cockpit()) buildCockpitMapTop(card);
         else if (faroT && Prem.cards()) buildCardsMapTop(card);
         else if (faroT) buildFaroMapTop(card);
-        else {
+        // 2.50 r3: keep cross-street pills out of floating map controls on Faro, Carbono & Cards
+        if (faroT && !Prem.cockpit() && liveMap != null && mapTagBox instanceof ViewGroup) liveMap.setFloatingGroup((ViewGroup) mapTagBox);
+        if (!faroT) {
         LinearLayout topRow = new LinearLayout(this);
         topRow.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout tag = new LinearLayout(this);
@@ -3569,6 +3585,7 @@ public class Main extends Activity {
         mapGauge = null;
         ctlTopEdge = 0; ctlBottomEdge = 9999;
         boolean gaugeTopLeft = false;
+        View gaugeView = null;   // 2.50 r3: keep cross-street pills off the gauge
         // Aurora con «Solo mapa»: velocímetro mixto abajo a la izquierda (horizontal y vertical)
         final boolean premGauge = premium && mapOnly && carSpeed;
         if (premGauge || (!premium && !showCar && carSpeed && prefs.getBoolean("map_gauge", false))) {
@@ -3600,8 +3617,10 @@ public class Main extends Activity {
                 mapGaugeBox = gb;
             } else mapGaugeBox = null;
             place(card, gb, gx, gy, gs, gs);
+            gaugeView = gb;
             if (!gLeft) { if (gBottom) ctlBottomEdge = Math.min(ctlBottomEdge, gy); else ctlTopEdge = Math.max(ctlTopEdge, gy + gs); }
         } else mapGaugeBox = null;
+        if (liveMap != null) liveMap.setFloating(navBtn, gaugeView, faroT ? null : mapTagBox, navHud);
         // 2.35: los botones de «Explorar» (a la derecha) quedan entre lo de arriba y lo de abajo de este tema
         if (liveMap != null && !faroT) {
             float cb = Math.min(hasPanel ? panelY - 28 : mapH, ctlBottomEdge);
@@ -4038,6 +4057,8 @@ public class Main extends Activity {
         liveMap.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         // 2.43 (#85): nombre de la calle debajo de la flecha (del archivo .map o por internet, con calma)
         if (LiveMapView.roadLabel && !roadDemo) RoadName.update(this, l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN);
+        // 2.49: upcoming cross-street pills
+        CrossNames.update(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         liveMap.setVisibility(View.VISIBLE);
         updateMapTag();
     }
@@ -7899,6 +7920,11 @@ public class Main extends Activity {
         if (ckHoleMask != null) ckHoleMask.setHole(l * s, tp * s, rt * s, bt * s, rad * s);
         if (ckRing != null) ckRing.set(l * s, tp * s, rt * s, bt * s, rad * s, 1 - t);
         if (liveMap != null) liveMap.setHoleFocus(l * s, tp * s, rt * s, bt * s);
+        if (liveMap != null) {
+            if (t > 0.5f) liveMap.setBottomBlock((W / 2 - ckTabW / 2) * s, (H - ckTabH * 0.62f - 16) * s, (W / 2 + ckTabW / 2) * s, H * s);
+            else liveMap.clearBottomBlock();
+            liveMap.setFloatingGroup(t > 0.5f && mapTagBox instanceof ViewGroup ? (ViewGroup) mapTagBox : null);
+        }
         if (ckGauge != null) {
             // chico abajo a la izquierda, adentro de la curva de la píldora
             float small = H * 0.42f, sc = 1 + (small / D - 1) * t;
@@ -7935,7 +7961,7 @@ public class Main extends Activity {
         // 2.41: con el mapa sin conexión la atribución es más ancha que el círculo y se cortaba: ahora tiene un ancho máximo
         if (ckWide) liveMap.setAttributionCentered(((mapW / 2 + ckTabW / 2) + (mapW - 80)) / 2 * s, (mapH - 24) * s,
             Math.max(60, (mapW - 80) - (mapW / 2 + ckTabW / 2) - 16) * s);
-        else liveMap.setAttributionCentered(ckMx * s, (ckCy + ckD * 0.33f) * s, ckD * 0.66f * s);
+        else liveMap.setAttributionCentered(ckMx * s, (ckCy - ckD * 0.31f) * s, ckD * 0.66f * s, true);
         liveMap.setZoomBias(ckWide ? 0 : -1);
     }
 
@@ -11023,12 +11049,19 @@ public class Main extends Activity {
         if (carbRpm != null) carbRpm.set(r);
     }
 
-    // ── 2.47.2 (#121): adjustable speeding warning ──
-    static final int[] WARN_KMH = {0, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130};
-    static final int[] WARN_MPH = {0, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80};
+    // ── 2.50 (#121): adjustable speeding warning (20-165 km/h / 15-100 mph) with optional auto-hide ──
+    static final int[] WARN_KMH = steps(20, 165);
+    static final int[] WARN_MPH = steps(15, 100);
+    static final int[] WARN_HIDE_S = {0, 30, 60};
     private TextView speedWarnTv;
-    private boolean speedWarnOn;
-    private long speedWarnBeepAt;
+    private boolean speedWarnOn, speedWarnGone;
+    private long speedWarnBeepAt, speedWarnSince;
+
+    private static int[] steps(int from, int to) {
+        int[] r = new int[(to - from) / 5 + 2];
+        for (int i = 1; i < r.length; i++) r[i] = from + (i - 1) * 5;
+        return r;
+    }
 
     /** Selected speed warning threshold in the displayed unit (0 = off). Stored in km/h. */
     private int speedWarnLimit() {
@@ -11042,6 +11075,16 @@ public class Main extends Activity {
         boolean over = lim > 0 && (speedWarnOn ? v >= lim - 3 : v >= lim);
         if (!over) {
             speedWarnOn = false;
+            speedWarnGone = false;
+            if (speedWarnTv != null) speedWarnTv.setVisibility(View.GONE);
+            return;
+        }
+        long now0 = SystemClock.elapsedRealtime();
+        if (!speedWarnOn) speedWarnSince = now0;
+        int hideS = prefs.getInt("speed_warn_hide", 0);
+        if (speedWarnGone || (hideS > 0 && now0 - speedWarnSince > hideS * 1000L)) {
+            speedWarnGone = true;
+            speedWarnOn = true;
             if (speedWarnTv != null) speedWarnTv.setVisibility(View.GONE);
             return;
         }
@@ -11064,11 +11107,7 @@ public class Main extends Activity {
         long now = SystemClock.elapsedRealtime();
         if ((!speedWarnOn || now - speedWarnBeepAt > 15000) && prefs.getBoolean("speed_warn_sound", true)) {
             speedWarnBeepAt = now;
-            try {
-                final android.media.ToneGenerator tg = new android.media.ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
-                tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 260);
-                h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, 420);
-            } catch (Throwable ignored) { }
+            Beep.play(this, Beep.TWO, 260);
         }
         if (!speedWarnOn) speedWarnBeepAt = now;
         speedWarnOn = true;
@@ -11100,19 +11139,15 @@ public class Main extends Activity {
         long now = SystemClock.elapsedRealtime();
         if (over && snd > 0) {
             int margin = prefs.getInt("road_limit_margin", 5);
-            if (!limitOver && now - limitBeepAt > 8000) { limitBeepAt = now; limitTone(android.media.ToneGenerator.TONE_PROP_BEEP, 220); }
-            else if (snd == 2 && v >= lim + margin && now - limitBeepAt > 5000) { limitBeepAt = now; limitTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 280); }
+            if (!limitOver && now - limitBeepAt > 8000) { limitBeepAt = now; limitTone(Beep.ONE, 220); }
+            else if (snd == 2 && v >= lim + margin && now - limitBeepAt > 5000) { limitBeepAt = now; limitTone(Beep.TWO, 280); }
         }
         if (over != limitOver) { limitOver = over; paintLimitSign(); }
         if (RoadInfo.alert != null || (roadAlertTv != null && roadAlertTv.getVisibility() == View.VISIBLE)) paintRoadAlert();
     }
 
-    private void limitTone(int tone, int ms) {
-        try {
-            final android.media.ToneGenerator tg = new android.media.ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
-            tg.startTone(tone, ms);
-            h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, ms + 160);
-        } catch (Throwable ignored) { }
+    private void limitTone(int kind, int ms) {
+        Beep.play(this, kind, ms);
     }
 
     /** Round speed limit sign on the map (with or without active route). */
@@ -11222,6 +11257,9 @@ public class Main extends Activity {
                 if (mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
                 }
+                // 2.49 (#127): FYT USB music (com.syu.music) commands
+                if (!done && "unit".equals(curOrigin) && NowPlaying.fytMusicAt > 0
+                        && SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt < 60000) done = fytMusicCommand(which);
                 if (!done && which == 0) done = startMusicApp();
                 if (!done && !sendBtCommand(code)) sendMediaKey(code);
                 h.postDelayed(new Runnable() { public void run() { updatePlayIcon(); } }, 600);
@@ -11283,6 +11321,8 @@ public class Main extends Activity {
         }
         // 2.47: Topway (com.tw.bt) head units: route media commands via Tw service
         if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
+        // 2.49 (#128, #127): FYT Bluetooth (com.syu.bt) via com.syu.ms
+        if (FytBt.present && FytBt.command(code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         if (!clwBt) return false; // sin la app de Clinkway (issue #30)
         String a = code == KeyEvent.KEYCODE_MEDIA_NEXT ? "com.clw.btmusic.next"
                 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? "com.clw.btmusic.previous" : "com.clw.btmusic.togglepause";
@@ -11358,6 +11398,16 @@ public class Main extends Activity {
             boolean aaPaused = Boolean.FALSE.equals(NotifArt.lastPlaying) || now - NotifArt.lastAt > 60000;
             if (t.clear || !aaPaused || !Boolean.TRUE.equals(t.playing)) return;
         }
+        // 2.50 (#103): Open Headunit + Bluetooth duplicate track suppression
+        if (!aaOwns && "bt".equals(t.origin) && !t.clear && curOrigin != null && !"bt".equals(curOrigin)
+                && t.title != null && sameTitle(t.title, curTitle) && now - otherAt < 60000) {
+            if (t.polled && Boolean.FALSE.equals(t.playing)) t.playing = null;
+            t.title = null;
+            t.source = null;
+            t.artist = null;
+            hasContent = false;
+            btSameSkips++;
+        }
         if (aaOwns && "bt".equals(t.origin)) {
             if (t.clear) return;
             if (t.polled && Boolean.FALSE.equals(t.playing)) t.playing = null; // estado local del servicio, no el real
@@ -11375,7 +11425,7 @@ public class Main extends Activity {
                 h.postDelayed(aaWait, 5000);
             }
         }
-        if (hasContent && !t.clear) curOrigin = t.origin;
+        if (hasContent && !t.clear) { curOrigin = t.origin; if (!"bt".equals(t.origin)) otherAt = now; }
         if (t.clear) {
             curOrigin = null;
             curTitle = curArtist = curSource = null;
@@ -11637,9 +11687,12 @@ public class Main extends Activity {
                     + "\nMedia sessions: " + MediaWatcher.report())
                 + "\n\n" + Hcn.report()
                 + "\n" + Tw.report()
+                + "\n" + FytBt.report()
+                + (Fyt.detect(this) ? "\nFYT USB music (com.syu.music): " + NowPlaying.fytMusicGot + " events" + (NowPlaying.fytMusicAt > 0 ? ", last " + ((SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt) / 1000) + " s ago: " + NowPlaying.fytMusicLast : "") : "")
                 + "\nSystem Bluetooth (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "no events"
                     : NowPlaying.avrcpCount + " events, last " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
                     + " s ago: " + NowPlaying.avrcpLast)
+                + (btSameSkips > 0 ? "\nBluetooth skipped (same track from another source): " + btSameSkips : "")
                 + "\nBluetooth app connected: " + (bt != null && bt.isConnected() ? "yes" : "no")
                 + "\nAutomatic Bluetooth audio: " + (clwBt ? (btAutoOn() ? "on" : "off") : "not applicable (other brand)")
                 + (clwBt ? "" : "\nBluetooth music app: " + (btMusicApp() != null ? btMusicApp().getPackageName() : "not found")
@@ -11956,7 +12009,7 @@ public class Main extends Activity {
 
     // ───────────────────────── configuración ─────────────────────────
 
-    private void openSettings() { showSettings(C_VEHICLE); }
+    private void openSettings() { showSettings(C_LOOK); }
 
     private void usbHelp() {
         new TB(this, dlg())
@@ -12081,6 +12134,7 @@ public class Main extends Activity {
 
     private void applyAccent() {
         RED = prefs.getInt("accent", 0xFFFE3211);
+        Cobalto.acc = prefs.getBoolean("cobalto_accent", false) ? RED : 0;   // 2.50 (#130)
         int r = (RED >> 16) & 255, g = (RED >> 8) & 255, b = RED & 255;
         int br = (BG >> 16) & 255, bgc = (BG >> 8) & 255, bb = BG & 255, pct = LIGHT ? 16 : 18;
         RED_DARK = 0xFF000000 | ((r * pct / 100 + br * (100 - pct) / 100) << 16) | ((g * pct / 100 + bgc * (100 - pct) / 100) << 8) | (b * pct / 100 + bb * (100 - pct) / 100);
@@ -12599,6 +12653,7 @@ public class Main extends Activity {
         }
         LIGHT = !themeDark(mode);
         MAP_LIGHT = mapLight();
+        MAP_STYLE = MAP_LIGHT ? MapStyle.day(prefs) : MapStyle.night(prefs);
         if (LIGHT) {
             BG = 0xFFE9ECF1; CARD = 0xFFFFFFFF; INNER = 0xFFF1F3F7; BTN = 0xFFE2E6EC; DOCK = 0xFFDDE1E8;
             TEXT = 0xFF14161B; MUTED = 0xFF6B7280; SOFT = 0xFF3A404C; CIRCLE = 0xFFFFFFFF; ICON = 0xFF2B303A;
@@ -12632,7 +12687,7 @@ public class Main extends Activity {
     }
 
     /** Lo que se ve ahora (interfaz y mapa): si cambia algo, se vuelve a armar la pantalla. */
-    private int themeKey() { return (LIGHT ? 1 : 0) | (MAP_LIGHT ? 2 : 0); }
+    private int themeKey() { return (LIGHT ? 1 : 0) | (MAP_LIGHT ? 2 : 0) | (MAP_STYLE << 2); }
 
     /** ¿La interfaz o el mapa usan este modo («system», «auto»…)? */
     private boolean themeUses(String mode) {
@@ -13035,14 +13090,21 @@ public class Main extends Activity {
     interface IntCb { void on(int i); }
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
-    static final String[] CAT_NAMES = {"Back to home", "Your vehicle", "Maintenance", "Home screen", "App bar", "Appearance",
-        "Connection", "Map & weather", "Music", "System", "About", "Themes", "Companion"};
-    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "nights_stay"};
+    static final String[] CAT_NAMES = {"Back to home", "Car & OBD", "Maintenance", "Home screen", "Button bar", "Display",
+        "Phone & Link", "Map & Alerts", "Media & Phone", "System", "About", "Themes", "Faith", "ADAS"};
+    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "nights_stay", "photo_camera"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
-        C_STYLE = 11, C_ISLAMIC = 12;
-    /** Display order (category numbers stay fixed for test hooks "ajustes:N"). */
-    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT, C_ISLAMIC};
-    static String catGroup(int c) { return c == C_STYLE ? "Display" : c == C_VEHICLE ? "Your car" : c == C_SYS ? "Crux" : null; }
+        C_STYLE = 11, C_ISLAMIC = 12, C_ADAS = 13;
+    /** Streamlined 7-tab sidebar order (category IDs stay fixed for test hooks "ajustes:N"). */
+    static final int[] CAT_ORDER = {0, C_LOOK, C_MAP, C_ADAS, C_VEHICLE, C_MUSIC, C_SYS, C_ISLAMIC};
+    static String catGroup(int c) { return null; }
+    static int parentCat(int c) {
+        if (c == C_STYLE || c == C_HOME || c == C_DOCK) return C_LOOK;
+        if (c == C_MAINT) return C_VEHICLE;
+        if (c == C_CONN) return C_MUSIC;
+        if (c == C_ABOUT) return C_SYS;
+        return 0;
+    }
 
     private android.widget.ScrollView settingsScroll;
     private int settingsScrollCat = -1;
@@ -13117,7 +13179,7 @@ public class Main extends Activity {
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
             final int idx = i;
-            boolean sel = i == cat;
+            boolean sel = i == cat || (i > 0 && parentCat(cat) == i);
             String grp = catGroup(i);
             if (grp != null) {
                 TextView gt = tv("", 10.5f, MUTED, true);
@@ -13133,12 +13195,11 @@ public class Main extends Activity {
             if (sel) ic.setColorFilter(RED);
             else if (ICON == 0xFFFFFFFF) ic.setAlpha(0.7f);
             it.addView(ic, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
-            TextView lt = tv(CAT_NAMES[i], 14, sel ? RED : SOFT, sel);
+            TextView lt = tv(CAT_NAMES[i], 14.5f, sel ? RED : SOFT, sel);
             lt.setPadding((int) (12 * s), 0, 0, 0);
             it.addView(lt);
-            // un poco más bajas desde la 2.42 para que quepan los títulos de los grupos
-            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(-1, (int) (35 * s));
-            ilp.bottomMargin = (int) (2 * s);
+            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(-1, (int) (44 * s));
+            ilp.bottomMargin = (int) (4 * s);
             side.addView(it, ilp);
             if (i == 0) {
                 View d = new View(this);
@@ -13178,9 +13239,16 @@ public class Main extends Activity {
         sc.addView(body, new FrameLayout.LayoutParams(-1, -2));
         if (cat == C_VEHICLE && settingsSub != null) obdHeader(body);
         else {
-        TextView title = tv(CAT_NAMES[cat], 24, TEXT, true);
-        title.setPadding((int) (4 * s), 0, 0, (int) (14 * s));
-        body.addView(title);
+            final int pcat = parentCat(cat);
+            if (pcat > 0) {
+                TextView bk = tv("‹  " + I18n.t(CAT_NAMES[pcat]), 14, RED, true);
+                bk.setPadding((int) (4 * s), (int) (2 * s), (int) (12 * s), (int) (6 * s));
+                bk.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(pcat); } });
+                body.addView(bk);
+            }
+            TextView title = tv(CAT_NAMES[cat], 24, TEXT, true);
+            title.setPadding((int) (4 * s), 0, 0, (int) (14 * s));
+            body.addView(title);
         }
 
         switch (cat) {
@@ -13196,6 +13264,7 @@ public class Main extends Activity {
             case C_ABOUT: catAbout(body); break;
             case C_STYLE: catStyle(body); break;
             case C_ISLAMIC: catCompanion(body); break;
+            case C_ADAS: catAdasTab(body); break;
         }
     }
 
@@ -13207,7 +13276,7 @@ public class Main extends Activity {
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
             final int idx = i;
-            boolean sel = i == cat;
+            boolean sel = i == cat || (i > 0 && parentCat(cat) == i);
             LinearLayout it = new LinearLayout(this);
             it.setGravity(Gravity.CENTER_VERTICAL);
             it.setPadding((int) (14 * s), 0, (int) (16 * s), 0);
@@ -13652,21 +13721,33 @@ public class Main extends Activity {
 
     // ── categorías ──
 
+    private void catAdasTab(LinearLayout body) {
+        LinearLayout ad = section(body, "Driver Assistance");
+        boolean adasOn = prefs.getBoolean("adas_enabled", true);
+        toggle(ad, "Enable ADAS", "Forward collision, lane departure, pedestrian & traffic alerts", adasOn,
+            new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("adas_enabled", i == 1).apply();
+                if (i == 0 && adasFullscreen != null) closeAdasPanel();
+                rebuild(); showSettings(settingsCat);
+            }});
+        rowIc(ad, "photo_camera", "Open ADAS Vision", "Fullscreen camera, 3D road & reality modes", null,
+            new Runnable() { public void run() { openAdasPanel(); } });
+        obdPage(body, "adas");
+    }
+
     private void catVehicle(LinearLayout body) {
-        LinearLayout c = section(body, "Details");
+        LinearLayout c = section(body, "Vehicle");
         row(c, "Your name", "Shown in the home screen greeting", prefs.getString("user_name", ""), edit("user_name", "Your name", ""));
         row(c, "Vehicle name", null, prefs.getString("car_name", "My vehicle"), edit("car_name", "Vehicle name", "My vehicle"));
         row(c, "Tag", "Trim or plate. Leave it empty to hide it", prefs.getString("car_tag", ""), edit("car_tag", "Tag (empty to hide it)", ""));
-        LinearLayout f = section(body, "Photo");
-        row(f, "Vehicle photo", "Used as is; you can remove the background if you want", CarPhoto.load(this) != null ? "Set" : "No photo",
+        row(c, "Vehicle photo", "Used as is; you can remove the background if you want", CarPhoto.load(this) != null ? "Set" : "No photo",
             new Runnable() { public void run() { photoMenu(); } });
-        LinearLayout un = section(body, "Units");
+        LinearLayout un = section(body, "Units & trip");
         String su = prefs.getString("speed_unit", "auto");
         segmented(un, "Speed", "Automatic: mph in the US and UK", new String[]{"Auto", "km/h", "mph"}, "kmh".equals(su) ? 1 : "mph".equals(su) ? 2 : 0,
             new IntCb() { public void on(int i) {
                 prefs.edit().putString("speed_unit", i == 1 ? "kmh" : i == 2 ? "mph" : "auto").apply(); rebuild(); showSettings(settingsCat);
             }});
-        // #87 (RGalindo2004): unidad del tablero para el aceite y los mantenimientos, aparte de la velocidad
         String mu = prefs.getString("maint_unit", "same");
         segmented(un, "Maintenance", "Your dashboard's unit, for oil and maintenance (e.g. an imported car that shows miles)",
             new String[]{"Same as speed", "km", "mi"}, "km".equals(mu) ? 1 : "mi".equals(mu) ? 2 : 0,
@@ -13681,25 +13762,8 @@ public class Main extends Activity {
             offLbl, Math.max(0, java.util.Arrays.asList(SPEED_OFFSETS).indexOf(prefs.getString("speed_offset", "0"))), new IntCb() { public void on(int i) {
                 prefs.edit().putString("speed_offset", SPEED_OFFSETS[i]).apply(); rebuild(); showSettings(settingsCat);
             }});
-        // 2.47.2 (#121): adjustable speeding alert
-        final int[] warnOpts = useMph() ? WARN_MPH : WARN_KMH;
-        String[] warnLbl = new String[warnOpts.length];
-        int warnSel = 0, warnNow = speedWarnLimit();
-        for (int i = 0; i < warnOpts.length; i++) {
-            warnLbl[i] = i == 0 ? I18n.t("Off") : warnOpts[i] + unitLbl;
-            if (warnOpts[i] == warnNow) warnSel = i;
-        }
-        choice(un, "Speed alert", "Red banner on screen when reaching this speed, with or without a route",
-            warnLbl, warnSel, new IntCb() { public void on(int i) {
-                float km = i == 0 ? 0 : useMph() ? warnOpts[i] / 0.621371f : warnOpts[i];
-                prefs.edit().putFloat("speed_warn_kmh", km).apply(); showSpeed(); showSettings(settingsCat);
-            }});
-        if (warnNow > 0)
-            toggle(un, "Speed alert sound", "A beep when crossing the speed and every 15 s while above it", prefs.getBoolean("speed_warn_sound", true),
-                new IntCb() { public void on(int i) { prefs.edit().putBoolean("speed_warn_sound", i == 1).apply(); showSettings(settingsCat); }});
         ensureTripLoaded();
-        LinearLayout tr = section(body, "Trip");
-        rowIc(tr, "speed", "Trip computer", "GPS trip distance, driving time, and speeds", fmtTripDist(tripDistM),
+        rowIc(un, "speed", "Trip computer", "GPS trip distance, driving time, and speeds", fmtTripDist(tripDistM),
             new Runnable() { public void run() { showTripDialog(); } });
         LinearLayout eq = section(body, "Head unit");
         final String[] hws = {"auto", "generic", "fyt"};
@@ -13748,20 +13812,8 @@ public class Main extends Activity {
             row(ob, "Open vehicle panel", "Also via the edge tab or a dock button", null,
                 new Runnable() { public void run() { openVehiclePanel(); } });
         }
-        LinearLayout ad = section(body, "ADAS (Driver Assistance)");
-        boolean adasOn = prefs.getBoolean("adas_enabled", true);
-        toggle(ad, "Enable ADAS", "Forward collision, lane departure, pedestrian & traffic alerts", adasOn,
-            new IntCb() { public void on(int i) {
-                prefs.edit().putBoolean("adas_enabled", i == 1).apply();
-                if (i == 0 && adasFullscreen != null) closeAdasPanel();
-                rebuild(); showSettings(settingsCat);
-            }});
-        rowIc(ad, "photo_camera", "Open ADAS Vision", "Fullscreen camera, 3D road & reality modes", null,
-            new Runnable() { public void run() { openAdasPanel(); } });
-        row(ad, "ADAS settings", "Mode, camera source, calibration, alerts & neural pack",
-            I18n.t(adasOn ? "Active" : "Off"), obdGo("adas"));
         LinearLayout mt = section(body, "Maintenance");
-        row(mt, "Oil, filters, insurance and more", "They now have their own section", null, new Runnable() { public void run() { showSettings(C_MAINT); } });
+        row(mt, "Oil, filters, insurance & odometer", "Reminders, service history, and GPS odometer", null, new Runnable() { public void run() { showSettings(C_MAINT); } });
     }
 
     /** Mantenimientos (2.20): el kilometraje, el aceite de siempre (sin perder lo configurado) y los demás. */
@@ -13921,6 +13973,17 @@ public class Main extends Activity {
             }});
         }
         r.addView(dots);
+        // 2.50 (#130): Cobalto can use the chosen accent color instead of default blue
+        if (Prem.cob())
+            toggle(a, "Cobalto with accent color", "Uses your accent color for Cobalto glow, cards, and bar instead of blue",
+                prefs.getBoolean("cobalto_accent", false), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("cobalto_accent", i == 1).apply(); applyAccent(); rebuild(); showSettings(settingsCat);
+                }});
+        LinearLayout cu = section(body, "Customize");
+        String activeTheme = premiumActive() ? Prem.name(prefs.getString("premium_theme", Aurora.ID)) : I18n.t("Default");
+        row(cu, "Themes", "Choose from all 7 dashboard themes", activeTheme, new Runnable() { public void run() { showSettings(C_STYLE); } });
+        row(cu, "Home screen & cards", "Layout, visible cards, top bar, and idle screen", null, new Runnable() { public void run() { showSettings(C_HOME); } });
+        row(cu, "Button bar & app drawer", "Dock layout, shortcuts, and hidden apps", null, new Runnable() { public void run() { showSettings(C_DOCK); } });
         LinearLayout tx = section(body, "Text");
         segmented(tx, "Text size", "To read better from afar or fit more", new String[]{"S", "M", "L", "XL"}, prefs.getInt("font_size", 1), new IntCb() { public void on(int i) {
             prefs.edit().putInt("font_size", i).apply(); rebuild(); showSettings(settingsCat);
@@ -14067,20 +14130,6 @@ public class Main extends Activity {
                     noImmersive = false; stormCount = 0;
                     immersive(); rebuild(); showSettings(settingsCat);
                 }});
-        }
-        LinearLayout isl = section(body, "Faith Companion");
-        String curMode = Faith.mode(prefs);
-        int mIdx = 0;
-        for (int i = 0; i < Faith.MODE_KEYS.length; i++) if (Faith.MODE_KEYS[i].equals(curMode)) mIdx = i;
-        choice(isl, "Faith Companion", "Prayer/devotion schedules, sacred calendars, direction compass, travel prayer, and live radio",
-            Faith.MODE_NAMES, mIdx, new IntCb() { public void on(int i) {
-                String mk = Faith.MODE_KEYS[i];
-                prefs.edit().putString("companion_mode", mk).putBoolean("islamic_on", !Faith.OFF.equals(mk)).apply();
-                rebuild(); showSettings(settingsCat);
-            }});
-        if (Faith.isEnabled(prefs)) {
-            row(isl, "Companion settings", "Countdown placement, calculation options, compass, and radio", null,
-                new Runnable() { public void run() { showSettings(C_ISLAMIC); } });
         }
     }
 
@@ -14343,12 +14392,25 @@ public class Main extends Activity {
         segmented(mo, "Map view", "3D: tilts the map so you see more road ahead (best with \"Direction of travel\"). Switch back to 2D if the screen feels slow",
             new String[]{"2D", "3D"}, prefs.getBoolean("map_tilt", false) ? 1 : 0, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("map_tilt", i == 1).apply(); LiveMapView.tilt3d = i == 1;
-                if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
+                if (liveMap != null) { liveMap.refreshAutoZoom(); liveMap.invalidate(); } showSettings(settingsCat);
+            }});
+        // 2.49: speed-based auto-zoom control
+        segmented(mo, "Zoom out with speed", "Auto: gentle zoom-out on small maps or in 3D. Always: full speed zoom. Never: stay close",
+            new String[]{"Auto", "Always", "Never"}, prefs.getInt("map_speed_zoom", 0), new IntCb() { public void on(int i) {
+                prefs.edit().putInt("map_speed_zoom", i).apply(); LiveMapView.speedZoom = i;
+                if (liveMap != null) liveMap.refreshAutoZoom(); showSettings(settingsCat);
             }});
         toggle(mo, "Street name", "Below the car, like Waze. Uses the offline .map file when present; otherwise looks it up online",
             prefs.getBoolean("map_road_name", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("map_road_name", i == 1).apply(); LiveMapView.roadLabel = i == 1;
                 if (i == 0) RoadName.clear();
+                if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
+            }});
+        // 2.49: upcoming cross-street pills
+        toggle(mo, "Cross streets", "Shows upcoming cross-street labels on the map, like Google Maps",
+            prefs.getBoolean("map_cross_names", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("map_cross_names", i == 1).apply(); LiveMapView.crossLabels = i == 1;
+                if (i == 0) CrossNames.clear();
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
         segmented(mo, "Car position", "Low: see more road ahead, with or without a route (with Direction of travel)",
@@ -14392,10 +14454,22 @@ public class Main extends Activity {
                 askDarkTime("dark_end", 6 * 60, "Light map from");
             }});
         }
+        // 2.50 (#100): custom day & night map styles
+        choice(m, "Day map style", "Clean: minimal colors. Contrast: sharper roads and labels",
+            MapStyle.DAY_NAMES, MapStyle.index(MapStyle.day(prefs), MapStyle.DAY), new IntCb() { public void on(int i) {
+                prefs.edit().putInt("map_style_day", MapStyle.DAY[i]).apply();
+                applyThemeNow(); rebuild(); showSettings(settingsCat);
+            }});
+        choice(m, "Night map style", "Midnight: deep dark, low glare. Contrast: sharper roads and labels",
+            MapStyle.NIGHT_NAMES, MapStyle.index(MapStyle.night(prefs), MapStyle.NIGHT), new IntCb() { public void on(int i) {
+                prefs.edit().putInt("map_style_night", MapStyle.NIGHT[i]).apply();
+                applyThemeNow(); rebuild(); showSettings(settingsCat);
+            }});
         segmented(m, "Map brightness", "Dark mode only", new String[]{"Low", "Medium", "High"}, prefs.getInt("map_bright", 1), new IntCb() { public void on(int i) {
             prefs.edit().putInt("map_bright", i).apply(); rebuild();
         }});
-        LinearLayout nvp = section(body, "Navigation & alerts");
+        secRoadInfo(body);   // Unified Speed & Road Alerts
+        LinearLayout nvp = section(body, "Navigation");
         toggle(nvp, "Avoid tolls", "Try to avoid toll roads when routing", prefs.getBoolean("nav_avoid_tolls", false), new IntCb() { public void on(int i) {
             prefs.edit().putBoolean("nav_avoid_tolls", i == 1).apply(); showSettings(settingsCat);
         }});
@@ -14411,26 +14485,9 @@ public class Main extends Activity {
         toggle(nvp, "Route incidents", "Check closures or accidents once when routing (TomTom)", prefs.getBoolean("nav_incidents", true), new IntCb() { public void on(int i) {
             prefs.edit().putBoolean("nav_incidents", i == 1).apply(); showSettings(settingsCat);
         }});
-        boolean spdOn = prefs.getBoolean("nav_speed_alert", true);
-        toggle(nvp, "Speed limit & alert", "Show speed limit sign on the map and alert when exceeding it", spdOn, new IntCb() { public void on(int i) {
-            prefs.edit().putBoolean("nav_speed_alert", i == 1).apply(); updateNavHud(); showSettings(settingsCat);
-        }});
-        if (spdOn) {
-            final int[] tols = {5, 8, 15};
-            int curTol = prefs.getInt("nav_speed_tol", 8);
-            int selTol = curTol <= 5 ? 0 : curTol >= 15 ? 2 : 1;
-            String[] tolLbl = useMph() ? new String[]{"+3 mph", "+5 mph", "+10 mph"} : new String[]{"+5 km/h", "+8 km/h", "+15 km/h"};
-            segmented(nvp, "Overspeed threshold", "Margin above speed limit before triggering alert", tolLbl, selTol, new IntCb() { public void on(int i) {
-                prefs.edit().putInt("nav_speed_tol", tols[i]).apply(); showSettings(settingsCat);
-            }});
-            toggle(nvp, "Speeding alert sound", "Play a beep when exceeding the threshold", prefs.getBoolean("nav_speed_sound", true), new IntCb() { public void on(int i) {
-                prefs.edit().putBoolean("nav_speed_sound", i == 1).apply(); showSettings(settingsCat);
-            }});
-        }
         toggle(nvp, "Offline speed camera alerts", "Alert when approaching speed cameras in the local .map file", prefs.getBoolean("nav_speed_cams", true), new IntCb() { public void on(int i) {
             prefs.edit().putBoolean("nav_speed_cams", i == 1).apply(); updateNavHud(); showSettings(settingsCat);
         }});
-        secRoadInfo(body);   // 2.48 (#93, #96, #101)
         LinearLayout off = section(body, "Offline map");
         LiveMapView.loadFile(this);
         String mf = prefs.getString("map_file", "");
@@ -14440,6 +14497,16 @@ public class Main extends Activity {
         if (mf.length() > 0) {
             row(off, LiveMapView.fileMap != null ? LiveMapView.fileMap.describe() : I18n.t("Couldn't open: " + LiveMapView.fileErr),
                 "Tap to stop using or delete it", null, new Runnable() { public void run() { mapFileOptions(); } });
+            toggle(off, "Use online map when connected", "Keeps the .map file as offline backup. Off: always use the .map file inside its coverage",
+                prefs.getBoolean("map_file_backup", false), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("map_file_backup", i == 1).apply(); LiveMapView.fileBackup = i == 1;
+                    LiveMapView.redrawAll(); showSettings(settingsCat);
+                }});
+            toggle(off, "Always upright street labels", "Keeps offline map labels readable when rotating or tilting. Turn off if the screen feels slow",
+                prefs.getBoolean("map_upright_names", false), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("map_upright_names", i == 1).apply(); LiveMapView.setScreenLabels(i == 1);
+                    showSettings(settingsCat);
+                }});
         }
         row(off, "Download a map", "Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet", null,
             new Runnable() { public void run() {
@@ -14468,11 +14535,35 @@ public class Main extends Activity {
             }});
     }
 
-    /** 2.48: Map & weather → Road speed limits & alerts. */
+    /** Unified Speed & Road Alerts section (standalone speed alert + live road limits + road alerts). */
     private void secRoadInfo(LinearLayout body) {
-        LinearLayout v = section(body, "Road speed limits & alerts");
+        LinearLayout v = section(body, "Speed & road alerts");
+        // Standalone speed alert (2.50: 20-165 km/h or 15-100 mph + optional auto-hide)
+        final String unitLbl = useMph() ? " mph" : " km/h";
+        final int[] warnOpts = useMph() ? WARN_MPH : WARN_KMH;
+        String[] warnLbl = new String[warnOpts.length];
+        int warnSel = 0, warnNow = speedWarnLimit();
+        for (int i = 0; i < warnOpts.length; i++) {
+            warnLbl[i] = i == 0 ? I18n.t("Off") : warnOpts[i] + unitLbl;
+            if (warnOpts[i] == warnNow) warnSel = i;
+        }
+        choice(v, "Fixed speed alert", "Red banner when reaching this speed, with or without a route",
+            warnLbl, warnSel, new IntCb() { public void on(int i) {
+                float km = i == 0 ? 0 : useMph() ? warnOpts[i] / 0.621371f : warnOpts[i];
+                prefs.edit().putFloat("speed_warn_kmh", km).apply(); showSpeed(); showSettings(settingsCat);
+            }});
+        if (warnNow > 0) {
+            toggle(v, "Speed alert sound", "Beep when crossing the speed and every 15 s while above it", prefs.getBoolean("speed_warn_sound", true),
+                new IntCb() { public void on(int i) { prefs.edit().putBoolean("speed_warn_sound", i == 1).apply(); showSettings(settingsCat); }});
+            int hs = prefs.getInt("speed_warn_hide", 0);
+            choice(v, "Auto-hide alert", "Clears the banner and stops beeping after this time; resets once you slow down",
+                new String[]{"Keep while above speed", "After 30 s", "After 1 min"},
+                Math.max(0, java.util.Arrays.asList(30, 60).indexOf(hs) + 1), new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("speed_warn_hide", WARN_HIDE_S[i]).apply(); showSettings(settingsCat);
+                }});
+        }
         final boolean limOn = prefs.getBoolean("road_limit", true);
-        toggle(v, "Road speed limit", "Shows the speed limit of the road you're on, with or without a route. Uses OpenStreetMap data (cached after first visit)",
+        toggle(v, "Road speed limit", "Shows the speed limit of the road you're on, with or without a route (OpenStreetMap, cached offline)",
             limOn, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("road_limit", i == 1).apply(); paintLimitSign(); showSpeed(); showSettings(settingsCat);
             }});
@@ -14510,7 +14601,12 @@ public class Main extends Activity {
                     prefs.edit().putBoolean("ra_early", i == 1).apply(); showSettings(settingsCat);
                 }});
         }
-        if (limOn || alOn) {
+        if (limOn || alOn || warnNow > 0) {
+            choice(v, "Alert beep audio", "Navigation: briefly ducks music/radio. Try Notification if silent or if radio cuts out",
+                new String[]{"Like navigation", "Like notification"}, prefs.getInt("beep_route", 0), new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("beep_route", i).apply(); Beep.play(Main.this, Beep.TWO, 260); showSettings(settingsCat);
+                }});
+            row(v, "Test alert beep", "Plays the speed/road alert tone", null, new Runnable() { public void run() { Beep.play(Main.this, Beep.TWO, 260); } });
             int n = RoadInfo.cachedTiles(this);
             if (n > 0) row(v, "Saved road data", "Cached for offline use. Tap to clear", n == 1 ? I18n.t("1 area") : I18n.t("{} areas").replace("{}", String.valueOf(n)),
                 new Runnable() { public void run() {
@@ -14937,6 +15033,9 @@ public class Main extends Activity {
     }
 
     private void catMusic(LinearLayout body) {
+        LinearLayout ph = section(body, "Phone & projection");
+        row(ph, "Android Auto, CarPlay & Crux Link", "USB connection apps and wireless phone mirroring",
+            phoneOn() ? I18n.t("Link on") : null, new Runnable() { public void run() { showSettings(C_CONN); } });
         LinearLayout ma = section(body, "Music app");
         row(ma, "Preferred music app", "Opens when you tap the player on the home screen", autoLabel("music_app", MUSIC_PKGS, "Tap to choose"),
             new Runnable() { public void run() { pickFor("music_app", "Music"); } });
@@ -15094,8 +15193,19 @@ public class Main extends Activity {
                 prefs.getBoolean("welcome_voice", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("welcome_voice", i == 1).apply(); showSettings(settingsCat);
                 }});
+            if (prefs.getBoolean("welcome_voice", true) && android.os.Build.VERSION.SDK_INT >= 21) {
+                String vs = Welcome.Voice.lastState;
+                String vsub = vs == null ? "If you can't hear the greeting, try “Like navigation” and tap “Watch the welcome”"
+                    : I18n.t("Last time: {}").replace("{}", I18n.t(vs)
+                        + (Welcome.Voice.lastEndAt > Welcome.Voice.lastStartAt && Welcome.Voice.lastStartAt > 0
+                            ? " (" + Math.max(1, Math.round((Welcome.Voice.lastEndAt - Welcome.Voice.lastStartAt) / 1000f)) + " s)" : ""));
+                choice(hm, "Greeting audio channel", vsub, new String[]{"Like music", "Like navigation"},
+                    prefs.getInt("welcome_voice_route", 0) == 1 ? 1 : 0, new IntCb() { public void on(int i) {
+                        prefs.edit().putInt("welcome_voice_route", i).apply(); showSettings(settingsCat);
+                    }});
+            }
             row(hm, "Watch the welcome", prefs.getString("user_name", "").trim().length() == 0
-                    ? "To be greeted by name, enter it in Your vehicle → Your name" : null, null,
+                    ? "To be greeted by name, enter it in Car & OBD → Your name" : null, null,
                 new Runnable() { public void run() { showWelcome(-1); } });
         }
         // Salidas (issue #9): una pantalla Android 11 quedó atrapada en StradaOS tras elegirlo como launcher desde su
@@ -15122,6 +15232,7 @@ public class Main extends Activity {
         row(k, "What works on this screen", "Each feature, the Android version it needs and its status here", null, new Runnable() { public void run() { showCompat(); } });
         LinearLayout d = section(body, "Support");
         row(d, "Export diagnostics", "Saves information about the audio apps to internal storage", null, new Runnable() { public void run() { runDiag(); } });
+        catAbout(body);
     }
 
     // ───────────────────────── copia de seguridad (2.21) ─────────────────────────
@@ -15309,6 +15420,10 @@ public class Main extends Activity {
         I18n.init(this, prefs);
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
+        LiveMapView.speedZoom = prefs.getInt("map_speed_zoom", 0);
+        LiveMapView.crossLabels = prefs.getBoolean("map_cross_names", true);
+        LiveMapView.fileBackup = prefs.getBoolean("map_file_backup", false);
+        LiveMapView.setScreenLabels(prefs.getBoolean("map_upright_names", false));
         applyThemeNow();
         applyAccent();
         try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
@@ -15377,6 +15492,7 @@ public class Main extends Activity {
         w.freezeAt = freeze;
         if (freeze < 0 && prefs.getBoolean("welcome_voice", true)) {
             try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
+            Welcome.Voice.route = prefs.getInt("welcome_voice_route", 0);   // 2.50 (#118)
             final Welcome.Voice v = new Welcome.Voice(this, g + ".", I18n.loc);
             welcomeVoice = v;
             w.voice = v;
@@ -17680,6 +17796,35 @@ public class Main extends Activity {
     private PhonePanel ppanel;
     /** StradaOS está a la vista (entre onResume y onPause). */
     private boolean resumed;
+    /** 2.49: Is Crux in front? (used by FytMusicService). */
+    static volatile boolean front;
+    static boolean isFront() { return front; }
+
+    /** 2.49 (#125): Return to dashboard from Settings, panels, drawer, video, or map explore. */
+    private void goDashboard() {
+        try {
+            if (welcome != null) return;
+            if (mirageWallOpen()) closeMirageWall();
+            if (videoBig != null && videoCard != null) videoMode(videoCard, 0);
+            if (liveMap != null && liveMap.isExploring()) liveMap.follow();
+            if (vpanel != null && vpanel.isOpen()) vpanel.close();
+            if (ppanel != null && ppanel.isOpen()) ppanel.close();
+            if (settingsView != null) closeSettings();
+            closeDrawer();
+        } catch (Throwable e) { android.util.Log.w("Crux", "Home: " + e); }
+    }
+
+    /** 2.49: prev/next/play-pause for FYT USB music (com.syu.music.MService). */
+    private boolean fytMusicCommand(int which) {
+        try {
+            Intent i = new Intent(which > 0 ? "com.syu.music.next" : which < 0 ? "com.syu.music.prev" : "com.syu.music.playpause");
+            i.setClassName("com.syu.music", "com.syu.music.MService");
+            return startService(i) != null;
+        } catch (Throwable e) {
+            Guard.log("FYT music command: " + e);
+            return false;
+        }
+    }
     /** Un celular se conectó con StradaOS detrás: el panel se abre al volver al frente. */
     private boolean pendingPhoneOpen;
     private PhonePanel.Handle phandle;

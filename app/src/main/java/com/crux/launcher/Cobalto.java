@@ -26,15 +26,35 @@ final class Cobalto {
     static final String ID = "cobalto";
     static final int BLUE = 0xFF3D7BFF, ICE = 0xFF8FD3FF;
 
-    static int base(boolean light) { return light ? 0xFFE6ECF6 : 0xFF060B18; }
+    // 2.50 (#130, AmolKD): «Cobalto con tu color de acento» (apagado de fábrica = el azul de siempre). Encendido, el
+    // brillo del fondo, el vidrio de las tarjetas, sus bordes y la barra toman el tono del color de acento.
+    // 0 = azul cobalto. Lo fija Main.applyAccent.
+    static int acc;
+
+    /** El azul de siempre o, con el acento, ese color con el mismo brillo que tenía el azul en ese lugar. */
+    static int tone(int blue) {
+        if (acc == 0) return blue;
+        float[] hb = new float[3], ha = new float[3];
+        android.graphics.Color.colorToHSV(blue | 0xFF000000, hb);
+        android.graphics.Color.colorToHSV(acc | 0xFF000000, ha);
+        // tono del acento; saturación y brillo los del azul (si el acento es gris, como Plata, queda gris)
+        hb[0] = ha[0];
+        hb[1] = Math.min(hb[1], ha[1] < 0.15f ? ha[1] : hb[1]);
+        return (blue & 0xFF000000) | (android.graphics.Color.HSVToColor(hb) & 0x00FFFFFF);
+    }
+
+    static int blue() { return tone(BLUE); }
+    static int ice() { return tone(ICE); }
+
+    static int base(boolean light) { return tone(light ? 0xFFE6ECF6 : 0xFF060B18); }
     // tarjetas: vidrio azul con el borde de arriba un poco más claro (degradado vertical)
-    static int glassTop(boolean light) { return light ? 0xD9FFFFFF : 0x6E2D4C88; }
-    static int glassBottom(boolean light) { return light ? 0x99E4ECFA : 0x4A0F1E44; }
-    static int glassEdge(boolean light) { return light ? 0xE6FFFFFF : 0x4D6E9BFF; }
-    static int pill(boolean light) { return light ? 0x4D8FA3C7 : 0xE60A1328; }
-    static int pillEdge(boolean light) { return light ? 0xB3FFFFFF : 0x4D6E9BFF; }
-    static int pillIcon(boolean light) { return light ? 0xFF1C2740 : 0xFFE4ECFF; }
-    static int soft(boolean light) { return light ? 0x14000000 : 0x1F8FB4FF; }
+    static int glassTop(boolean light) { return light ? 0xD9FFFFFF : tone(0x6E2D4C88); }
+    static int glassBottom(boolean light) { return tone(light ? 0x99E4ECFA : 0x4A0F1E44); }
+    static int glassEdge(boolean light) { return light ? 0xE6FFFFFF : tone(0x4D6E9BFF); }
+    static int pill(boolean light) { return tone(light ? 0x4D8FA3C7 : 0xE60A1328); }
+    static int pillEdge(boolean light) { return light ? 0xB3FFFFFF : tone(0x4D6E9BFF); }
+    static int pillIcon(boolean light) { return tone(light ? 0xFF1C2740 : 0xFFE4ECFF); }
+    static int soft(boolean light) { return light ? 0x14000000 : tone(0x1F8FB4FF); }
     // el mapa casi transparente: domina el color del tema y se leen las calles (como la referencia)
     static float mapAlpha(boolean light) { return light ? 0.50f : 0.45f; }
 
@@ -44,15 +64,15 @@ final class Cobalto {
         boolean tall = h > w * 1.05f;
         float big = Math.max(w, h);
         p.setShader(new LinearGradient(0, 0, 0, h,
-            light ? new int[]{0xFFF1F5FC, 0xFFE2E9F5, 0xFFD5DFEF} : new int[]{0xFF0C1834, 0xFF070D1F, 0xFF04070F},
+            light ? new int[]{tone(0xFFF1F5FC), tone(0xFFE2E9F5), tone(0xFFD5DFEF)} : new int[]{tone(0xFF0C1834), tone(0xFF070D1F), tone(0xFF04070F)},
             new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, w, h, p);
-        glow(c, p, w * (tall ? 0.5f : 0.68f), h * (tall ? 0.62f : 0.28f), big * 0.55f, BLUE, light ? 0.20f : 0.34f);
-        glow(c, p, w * (tall ? 0.15f : 0.12f), h * (tall ? 0.18f : 0.30f), big * 0.40f, ICE, light ? 0.16f : 0.14f);
+        glow(c, p, w * (tall ? 0.5f : 0.68f), h * (tall ? 0.62f : 0.28f), big * 0.55f, blue(), light ? 0.20f : 0.34f);
+        glow(c, p, w * (tall ? 0.15f : 0.12f), h * (tall ? 0.18f : 0.30f), big * 0.40f, ice(), light ? 0.16f : 0.14f);
         // reflejo: una franja clara muy suave cerca de la barra de apps
         float ry = h * (tall ? 0.90f : 0.86f);
         p.setShader(new LinearGradient(0, ry - h * 0.08f, 0, ry + h * 0.08f,
-            new int[]{0, Aurora.a(light ? 0xFFFFFFFF : ICE, light ? 0.55f : 0.10f), 0}, null, Shader.TileMode.CLAMP));
+            new int[]{0, Aurora.a(light ? 0xFFFFFFFF : ice(), light ? 0.55f : 0.10f), 0}, null, Shader.TileMode.CLAMP));
         c.drawRect(0, ry - h * 0.08f, w, ry + h * 0.08f, p);
         p.setShader(null);
     }
@@ -134,7 +154,7 @@ final class Cobalto {
             g1x = l + rad * 0.3f; g1y = t + rad * 0.3f;
             g2x = l + sk + rad * 0.3f; g2y = bt - rad * 0.3f;
             gr = rad * 2.6f;
-            int hot = light ? 0xCCFFFFFF : 0xF2D6ECFF, mid = light ? 0x40FFFFFF : 0x807FB6FF, soft = light ? 0x30FFFFFF : 0x557FB6FF;
+            int hot = light ? 0xCCFFFFFF : tone(0xF2D6ECFF), mid = light ? 0x40FFFFFF : tone(0x807FB6FF), soft = light ? 0x30FFFFFF : tone(0x557FB6FF);
             g1 = new android.graphics.RadialGradient(g1x, g1y, gr, new int[]{hot, mid, 0}, new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP);
             g2 = new android.graphics.RadialGradient(g2x, g2y, gr, new int[]{hot, mid, 0}, new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP);
             h1 = new android.graphics.RadialGradient(g1x, g1y, gr * 0.8f, new int[]{soft, 0}, null, Shader.TileMode.CLAMP);

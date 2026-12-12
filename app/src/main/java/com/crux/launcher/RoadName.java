@@ -46,11 +46,20 @@ final class RoadName {
         if (demo != null) return demo;
         String n = name;
         if (n == null || Double.isNaN(lastLat) || Double.isNaN(nameLat)) return null;
-        double far = fromFile ? 80 : 350;
+        double far = fromFile ? 120 : 350;   // 2.49: 120 m (antes 80): en una pantalla lenta la lectura del archivo tarda
         return OfflineMap.distM(nameLat, nameLon, lastLat, lastLon) > far ? null : n;
     }
 
     private static volatile String demo;
+
+    // 2.49: para el Diagnóstico del mapa (en la prueba de la 2.48 el nombre no le salió a Andrés y no había cómo saber por qué)
+    private static volatile String info = "sin consultar todavía";
+    private static volatile int asked;
+
+    static String info() {
+        String n = current();
+        return info + " · consultas: " + asked + " · se ve: " + (n != null ? "«" + n + "»" : "nada");
+    }
 
     /** Pruebas (calle-demo): un nombre fijo; null vuelve a lo normal. */
     static void demo(String n, double lat, double lon) {
@@ -89,9 +98,11 @@ final class RoadName {
         qLat = lat; qLon = lon; qBr = br; qAt = now;
         busy = true;
         final Context app = c.getApplicationContext();
+        asked++;
         new Thread(new Runnable() { public void run() {
             String n = null;
             boolean ok = true;
+            long t0 = SystemClock.uptimeMillis();
             try {
                 if (file) n = fm.roadNameAt(lat, lon, br);
                 else {
@@ -101,9 +112,12 @@ final class RoadName {
             } catch (Throwable e) {
                 ok = false;
                 if (!file) failAt = SystemClock.uptimeMillis();
+                info = (file ? "archivo" : "Photon") + " · error: " + e;
                 android.util.Log.w("StradaMapa", "nombre de la calle: " + e);
             }
             if (ok) android.util.Log.i("StradaMapa", "calle " + (file ? "(archivo)" : "(Photon)") + ": " + n);
+            if (ok) info = (file ? "archivo" : "Photon") + " · " + (SystemClock.uptimeMillis() - t0) + " ms · "
+                + (n == null || n.length() == 0 ? "sin vía con nombre a menos de 30 m" : "«" + n + "»");
             final String fn = n;
             final boolean fok = ok;
             UI.post(new Runnable() { public void run() {
