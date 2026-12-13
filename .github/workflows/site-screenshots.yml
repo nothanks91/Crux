@@ -1,0 +1,70 @@
+name: Update Site & Store Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Crux Beta APK
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Install WebP tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y webp
+
+      - name: Colombia offline map cache
+        uses: actions/cache@v4
+        with:
+          path: colombia.map
+          key: mapsforge-colombia-${{ github.run_id }}
+          restore-keys: mapsforge-colombia-
+
+      - name: Download colombia.map
+        run: '[ -s colombia.map ] || curl -fL --retry 5 -o colombia.map https://download.mapsforge.org/maps/v5/south-america/colombia.map'
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Capture Crux screenshots on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: default
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
+          emulator-boot-timeout: 900
+          script: |
+            APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+            bash .github/scripts/site_screenshots.sh "$APK"
+
+      - name: Commit and push updated Crux screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/img/*.webp fastlane/metadata/android/en-US/images/phoneScreenshots/*.png fastlane/metadata/android/es-ES/images/phoneScreenshots/*.png
+          if git diff --cached --quiet; then
+            echo "No screenshot changes."
+          else
+            git commit -m "chore(site): recapture Crux screenshots without StradaOS branding"
+            git pull --rebase origin main
+            git push origin main
+          fi
