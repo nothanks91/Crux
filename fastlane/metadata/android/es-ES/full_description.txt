@@ -1,12 +1,11 @@
-<p><b>Crux</b> (basado en <b>StradaOS</b> de lordnordic-debug) le da una nueva vida a la pantalla Android de tu carro: reemplaza el menú genérico de fábrica por una pantalla de inicio moderna con navegación paso a paso, tráfico en vivo y un compañero multirreligioso, sin flashear nada ni tocar el sistema.</p>
-<p><b>Novedades en Crux</b></p>
+<p><b>Crux</b> (basado en <b>StradaOS</b> de lordnordic-debug) es un launcher gratis, sin anuncios y de código abierto (GPL-3.0) para pantallas Android de carro (desde Android 4.1 hasta 17), sin root ni flasheo.</p>
+<p><b>Novedades y funciones en Crux</b></p>
 <ul>
-<li><b>Compañero multirreligioso modular:</b> Elige entre <b>Apagado</b>, <b>Islam</b> (oraciones, fecha Hijri, Iftar/Suhoor, brújula Qibla, modo Safar, Du'a al-Safar y Radio Corán), <b>Cristianismo</b>, <b>Judaísmo</b> (Zmanim, calendario hebreo, brújula a Jerusalén, Tefilat HaDerech), <b>Hinduismo</b> (Panchang, Tithi, Shubh Yatra) y <b>Sijismo</b> (Nanakshahi, Nitnem, Ardas y Radio Gurbani).</li>
-<li><b>Navegación paso a paso integrada:</b> Búsqueda en línea y sin conexión (.map), rutas A* sin internet, guía por voz con atenuación de música, carriles, rutas alternativas y tráfico en vivo opcional (TomTom).</li>
-<li><b>Inglés nativo y 14 idiomas:</b> Inglés, español, árabe, urdu, indonesio, hindi, ruso, chino, francés, alemán, italiano, portugués, malayo y turco.</li>
+<li><b>Navegación guiada y mapas sin conexión:</b> Descarga mapas <code>.map</code> (mapsforge) por país para rutas A* offline, guía de carriles, rutas alternas, paradas, tráfico en vivo opcional (TomTom), alertas de cámaras y voz TTS con atenuación de música.</li>
+<li><b>Visión ADAS en Java puro (Min SDK 16):</b> Compatible con dashcams/webcams USB UVC, Camera/Camera2 y modo Simulación. Incluye Vista Cámara, Vista 3D de carretera y Realidad 2.5D, con alertas FCW, LDW (&ge; 45 km/h), peatones, semáforo y Pack Neural Tier 2 opcional.</li>
+<li><b>OBD-II y telemetría vehicular:</b> Escáneres ELM327 por Bluetooth clásico, Wi-Fi o USB con medidores, gráficos, alertas por voz y lector/borrador de códigos DTC, más integración FYT/HCN, ubicación de parqueo y recordatorios de mantenimiento.</li>
+<li><b>9 temas desbloqueados gratis:</b> Clásico, Afnon (Noche Esmeralda), Aurora, Cobalto, Faro, Carbono, Premium Cards, Sport Cockpit y Mirage Glass en modo oscuro, claro o automático.</li>
+<li><b>Compañero multirreligioso modular (apagado de fábrica):</b> Islam, Cristianismo, Judaísmo, Hinduismo y Sijismo con horarios sin internet, brújula Qibla/Mizrach y radio devocional.</li>
+<li><b>16 idiomas y respaldo USB:</b> Crux Link, Android Auto y CarPlay a un toque, carátulas Bluetooth y copia de seguridad por USB.</li>
 </ul>
-<p><b>Funciones base de StradaOS</b></p>
-<ul>
-<li>Mapa en vivo y sin conexión, botones de Android Auto y CarPlay, reproductor con carátula, velocímetro GPS, clima, recordatorios de aceite y mantenimiento, foto del vehículo sin fondo, copia de seguridad USB y diseños personalizables.</li>
-</ul>
-<p>Compatible desde Android 4.1. Pesa menos de 1 MB. Gratis, sin anuncios y de código abierto (GPL-3.0).</p>
+<p>Gratis, sin anuncios, sin cuentas ni rastreadores. Código abierto GPL-3.0.</p>

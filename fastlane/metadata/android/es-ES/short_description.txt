@@ -1,1 +1,1 @@
-Launcher para carro basado en StradaOS con navegación, tráfico y compañero de fe
+Launcher libre para carro (4.1+): mapa offline, ADAS, OBD-II y 9 temas

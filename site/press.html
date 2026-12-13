@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Crux · Press &amp; Creator Kit</title>
+<meta content="Official press kit, reviewer quick-start, technical specs, comparison table, and downloadable brand assets for Crux — the free, open-source Android car head unit launcher." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<link href="img/favicon.png" rel="icon"/>
+<link href="img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="Crux" property="og:site_name"/>
+<meta content="Crux · Press &amp; Creator Kit" property="og:title"/>
+<meta content="Download high-res logos, screenshots, reviewer demo instructions, and technical fact sheet for Crux." property="og:description"/>
+<meta content="https://nothanks91.github.io/Crux/img/og.png" property="og:image"/>
+<meta content="https://nothanks91.github.io/Crux/press.html" property="og:url"/>
+<style>
+@font-face{font-family:R;font-weight:400;font-display:swap;src:url(fonts/roboto-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:R;font-weight:500;font-display:swap;src:url(fonts/roboto-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:R;font-weight:700;font-display:swap;src:url(fonts/roboto-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:R;font-weight:900;font-display:swap;src:url(fonts/roboto-latin-900-normal.woff2) format("woff2")}
+:root{--bg:#0A0B0E;--bg2:#101217;--panel:#14171D;--panel2:#1A1E25;--line:rgba(255,255,255,.08);--t:#F2F3F5;--m:#9AA0AA;--a:#FE3211;--a2:#FF6A3D;--ok:#3DDC84;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:R,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(1100px,100% - 40px);margin:0 auto}
+header{border-bottom:1px solid var(--line);background:rgba(10,11,14,.85);backdrop-filter:blur(14px);position:sticky;top:0;z-index:40}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;font-weight:700;font-size:14px;border:0;cursor:pointer;font-family:inherit;color:var(--t);transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-a{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff}
+.btn-g{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.btn-g:hover{background:rgba(255,255,255,.11)}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:900;letter-spacing:-1.4px}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:900;letter-spacing:-.8px;margin-bottom:16px}
+.lead{color:#C5C9D0;font-size:18px;max-width:740px;margin-top:14px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:24px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.card p,.card li{color:#B8BDC6;font-size:15px}
+.card ul,.card ol{padding-left:20px;display:grid;gap:8px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;color:#FFD2C7}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-top:20px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:1px;background:rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:0}
+.ok{color:var(--ok);font-weight:700}
+.asset{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.asset-prev{background:#07080B;height:160px;display:flex;align-items:center;justify-content:center;padding:16px}
+.asset-prev img{max-height:100%;max-width:100%;border-radius:10px}
+.asset-body{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.asset-body b{display:block;font-size:15px}
+.asset-body span{font-size:12px;color:var(--m)}
+.copy-box{position:relative;background:#07080B;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:#D6DAE2;margin-top:10px}
+footer{padding:36px 0;color:var(--m);font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a:hover{color:var(--t)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img alt="Crux" src="img/logo-192.png"/><span>Crux</span></a>
+    <div class="nav-right">
+      <a class="btn btn-g" href="index.html">← Back to Site</a>
+      <a class="btn btn-g" href="https://github.com/nothanks91/Crux" rel="noopener" target="_blank">GitHub</a>
+      <a class="btn btn-a" href="https://github.com/nothanks91/Crux/releases/latest" rel="noopener" target="_blank">Download APK</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <span class="kicker">Press &amp; Creator Kit</span>
+      <h1>Everything you need to cover Crux.</h1>
+      <p class="lead">Boilerplate descriptions, technical specifications, a 2-minute desk-demo guide for YouTubers &amp; reviewers, and ready-to-use high-resolution brand assets.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Boilerplate Copy</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>One-Sentence Pitch</h3>
+          <div class="copy-box">Crux is a free, ad-free, GPL-3.0 open-source Android car head unit launcher (Android 4.1+ to 17) featuring offline turn-by-turn navigation, pure-Java ADAS vision, ELM327 OBD-II telemetry, 9 unlocked themes, and 16 languages — no root or flashing required.</div>
+        </div>
+        <div class="card">
+          <h3>Short Article / Video Description</h3>
+          <div class="copy-box">Built on top of StradaOS (GPL-3.0), Crux (com.crux.launcher) transforms budget or aging Android car stereos—including legacy Android 4.1+ units with broken Play Store support—into a modern cockpit in minutes. It runs without root, ads, or accounts, and includes offline mapsforge A* navigation with lane guidance, pure-Java ADAS (Camera, 3D Road, and 2.5D Reality View via USB UVC dashcams), OBD-II gauges and DTC fault explanations, 9 unlocked themes, FYT/HCN integration, and an optional multi-religion faith companion.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Technical Fact Sheet</h2>
+      <table>
+        <tbody>
+          <tr><th>App Name &amp; Package</th><td><strong>Crux</strong> (<code>com.crux.launcher</code>)</td></tr>
+          <tr><th>License &amp; Cost</th><td>GNU GPL v3.0 · 100% Free, Zero Ads, Zero Trackers, No Accounts</td></tr>
+          <tr><th>Android Compatibility</th><td>Android 4.1+ (Min SDK 16) up to Android 17 (GitHub/F-Droid APK) · Play flavor targets SDK 36 (Min SDK 23)</td></tr>
+          <tr><th>Navigation &amp; Maps</th><td>100% offline <code>.map</code> (mapsforge) + offline corridor A* routing, lane guidance, TTS with audio ducking, optional TomTom live traffic &amp; offline speed cameras</td></tr>
+          <tr><th>ADAS Driver Assistance</th><td>Pure Java (Min SDK 16) · USB UVC webcams/dashcams, Camera/Camera2, Demo Simulation mode · Camera View, 3D Road View (30 FPS), 2.5D Reality View · FCW, LDW (≥ 45 km/h), Pedestrian/Bike, Stoplight Lead Departure · Optional Tier 2 Neural Pack (<code>crux-adas-engine</code>)</td></tr>
+          <tr><th>Vehicle Telemetry</th><td>ELM327 OBD-II (Classic Bluetooth, Wi-Fi, USB serial CH340/FTDI/PL2303/CP2102) + live gauges, charts, voice alerts, DTC reader/clearer + FYT (<code>com.syu.ms</code>) &amp; HCN head-unit support</td></tr>
+          <tr><th>Themes &amp; Languages</th><td>9 unlocked themes (Classic, Afnon Emerald Night, Aurora, Cobalto, Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass) + 16 languages</td></tr>
+          <tr><th>Official Links</th><td><a href="https://github.com/nothanks91/Crux" style="color:var(--a)">GitHub Repo</a> · <a href="https://github.com/nothanks91/Crux/releases/latest" style="color:var(--a)">Latest Release</a> · <a href="https://nothanks91.github.io/Crux/" style="color:var(--a)">Interactive Web Demo</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>2-Minute Reviewer Desk Demo (No Driving Needed)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Demo ADAS 3D &amp; 2.5D Reality View at Your Desk</h3>
+          <ol>
+            <li>Install <code>Crux-X.Y.Z.apk</code> on any Android tablet, phone, head unit, or emulator (no root required).</li>
+            <li>Open <strong>Settings → ADAS</strong> and select the built-in <strong>Demo Simulation</strong> camera source.</li>
+            <li>Toggle between <strong>Camera View</strong>, <strong>3D Road View</strong>, and <strong>2.5D Reality View</strong> to record live vehicle/lane/pedestrian HUD overlays safely on camera.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Demo OBD-II Gauges &amp; Offline Nav at Your Desk</h3>
+          <ol>
+            <li>Open <strong>Settings → Your Vehicle → OBD-II</strong> and enable the built-in <strong>Simulated Car</strong> mode for live coolant, battery, RPM, and fault-code alerts.</li>
+            <li>Open <strong>Settings → Map &amp; Weather</strong> to download an offline country <code>.map</code> pack and preview turn-by-turn A* routing with Airplane Mode enabled.</li>
+            <li>Switch themes instantly in <strong>Settings → Customization</strong> (all 9 themes unlocked in Dark/Light modes).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Crux vs. Paid Car Head-Unit Launchers</h2>
+      <table>
+        <thead>
+          <tr><th>Capability</th><th>Crux</th><th>Typical Paid Launchers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Price &amp; Paywalls</td><td class="ok">100% Free · All 9 Themes Unlocked</td><td>$5–$20+ or subscription</td></tr>
+          <tr><td>Ads, Accounts &amp; Tracking</td><td class="ok">Zero</td><td>Often ad-supported or telemetry</td></tr>
+          <tr><td>Source Code</td><td class="ok">Open Source (GPL-3.0)</td><td>Closed source</td></tr>
+          <tr><td>Legacy Android 4.1–4.4 Units</td><td class="ok">Supported (Min SDK 16)</td><td>Usually dropped (Android 6–8+)</td></tr>
+          <tr><td>Offline Navigation + A* Routing</td><td class="ok">Built-in (.map + voice TTS)</td><td>External app required</td></tr>
+          <tr><td>Pure-Java ADAS + 2.5D Reality View</td><td class="ok">Built-in (USB UVC / Demo)</td><td>Not included</td></tr>
+          <tr><td>OBD-II Gauges &amp; DTC Explanations</td><td class="ok">Built-in (BT / Wi-Fi / USB)</td><td>Paid add-on or external app</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Brand Assets &amp; Screenshots</h2>
+      <div class="grid-3">
+        <div class="asset">
+          <div class="asset-prev"><img alt="Crux 512px Icon" src="img/logo-512.png"/></div>
+          <div class="asset-body"><div><b>App Icon (PNG)</b><span>512×512 transparent rounded</span></div><a class="btn btn-g" download href="img/logo-512.png">PNG</a></div>
+        </div>
+        <div class="asset">
+          <div class="asset-prev"><img alt="Crux OpenGraph Banner" src="img/og.png"/></div>
+          <div class="asset-body"><div><b>Hero Banner (PNG)</b><span>1200×630 widescreen</span></div><a class="btn btn-g" download href="img/og.png">PNG</a></div>
+        </div>
+        <div class="asset">
+          <div class="asset-prev" style="background:#fff"><img alt="Crux Download QR" src="img/qr-descarga.svg"/></div>
+          <div class="asset-body"><div><b>Download QR (SVG)</b><span>Points to GitHub Releases</span></div><a class="btn btn-g" download href="img/qr-descarga.svg">SVG</a></div>
+        </div>
+        <div class="asset">
+          <div class="asset-prev"><img alt="Mirage Glass Theme" src="img/tema-mirage-oscuro-en.webp"/></div>
+          <div class="asset-body"><div><b>Mirage Glass</b><span>1536×900 WebP</span></div><a class="btn btn-g" download href="img/tema-mirage-oscuro-en.webp">WebP</a></div>
+        </div>
+        <div class="asset">
+          <div class="asset-prev"><img alt="Guided Navigation" src="img/nav-guiada-en.webp"/></div>
+          <div class="asset-body"><div><b>Turn-by-Turn Nav</b><span>1536×900 WebP</span></div><a class="btn btn-g" download href="img/nav-guiada-en.webp">WebP</a></div>
+        </div>
+        <div class="asset">
+          <div class="asset-prev"><img alt="OBD-II Panel" src="img/obd-panel-en.webp"/></div>
+          <div class="asset-body"><div><b>OBD-II Panel</b><span>1536×900 WebP</span></div><a class="btn btn-g" download href="img/obd-panel-en.webp">WebP</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>Crux · GPL-3.0 Open Source · Based on <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" style="color:var(--a)">StradaOS</a></span>
+    <span><a href="index.html">Home</a> · <a href="https://github.com/nothanks91/Crux" rel="noopener" target="_blank">GitHub</a> · <a href="https://github.com/nothanks91/Crux/blob/main/PRIVACY.md" rel="noopener" target="_blank">Privacy</a></span>
+  </div>
+</footer>
+</body>
+</html>

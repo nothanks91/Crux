@@ -1,1 +1,1 @@
-Eski Android 4.x ekranlar dahil, araç ekranları için modern başlatıcı
+Ücretsiz açık kaynak araç başlatıcısı (4.1+): çevrimdışı nav, ADAS, OBD-II

@@ -21,7 +21,7 @@ function whenVisible(el,on,off){if(!('IntersectionObserver' in window)){on();ret
   $$('#tsThemes button').forEach(function(b){b.classList.toggle('on',b.dataset.th===th)});
   $$('#tsModes button').forEach(function(b){b.classList.toggle('on',b.dataset.md===md)});
   $$('.tcard').forEach(function(c){c.classList.toggle('on',c.dataset.th===th)});
-  A.alt=B.alt='StradaOS · '+NAMES[th]+' · '+T(MODES[md])}
+  A.alt=B.alt='Crux · '+NAMES[th]+' · '+T(MODES[md])}
  function bar(){if(!prog)return;prog.style.transition='none';prog.style.width='0';void prog.offsetWidth;
   if(running&&!reduce){prog.style.transition='width '+DWELL+'ms linear';prog.style.width='100%'}}
  function show(i){if(busy||i===cur&&A.src.indexOf(src(i))>=0)return;busy=true;var s=src(i),im=new Image();

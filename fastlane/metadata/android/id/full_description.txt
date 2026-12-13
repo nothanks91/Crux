@@ -1,0 +1,11 @@
+<p><b>Crux</b> (berbasis <b>StradaOS</b> oleh lordnordic-debug) adalah launcher open-source (GPL-3.0) gratis tanpa iklan untuk head unit Android mobil (Android 4.1+ hingga 17) tanpa root atau flashing.</p>
+<p><b>Fitur Utama Crux</b></p>
+<ul>
+<li><b>Navigasi &amp; Peta Offline:</b> Unduh peta negara <code>.map</code> (mapsforge) untuk rute A* tanpa internet, panduan lajur, rute alternatif, panduan suara TTS, peringatan kamera kecepatan, dan lalu lintas TomTom opsional.</li>
+<li><b>Visi ADAS Pure-Java (Min SDK 16):</b> Mendukung dashcam/webcam USB UVC, Camera/Camera2, dan mode Simulasi. Tersedia Camera View, 3D Road View, dan 2.5D Reality View dengan peringatan FCW, LDW, pejalan kaki, serta Paket Neural Tier 2 opsional.</li>
+<li><b>OBD-II &amp; Telemetri Kendaraan:</b> ELM327 via Bluetooth klasik, Wi-Fi, atau USB dengan meteran langsung, grafik, peringatan suara, pembaca kode DTC, serta dukungan head unit FYT &amp; HCN.</li>
+<li><b>9 Tema Gratis Terbuka:</b> Classic, Afnon (Emerald Night), Aurora, Cobalto, Faro, Carbono, Premium Cards, Sport Cockpit, dan Mirage Glass.</li>
+<li><b>Pendamping Ibadah Multi-Agama (Nonaktif secara default):</b> Islam (jadwal sholat offline, Hijriah, kompas Kiblat, doa safar, radio Al-Qur'an), Kristen, Yahudi, Hindu, dan Sikh.</li>
+<li><b>16 Bahasa &amp; Cadangan USB:</b> Pencerminan ponsel Crux Link, pintasan Android Auto &amp; CarPlay, dan pencadangan USB.</li>
+</ul>
+<p>Gratis, tanpa iklan, tanpa akun, dan tanpa pelacakan. Open source GPL-3.0.</p>

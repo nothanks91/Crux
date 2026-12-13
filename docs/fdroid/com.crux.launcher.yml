@@ -1,0 +1,32 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: Optional TomTom live traffic/routing (if configured) and Esri/BigDataCloud fallbacks when free OpenStreetMap/Nominatim servers do not respond.
+    es: Tráfico o rutas en vivo opcionales de TomTom (si se configuran) y respaldo de Esri/BigDataCloud cuando los servidores libres no responden.
+Categories:
+  - Navigation
+  - System
+License: GPL-3.0-only
+AuthorName: nothanks91
+WebSite: https://nothanks91.github.io/Crux/
+SourceCode: https://github.com/nothanks91/Crux
+IssueTracker: https://github.com/nothanks91/Crux/issues
+Changelog: https://github.com/nothanks91/Crux/releases
+
+AutoName: Crux
+
+RepoType: git
+Repo: https://github.com/nothanks91/Crux.git
+
+Builds:
+  - versionName: '3.5.0'
+    versionCode: 67
+    commit: b8379e6ee85216757a71eeac0128d8708c3d8682
+    subdir: app
+    gradle:
+      - yes
+    prebuild: rm -rf ../link
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: '3.5.0'
+CurrentVersionCode: 67

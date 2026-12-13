@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>StradaOS · Una nueva vida para la pantalla Android de tu carro</title>
-<meta content="Launcher gratis y de código abierto para pantallas Android de carro. Funciona desde Android 4.1, pesa alrededor de 1,5 MB y no toca el sistema. Android Auto, mapa en vivo y sin conexión, navegación guiada, escáner OBD-II, temas y más." name="description"/>
+<title>Crux · Free, Open-Source Android Car Head Unit Launcher</title>
+<meta content="Free, ad-free, open-source Android car head unit launcher (Android 4.1+). Built-in offline navigation, pure-Java ADAS vision, OBD-II telemetry, 9 unlocked themes, and a modular multi-faith companion." name="description"/>
 <meta content="#0A0B0E" name="theme-color"/>
 <link href="img/favicon.png" rel="icon"/>
 <link href="img/apple-touch-icon.png" rel="apple-touch-icon"/>
 <meta content="website" property="og:type"/>
-<meta content="StradaOS" property="og:site_name"/>
-<meta content="StradaOS · Tu pantalla del carro, como nueva" property="og:title"/>
-<meta content="Gratis, sin anuncios y de código abierto. Revive esa radio china que dice «Android 6» pero no instala nada. Alrededor de 1,5 MB, desde Android 4.1." property="og:description"/>
-<meta content="https://lordnordic-debug.github.io/StradaOS/img/og.png" property="og:image"/>
+<meta content="Crux" property="og:site_name"/>
+<meta content="Crux · Give your car's Android screen a new life" property="og:title"/>
+<meta content="Free, ad-free, open-source launcher for Android 4.1+ car head units. Offline maps & turn-by-turn nav, ADAS vision, OBD-II, 9 unlocked themes, and 16 languages." property="og:description"/>
+<meta content="https://nothanks91.github.io/Crux/img/og.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
-<meta content="https://lordnordic-debug.github.io/StradaOS/" property="og:url"/>
+<meta content="https://nothanks91.github.io/Crux/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <style>
 @font-face{font-family:R;font-weight:400;font-display:swap;src:url(fonts/roboto-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:R;font-weight:400;font-display:swap;src:url(fonts/roboto-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -434,33 +434,33 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <body>
 <header id="top">
 <div class="wrap nav">
-<a class="brand" href="#"><img alt="" src="img/logo-192.png"/><span data-i18n="t1">StradaOS</span></a>
+<a class="brand" href="#"><img alt="" src="img/logo-192.png"/><span data-i18n="t1">Crux</span></a>
 <ul>
 <li data-i18n="t2"><a href="#funciones">Funciones</a></li>
 <li data-i18n="t3"><a href="#android-auto">Android Auto</a></li>
-<li data-i18n="t242"><a href="#temas">Novedades</a></li>
+<li data-i18n="t242"><a href="#temas">Temas</a></li>
+<li data-i18n="t261"><a href="#adas">ADAS</a></li>
 <li data-i18n="t4"><a href="#instalar">Instalar</a></li>
 <li data-i18n="t5"><a href="#preguntas">Preguntas</a></li>
 </ul>
 <div class="lang" translate="no"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma · Language · Langue" title="Idioma · Language · Langue"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="lang-cur">ES</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lang-menu" role="menu"><button type="button" role="menuitemradio" data-lang="es" lang="es"><b>ES</b>Español</button><button type="button" role="menuitemradio" data-lang="en" lang="en"><b>EN</b>English</button><button type="button" role="menuitemradio" data-lang="pt" lang="pt"><b>PT</b>Português</button><button type="button" role="menuitemradio" data-lang="fr" lang="fr"><b>FR</b>Français</button><button type="button" role="menuitemradio" data-lang="ms" lang="ms"><b>MS</b>Bahasa Melayu</button><button type="button" role="menuitemradio" data-lang="tr" lang="tr"><b>TR</b>Türkçe</button></div></div>
-<a class="btn btn-g btn-s gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><span class="mi" style="--i:url(ic/star.png);--s:18px"></span><span data-stars="">GitHub</span></a>
-<a class="btn btn-a btn-s nav-dl" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><span class="mi" style="--i:url(ic/download.png);--s:18px"></span><span data-i18n="t6">Descargar</span></a>
+<a class="btn btn-g btn-s gh" href="https://github.com/nothanks91/Crux" rel="noopener" target="_blank"><span class="mi" style="--i:url(ic/star.png);--s:18px"></span><span data-stars="">GitHub</span></a>
+<a class="btn btn-a btn-s nav-dl" data-dl="" href="https://github.com/nothanks91/Crux/releases/latest"><span class="mi" style="--i:url(ic/download.png);--s:18px"></span><span data-i18n="t6">Descargar</span></a>
 </div>
 </header>
 <main>
 <!-- ================= PORTADA ================= -->
 <section class="hero">
 <div aria-hidden="true" class="road"></div>
-<div class="wrap"><p class="scam" data-i18n="t247" role="note"><b>⚠️ Aviso:</b> StradaOS es gratis y no se vende. <b>stradaos.com no es nuestro</b> ni tiene ninguna relación con el proyecto, aunque diga ser el sitio oficial y cobre por un «StradaOS Pro». Descarga StradaOS solo desde esta página o desde <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener" target="_blank">GitHub</a>.</p></div>
 <div class="wrap hero-grid">
 <div>
-<span class="pill rv" data-i18n="t7"><i></i>Gratis · Código abierto · Hecho en Colombia</span>
+<span class="pill rv" data-i18n="t7"><i></i>Gratis · Código abierto · Android 4.1+</span>
 <h1 class="rv" data-i18n="t8" style="--d:.08s">Tu pantalla del carro,<br/><em class="hl">como nueva.</em></h1>
-<p class="lead rv" data-i18n="t9" style="--d:.16s">¿Tu radio dice <b>«Android 6»</b> pero no instala nada y el menú parece de 2012? <b>StradaOS</b> la convierte en una pantalla moderna en minutos: mapa en vivo con navegación, Android Auto, tu música, velocímetro y hasta los datos del motor. <b>Sin flashear, sin root, sin pagar.</b></p>
+<p class="lead rv" data-i18n="t9" style="--d:.16s">¿Tu radio dice <b>«Android 6»</b> pero no instala nada y el menú parece de 2012? <b>Crux</b> la convierte en una pantalla moderna en minutos: navegación sin conexión, visión ADAS, Android Auto, escáner OBD-II, 9 temas libres y 16 idiomas. <b>Sin flashear, sin root, sin pagar.</b></p>
 <div class="cta rv" style="--d:.24s">
-<a class="btn btn-a btn-dl" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest">
+<a class="btn btn-a btn-dl" data-dl="" href="https://github.com/nothanks91/Crux/releases/latest">
 <span class="mi" style="--i:url(ic/download.png);--s:24px"></span>
-<span class="tx"><span data-i18n="t10">Descargar gratis</span><span class="dl-meta" data-dlmeta="">APK · alrededor de 1,5 MB</span></span>
+<span class="tx"><span data-i18n="t10">Descargar gratis</span><span class="dl-meta" data-dlmeta="">APK · Android 4.1+</span></span>
 </a>
 <a class="btn btn-g" href="#demo"><span class="mi" style="--i:url(ic/touch_app.png);--s:20px"></span><span data-i18n="t11">Pruébala aquí mismo</span></a>
 </div>
@@ -476,7 +476,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <!-- Encabezado -->
 <div class="x" style="left:24px;top:10px;display:flex;align-items:baseline"><span id="hClock" style="font-size:30px;font-weight:500">7:42 p.m.</span><span id="hDate" style="font-size:14px;color:var(--m);margin-left:12px">Martes, 4 de noviembre</span></div>
 <div class="x" style="right:72px;top:20px;display:flex;align-items:center;gap:8px;font-size:15px"><span class="mi" style="--i:url(ic/wb_sunny.png);--s:20px"></span><b data-i18n="t13" style="font-weight:500">32°C</b><span data-i18n="t14" style="color:var(--m);font-size:13px;padding-right:12px;border-right:1px solid var(--btn)">Bogotá</span><span id="hGreet" style="color:var(--soft);padding-left:6px">Buenas noches</span></div>
-<div class="x tap" data-t="Ajustes de StradaOS: tu vehículo, colores, conexión y más" style="left:964px;top:12px;width:40px;height:40px;border-radius:20px;background:var(--c);display:flex;align-items:center;justify-content:center"><span class="mi" style="--i:url(ic/settings.png);--s:22px"></span></div>
+<div class="x tap" data-t="Ajustes de Crux: tu vehículo, colores, conexión y más" style="left:964px;top:12px;width:40px;height:40px;border-radius:20px;background:var(--c);display:flex;align-items:center;justify-content:center"><span class="mi" style="--i:url(ic/settings.png);--s:22px"></span></div>
 <!-- Vehículo -->
 <div class="card" style="left:16px;top:64px;width:300px;height:380px">
 <div class="x" data-i18n="t15" style="left:20px;top:16px;font-size:20px;font-weight:500">Mi vehículo</div>
@@ -538,7 +538,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="db" data-t="La cámara de reversa sigue funcionando igual" style="left:314px"><div class="c"><span class="mi" style="--i:url(ic/photo_camera.png);--s:28px"></span></div><div class="l" data-i18n="t29">Cámara</div></div>
 <div class="db" data-t="Abre el navegador de tu pantalla" style="left:452px"><div class="c"><span class="mi" style="--i:url(ic/public.png);--s:28px"></span></div><div class="l" data-i18n="t30">Navegador</div></div>
 <div class="db" data-t="Abre el explorador de archivos" style="left:590px"><div class="c"><span class="mi" style="--i:url(ic/folder.png);--s:28px"></span></div><div class="l" data-i18n="t31">Archivos</div></div>
-<div class="db" data-t="Ajustes de StradaOS, ordenados por categorías" style="left:728px"><div class="c"><span class="mi" style="--i:url(ic/settings.png);--s:28px"></span></div><div class="l" data-i18n="t32">Ajustes</div></div>
+<div class="db" data-t="Ajustes de Crux, ordenados por categorías" style="left:728px"><div class="c"><span class="mi" style="--i:url(ic/settings.png);--s:28px"></span></div><div class="l" data-i18n="t32">Ajustes</div></div>
 <div class="db" data-t="Todas las apps instaladas en tu pantalla" style="left:866px"><div class="c"><span class="mi" style="--i:url(ic/apps.png);--s:28px"></span></div><div class="l" data-i18n="t33">Apps</div></div>
 </div>
 <div class="toast" id="hToast"></div>
@@ -572,7 +572,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="rv" style="--d:.08s"><code data-i18n="t43">Error de análisis</code><p data-i18n="t44">Bajas una app y no instala: casi todas piden un Android más nuevo que el que tienes de verdad.</p></div>
 <div class="rv" style="--d:.16s"><code data-i18n="t45">Menú de 2012</code><p data-i18n="t46">Íconos brillantes, letras pequeñas y nada útil mientras manejas.</p></div>
 </div>
-<div class="fix rv"><span class="mi" style="--i:url(ic/restart_alt.png)"></span><p data-i18n="t47"><b>StradaOS está hecho justo para estas pantallas.</b> Funciona desde Android 4.1, se instala como una app normal y, si un día no te gusta, la quitas y tu pantalla queda exactamente como estaba.</p></div>
+<div class="fix rv"><span class="mi" style="--i:url(ic/restart_alt.png)"></span><p data-i18n="t47"><b>Crux está hecho justo para estas pantallas.</b> Funciona desde Android 4.1, se instala como una app normal y, si un día no te gusta, la quitas y tu pantalla queda exactamente como estaba.</p></div>
 </div>
 </section>
 <!-- ================= NÚMEROS ================= -->
@@ -596,8 +596,8 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 </div>
 <div class="ba rv" id="ba">
 <img alt="Menú genérico de fábrica de una radio Android" height="900" loading="lazy" src="img/menu-fabrica.webp" width="1536"/>
-<img alt="Pantalla de inicio de StradaOS" class="after" height="900" loading="lazy" src="img/inicio-oscuro.webp" width="1536"/>
-<span class="tag t1" data-i18n="t56">Menú de fábrica</span><span class="tag t2" data-i18n="t57">StradaOS</span>
+<img alt="Pantalla de inicio de Crux" class="after" height="900" loading="lazy" src="img/inicio-oscuro.webp" width="1536"/>
+<span class="tag t1" data-i18n="t56">Menú de fábrica</span><span class="tag t2" data-i18n="t57">Crux</span>
 <div class="bar"><div class="knob">⇆</div></div>
 <input aria-label="Comparar antes y después" max="100" min="0" step="0.1" type="range" value="50"/>
 </div>
@@ -612,7 +612,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <h2 data-i18n="t60">Lo que necesitas al volante,<br/><em class="hl">sin buscarlo.</em></h2>
 </div>
 <div class="feats">
-<div class="feat big rv"><div class="ico"><span class="mi" style="--i:url(ic/add_photo_alternate.png);--s:26px"></span></div><h3 data-i18n="t61">Tu carro, con tu foto</h3><p data-i18n="t62">Sube una foto de tu vehículo y StradaOS la <b>ajusta sola al recuadro</b>, con esquinas redondas y bien derecha aunque la tomes con el celular. Si quieres, le quitas el fondo. Ponle nombre, año o lo que quieras.</p></div>
+<div class="feat big rv"><div class="ico"><span class="mi" style="--i:url(ic/add_photo_alternate.png);--s:26px"></span></div><h3 data-i18n="t61">Tu carro, con tu foto</h3><p data-i18n="t62">Sube una foto de tu vehículo y Crux la <b>ajusta sola al recuadro</b>, con esquinas redondas y bien derecha aunque la tomes con el celular. Si quieres, le quitas el fondo. Ponle nombre, año o lo que quieras.</p></div>
 <div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/map.png);--s:26px"></span></div><h3 data-i18n="t63">Mapa en vivo y sin conexión</h3><p data-i18n="t64">Tu ciudad con tu posición y rumbo (OpenStreetMap). Descarga el mapa de tu país desde la app y úsalo sin internet.</p></div>
 <div class="feat rv"><div class="ico"><span class="mi" style="--i:url(ic/navigation.png);--s:26px"></span></div><h3 data-i18n="t65">Android Auto y CarPlay</h3><p data-i18n="t66">Un botón para cada uno. Abre el de tu pantalla o, si no trae, Android Auto por cable con Open Headunit.</p></div>
 <div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/music_note.png);--s:26px"></span></div><h3 data-i18n="t67">Tu música en el inicio</h3><p data-i18n="t68">Título, artista y tiempo de lo que suena por <b>Bluetooth</b>, con controles grandes. Con <b>Android Auto</b> o las apps de música de la pantalla, también la carátula. Y el Bluetooth suena apenas le das play, sin abrir la app de fábrica.</p></div>
@@ -621,8 +621,10 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/photo_camera.png);--s:26px"></span></div><h3 data-i18n="t73">Tu cámara de reversa intacta</h3><p data-i18n="t74">Radio, Bluetooth, cámara y archivos de fábrica siguen a un toque. Nada deja de funcionar.</p></div>
 <div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/palette.png);--s:26px"></span></div><h3 data-i18n="t75">Oscuro, claro o automático</h3><p data-i18n="t76">Cambia solo por horario, con el amanecer y el atardecer o con el sistema, y elige entre 10 colores de acento.</p></div>
 <div class="feat rv"><div class="ico"><span class="mi" style="--i:url(ic/system_update.png);--s:26px"></span></div><h3 data-i18n="t77">Se actualiza sola</h3><p data-i18n="t78">Te avisa cuando hay versión nueva, con sus cambios. Si tu pantalla no puede bajarla, te muestra un QR para el celular.</p></div>
-<div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/tune.png);--s:26px"></span></div><h3 data-i18n="t79">Ajustes que se entienden</h3><p data-i18n="t80">Ordenados por categorías y con un asistente inicial: tu nombre, tu carro, tu color y listo.</p></div>
-<div class="feat big rv" style="--d:.1s"><span class="badge" data-i18n="t81">LIVIANO DE VERDAD</span><div class="ico"><span class="mi" style="--i:url(ic/code.png);--s:26px"></span></div><h3 data-i18n="t82">Pensado para pantallas modestas</h3><p data-i18n="t83">Pesa alrededor de 1,5 MB y está hecho en Java puro, sin librerías pesadas, para que corra bien en procesadores sencillos como los de las radios chinas. Todo el código es público en GitHub: cualquiera puede revisarlo, mejorarlo o adaptarlo.</p></div>
+<div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/tune.png);--s:26px"></span></div><h3 data-i18n="t79">Ajustes que se entienden</h3><p data-i18n="t80">Ordenados en 7 pestañas limpias y con un asistente inicial: tu nombre, tu carro, tu color y listo.</p></div>
+<div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/public.png);--s:26px"></span></div><h3 data-i18n="t262">16 idiomas y compañero de fe opcional</h3><p data-i18n="t263">Disponible en 16 idiomas y con módulo multirreligioso apagado de fábrica (Islam, Cristianismo, Judaísmo, Hinduismo y Sijismo): horarios sin internet, brújula Qibla/Mizrach y radio devocional.</p></div>
+<div class="feat rv"><div class="ico"><span class="mi" style="--i:url(ic/directions_car.png);--s:26px"></span></div><h3 data-i18n="t264">Telemetría FYT/HCN y copias USB</h3><p data-i18n="t265">Integración con radios FYT y HCN, computadora de viaje GPS, ubicación de parqueo guardada, recordatorios de aceite y respaldo completo por USB.</p></div>
+<div class="feat big rv" style="--d:.05s"><span class="badge" data-i18n="t81">LIVIANO DE VERDAD</span><div class="ico"><span class="mi" style="--i:url(ic/code.png);--s:26px"></span></div><h3 data-i18n="t82">Pensado para pantallas modestas</h3><p data-i18n="t83">Escrito en Java puro, sin SDKs pesados ni rastreadores, para que corra fluido incluso en procesadores modestos como los de las radios chinas desde Android 4.1 hasta Android 17. Todo el código es público en GitHub bajo licencia GPL-3.0.</p></div>
 </div>
 </div>
 </section>
@@ -632,7 +634,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="center rv">
 <span class="kicker" data-i18n="t84">Conecta tu celular</span>
 <h2 data-i18n="t85">Waze, Maps y Spotify<br/><em class="hl">en la pantalla grande.</em></h2>
-<p class="sub" data-i18n="t86">Tú eliges cómo conectar tu celular y StradaOS lo respeta. No te impone ninguna app.</p>
+<p class="sub" data-i18n="t86">Tú eliges cómo conectar tu celular y Crux lo respeta. No te impone ninguna app.</p>
 </div>
 <div class="conn">
 <div class="cc aa rv">
@@ -662,7 +664,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="center rv">
 <span class="kicker" data-i18n="t177">Temas</span>
 <h2 data-i18n="t178">Cambia el estilo,<br/><em class="hl">no la pantalla.</em></h2>
-<p class="sub" data-i18n="t179">Además del diseño clásico, StradaOS trae temas con otra cara: tarjetas translúcidas, velocímetros grandes y hasta tu carro con los faros encendidos. Se eligen en Ajustes → Personalización y cada uno tiene versión oscura y clara.</p>
+<p class="sub" data-i18n="t179">Todos los temas incluidos y desbloqueados gratis en Crux: tarjetas translúcidas, velocímetros deportivos, cristal Mirage y modo nocturno esmeralda. Se eligen en Ajustes → Personalización y cada uno tiene versión oscura y clara.</p>
 </div>
 <div class="tshow rv">
 <div class="unit on"><div class="screen ts-screen" id="tsScreen">
@@ -690,17 +692,32 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="tcard on" data-th="clasico"><b data-i18n="t191">Clásico</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t193">El de siempre, con 10 colores de acento y todas las opciones para armar tu inicio.</p></div>
 <div class="tcard" data-th="aurora"><b>Aurora</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t194">Arco degradado, tarjetas translúcidas y un modo «solo mapa» de pantalla completa.</p></div>
 <div class="tcard" data-th="cobalto"><b>Cobalto</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t195">Azul profundo, tarjetas de vidrio inclinadas y velocímetro analógico.</p></div>
-<div class="tcard" data-th="faro"><b>Faro</b><span class="tb soon" data-i18n="t196">Con una donación de 5 USD</span><p data-i18n="t197">Tu carro visto desde arriba con los faros encendidos, en el color de tu carrocería.</p></div>
-<div class="tcard" data-th="carbono"><b>Carbono</b><span class="tb soon" data-i18n="t196">Con una donación de 5 USD</span><p data-i18n="t244">Tarjetas limpias sobre azul noche o seda clara, tu carro en grande en 8 colores y el reproductor y el clima flotando sobre el mapa.</p></div>
-<div class="tcard" data-th="cards"><b>Premium Cards</b><span class="tb soon" data-i18n="t196">Con una donación de 5 USD</span><p data-i18n="t245">Tres columnas de tarjetas sobrias con tu color: un reproductor alto que se esconde para agrandar el mapa, la hora en grande, el clima de los próximos días y tus apps a un toque.</p></div>
-<div class="tcard" data-th="cockpit"><b>Sport Cockpit</b><span class="tb soon" data-i18n="t196">Con una donación de 5 USD</span><p data-i18n="t246">Un tablero en píldora con tu color: el velocímetro deportivo y el mapa redondos con el logo al medio. Desliza para agrandar el mapa o ver un video; abajo, el reproductor y tus próximos mantenimientos.</p></div>
-<div class="tcard" data-th="mirage"><b>Mirage Glass</b><span class="tb soon" data-i18n="t196">Con una donación de 5 USD</span><p data-i18n="t260">Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya), con la pantalla de tu celular de StradaOS Link en una ventana al costado; sin celular, el mapa en vivo.</p></div>
+<div class="tcard" data-th="faro"><b>Faro</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t197">Tu carro visto desde arriba con los faros encendidos, en el color de tu carrocería.</p></div>
+<div class="tcard" data-th="carbono"><b>Carbono</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t244">Tarjetas limpias sobre azul noche o seda clara, tu carro en grande en 8 colores y el reproductor y el clima flotando sobre el mapa.</p></div>
+<div class="tcard" data-th="cards"><b>Premium Cards</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t245">Tres columnas de tarjetas sobrias con tu color: un reproductor alto que se esconde para agrandar el mapa, la hora en grande, el clima de los próximos días y tus apps a un toque.</p></div>
+<div class="tcard" data-th="cockpit"><b>Sport Cockpit</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t246">Un tablero en píldora con tu color: el velocímetro deportivo y el mapa redondos con el logo al medio. Desliza para agrandar el mapa o ver un video; abajo, el reproductor y tus próximos mantenimientos.</p></div>
+<div class="tcard" data-th="mirage"><b>Mirage Glass</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t260">Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya), con la pantalla de tu celular de Crux Link en una ventana al costado; sin celular, el mapa en vivo.</p></div>
+<div class="tcard" data-th="afnon"><b>Afnon</b><span class="tb free" data-i18n="t192">Gratis</span><p data-i18n="t275">Estilo Noche Esmeralda exclusivo de Crux: estética nocturna en verde esmeralda diseñada para reducir fatiga visual al conducir de noche.</p></div>
 </div>
-<p class="tpack" data-i18n="t243" hidden>Uno por 5 USD o dos por 8 USD, en la misma donación.</p>
 </div>
 <div class="ts-auto rv"><span class="mi" style="--i:url(ic/nights_stay.png);--s:20px"></span><p data-i18n="t198">Oscuro, claro o automático: por horario, con el amanecer y el atardecer de donde estés, o siguiendo al sistema de tu pantalla.</p></div>
 <div class="palette rv" id="palette"></div>
 <p class="hint" data-i18n="t101">Los 10 colores de acento del tema Clásico.</p>
+</div>
+</section>
+<!-- ================= ADAS VISION ================= -->
+<section id="adas">
+<div class="wrap">
+<div class="center rv">
+<span class="kicker" data-i18n="t266">Asistencia al conductor · ADAS</span>
+<h2 data-i18n="t267">Visión ADAS en Java puro,<br/><em class="hl">desde Android 4.1.</em></h2>
+<p class="sub" data-i18n="t268">Conecta cualquier dashcam o cámara webcam USB (UVC), usa la cámara de tu pantalla o prueba el modo Simulación integrado sin salir de casa.</p>
+</div>
+<div class="feats obd-feats">
+<div class="feat rv"><div class="ico"><span class="mi" style="--i:url(ic/usb.png);--s:26px"></span></div><h3 data-i18n="t269">3 modos visuales</h3><p data-i18n="t270"><b>Vista Cámara</b> con HUD en vivo, <b>Vista 3D de carretera</b> en Canvas a 30 FPS y <b>Vista Realidad 2.5D</b> fusionando edificios y rutas del mapa offline con detecciones en vivo.</p></div>
+<div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/speed.png);--s:26px"></span></div><h3 data-i18n="t271">Alertas en tiempo real</h3><p data-i18n="t272">Aviso de colisión frontal (FCW), cambio de carril desde 45 km/h (LDW), peatones y ciclistas, y alerta cuando avanza el vehículo delantero en semáforo.</p></div>
+<div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/tune.png);--s:26px"></span></div><h3 data-i18n="t273">Calibración y Pack Neural Tier 2</h3><p data-i18n="t274">Calibración interactiva del horizonte y capó, control térmico inteligente y descarga opcional del motor neural Tier 2 (<code>crux-adas-engine</code>).</p></div>
+</div>
 </div>
 </section>
 <!-- ================= ESCÁNER OBD-II (2.26) ================= -->
@@ -709,7 +726,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="center rv">
 <span class="kicker" data-i18n="t199">Nuevo · Escáner OBD-II</span>
 <h2 data-i18n="t200">Tu motor,<br/><em class="hl">a la vista.</em></h2>
-<p class="sub" data-i18n="t201">Conecta un escáner ELM327 y StradaOS te muestra la temperatura, la batería y las revoluciones en un panel que sale encima de cualquier tema. Si algo anda mal, te avisa por voz, aunque estés en Waze o con música.</p>
+<p class="sub" data-i18n="t201">Conecta un escáner ELM327 y Crux te muestra la temperatura, la batería y las revoluciones en un panel que sale encima de cualquier tema. Si algo anda mal, te avisa por voz, aunque estés en Waze o con música.</p>
 </div>
 <div class="demo-wrap rv">
 <div class="unit on"><div class="screen" id="odScreen">
@@ -747,29 +764,29 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/tune.png);--s:26px"></span></div><h3 data-i18n="t221">Viene apagado</h3><p data-i18n="t222">Si no tienes escáner, nada cambia. Pruébalo antes con el auto simulado en Ajustes → Tu vehículo.</p></div>
 </div>
 <div class="themes">
-<figure class="rv"><img alt="Panel del vehículo de StradaOS con medidores, alertas y códigos" data-i18n-src="img/obd-panel" height="900" loading="lazy" src="img/obd-panel-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/thermostat.png);--s:18px"></span><span data-i18n="t223">El panel con alertas y un código de falla, encima del tema</span></figcaption></figure>
-<figure class="rv" style="--d:.1s"><img alt="Guía del escáner OBD-II dentro de StradaOS" data-i18n-src="img/obd-guia" height="900" loading="lazy" src="img/obd-guia-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/description.png);--s:18px"></span><span data-i18n="t224">La guía del escáner, dentro de la app y sin internet</span></figcaption></figure>
+<figure class="rv"><img alt="Panel del vehículo de Crux con medidores, alertas y códigos" data-i18n-src="img/obd-panel" height="900" loading="lazy" src="img/obd-panel-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/thermostat.png);--s:18px"></span><span data-i18n="t223">El panel con alertas y un código de falla, encima del tema</span></figcaption></figure>
+<figure class="rv" style="--d:.1s"><img alt="Guía del escáner OBD-II dentro de Crux" data-i18n-src="img/obd-guia" height="900" loading="lazy" src="img/obd-guia-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/description.png);--s:18px"></span><span data-i18n="t224">La guía del escáner, dentro de la app y sin internet</span></figcaption></figure>
 </div>
 <p class="hint" data-i18n="t225">Necesitas un escáner ELM327 con Bluetooth clásico, Wi-Fi o cable USB. Los que son solo BLE (Bluetooth Low Energy) no funcionan.</p>
 </div>
 </section>
-<!-- ================= STRADAOS LINK (2.44) ================= -->
+<!-- ================= CRUX LINK ================= -->
 <section id="link">
 <div class="wrap">
 <div class="center rv">
-<span class="kicker" data-i18n="t248">Nuevo · StradaOS Link</span>
+<span class="kicker" data-i18n="t248">Espejo inalámbrico · Crux Link</span>
 <h2 data-i18n="t249">La pantalla de tu celular,<br/><em class="hl">en la del carro.</em></h2>
-<p class="sub" data-i18n="t250">Con la app gratis StradaOS Link, lo que ves en tu celular sale en un panel de StradaOS, encima de cualquier tema: Google Maps, Waze, tu música y más. Sin cables y sin gastar datos.</p>
+<p class="sub" data-i18n="t250">Con la app gratis de enlace, lo que ves en tu celular sale en un panel de Crux, encima de cualquier tema: Google Maps, Waze, tu música y más. Sin cables y sin gastar datos.</p>
 </div>
 <div class="feats obd-feats">
-<div class="feat rv"><div class="ico"><span class="mi" style="--i:url(ic/phone_iphone.png);--s:26px"></span></div><h3 data-i18n="t251">1 · Instala StradaOS Link</h3><p data-i18n="t252">En tu celular (Android 5 o más nuevo). Es gratis y sin publicidad.</p></div>
+<div class="feat rv"><div class="ico"><span class="mi" style="--i:url(ic/phone_iphone.png);--s:26px"></span></div><h3 data-i18n="t251">1 · Instala la app Link</h3><p data-i18n="t252">En tu celular (Android 5 o más nuevo). Es gratis y sin publicidad.</p></div>
 <div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/public.png);--s:26px"></span></div><h3 data-i18n="t253">2 · Conecta la pantalla a tu celular</h3><p data-i18n="t254">Enciende el punto de acceso Wi-Fi del celular y conecta la pantalla del carro. No necesita internet: la imagen viaja directo entre los dos.</p></div>
-<div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/touch_app.png);--s:26px"></span></div><h3 data-i18n="t255">3 · Desliza «Comenzar» en la app</h3><p data-i18n="t256">Antes, en StradaOS enciende Ajustes → Conexión → Pantalla del celular. Al conectarse, el panel se abre solo.</p></div>
+<div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/touch_app.png);--s:26px"></span></div><h3 data-i18n="t255">3 · Desliza «Comenzar» en la app</h3><p data-i18n="t256">Antes, en Crux enciende Ajustes → Conexión → Pantalla del celular. Al conectarse, el panel se abre solo.</p></div>
 </div>
 <div class="center rv" style="margin-top:26px">
-<a class="btn btn-a btn-dl" href="https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk"><span class="mi" style="--i:url(ic/download.png);--s:24px"></span><span class="tx"><span data-i18n="t257">Descargar StradaOS Link</span><span class="dl-meta" data-i18n="t258">APK para el celular · Android 5 o más nuevo</span></span></a>
+<a class="btn btn-a btn-dl" href="https://github.com/nothanks91/Crux/releases/latest"><span class="mi" style="--i:url(ic/download.png);--s:24px"></span><span class="tx"><span data-i18n="t257">Descargar Crux y complementos</span><span class="dl-meta" data-i18n="t258">Releases oficiales · Android 4.1+ / Link Android 5+</span></span></a>
 </div>
-<p class="hint" data-i18n="t259">Por ahora la pantalla del celular solo se ve: el control táctil llega en una próxima versión. El sonido sale por el Bluetooth del carro. Mientras manejas, úsala solo para mapas, música y llamadas.</p>
+<p class="hint" data-i18n="t259">Incluye control táctil desde la pantalla del carro (Android 7+) y giro horizontal con Link 1.1+. El sonido sale por el Bluetooth del carro. Úsala solo para mapas, música y llamadas.</p>
 </div>
 </section>
 <!-- ================= NAVEGACIÓN GUIADA (2.23) ================= -->
@@ -778,7 +795,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="center rv">
 <span class="kicker" data-i18n="t226">Navegación guiada</span>
 <h2 data-i18n="t227">Te lleva paso a paso,<br/><em class="hl">aunque no haya señal.</em></h2>
-<p class="sub" data-i18n="t228">Toca «Ir a…», elige el destino y StradaOS te guía con voz sobre el mapa. Descarga el mapa de tu país desde la app y las calles se siguen viendo sin internet.</p>
+<p class="sub" data-i18n="t228">Toca «Ir a…», elige el destino y Crux te guía con voz sobre el mapa. Descarga el mapa de tu país desde la app y navega con rutas A* y carriles sin internet.</p>
 </div>
 <div class="demo-wrap rv">
 <div class="unit on"><div class="screen" id="nvScreen">
@@ -799,7 +816,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/wifi_off.png);--s:26px"></span></div><h3 data-i18n="t235">Sin internet</h3><p data-i18n="t236">Con el mapa descargado, ves las calles en cualquier parte y la ruta se calcula de forma aproximada, sin señal.</p></div>
 </div>
 <div class="themes">
-<figure class="rv"><img alt="Ruta guiada en la pantalla de inicio de StradaOS" data-i18n-src="img/nav-guiada" height="900" loading="lazy" src="img/nav-guiada-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/navigation.png);--s:18px"></span><span data-i18n="t237">La ruta y el próximo giro, en el inicio</span></figcaption></figure>
+<figure class="rv"><img alt="Ruta guiada en la pantalla de inicio de Crux" data-i18n-src="img/nav-guiada" height="900" loading="lazy" src="img/nav-guiada-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/navigation.png);--s:18px"></span><span data-i18n="t237">La ruta y el próximo giro, en el inicio</span></figcaption></figure>
 <figure class="rv" style="--d:.1s"><img alt="Ruta guiada con el tema Aurora en modo solo mapa" data-i18n-src="img/nav-solomapa" height="900" loading="lazy" src="img/nav-solomapa-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/map.png);--s:18px"></span><span data-i18n="t238">Con Aurora, la ruta en el modo «solo mapa»</span></figcaption></figure>
 </div>
 <p class="hint" data-i18n="t239">Viene apagada: actívala en Ajustes → Mapa y clima. ¿Prefieres Waze o Google Maps? El botón del mapa los sigue abriendo.</p>
@@ -817,15 +834,16 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <li class="rv" data-i18n="t104"><b>Descarga el APK</b><span>Desde esta página o desde GitHub. Pesa alrededor de 1,5 MB.</span></li>
 <li class="rv" data-i18n="t105"><b>Pásalo a la pantalla</b><span>Cópialo a una memoria USB y, en la pantalla, muévelo a la <b>memoria interna</b> con el explorador de archivos. Muchas radios no instalan directo desde la USB.</span></li>
 <li class="rv" data-i18n="t106"><b>Permite la instalación</b><span>En la pantalla: Ajustes → Seguridad → <b>Orígenes desconocidos</b>.</span></li>
-<li class="rv" data-i18n="t107"><b>Instálala y hazla tu inicio</b><span>Toca el APK, instala, presiona el botón de Inicio y elige <b>StradaOS → Siempre</b>.</span></li>
+<li class="rv" data-i18n="t107"><b>Instálala y hazla tu inicio</b><span>Toca el APK, instala, presiona el botón de Inicio y elige <b>Crux → Siempre</b>.</span></li>
 <li class="rv" data-i18n="t108"><b>Sigue el asistente</b><span>Tu nombre, tu carro, tu color y tu foto. Listo para rodar.</span></li>
 </ol>
 <div class="qr-card rv">
 <span class="kicker" data-i18n="t109" style="margin:0">Desde el celular</span>
 <h3 data-i18n="t110" style="font-size:22px;margin-top:6px">Escanea y descarga</h3>
 <div class="qr"><img alt="Código QR de descarga" height="172" src="img/qr-descarga.svg" width="172"/></div>
-<a class="btn btn-a" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest" style="width:100%"><span class="mi" style="--i:url(ic/download.png);--s:20px"></span><span data-i18n="t111">Descargar APK</span></a>
-<div class="tip" data-i18n="t112"><b>¿Qué Android tiene de verdad tu pantalla?</b> Después de instalar, mira en StradaOS → Ajustes → Acerca de el número de API. API 17 = Android 4.2, aunque la caja diga otra cosa.</div>
+<a class="btn btn-a" data-dl="" href="https://github.com/nothanks91/Crux/releases/latest" style="width:100%"><span class="mi" style="--i:url(ic/download.png);--s:20px"></span><span data-i18n="t111">Descargar APK</span></a>
+<a class="btn btn-g" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/nothanks91/Crux" rel="noopener" style="width:100%;margin-top:10px" target="_blank"><span class="mi" style="--i:url(ic/system_update.png);--s:20px"></span><span data-i18n="t276">Instalar con Obtainium</span></a>
+<div class="tip" data-i18n="t112"><b>¿Qué Android tiene de verdad tu pantalla?</b> Después de instalar, mira en Crux → Ajustes → Acerca de el número de API. API 17 = Android 4.2, aunque la caja diga otra cosa.</div>
 </div>
 </div>
 </div>
@@ -844,7 +862,7 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="rv" data-i18n="t118" style="--d:.1s"><small>Probada en</small><b>Android 4.2 · Autochips AC8227 · 1024×600</b></div>
 <div class="rv" data-i18n="t119" style="--d:.15s"><small>Requiere</small><b>Nada de root ni flasheo</b></div>
 </div>
-<div class="center rv" style="margin-top:26px"><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS/issues/new/choose" rel="noopener" target="_blank"><span class="mi" style="--i:url(ic/bug_report.png);--s:20px"></span><span data-i18n="t120">Reportar mi pantalla o un problema</span></a></div>
+<div class="center rv" style="margin-top:26px"><a class="btn btn-g" href="https://github.com/nothanks91/Crux/issues/new/choose" rel="noopener" target="_blank"><span class="mi" style="--i:url(ic/bug_report.png);--s:20px"></span><span data-i18n="t120">Reportar mi pantalla o un problema</span></a></div>
 </div>
 </section>
 <!-- ================= PREGUNTAS ================= -->
@@ -852,30 +870,30 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <div class="wrap">
 <div class="center rv"><span class="kicker" data-i18n="t121">Preguntas frecuentes</span><h2 data-i18n="t122">Lo que <em class="hl">todos preguntan.</em></h2></div>
 <div class="faq">
-<details class="rv"><summary data-i18n="t123">¿Es gratis de verdad?</summary><div class="ans" data-i18n="t124">Sí. Sin anuncios, sin versión «pro», sin cuentas. Es código abierto bajo licencia GPL-3.0. Si quieres, puedes apoyar con un café, pero no es obligatorio.</div></details>
+<details class="rv"><summary data-i18n="t123">¿Es gratis de verdad?</summary><div class="ans" data-i18n="t124">Sí. 100% gratis, sin anuncios, sin versión «pro», sin cuentas y con los 9 temas desbloqueados. Es código abierto bajo licencia GPL-3.0.</div></details>
 <details class="rv"><summary data-i18n="t240">¿Qué escáner OBD-II necesito?</summary><div class="ans" data-i18n="t241">Uno ELM327 con <b>Bluetooth clásico</b> (también dice SPP, 2.0 o 3.0) o con Wi-Fi, como el Vgate iCar Pro Bluetooth 3.0, el Veepeak Mini Bluetooth o los OBDLink LX y MX+. Si el Bluetooth de tu pantalla no ve el escáner (pasa en muchas FYT), sirve uno de <b>cable USB</b> con chip CH340, FTDI, PL2303 o CP2102. Los que son <b>solo BLE</b> o «solo para iPhone» no funcionan. Se conecta en el puerto OBD, casi siempre debajo del volante. La guía de Ajustes → Tu vehículo → Escáner OBD-II te explica todo paso a paso.</div></details>
-<details class="rv"><summary data-i18n="t189">¿Por qué se llama StradaOS si no es un sistema operativo?</summary><div class="ans" data-i18n="t190">Porque el «OS» es de <b>Open Source</b>: código abierto. StradaOS es un launcher: no reemplaza Android ni toca el sistema, solo cambia lo que ves en la pantalla del carro. Y «Strada» significa «camino» en italiano. Un launcher libre para el camino.</div></details>
-<details class="rv"><summary data-i18n="t183">Al encender sale el menú de fábrica, no StradaOS</summary><div class="ans" data-i18n="t184">StradaOS es un launcher, pero hay que fijarlo como pantalla de inicio una vez. Desde la versión 2.10.1 StradaOS te avisa: toca <b>«Fijar ahora»</b>, elige <b>StradaOS</b> y luego <b>«Siempre»</b>. También está en Ajustes → Sistema → Pantalla de inicio. Si tu pantalla siempre vuelve a su menú de fábrica al encender, activa ahí mismo <b>«Abrir StradaOS al encender»</b>.</div></details>
-<details class="rv"><summary data-i18n="t185">La música Bluetooth se corta cuando salgo de la app Bluetooth</summary><div class="ans" data-i18n="t186">Sal de la app Bluetooth con el botón <b>Inicio</b> (la casita), no con Atrás: Atrás cierra la app de fábrica y con ella la música. Para ver la canción en el inicio en Android 5 o más nuevo, activa en StradaOS → Ajustes → Música <b>«Música de cualquier app»</b> y dale acceso a notificaciones. No hace falta conectar el celular por USB: el cable solo se usa para Android Auto.</div></details>
-<details class="rv"><summary data-i18n="t187">StradaOS va lento en mi pantalla</summary><div class="ans" data-i18n="t188">Casi siempre es el procesador o la poca memoria de la pantalla. Apaga el mapa en vivo en Ajustes → Mapa y clima → <b>Rendimiento</b>: el inicio queda mucho más liviano y el velocímetro sigue funcionando. Si sigue lento, cuéntanos el modelo de tu pantalla y su versión de Android (Ajustes → Acerca de).</div></details>
+<details class="rv"><summary data-i18n="t189">¿Cómo se relaciona Crux con StradaOS?</summary><div class="ans" data-i18n="t190">Crux es una continuación libre e independiente (GPL-3.0) basada en <b>StradaOS</b> de <code>lordnordic-debug</code>. Desbloquea los 9 temas e incorpora visión ADAS en Java puro, navegación offline A* con carriles, 16 idiomas y el compañero multirreligioso opcional. No reemplaza Android ni toca el sistema.</div></details>
+<details class="rv"><summary data-i18n="t183">Al encender sale el menú de fábrica, no Crux</summary><div class="ans" data-i18n="t184">Crux es un launcher, pero hay que fijarlo como pantalla de inicio una vez. Toca <b>«Fijar ahora»</b>, elige <b>Crux</b> y luego <b>«Siempre»</b>. También está en Ajustes → Sistema → Pantalla de inicio. Si tu pantalla siempre vuelve a su menú de fábrica al encender, activa ahí mismo <b>«Abrir Crux al encender»</b>.</div></details>
+<details class="rv"><summary data-i18n="t185">La música Bluetooth se corta cuando salgo de la app Bluetooth</summary><div class="ans" data-i18n="t186">Sal de la app Bluetooth con el botón <b>Inicio</b> (la casita), no con Atrás: Atrás cierra la app de fábrica y con ella la música. Para ver la canción en el inicio en Android 5 o más nuevo, activa en Crux → Ajustes → Música <b>«Música de cualquier app»</b> y dale acceso a notificaciones. No hace falta conectar el celular por USB: el cable solo se usa para Android Auto.</div></details>
+<details class="rv"><summary data-i18n="t187">Crux va lento en mi pantalla</summary><div class="ans" data-i18n="t188">Casi siempre es el procesador o la poca memoria de la pantalla. Apaga el mapa en vivo en Ajustes → Mapa y clima → <b>Rendimiento</b>: el inicio queda mucho más liviano y el velocímetro sigue funcionando. Si sigue lento, cuéntanos el modelo de tu pantalla y su versión de Android (Ajustes → Acerca de).</div></details>
 <details class="rv"><summary data-i18n="t125">¿Le hace algo al sistema de mi pantalla?</summary><div class="ans" data-i18n="t126">No. Se instala como cualquier app y solo reemplaza la pantalla de inicio. No necesita root ni flashear nada. Si la desinstalas, tu pantalla vuelve a estar como antes.</div></details>
-<details class="rv"><summary data-i18n="t127">Mi pantalla dice Android 6, ¿por qué no instalan las apps?</summary><div class="ans" data-i18n="t128">Muchas pantallas muestran una versión falsa. Instala StradaOS y mira en Ajustes → Acerca de el número de API: la API 17 equivale a Android 4.2.</div></details>
+<details class="rv"><summary data-i18n="t127">Mi pantalla dice Android 6, ¿por qué no instalan las apps?</summary><div class="ans" data-i18n="t128">Muchas pantallas muestran una versión falsa. Instala Crux y mira en Ajustes → Acerca de el número de API: la API 17 equivale a Android 4.2.</div></details>
 <details class="rv"><summary data-i18n="t129">¿Hace que vuelva a funcionar la Play Store?</summary><div class="ans" data-i18n="t130">No, Google dejó de dar soporte a esas versiones. La solución es Android Auto: las apps (Maps, Waze, Spotify, WhatsApp) corren en tu celular y se ven en la pantalla.</div></details>
-<details class="rv"><summary data-i18n="t131">El celular dice «Ninguna aplic. funciona con este accesorio USB»</summary><div class="ans" data-i18n="t132">Lo causa la app de espejo de fábrica (EasyConnection/CarbitLink), que toma el USB primero. Ve a Ajustes → Aplicaciones → EasyConnection → Borrar datos, apaga y enciende el carro, y elige Open Headunit → Usar siempre. También está explicado dentro de StradaOS → Ajustes → Conexión.</div></details>
-<details class="rv"><summary data-i18n="t133">La música Bluetooth no suena hasta que abro la app de Bluetooth</summary><div class="ans" data-i18n="t134">Pasa en muchas pantallas chinas. StradaOS lo arregla: en pantallas Clinkway/Autochips cambia el audio a Bluetooth solo, apenas el celular empieza a sonar. En otras marcas, activa en Ajustes → Música → Audio Bluetooth la opción «Abrir la app de música Bluetooth al conectar el celular».</div></details>
+<details class="rv"><summary data-i18n="t131">El celular dice «Ninguna aplic. funciona con este accesorio USB»</summary><div class="ans" data-i18n="t132">Lo causa la app de espejo de fábrica (EasyConnection/CarbitLink), que toma el USB primero. Ve a Ajustes → Aplicaciones → EasyConnection → Borrar datos, apaga y enciende el carro, y elige Open Headunit → Usar siempre. También está explicado dentro de Crux → Ajustes → Conexión.</div></details>
+<details class="rv"><summary data-i18n="t133">La música Bluetooth no suena hasta que abro la app de Bluetooth</summary><div class="ans" data-i18n="t134">Pasa en muchas pantallas chinas. Crux lo arregla: en pantallas Clinkway/Autochips cambia el audio a Bluetooth solo, apenas el celular empieza a sonar. En otras marcas, activa en Ajustes → Música → Audio Bluetooth la opción «Abrir la app de música Bluetooth al conectar el celular».</div></details>
 <details class="rv"><summary data-i18n="t135">¿Puedo tener CarPlay sin adaptador?</summary><div class="ans" data-i18n="t136">No. Apple exige un chip de autenticación dentro del equipo. Si tu pantalla trae CarPlay o usas un adaptador CarPlay USB, el botón CarPlay abre su app.</div></details>
-<details class="rv"><summary data-i18n="t137">El mapa no carga</summary><div class="ans" data-i18n="t138">Necesita internet, por ejemplo el punto de acceso de tu celular. En Android 4.x algunos servidores de mapas rechazan la conexión segura y StradaOS prueba varios automáticamente. Deja presionado el mapa para ver el diagnóstico.</div></details>
-<details class="rv"><summary data-i18n="t139">¿Qué datos recoge?</summary><div class="ans" data-i18n="t140">Ninguno. No hay cuentas, anuncios ni analíticas. Tu ubicación se usa solo dentro de la pantalla para el mapa, el velocímetro y el clima. <a class="acc" href="https://github.com/lordnordic-debug/StradaOS/blob/main/PRIVACY.md" rel="noopener" target="_blank">Lee la política de privacidad</a>.</div></details>
+<details class="rv"><summary data-i18n="t137">El mapa no carga</summary><div class="ans" data-i18n="t138">Necesita internet o un mapa offline <code>.map</code> descargado desde la app. En Android 4.x algunos servidores de mapas rechazan la conexión segura y Crux prueba varios automáticamente. Deja presionado el mapa para ver el diagnóstico.</div></details>
+<details class="rv"><summary data-i18n="t139">¿Qué datos recoge?</summary><div class="ans" data-i18n="t140">Ninguno. No hay cuentas, anuncios ni analíticas. Tu ubicación se usa solo dentro de la pantalla para el mapa, el velocímetro y el clima. <a class="acc" href="https://github.com/nothanks91/Crux/blob/main/PRIVACY.md" rel="noopener" target="_blank">Lee la política de privacidad</a>.</div></details>
 </div>
 </div>
 </section>
 <!-- ================= APOYO ================= -->
 <section id="apoyar">
 <div class="wrap">
-<div class="center rv"><span class="kicker" data-i18n="t141">Ayúdanos a crecer</span><h2 data-i18n="t142">Gratis para ti.<br/><em class="hl">Hecho con cariño.</em></h2><p class="sub" data-i18n="t143">StradaOS lo hace una sola persona en su tiempo libre. Cualquiera de estas cosas ayuda muchísimo:</p></div>
+<div class="center rv"><span class="kicker" data-i18n="t141">Ayúdanos a crecer</span><h2 data-i18n="t142">Gratis para ti.<br/><em class="hl">Código abierto para todos.</em></h2><p class="sub" data-i18n="t143">Crux es un proyecto abierto y gratuito para conductores de todo el mundo. Cualquiera de estas acciones ayuda muchísimo:</p></div>
 <div class="support">
-<div class="sup rv"><h3><span class="mi" style="--i:url(ic/star.png);--s:24px;color:#F5B800"></span><span data-i18n="t144">Dale una estrella</span></h3><p data-i18n="t145">Es gratis, toma dos segundos y ayuda a que más gente lo encuentre en GitHub.</p><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><span data-i18n="t146">⭐ Estrella en GitHub</span> <span data-stars-n=""></span></a></div>
-<div class="sup rv" style="--d:.06s"><h3><span class="mi" style="--i:url(ic/volunteer_activism.png);--s:24px;color:var(--a)"></span><span data-i18n="t147">Invítame un café</span></h3><p data-i18n="t148">Con tarjeta o PayPal, sin crear cuenta. Ayuda a probar StradaOS en más pantallas.</p><a class="btn btn-a" data-i18n="t149" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank">☕ Apoyar en Ko-fi</a><a class="btn btn-g btn-s" href="https://github.com/sponsors/lordnordic-debug" rel="noopener" target="_blank">💖 GitHub Sponsors</a></div>
+<div class="sup rv"><h3><span class="mi" style="--i:url(ic/star.png);--s:24px;color:#F5B800"></span><span data-i18n="t144">Dale una estrella</span></h3><p data-i18n="t145">Es gratis, toma dos segundos y ayuda a que más gente lo encuentre en GitHub.</p><a class="btn btn-g" href="https://github.com/nothanks91/Crux" rel="noopener" target="_blank"><span data-i18n="t146">⭐ Estrella en GitHub</span> <span data-stars-n=""></span></a></div>
+<div class="sup rv" style="--d:.06s"><h3><span class="mi" style="--i:url(ic/description.png);--s:24px;color:var(--a)"></span><span data-i18n="t147">Traduce o difunde</span></h3><p data-i18n="t148">¿Haces videos en YouTube, pruebas radios Android o hablas otro idioma? Descarga el kit de prensa o abre un issue en GitHub.</p><a class="btn btn-a" data-i18n="t149" href="press.html">📰 Kit de prensa</a><a class="btn btn-g btn-s" data-i18n="t277" href="https://github.com/nothanks91/Crux/issues" rel="noopener" target="_blank">🐛 Reportar / Traducir</a></div>
 <div class="sup rv" style="--d:.12s"><h3><span class="mi" style="--i:url(ic/favorite.png);--s:24px;color:#E8457C"></span><span data-i18n="t150">Compártelo</span></h3><p data-i18n="t151">¿Conoces a alguien con una pantalla china que no sirve para nada? Mándasela.</p><div class="share"><a class="btn btn-g btn-s" data-i18n="t152" id="shWa" rel="noopener" target="_blank">WhatsApp</a><a class="btn btn-g btn-s" data-i18n="t153" id="shFb" rel="noopener" target="_blank">Facebook</a><button class="btn btn-g btn-s" data-i18n="t154" id="shCp">Copiar enlace</button></div></div>
 </div>
 </div>
@@ -883,12 +901,12 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <!-- ================= CIERRE ================= -->
 <section class="final">
 <div class="wrap rv">
-<img alt="StradaOS" class="lg" src="img/logo-192.png"/>
+<img alt="Crux" class="lg" src="img/logo-192.png"/>
 <h2 data-i18n="t155">Dale una segunda vida<br/>a tu pantalla <em class="hl">hoy.</em></h2>
 <p class="sub" data-i18n="t156" style="margin:16px auto 0">Descárgala, pruébala y, si no te convence, la quitas en un minuto. No tienes nada que perder.</p>
 <div class="cta">
-<a class="btn btn-a btn-dl" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><span class="mi" style="--i:url(ic/download.png);--s:24px"></span><span class="tx"><span data-i18n="t157">Descargar StradaOS</span><span class="dl-meta" data-dlmeta="">APK · alrededor de 1,5 MB</span></span></a>
-<a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><span class="mi" style="--i:url(ic/code.png);--s:20px"></span><span data-i18n="t158">Ver el código</span></a>
+<a class="btn btn-a btn-dl" data-dl="" href="https://github.com/nothanks91/Crux/releases/latest"><span class="mi" style="--i:url(ic/download.png);--s:24px"></span><span class="tx"><span data-i18n="t157">Descargar Crux</span><span class="dl-meta" data-dlmeta="">APK · Android 4.1+</span></span></a>
+<a class="btn btn-g" href="https://github.com/nothanks91/Crux" rel="noopener" target="_blank"><span class="mi" style="--i:url(ic/code.png);--s:20px"></span><span data-i18n="t158">Ver el código</span></a>
 </div>
 </div>
 </section>
@@ -896,17 +914,17 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <footer>
 <div class="wrap">
 <div class="row">
-<a class="brand" href="#"><img alt="" src="img/logo-192.png"/><span data-i18n="t159">StradaOS</span></a>
+<a class="brand" href="#"><img alt="" src="img/logo-192.png"/><span data-i18n="t159">Crux</span></a>
 <nav data-i18n="t160">
-<a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank">GitHub</a>
-<a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener" target="_blank">Versiones</a>
-<a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener" target="_blank">Reportar un problema</a>
-<a href="https://github.com/lordnordic-debug/StradaOS/blob/main/PRIVACY.md" rel="noopener" target="_blank">Privacidad</a>
-<a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank">Ko-fi</a>
+<a href="https://github.com/nothanks91/Crux" rel="noopener" target="_blank">GitHub</a>
+<a href="https://github.com/nothanks91/Crux/releases" rel="noopener" target="_blank">Versiones</a>
+<a href="https://github.com/nothanks91/Crux/issues" rel="noopener" target="_blank">Reportar un problema</a>
+<a href="https://github.com/nothanks91/Crux/blob/main/PRIVACY.md" rel="noopener" target="_blank">Privacidad</a>
+<a href="press.html">Kit de prensa</a>
 </nav>
 </div>
-<p data-i18n="t161" style="margin-top:22px">Hecho en Colombia 🇨🇴 · Licencia GPL-3.0</p>
-<p class="legal" data-i18n="t162">StradaOS es un proyecto independiente, gratuito y sin fines de lucro. No está afiliado a Google, Apple ni a ningún fabricante de vehículos o de pantallas. Android Auto es marca de Google LLC y CarPlay es marca de Apple Inc. Las pantallas de esta página son ilustraciones de la interfaz. No manipules la pantalla mientras conduces.</p>
+<p data-i18n="t161" style="margin-top:22px">Código abierto · Licencia GPL-3.0 · Basado en <a class="acc" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank">StradaOS</a></p>
+<p class="legal" data-i18n="t162">Crux es un proyecto independiente, gratuito y sin fines de lucro. No está afiliado a Google, Apple, TomTom ni a ningún fabricante de vehículos o de pantallas. Android Auto es marca de Google LLC y CarPlay es marca de Apple Inc. Las pantallas de esta página son ilustraciones de la interfaz. No manipules la pantalla mientras conduces.</p>
 </div>
 </footer>
 <div class="iab-bar" id="iabBar"><span data-i18n="t163">Estás en el navegador de</span> <span data-iabname="">Facebook</span><span data-i18n="t164">: para descargar, ábrela en tu navegador.</span><button data-i18n="t165" id="iabBarBtn">¿Cómo?</button></div>
@@ -923,16 +941,16 @@ footer .legal{margin-top:22px;font-size:12px;color:#646A73;max-width:820px}
 <a class="btn btn-a" data-i18n="t172" href="#" id="iabChrome">Abrir en Chrome</a>
 <button class="btn btn-g" data-i18n="t173" id="iabCopy">Copiar enlace</button>
 </div>
-<p data-i18n="t174" style="margin-top:14px;font-size:13px">Recuerda: StradaOS es para la <b>pantalla del carro</b>, no para el celular. Descárgala y pásala a una memoria USB.</p>
+<p data-i18n="t174" style="margin-top:14px;font-size:13px">Recuerda: Crux es para la <b>pantalla del carro</b>, no para el celular. Descárgala y pásala a una memoria USB.</p>
 <button class="skip" data-i18n="t175" id="iabSkip">Intentar descargar aquí de todos modos</button>
 </div>
 </div>
-<div class="fab" id="fab"><a class="btn btn-a" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><span class="mi" style="--i:url(ic/download.png);--s:20px"></span><span data-i18n="t176">Descargar gratis</span></a></div>
+<div class="fab" id="fab"><a class="btn btn-a" data-dl="" href="https://github.com/nothanks91/Crux/releases/latest"><span class="mi" style="--i:url(ic/download.png);--s:20px"></span><span data-i18n="t176">Descargar gratis</span></a></div>
 <script src="i18n.js"></script>
 <script defer src="demos.js"></script>
 <script>
 (function(){
-var REPO='lordnordic-debug/StradaOS', SITE='https://lordnordic-debug.github.io/StradaOS/';
+var REPO='nothanks91/Crux', SITE='https://nothanks91.github.io/Crux/';
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -992,7 +1010,7 @@ var toast=$('#hToast'),tt;
 $$('[data-t]',hu).forEach(function(el){el.addEventListener('click',function(){toast.textContent=el.dataset.t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2600)})});
 
 /* Tema, color y nombre */
-var ACC=[['StradaOS','#FE3211'],['Rojo','#E3262F'],['Naranja','#FF7A1A'],['Amarillo','#F5B800'],['Verde','#2DBE6C'],['Turquesa','#14B8B0'],['Azul','#2F7CF6'],['Morado','#8E5CF7'],['Rosa','#E8457C'],['Plata','#9AA3AF']];
+var ACC=[['Crux','#FE3211'],['Rojo','#E3262F'],['Naranja','#FF7A1A'],['Amarillo','#F5B800'],['Verde','#2DBE6C'],['Turquesa','#14B8B0'],['Azul','#2F7CF6'],['Morado','#8E5CF7'],['Rosa','#E8457C'],['Plata','#9AA3AF']];
 var sw=$('#sw'),pal=$('#palette');
 ACC.forEach(function(a,i){var b=document.createElement('button');b.style.setProperty('--c',a[1]);b.title=a[0];b.setAttribute('aria-label',a[0]);if(!i)b.className='on';
  b.addEventListener('click',function(){$$('button',sw).forEach(function(x){x.classList.remove('on')});b.classList.add('on');hu.style.setProperty('--hua',a[1])});sw.appendChild(b);
@@ -1048,7 +1066,5 @@ j('https://api.github.com/repos/'+REPO+'/releases/latest').then(function(r){
 j('https://api.github.com/repos/'+REPO).then(function(r){var n=r.stargazers_count||0;if(n>0){$$('[data-stars]').forEach(function(s){s.textContent=n});$$('[data-stars-n]').forEach(function(s){s.textContent='· '+n})}}).catch(function(){});
 })();
 </script>
-<script>/* el paquete de 8 USD aparece solo cuando hay dos o más temas de pago */
-if(document.querySelectorAll('.tcard .tb.soon').length>1){var tp=document.querySelector('.tpack');if(tp)tp.hidden=false}</script>
 </body>
 </html>

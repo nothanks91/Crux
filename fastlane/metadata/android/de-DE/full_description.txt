@@ -1,0 +1,11 @@
+<p><b>Crux</b> (basierend auf <b>StradaOS</b> von lordnordic-debug) ist ein kostenloser, werbefreier Open-Source-Launcher (GPL-3.0) für Android-Autoradios (Android 4.1+ bis 17) ohne Root oder Flashen.</p>
+<p><b>Highlights in Crux</b></p>
+<ul>
+<li><b>Offline-Navigation &amp; Karten:</b> Länderkarten (<code>.map</code>, mapsforge) in der App laden für Offline-A*-Routing, Spurführung, Alternativrouten, TTS-Sprachansagen, Offline-Blitzerwarnung und optionalen TomTom-Verkehr.</li>
+<li><b>ADAS-Fahrassistenz in reinem Java:</b> USB-UVC-Dashcams, Camera/Camera2 oder Simulationsmodus. Kamera-, 3D-Straßen- und 2.5D-Reality-Ansicht mit FCW-, LDW- (&ge; 45 km/h), Fußgänger- und Ampelwarnungen.</li>
+<li><b>OBD-II &amp; Fahrzeugdaten:</b> ELM327 per klassischem Bluetooth, Wi-Fi oder USB mit Live-Anzeigen, Diagrammen, Sprachwarnungen, DTC-Fehlercode-Leser sowie FYT/HCN-Integration.</li>
+<li><b>9 freigeschaltete Designs:</b> Classic, Afnon (Emerald Night), Aurora, Cobalto, Faro, Carbono, Premium Cards, Sport Cockpit und Mirage Glass kostenlos enthalten.</li>
+<li><b>Optionaler Multi-Faith-Begleiter (standardmäßig aus):</b> Islam, Christentum, Judentum, Hinduismus und Sikhismus.</li>
+<li><b>16 Sprachen &amp; USB-Backup:</b> Crux Link Spiegelung, Android Auto &amp; CarPlay Schnellstart, Bluetooth-Cover und USB-Datensicherung.</li>
+</ul>
+<p>Kostenlos, ohne Werbung und ohne Tracking. Open Source unter GNU GPL v3.0.</p>
