@@ -1,0 +1,29 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: May use Esri map tiles, BigDataCloud (city name), or optional user-configured TomTom traffic when free servers do not respond.
+Categories:
+  - Navigation
+  - System
+License: GPL-3.0-only
+AuthorName: nothanks91
+SourceCode: https://github.com/nothanks91/Crux
+IssueTracker: https://github.com/nothanks91/Crux/issues
+Changelog: https://github.com/nothanks91/Crux/releases
+
+AutoName: Crux
+
+RepoType: git
+Repo: https://github.com/nothanks91/Crux.git
+
+Builds:
+  - versionName: 3.5.0
+    versionCode: 67
+    commit: v3.5.0-fdroid
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+-fdroid$
+CurrentVersion: 3.5.0
+CurrentVersionCode: 67

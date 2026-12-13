@@ -1,1 +1,1 @@
-Head unit launcher based on StradaOS with navigation, traffic & faith companion
+Car head unit launcher with offline maps, ADAS vision, OBD-II & 7 free themes

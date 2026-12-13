@@ -1,1 +1,4 @@
-Weather without internet using the last saved forecast. With Android Auto or CarPlay playing, ▶ no longer starts other music on top. When the phone connects over Bluetooth, it returns to home on Android 5+.
+- Streamlined Settings into 7 clean tabs (Display, Map & Alerts, ADAS, Car & OBD, Media & Phone, System, Faith)
+- Synced upstream StradaOS v2.47.0-v2.50.0: custom day/night map styles, cross-street pills, live OSM speed limits & road alerts, Low car position across all themes, FYT & Topway Bluetooth music support, and Android 14 GPS fixes
+- ADAS Vision with live USB dashcam support (UVC & XUFS), 3D Road & Reality modes
+- Pure FOSS F-Droid build configuration

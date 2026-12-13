@@ -2,25 +2,19 @@ plugins {
     id 'com.android.application'
 }
 
-// Release signing: taken from environment variables (GitHub Actions). Without them, the release APK
-// stays unsigned (required for F-Droid, which signs with its own key).
+// F-Droid branch: pure FOSS build (no Google Play Billing dependency).
 def ksPath = System.getenv('CRUX_KEYSTORE') ?: System.getenv('STRADAOS_KEYSTORE')
-
-// Versión de Google Play: se compila SOLO con -Pplay (play.yml: bundleRelease -Pplay para Play, assembleDebug -Pplay para la
-// «StradaOS Play Prueba»). Sin -Pplay todo queda exactamente como antes: GitHub, F-Droid y todos los workflows no cambian.
-// Play pide targetSdk 36 y la librería de cobro de Google (minSdk 23); las pantallas Android 4.x siguen con la versión de GitHub.
-def play = project.hasProperty('play')
 
 android {
     namespace 'com.crux.launcher'
-    compileSdk play ? 36 : 35
+    compileSdk 35
 
     defaultConfig {
         applicationId 'com.crux.launcher'
         // Android 4.1+: supports revivable legacy head units as well as modern screens.
-        minSdk play ? 23 : 16
-        // 28 intentionally: preserves proven behavior across old and modern head units (Play requires 36).
-        targetSdk play ? 36 : 28
+        minSdk 16
+        // 28 intentionally: preserves proven behavior across old and modern head units.
+        targetSdk 28
         versionCode 67
         versionName '3.5.0'
         manifestPlaceholders = [appLabel: 'Crux']
@@ -48,19 +42,13 @@ android {
         debug {
             applicationIdSuffix '.debug'
             versionNameSuffix '-beta'
-            manifestPlaceholders = [appLabel: play ? 'Crux Play Beta' : 'Crux Beta']
+            manifestPlaceholders = [appLabel: 'Crux Beta']
             if (ksPath) signingConfig signingConfigs.release
         }
     }
 
-    // Canal.java dice en qué versión se está (GitHub o Play); el manifiesto de Play se mezcla encima del principal
-    // (quita lo que Play no permite y agrega lo que pide targetSdk 36).
     sourceSets {
-        main.java.srcDirs += play ? 'src/play/java' : 'src/github/java'
-        if (play) {
-            release.manifest.srcFile 'src/play/AndroidManifest.xml'
-            debug.manifest.srcFile 'src/play/AndroidManifest.xml'
-        }
+        main.java.srcDirs += 'src/github/java'
     }
 
     compileOptions {
@@ -81,7 +69,7 @@ android {
 
     applicationVariants.configureEach { variant ->
         variant.outputs.configureEach {
-            outputFileName = play ? "Crux-Play-${variant.versionName}.apk" : "Crux-${variant.versionName}.apk"
+            outputFileName = "Crux-${variant.versionName}.apk"
         }
     }
 }
@@ -118,9 +106,5 @@ def legacyJar = tasks.register('legacyRcJar', Jar) {
 tasks.named('preBuild') { dependsOn legacyJar }
 
 dependencies {
-    if (play) {
-        implementation 'com.android.billingclient:billing:9.1.0'
-        implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
-    }
     implementation files(layout.buildDirectory.file('intermediates/hiddenapi/crux-legacy-rc.jar')).builtBy(legacyJar)
 }

@@ -1,14 +1,11 @@
-<p><b>Crux</b> (based on <b>StradaOS</b> by lordnordic-debug) is a free, ad-free, open-source launcher for Android car head units (Android 4.1+, under 1 MB) that replaces generic factory menus without flashing or modifying the system.</p>
-<p><b>Highlights in Crux</b></p>
+<p><b>Crux</b> (based on <b>StradaOS</b> by lordnordic-debug) is a free, ad-free, open-source launcher for Android car head units (Android 4.1+, zero external dependencies) that replaces sluggish factory menus without flashing or modifying the system.</p>
+<p><b>Key Features</b></p>
 <ul>
-<li><b>Modular Multi-Religion Faith Companion:</b> Toggle between <b>Off</b> (zero overhead), <b>Islam</b> (prayer times, Hijri date, Iftar/Suhoor, Qibla compass, Safar Qasr, Du'a al-Safar &amp; 16 Quran Radio stations), <b>Christianity</b>, <b>Judaism</b> (Zmanim, Hebrew calendar, Jerusalem compass, Tefilat HaDerech), <b>Hinduism</b> (Panchang, Tithi, Shubh Yatra), and <b>Sikhism</b> (Nanakshahi, Nitnem, Ardas, Gurbani Radio) — with top-bar and/or home card countdown options.</li>
-<li><b>Built-in Live Turn-by-Turn Navigation:</b> Integrated map search, maneuver HUD, lane guidance, route polyline, alternative routes, intermediate stops, avoid tolls/highways, arrival time toggle, and spoken TTS directions with automatic music ducking.</li>
-<li><b>Online &amp; Offline Search + A* Routing:</b> Photon, Nominatim, GPS coordinates, and local .map POI/street search (including Fuel, Health, Parking, Food, and nearby places of worship), plus offline corridor A* routing inside downloaded .map files.</li>
-<li><b>Live Traffic &amp; Driving Helpers:</b> Optional TomTom live traffic overlay, traffic-aware routing, route incident warnings, speed limit sign &amp; overspeed alert, offline speed camera alerts, GPS trip computer, parked car memory, and sunrise/sunset theme switching.</li>
-<li><b>English-Native in 14 Languages:</b> English, Spanish, Arabic, Urdu, Indonesian, Hindi, Russian, Chinese, French, German, Italian, Portuguese, Malay, and Turkish.</li>
+<li><b>7 Dashboard Themes Included Free:</b> Default, Aurora, Faro, Carbono, Premium Cards, Sport Cockpit, Cobalto, and Mirage Glass — all unlocked with customizable accents and automatic day/night switching.</li>
+<li><b>ADAS Vision (Driver Assistance):</b> Live USB dashcam (UVC &amp; proprietary XUFS/FAT32) and system camera support with Camera, 3D Road, and Reality modes, lane departure &amp; forward collision alerts, and optional Tier 2 neural object detection.</li>
+<li><b>Live &amp; Offline OpenStreetMap Navigation:</b> Turn-by-turn HUD, custom day/night map styles, street name &amp; cross-street pills, live OpenStreetMap speed limits &amp; road alerts (cameras, crossings, speed bumps, tolls, tunnels), offline .map rendering, and offline A* routing.</li>
+<li><b>OBD-II Engine Monitor &amp; Maintenance:</b> ELM327 Bluetooth/Wi-Fi telemetry, live charts, DTC fault code reader/clearer, GPS trip computer, and oil/service reminders.</li>
+<li><b>Head Unit Media &amp; Phone Integration:</b> Now-playing card with cover art (FYT, Topway, Clinkway, AVRCP, MediaSession), Android Auto / CarPlay quick launch, and wireless phone mirroring via Crux Link.</li>
+<li><b>Modular Faith Companion (Optional):</b> Off by default; supports Islam, Christianity, Judaism, Hinduism, and Sikhism with schedules, compass, and live radio.</li>
 </ul>
-<p><b>Core features from StradaOS</b></p>
-<ul>
-<li>Live and offline OpenStreetMap maps, Android Auto and CarPlay quick buttons, now-playing card with cover art, GPS speedometer gauges, weather forecast, oil/maintenance reminders, vehicle photo background removal, customizable layouts, icon packs, and USB backup/restore.</li>
-</ul>
-<p>Works on Android 4.1+. Under 1 MB. Free, no ads, open source (GPL-3.0).</p>
+<p>Works on Android 4.1+ (API 16+). Free, zero ads, no tracking, open source (GPL-3.0).</p>
