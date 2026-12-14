@@ -52,9 +52,7 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
           emulator-boot-timeout: 900
-          script: |
-            APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
-            bash .github/scripts/site_screenshots.sh "$APK"
+          script: bash .github/scripts/site_screenshots.sh
 
       - name: Commit and push updated Crux screenshots
         run: |

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-APK="${1:?Usage: site_screenshots.sh <path-to-apk>}"
+APK="${1:-$(ls app/build/outputs/apk/debug/*.apk | head -n 1)}"
 PKG="com.crux.launcher.debug"
 ACT="$PKG/com.crux.launcher.Main"
 TMP_PNG="/tmp/crux_shot.png"

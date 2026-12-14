@@ -99,16 +99,16 @@ function whenVisible(el,on,off){if(!('IntersectionObserver' in window)){on();ret
  for(var x=X0+S/2;x<X1;x+=S*2)el('path',{d:'M'+x+' '+Y0+'V'+Y1,'class':'st2'});
  for(var y=Y0;y<Y1;y+=S)el('path',{d:'M'+X0+' '+y+'H'+X1,'class':'st'});
  el('path',{d:'M-300 2300 L 2300 -300','class':'av'});el('path',{d:'M-300 2300 L 2300 -300','class':'avc'});
- // nombres de calles (Carrera = vertical, Calle = horizontal)
- var CR={'0':'Carrera 50','170':'Carrera 48','340':'Carrera 46','510':'Carrera 45','680':'Carrera 43','850':'Carrera 42','1020':'Carrera 41','1190':'Carrera 40','1360':'Carrera 39','1530':'Carrera 38'};
- var CL={'1360':'Calle 40','1190':'Calle 42','1020':'Calle 44','850':'Calle 45','680':'Calle 47','510':'Calle 49','340':'Calle 50','170':'Calle 52','0':'Calle 54'};
+ // sample street names
+ var CR={'0':'10th Ave','170':'8th Ave','340':'5th Ave','510':'4th Ave','680':'3rd Ave','850':'Oak Ave','1020':'Pine Ave','1190':'Elm Ave','1360':'2nd Ave','1530':'1st Ave'};
+ var CL={'1360':'40th St','1190':'42nd St','1020':'44th St','850':'45th St','680':'47th St','510':'49th St','340':'50th St','170':'52nd St','0':'54th St'};
  for(var k in CR){var lx=+k;for(var yy=-500;yy<2500;yy+=680){var t=el('text',{x:lx-6,y:yy,'class':'lb',transform:'rotate(-90 '+(lx-6)+' '+yy+')'});t.textContent=CR[k]}}
  for(var k in CL){var ly=+k;for(var xx=-300;xx<2500;xx+=680){var t=el('text',{x:xx,y:ly-12,'class':'lb'});t.textContent=CL[k]}}
- var pk=el('text',{x:1110,y:345,'class':'lbp'});pk.textContent='Parque';
- // ruta: puntos sobre las calles; cada tramo con su calle
+ var pk=el('text',{x:1110,y:345,'class':'lbp'});pk.textContent='Park';
+ // route waypoints
  var P=[[340,1530],[340,1020],[850,1020],[850,510],[1360,510],[1360,170],[1530,170]];
- var NAMES=['Carrera 46','Calle 44','Carrera 42','Calle 49','Carrera 39','Calle 52'];
- var DEST='Parque Explora';
+ var NAMES=['5th Ave','44th St','Oak Ave','49th St','2nd Ave','52nd St'];
+ var DEST='Central Park';
  var d='M'+P.map(function(p){return p.join(' ')}).join('L');
  el('path',{d:d,'class':'rto'});var rt=el('path',{d:d,'class':'rt'});el('path',{d:d,'class':'rtc'});
  var done=el('path',{d:'M'+P[0].join(' '),'class':'done'});
