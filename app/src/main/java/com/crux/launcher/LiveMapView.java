@@ -1061,7 +1061,7 @@ public class LiveMapView extends View {
         zFrom = zv = z0; zStart = now; lastLv = fadeLv = -1;   // el zoom, desde el que se exploraba
         backX = ox; backY = oy;
         backBr = Float.isNaN(dBr) ? 0 : ((0 - dBr) % 360 + 540) % 360 - 180;   // explorando, norte arriba
-        backCy = getHeight() / 2f;
+        backCy = focusOn ? (fT + fB) / 2f : getHeight() / 2f;
         lowY = -1;   // «Abajo»: la altura final ya; el deslizamiento lo lleva backCy
         backing = true;
         backAt = now;
@@ -1205,7 +1205,7 @@ public class LiveMapView extends View {
     private void zoomAt(int dz, float px, float py) {
         int nz = Math.max(MINZ, Math.min(maxZoom(), zoom + dz));
         if (nz == zoom) return;
-        float cx = leftInset + (getWidth() - leftInset - rightInset) / 2f, cy = getHeight() / 2f;
+        float cx = focusOn ? (fL + fR) / 2f : leftInset + (getWidth() - leftInset - rightInset) / 2f, cy = focusOn ? (fT + fB) / 2f : getHeight() / 2f;
         double k0 = 256 * s * (double) (1 << zoom), k1 = 256 * s * (double) (1 << nz);
         double wxp = eX + (px - cx) / k0, wyp = eY + (py - cy) / k0;
         eX = wxp - (px - cx) / k1; eY = wyp - (py - cy) / k1;
@@ -1420,10 +1420,10 @@ public class LiveMapView extends View {
             boolean rot = !ex && headingUp && !Float.isNaN(dBr);   // explorando: norte arriba
             float mapBr = rot ? dBr + backBr * bk : 0;             // al volver al carro, el giro también se desliza
             float cx = leftInset + (w - leftInset - rightInset) / 2f, cy = ex ? h / 2f : Nav.active != null ? (rot ? h * 0.54f : h * 0.50f) : h * 0.42f;
-            if (focusOn && !ex) {
+            if (focusOn) {
                 float fh = fB - fT;
                 cx = (fL + fR) / 2f;
-                cy = fT + (Nav.active != null ? (rot ? fh * 0.54f : fh * 0.50f) : fh * 0.46f);
+                cy = ex ? (fT + fB) / 2f : fT + (Nav.active != null ? (rot ? fh * 0.54f : fh * 0.50f) : fh * 0.46f);
             }
             // eligiendo entre varias rutas (Nav.altRoutes) todavía no se navega: el carro baja al elegir una
             // 2.47.2 (#124): también sin ruta, manejando con el mapa según tu dirección (antes solo navegando)

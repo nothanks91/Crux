@@ -72,45 +72,41 @@ public class CoverFetch {
         Net.init(c);   // TLS 1.2 y certificados actuales en Android 4.x
         Bitmap b = null;
         Throwable err = null;
-        boolean mbAnswered = false, itAnswered = false;
-        // 2.36: el diagnóstico dice qué pasó en cada paso (el 11 nov. un «no encontrada» escondía el error real)
-        String mb, it = "not tested", dzEarlyErr = null;
-        boolean dzEarly = false;
+        boolean mbAnswered = false, itAnswered = false, dzAnswered = false;
+        String mb = "not tested", it = "not tested", dz = "not tested";
         if (android.os.Build.VERSION.SDK_INT < 21) {
-            // 2.36 r2: en Android 4.x (Picanto y emuladores 4.1/4.2) MusicBrainz, Cover Art Archive (archive.org) e iTunes
-            // rechazan su cifrado y exigen https; Deezer sí lo acepta. Se prueba primero para no esperar tres fallos.
             plainUsed = false;
-            try {
-                b = deezer(t, a, dir, f);
-                dzEarly = true;
-                if (b != null) { lastInfo = title + ": downloaded from Deezer" + (plainUsed ? " (unencrypted)" : ""); return b; }
-            } catch (Throwable e) { dzEarlyErr = brief(e); }
+            try { b = deezer(t, a, dir, f); dzAnswered = true; dz = b != null ? "yes" : "no cover"; }
+            catch (Throwable e) { err = e; dz = brief(e); }
+            if (plainUsed) dz += " (unencrypted)";
+            if (b != null) { lastInfo = title + ": downloaded from Deezer" + (plainUsed ? " (unencrypted)" : ""); return b; }
         }
-        plainUsed = false;
-        try { b = musicBrainz(t, a, dir, f); mbAnswered = true; mb = b != null ? "yes" : "no cover"; }
-        catch (Throwable e) { err = e; mb = brief(e); }
-        if (plainUsed) mb += " (unencrypted)";
-        if (b != null) { lastInfo = title + ": downloaded from Cover Art Archive" + (plainUsed ? " (unencrypted)" : ""); return b; }
         plainUsed = false;
         try { b = itunes(t, a, dir, f); itAnswered = true; it = b != null ? "yes" : "no cover"; }
         catch (Throwable e) { if (err == null) err = e; it = brief(e); }
         if (plainUsed) it += " (unencrypted)";
         if (b != null) { lastInfo = title + ": downloaded from iTunes" + (plainUsed ? " (unencrypted)" : ""); return b; }
-        boolean dzAnswered = false;
-        String dz;
+
+        if (android.os.Build.VERSION.SDK_INT >= 21) {
+            plainUsed = false;
+            try { b = deezer(t, a, dir, f); dzAnswered = true; dz = b != null ? "yes" : "no cover"; }
+            catch (Throwable e) { if (err == null) err = e; dz = brief(e); }
+            if (plainUsed) dz += " (unencrypted)";
+            if (b != null) { lastInfo = title + ": downloaded from Deezer" + (plainUsed ? " (unencrypted)" : ""); return b; }
+        }
+
         plainUsed = false;
-        if (dzEarly) { dzAnswered = true; dz = "no cover"; }
-        else if (dzEarlyErr != null) dz = dzEarlyErr;
-        else try { b = deezer(t, a, dir, f); dzAnswered = true; dz = b != null ? "yes" : "no cover"; }
-        catch (Throwable e) { if (err == null) err = e; dz = brief(e); }
-        if (plainUsed) dz += " (unencrypted)";
-        if (b != null) { lastInfo = title + ": downloaded from Deezer" + (plainUsed ? " (unencrypted)" : ""); return b; }
+        try { b = musicBrainz(t, a, dir, f); mbAnswered = true; mb = b != null ? "yes" : "no cover"; }
+        catch (Throwable e) { if (err == null) err = e; mb = brief(e); }
+        if (plainUsed) mb += " (unencrypted)";
+        if (b != null) { lastInfo = title + ": downloaded from Cover Art Archive" + (plainUsed ? " (unencrypted)" : ""); return b; }
+
         if (mbAnswered && itAnswered && dzAnswered) {
             save(dir, none, new byte[0]);
-            lastInfo = title + ": not found on MusicBrainz, iTunes or Deezer";
+            lastInfo = title + ": not found on iTunes, Deezer or MusicBrainz";
             return null;
         }
-        lastInfo = title + ": failed · MusicBrainz: " + mb + " · iTunes: " + it + " · Deezer: " + dz;
+        lastInfo = title + ": failed · iTunes: " + it + " · Deezer: " + dz + " · MusicBrainz: " + mb;
         return null;
     }
 

@@ -4952,7 +4952,8 @@ public class Main extends Activity {
             }
             liveMap = new LiveMapView(Main.this, s, rad);
             liveMap.setDragExplores(true);
-            liveMap.setOwnButtons(true);
+            liveMap.setOwnButtons(false);
+            liveMap.setControlsInset(34 * s, 8 * s, 0, -1, 0);
             liveMap.setVisibility(View.VISIBLE);
             liveMap.setOnLongClickListener(new View.OnLongClickListener() {
                 public boolean onLongClick(View v) {
@@ -4965,6 +4966,13 @@ public class Main extends Activity {
             box.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
             seedLastLocation();
             return box;
+        }
+        public void setMapViewport(float l, float t, float r, float b, float H) {
+            if (liveMap == null) return;
+            liveMap.setHoleFocus(l * s, t * s, r * s, b * s);
+            liveMap.setBottomCover((H - b) * s);
+            liveMap.setControlsInset(t * s, (H - b) * s, 0, -1, 0);
+            liveMap.setAttribution((l + 6) * s, (b - 4) * s);
         }
         public View createAdasView() {
             adasHomeCard = new AdasContainerView(Main.this, true);
@@ -4983,39 +4991,43 @@ public class Main extends Activity {
         public View createMusicView(boolean compact) {
             LinearLayout card = new LinearLayout(Main.this);
             card.setOrientation(compact ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
             int p = (int) (12 * s);
-            card.setPadding(p, p, p, p);
+            card.setPadding(p, p, (int) ((compact ? 24 : 12) * s), p);
 
             playerArt = new PlayerArt(Main.this, s, asset("ic/music_note.png"));
             playerArt.setSquare(LIGHT ? 0x1F000000 : 0x2EFFFFFF, LIGHT ? 0x14000000 : 0x1AFFFFFF);
-            int artSz = (int) ((compact ? 64 : 88) * s);
+            int artSz = (int) ((compact ? 70 : 96) * s);
             card.addView(playerArt, new LinearLayout.LayoutParams(artSz, artSz));
 
             LinearLayout info = new LinearLayout(Main.this);
             info.setOrientation(LinearLayout.VERTICAL);
-            info.setGravity(Gravity.CENTER_VERTICAL);
+            info.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER_HORIZONTAL);
             if (compact) info.setPadding((int) (12 * s), 0, (int) (8 * s), 0);
             else info.setPadding(0, (int) (10 * s), 0, (int) (8 * s));
 
             sourceTv = tv("", 10, MUTED, true);
+            sourceTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             sourceTv.setSingleLine(true);
             trackTv = tv("Nothing playing", compact ? 15 : 17, TEXT, true);
+            trackTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             trackTv.setSingleLine(true);
             trackTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
             artistTv = tv("Radio, Bluetooth or USB", compact ? 12 : 13, MUTED, false);
+            artistTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             artistTv.setSingleLine(true);
             artistTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
             timePosTv = tv("", 10.5f, MUTED, false);
+            timePosTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             timePosTv.setSingleLine(true);
-            info.addView(sourceTv);
-            info.addView(trackTv);
-            info.addView(artistTv);
-            if (!compact) info.addView(timePosTv);
+            info.addView(sourceTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
+            info.addView(trackTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
+            info.addView(artistTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
+            if (!compact) info.addView(timePosTv, new LinearLayout.LayoutParams(-2, -2));
             card.addView(info, compact ? new LinearLayout.LayoutParams(0, -2, 1) : new LinearLayout.LayoutParams(-1, -2));
 
             LinearLayout ctrls = new LinearLayout(Main.this);
-            ctrls.setGravity(Gravity.CENTER_VERTICAL);
+            ctrls.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
             float bs = compact ? 42 : 48, ps = compact ? 50 : 58;
             FrameLayout prev = circleIcon("skip_previous", bs, bs * 0.48f, BTN);
             FrameLayout play = circleIcon("play_arrow", ps, ps * 0.47f, RED);
@@ -5029,7 +5041,7 @@ public class Main extends Activity {
             plp.leftMargin = plp.rightMargin = (int) (8 * s);
             ctrls.addView(play, plp);
             ctrls.addView(next, new LinearLayout.LayoutParams((int) (bs * s), (int) (bs * s)));
-            card.addView(ctrls);
+            card.addView(ctrls, new LinearLayout.LayoutParams(compact ? -2 : -1, -2));
 
             card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { startMusicApp(); } });
             renderTrack();
@@ -5055,11 +5067,15 @@ public class Main extends Activity {
         }
         public void openAdasFullscreen() { openAdasPanel(); }
         public void openObdPanel() { openVehiclePanel(); }
-        public void openFaithPanel() { showSettings(C_ISLAMIC); }
+        public void openFaithPanel() { if (Faith.isEnabled(prefs)) showCompanionDialog(); else showSettings(C_ISLAMIC); }
         public void openNav() { openNavApp(); }
         public void openDrawer() { Main.this.openDrawer(); }
         public void openSettings() { Main.this.openSettings(); }
         public void onSlotChanged() { rebuild(); }
+        public Faith.Snapshot faithSnapshot() {
+            double[] coord = prayerCoord();
+            return Faith.snapshot(Main.this, prefs, coord != null ? coord[0] : Double.NaN, coord != null ? coord[1] : Double.NaN);
+        }
         public ImageView icon(String name, float dp) { return Main.this.icon(name, dp); }
         public boolean useMph() { return Main.this.useMph(); }
         public float speedKmh() {
@@ -5088,6 +5104,7 @@ public class Main extends Activity {
     };
 
     private void buildCruxTheme() {
+        LiveMapView.speedSrc = new LiveMapView.Speed() { public float kmh() { return currentKmh(); } };
         liveMap = null; speedTv = null; timeTv = null; topSpeedTv = null;
         trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
         weatherBox = null; navHud = null; speedSignTv = null; camBadgeTv = null;
@@ -11833,7 +11850,7 @@ public class Main extends Activity {
         String msg = "Source: " + (curOrigin != null ? curOrigin : "—") + " / " + (curSource != null ? curSource : "—")
                 + "\nTrack: " + curTitle + " — " + curArtist
                 + "\nAlbum art: " + (curArt != null ? curArt.getWidth() + "x" + curArt.getHeight() : "no")
-                + "\nOnline album art: " + (prefs.getBoolean("cover_online", false) ? CoverFetch.lastInfo
+                + "\nOnline album art: " + (prefs.getBoolean("cover_online", true) ? CoverFetch.lastInfo
                     + (coverArt != null ? " · on screen " + coverArt.getWidth() + "x" + coverArt.getHeight() : "") : "off")
                 + "\nPosition in Crux: " + (currentPos() / 1000) + "/" + (durMs / 1000) + " s · " + posSrc
                 + "\nLast Bluetooth time: " + (btPosMs < 0 ? "none"
@@ -12096,7 +12113,7 @@ public class Main extends Activity {
      * Open Headunit o la app pueden mandar la suya un instante después, y esa siempre manda.
      */
     private Bitmap onlineCover() {
-        if (curTitle == null || curArtist == null || !prefs.getBoolean("cover_online", false)) return null;
+        if (curTitle == null || curArtist == null || !prefs.getBoolean("cover_online", true)) return null;
         if (curSource != null && curSource.toLowerCase(ES).contains("radio")) return null;   // nombre de la emisora, no una canción
         final String k = CoverFetch.key(curArtist, curTitle);
         if (k.equals(coverKey)) return coverArt;
@@ -12115,7 +12132,7 @@ public class Main extends Activity {
                     }});
                 }
             });
-        }}, 3000);
+        }}, 1000);
         return null;
     }
 
@@ -15244,7 +15261,7 @@ public class Main extends Activity {
                 try { startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
                 catch (Throwable e) { notifAccessAdb(); }
             }});
-        final boolean online = prefs.getBoolean("cover_online", false);
+        final boolean online = prefs.getBoolean("cover_online", true);
         toggle(c, "Search album art online", "If a track has no cover (e.g. over Bluetooth), looks it up on MusicBrainz and Cover Art Archive, or iTunes/Deezer. Only title and artist are sent",
             online, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("cover_online", i == 1).apply();
@@ -16013,6 +16030,7 @@ public class Main extends Activity {
     }
 
     private void updatePrayerUi() {
+        if (cruxDash != null) cruxDash.refreshFaith();
         if (prefs == null || !Faith.isEnabled(prefs)) return;
         double[] coord = prayerCoord();
         Faith.Snapshot sn = Faith.snapshot(this, prefs,

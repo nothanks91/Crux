@@ -105,6 +105,7 @@ final class CruxThemes {
     /** Bridge back to Main so CruxThemes stays modular while reusing live Map, ADAS, Music, OBD & Faith. */
     interface Host {
         View createMapView(float w, float h);
+        void setMapViewport(float l, float t, float r, float b, float H);
         View createAdasView();
         View createMusicView(boolean compact);
         View createCarView();
@@ -115,6 +116,7 @@ final class CruxThemes {
         void openDrawer();
         void openSettings();
         void onSlotChanged();
+        Faith.Snapshot faithSnapshot();
         ImageView icon(String name, float dp);
         boolean useMph();
         float speedKmh();
@@ -141,7 +143,8 @@ final class CruxThemes {
         private final TextView[] obdValTvs = new TextView[4];
         private final TextView[] obdLblTvs = new TextView[4];
         private TextView weatherClockTv, weatherTempTv, weatherCityTv;
-        private TextView faithTitleTv, faithCountdownTv, faithSubTv;
+        private TextView faithTitleTv, faithCalTv, faithCountdownTv, faithSubTv;
+        private LinearLayout faithRowsBox;
 
         Dashboard(Context ctx, SharedPreferences prefs, String themeId, float scale, boolean light, Host host) {
             this.ctx = ctx;
@@ -234,17 +237,58 @@ final class CruxThemes {
             String mode = Faith.mode(prefs);
             if (!Faith.isEnabled(prefs)) {
                 faithTitleTv.setText(I18n.t("Faith Companion"));
+                if (faithCalTv != null) faithCalTv.setText("");
                 faithCountdownTv.setText(I18n.t("Tap to enable"));
-                faithSubTv.setText(I18n.t("Schedules, compass & radio"));
+                faithSubTv.setText(I18n.t("Islam, Christianity, Judaism, Hinduism, Sikhism"));
+                faithSubTv.setVisibility(View.VISIBLE);
+                if (faithRowsBox != null) faithRowsBox.setVisibility(View.GONE);
                 return;
             }
-            faithTitleTv.setText(Faith.modeDisplayName(mode));
-            if (Faith.ISLAM.equals(mode)) {
-                faithCountdownTv.setText(I18n.t("Prayer Times & Qibla"));
-                faithSubTv.setText(I18n.t("Tap for Hijri, Qibla compass & Quran radio"));
+            Faith.Snapshot sn = host.faithSnapshot();
+            if (sn == null) {
+                faithTitleTv.setText(Faith.modeDisplayName(mode));
+                if (faithCalTv != null) faithCalTv.setText("");
+                faithCountdownTv.setText(I18n.t("Waiting for location"));
+                faithSubTv.setText(I18n.t("Tap to open schedule & compass"));
+                faithSubTv.setVisibility(View.VISIBLE);
+                if (faithRowsBox != null) faithRowsBox.setVisibility(View.GONE);
+                return;
+            }
+            faithTitleTv.setText(sn.badge != null ? sn.badge : Faith.modeDisplayName(mode));
+            if (faithCalTv != null) faithCalTv.setText(sn.calendarLine != null ? sn.calendarLine : "");
+            String next = sn.nextTitle != null ? sn.nextTitle : Faith.modeDisplayName(mode);
+            if (sn.countdown != null && sn.countdown.length() > 0) next = next + "  ·  " + sn.countdown;
+            faithCountdownTv.setText(next);
+            if (faithRowsBox != null && sn.rows != null && !sn.rows.isEmpty()) {
+                faithSubTv.setVisibility(View.GONE);
+                faithRowsBox.setVisibility(View.VISIBLE);
+                faithRowsBox.removeAllViews();
+                int max = Math.min(5, sn.rows.size());
+                for (int i = 0; i < max; i++) {
+                    Faith.Row r = sn.rows.get(i);
+                    LinearLayout col = new LinearLayout(ctx);
+                    col.setOrientation(LinearLayout.VERTICAL);
+                    col.setGravity(Gravity.CENTER);
+                    col.setPadding(px(4), px(5), px(4), px(5));
+                    if (r.active) col.setBackground(round(Main.RED_DARK, 10));
+                    TextView lb = tv(r.label, 10.5f, r.active ? Main.RED : Main.MUTED, r.active);
+                    lb.setGravity(Gravity.CENTER);
+                    lb.setSingleLine(true);
+                    lb.setEllipsize(TextUtils.TruncateAt.END);
+                    TextView tm = tv(r.time, 12.5f, r.active ? Main.RED : Main.TEXT, true);
+                    tm.setGravity(Gravity.CENTER);
+                    tm.setSingleLine(true);
+                    tm.setPadding(0, px(2), 0, 0);
+                    col.addView(lb, new LinearLayout.LayoutParams(-2, -2));
+                    col.addView(tm, new LinearLayout.LayoutParams(-2, -2));
+                    LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1);
+                    if (i > 0) clp.leftMargin = px(4);
+                    faithRowsBox.addView(col, clp);
+                }
             } else {
-                faithCountdownTv.setText(I18n.t("Daily Schedule & Compass"));
-                faithSubTv.setText(I18n.t("Tap to open Faith Companion"));
+                faithSubTv.setVisibility(View.VISIBLE);
+                faithSubTv.setText(sn.footerNote != null ? sn.footerNote : I18n.t("Tap to open schedule & compass"));
+                if (faithRowsBox != null) faithRowsBox.setVisibility(View.GONE);
             }
         }
 
@@ -271,12 +315,16 @@ final class CruxThemes {
             statusPill.addView(topClockTv);
             statusPill.addView(topInfoTv);
             statusPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showLayoutEditor(); } });
-            placeWrap(board, statusPill, W - pad - 240, pad);
+            FrameLayout.LayoutParams stLp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.RIGHT);
+            stLp.topMargin = px(pad);
+            stLp.rightMargin = px(pad);
+            board.addView(statusPill, stLp);
 
             float rightX = pad * 2 + leftW;
             float rightW = W - rightX - pad;
             float dockH = 54;
             float musH = 96;
+            host.setMapViewport(rightX, pad + 40, W - pad, H - pad - dockH - 10 - musH - 8, H);
             placeSlot(board, 2, rightX, H - pad - dockH - 10 - musH, rightW, musH, true);
             buildFloatingDock(board, rightX, H - pad - dockH, rightW, dockH, true);
         }
@@ -452,6 +500,7 @@ final class CruxThemes {
 
             LinearLayout top = new LinearLayout(ctx);
             top.setGravity(Gravity.CENTER_VERTICAL);
+            top.setPadding(0, 0, px(22), 0);
             clusterSpeedTv = tv("--", 48, Main.TEXT, true);
             top.addView(clusterSpeedTv);
             clusterUnitTv = tv(host.useMph() ? "mph" : "km/h", 14, Main.MUTED, true);
@@ -475,6 +524,7 @@ final class CruxThemes {
             box.addView(clusterRpmBar, rlp);
 
             clusterMetricsTv = tv("--°C  ·  --V  ·  --", 12.5f, Main.SOFT, true);
+            clusterMetricsTv.setGravity(Gravity.CENTER_VERTICAL);
             clusterMetricsTv.setSingleLine(true);
             clusterMetricsTv.setEllipsize(TextUtils.TruncateAt.END);
             box.addView(clusterMetricsTv);
@@ -486,8 +536,8 @@ final class CruxThemes {
         private View buildObdCard(boolean wideStrip) {
             LinearLayout box = new LinearLayout(ctx);
             box.setOrientation(wideStrip ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-            box.setGravity(Gravity.CENTER_VERTICAL);
-            box.setPadding(px(12), px(10), px(12), px(10));
+            box.setGravity(Gravity.CENTER);
+            box.setPadding(px(10), px(10), px(wideStrip ? 26 : 12), px(10));
             if (wideStrip) {
                 for (int i = 0; i < 4; i++) {
                     LinearLayout col = obdCell(i);
@@ -495,8 +545,9 @@ final class CruxThemes {
                 }
             } else {
                 TextView hdr = tv(I18n.t("OBD-II TELEMETRY"), 10.5f, Main.MUTED, true);
-                hdr.setPadding(px(2), 0, 0, px(8));
-                box.addView(hdr);
+                hdr.setGravity(Gravity.CENTER);
+                hdr.setPadding(px(2), 0, px(18), px(6));
+                box.addView(hdr, new LinearLayout.LayoutParams(-1, -2));
                 LinearLayout r1 = new LinearLayout(ctx);
                 r1.addView(obdCell(0), new LinearLayout.LayoutParams(0, -2, 1));
                 r1.addView(obdCell(1), new LinearLayout.LayoutParams(0, -2, 1));
@@ -513,14 +564,17 @@ final class CruxThemes {
         private LinearLayout obdCell(int i) {
             LinearLayout c = new LinearLayout(ctx);
             c.setOrientation(LinearLayout.VERTICAL);
-            c.setGravity(Gravity.CENTER_VERTICAL);
-            c.setPadding(px(6), px(2), px(6), px(2));
+            c.setGravity(Gravity.CENTER);
+            c.setPadding(px(4), px(2), px(4), px(2));
             obdLblTvs[i] = tv("", 10.5f, Main.MUTED, false);
+            obdLblTvs[i].setGravity(Gravity.CENTER);
             obdLblTvs[i].setSingleLine(true);
+            obdLblTvs[i].setEllipsize(TextUtils.TruncateAt.END);
             obdValTvs[i] = tv("—", 16.5f, Main.TEXT, true);
+            obdValTvs[i].setGravity(Gravity.CENTER);
             obdValTvs[i].setSingleLine(true);
-            c.addView(obdLblTvs[i]);
-            c.addView(obdValTvs[i]);
+            c.addView(obdLblTvs[i], new LinearLayout.LayoutParams(-2, -2));
+            c.addView(obdValTvs[i], new LinearLayout.LayoutParams(-2, -2));
             return c;
         }
 
@@ -528,14 +582,38 @@ final class CruxThemes {
             LinearLayout box = new LinearLayout(ctx);
             box.setOrientation(LinearLayout.VERTICAL);
             box.setGravity(Gravity.CENTER_VERTICAL);
-            box.setPadding(px(16), px(12), px(16), px(12));
+            box.setPadding(px(14), px(10), px(14), px(10));
+
+            LinearLayout hdr = new LinearLayout(ctx);
+            hdr.setGravity(Gravity.CENTER_VERTICAL);
+            hdr.setPadding(0, 0, px(22), 0);
             faithTitleTv = tv(I18n.t("Faith Companion"), 11.5f, Main.RED, true);
-            faithCountdownTv = tv("", 20, Main.TEXT, true);
-            faithCountdownTv.setPadding(0, px(4), 0, px(4));
+            faithTitleTv.setSingleLine(true);
+            hdr.addView(faithTitleTv);
+            faithCalTv = tv("", 11, Main.MUTED, false);
+            faithCalTv.setGravity(Gravity.RIGHT);
+            faithCalTv.setSingleLine(true);
+            faithCalTv.setEllipsize(TextUtils.TruncateAt.END);
+            faithCalTv.setPadding(px(8), 0, 0, 0);
+            hdr.addView(faithCalTv, new LinearLayout.LayoutParams(0, -2, 1));
+            box.addView(hdr, new LinearLayout.LayoutParams(-1, -2));
+
+            faithCountdownTv = tv("", 18, Main.TEXT, true);
+            faithCountdownTv.setSingleLine(true);
+            faithCountdownTv.setEllipsize(TextUtils.TruncateAt.END);
+            faithCountdownTv.setPadding(0, px(5), px(14), px(6));
+            box.addView(faithCountdownTv, new LinearLayout.LayoutParams(-1, -2));
+
             faithSubTv = tv("", 12, Main.SOFT, false);
-            box.addView(faithTitleTv);
-            box.addView(faithCountdownTv);
-            box.addView(faithSubTv);
+            faithSubTv.setSingleLine(true);
+            faithSubTv.setEllipsize(TextUtils.TruncateAt.END);
+            box.addView(faithSubTv, new LinearLayout.LayoutParams(-1, -2));
+
+            faithRowsBox = new LinearLayout(ctx);
+            faithRowsBox.setGravity(Gravity.CENTER_VERTICAL);
+            faithRowsBox.setVisibility(View.GONE);
+            box.addView(faithRowsBox, new LinearLayout.LayoutParams(-1, -2));
+
             box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { host.openFaithPanel(); } });
             return box;
         }
@@ -543,14 +621,17 @@ final class CruxThemes {
         private View buildWeatherCard() {
             LinearLayout box = new LinearLayout(ctx);
             box.setOrientation(LinearLayout.VERTICAL);
-            box.setGravity(Gravity.CENTER_VERTICAL);
+            box.setGravity(Gravity.CENTER);
             box.setPadding(px(16), px(12), px(16), px(12));
             weatherClockTv = tv("", 34, Main.TEXT, true);
+            weatherClockTv.setGravity(Gravity.CENTER);
             weatherTempTv = tv("", 20, Main.RED, true);
+            weatherTempTv.setGravity(Gravity.CENTER);
             weatherCityTv = tv("", 12.5f, Main.SOFT, false);
-            box.addView(weatherClockTv);
-            box.addView(weatherTempTv);
-            box.addView(weatherCityTv);
+            weatherCityTv.setGravity(Gravity.CENTER);
+            box.addView(weatherClockTv, new LinearLayout.LayoutParams(-2, -2));
+            box.addView(weatherTempTv, new LinearLayout.LayoutParams(-2, -2));
+            box.addView(weatherCityTv, new LinearLayout.LayoutParams(-2, -2));
             return box;
         }
 
@@ -574,8 +655,9 @@ final class CruxThemes {
                     ic.setColorFilter(Main.TEXT);
                     tile.addView(ic, new LinearLayout.LayoutParams(px(22), px(22)));
                     TextView l = tv(I18n.t(it[1]), 11.5f, Main.SOFT, true);
-                    l.setPadding(0, px(4), 0, 0);
-                    tile.addView(l);
+                    l.setGravity(Gravity.CENTER);
+                    l.setPadding(0, px(5), 0, 0);
+                    tile.addView(l, new LinearLayout.LayoutParams(-2, -2));
                     tile.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runAction(it[2]); } });
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
                     if (c > 0) lp.leftMargin = px(8);
