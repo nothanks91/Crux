@@ -54,6 +54,7 @@ final class CruxThemes {
     };
 
     static String moduleName(String key) {
+        if ("none".equals(key)) return "None (Expand top widget)";
         for (int i = 0; i < MODULE_KEYS.length; i++) if (MODULE_KEYS[i].equals(key)) return MODULE_NAMES[i];
         return MODULE_NAMES[0];
     }
@@ -326,17 +327,42 @@ final class CruxThemes {
 
             float pad = 14;
             float leftW = Math.min(370, Math.max(290, W * 0.34f));
+            float sideH = H - pad * 2;
             float dockH = 54;
             float musH = 96;
             float rightStackH = musH + 10 + dockH;
+            String topMod = getSlot(prefs, themeId, 0);
             String botMod = getSlot(prefs, themeId, 1);
-            boolean compactBot = "faith".equals(botMod) || "obd".equals(botMod)
-                    || "cluster".equals(botMod) || "weather".equals(botMod) || "music".equals(botMod);
-            float botH = compactBot ? rightStackH : Math.min(245f, (H - pad * 3) * 0.44f);
-            float topH = (H - pad * 3) - botH;
 
-            placeSlot(board, 0, pad, pad, leftW, topH, true);
-            placeSlot(board, 1, pad, pad * 2 + topH, leftW, botH, true);
+            LinearLayout sidebar = new LinearLayout(ctx);
+            sidebar.setOrientation(LinearLayout.VERTICAL);
+            boolean hasAdas = "adas".equals(topMod) || "adas".equals(botMod);
+            sidebar.setBackground(hasAdas ? cardBgGlassAdas(20) : cardBg(true, 20));
+            if (android.os.Build.VERSION.SDK_INT >= 21) sidebar.setClipToOutline(true);
+
+            if ("none".equals(botMod)) {
+                FrameLayout single = makeSlotShell(0, topMod, leftW, sideH, null, false);
+                sidebar.addView(single, new LinearLayout.LayoutParams(-1, -1));
+            } else {
+                boolean compactBot = "faith".equals(botMod) || "obd".equals(botMod)
+                        || "cluster".equals(botMod) || "weather".equals(botMod) || "music".equals(botMod);
+                float botH = compactBot ? rightStackH : Math.min(245f, sideH * 0.44f);
+                float topH = sideH - botH - 1f;
+
+                FrameLayout topZone = makeSlotShell(0, topMod, leftW, topH, null, false);
+                sidebar.addView(topZone, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+                View divider = new View(ctx);
+                divider.setBackgroundColor(light ? 0x1A000000 : 0x24FFFFFF);
+                LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(-1, Math.max(1, px(1)));
+                dlp.leftMargin = px(14);
+                dlp.rightMargin = px(14);
+                sidebar.addView(divider, dlp);
+
+                FrameLayout botZone = makeSlotShell(1, botMod, leftW, botH, null, false);
+                sidebar.addView(botZone, new LinearLayout.LayoutParams(-1, px(botH)));
+            }
+            place(board, sidebar, pad, pad, leftW, sideH);
 
             LinearLayout statusPill = new LinearLayout(ctx);
             statusPill.setGravity(Gravity.CENTER_VERTICAL);
@@ -475,14 +501,10 @@ final class CruxThemes {
             else if ("settings".equals(act)) host.openSettings();
         }
 
-        private void placeSlot(FrameLayout board, final int slotIdx, float x, float y, float w, float h, boolean glass) {
-            String mod = getSlot(prefs, themeId, slotIdx);
-            boolean borderlessApex = APEX.equals(themeId) && slotIdx == 0 && "adas".equals(mod);
+        private FrameLayout makeSlotShell(final int slotIdx, String mod, float w, float h, GradientDrawable bg, boolean clip) {
             FrameLayout wrap = new FrameLayout(ctx);
-            if (borderlessApex) wrap.setBackground(null);
-            else if (glass && "adas".equals(mod)) wrap.setBackground(cardBgGlassAdas(20));
-            else wrap.setBackground(cardBg(glass, 20));
-            if (android.os.Build.VERSION.SDK_INT >= 21 && !borderlessApex) wrap.setClipToOutline(true);
+            wrap.setBackground(bg);
+            if (android.os.Build.VERSION.SDK_INT >= 21 && clip && bg != null) wrap.setClipToOutline(true);
 
             View content = buildModuleView(mod, w, h, slotIdx);
             if (content != null) wrap.addView(content, new FrameLayout.LayoutParams(-1, -1));
@@ -498,6 +520,14 @@ final class CruxThemes {
             wrap.setOnLongClickListener(new View.OnLongClickListener() {
                 public boolean onLongClick(View v) { pickModuleForSlot(slotIdx); return true; }
             });
+            return wrap;
+        }
+
+        private void placeSlot(FrameLayout board, final int slotIdx, float x, float y, float w, float h, boolean glass) {
+            String mod = getSlot(prefs, themeId, slotIdx);
+            boolean borderlessApex = APEX.equals(themeId) && slotIdx == 0 && "adas".equals(mod);
+            GradientDrawable bg = borderlessApex ? null : (glass && "adas".equals(mod) ? cardBgGlassAdas(20) : cardBg(glass, 20));
+            FrameLayout wrap = makeSlotShell(slotIdx, mod, w, h, bg, !borderlessApex);
             place(board, wrap, x, y, w, h);
         }
 
@@ -710,11 +740,20 @@ final class CruxThemes {
 
         void pickModuleForSlot(final int slotIdx) {
             String cur = getSlot(prefs, themeId, slotIdx);
+            boolean allowNone = HORIZON.equals(themeId) && slotIdx == 1;
+            int n = MODULE_KEYS.length + (allowNone ? 1 : 0);
+            final String[] keys = new String[n];
+            String[] items = new String[n];
             int sel = 0;
-            String[] items = new String[MODULE_NAMES.length];
             for (int i = 0; i < MODULE_KEYS.length; i++) {
+                keys[i] = MODULE_KEYS[i];
                 items[i] = I18n.t(MODULE_NAMES[i]);
                 if (MODULE_KEYS[i].equals(cur)) sel = i;
+            }
+            if (allowNone) {
+                keys[n - 1] = "none";
+                items[n - 1] = I18n.t("None (Expand top widget)");
+                if ("none".equals(cur)) sel = n - 1;
             }
             String[] labels = slotLabels(themeId);
             String title = slotIdx < labels.length ? I18n.t(labels[slotIdx]) : I18n.t("Widget slot");
@@ -723,7 +762,7 @@ final class CruxThemes {
                 .setSingleChoiceItems(items, sel, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
                         d.dismiss();
-                        setSlot(prefs, themeId, slotIdx, MODULE_KEYS[w]);
+                        setSlot(prefs, themeId, slotIdx, keys[w]);
                         host.onSlotChanged();
                     }
                 })
@@ -863,8 +902,10 @@ final class CruxThemes {
             if (HORIZON.equals(id)) {
                 p.setColor(mapCol); c.drawRoundRect(r, 10 * s, 10 * s, p);
                 p.setColor(card);
-                r.set(pad, pad, w * 0.36f, h * 0.60f); c.drawRoundRect(r, 6 * s, 6 * s, p);
-                r.set(pad, h * 0.64f, w * 0.36f, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(pad, pad, w * 0.36f, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                p.setColor(light ? 0x22000000 : 0x33FFFFFF);
+                c.drawRect(pad * 2, h * 0.64f, w * 0.36f - pad, h * 0.64f + Math.max(1f, s), p);
+                p.setColor(card);
                 r.set(w * 0.40f, h * 0.64f, w - pad, h * 0.84f); c.drawRoundRect(r, 6 * s, 6 * s, p);
                 p.setColor(Main.RED);
                 r.set(w * 0.40f, h * 0.87f, w - pad, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);

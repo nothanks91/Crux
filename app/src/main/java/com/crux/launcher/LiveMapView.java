@@ -1568,7 +1568,7 @@ public class LiveMapView extends View {
             String attr = anyFile ? I18n.t("© OpenStreetMap contributors") + " · mapsforge"
                     : provider == 5 ? "© Esri, HERE, Garmin, © OpenStreetMap" : provider == 4 ? "© OpenStreetMap, SRTM · © OpenTopoMap" : I18n.t("© OpenStreetMap contributors");
             float ax = w - text.measureText(attr) - 10 * s, ay = (Nav.active != null ? 96 : 14) * s;
-            if (attrY >= 0 && (Nav.active == null || attrCenter)) { ax = attrCenter ? attrX - text.measureText(attr) / 2f : attrX + leftInset; ay = attrY; }
+            if (attrY >= 0 && (Nav.active == null || attrCenter || attrY > h * 0.4f)) { ax = attrCenter ? attrX - text.measureText(attr) / 2f : attrX + leftInset; ay = attrY; }
             if (bd && fadeEdge == 1 && fadeLen > 0) {
                 // Cobalto: antes del difuminado (si no, queda detrás de la tarjeta del reproductor) y un poco más
                 // arriba para no rozar los botones de la esquina
@@ -2158,13 +2158,25 @@ public class LiveMapView extends View {
         int nPts = r.pts.length / 2;
         int start = Math.max(0, Math.min(nPts - 1, Nav.curPtIdx));
         boolean offRoute = Nav.offlineOffRoute;
-        // dónde está el carro en pantalla: en «Seguir» es el centro; explorando, donde cae su posición (si no, la ruta
-        // salía del centro de la vista y la raya seguía al dedo)
+        // dónde está el carro en pantalla: en «Seguir» es el centro; explorando, donde cae su posición
         float carX = cx, carY = cy;
         if ((exploring || backing) && !Double.isNaN(dLat)) { carX = mapX(dLon, fx, cx, ts, n); carY = mapY(dLat, fy, cy, ts, n); }
-        float startX = offRoute ? mapX(r.pts[start * 2 + 1], fx, cx, ts, n) : carX;
-        float startY = offRoute ? mapY(r.pts[start * 2], fy, cy, ts, n) : carY;
-        if (offRoute) {
+        float p0x = mapX(r.pts[start * 2 + 1], fx, cx, ts, n);
+        float p0y = mapY(r.pts[start * 2], fy, cy, ts, n);
+        float startX = p0x, startY = p0y;
+        if (start + 1 < nPts) {
+            float p1x = mapX(r.pts[(start + 1) * 2 + 1], fx, cx, ts, n);
+            float p1y = mapY(r.pts[(start + 1) * 2], fy, cy, ts, n);
+            float dx = p1x - p0x, dy = p1y - p0y, len2 = dx * dx + dy * dy;
+            if (len2 > 1e-3f) {
+                float t = Math.max(0f, Math.min(1f, ((carX - p0x) * dx + (carY - p0y) * dy) / len2));
+                startX = p0x + dx * t;
+                startY = p0y + dy * t;
+            }
+        }
+        float mg = getWidth() + getHeight();
+        float distPx = (float) Math.hypot(carX - startX, carY - startY);
+        if ((offRoute || distPx > 28f * s) && distPx <= mg) {
             routePath.reset();
             routePath.moveTo(carX, carY);
             routePath.lineTo(startX, startY);
@@ -2174,18 +2186,15 @@ public class LiveMapView extends View {
         routePath.reset();
         routePath.moveTo(startX, startY);
         float lastX = startX, lastY = startY;
-        // Pantallas lentas (Picanto, Android 4.2): solo se dibuja lo que cae cerca de la vista, y se saltan puntos a menos
-        // de 3 px. Antes se armaba la ruta entera en cada cuadro (~30 por segundo mientras el mapa se mueve).
-        float mg = getWidth() + getHeight();
         float minX = -mg, minY = -mg, maxX = getWidth() + mg, maxY = getHeight() + mg;
-        boolean penUp = false;
+        boolean penUp = startX < minX || startX > maxX || startY < minY || startY > maxY;
         for (int i = start + 1; i < nPts; i++) {
             float sx = mapX(r.pts[i * 2 + 1], fx, cx, ts, n);
             float sy = mapY(r.pts[i * 2], fy, cy, ts, n);
             boolean out = sx < minX || sx > maxX || sy < minY || sy > maxY;
             if (out) {
-                // fuera de la vista: no se dibuja, pero se recuerda el punto para retomar la línea si la ruta vuelve
-                lastX = sx; lastY = sy; penUp = true;
+                if (!penUp) { routePath.lineTo(sx, sy); penUp = true; }
+                lastX = sx; lastY = sy;
                 continue;
             }
             if (penUp) { routePath.moveTo(lastX, lastY); penUp = false; }

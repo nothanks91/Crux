@@ -2324,7 +2324,8 @@ public class Nav {
             if (offlineOffRoute) offRouteM = crossM;
             long now = SystemClock.elapsedRealtime();
             long waitMs = offlineOffRoute ? 25000 : 12000;
-            if (offRouteCount >= 3 && !rerouting && now - lastRerouteAt > waitMs) {
+            int needFixes = crossM > 140 && hasNetwork(c) ? 1 : 3;
+            if (offRouteCount >= needFixes && !rerouting && now - lastRerouteAt > waitMs) {
                 rerouting = true;
                 lastRerouteAt = now;
                 final int gen = routeGen;

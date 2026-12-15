@@ -3551,54 +3551,8 @@ public class Main extends Activity {
         placeWrap(card, topRow, premium && Prem.mirage() ? 10 : 16, premium && Prem.mirage() ? 10 : 16);
         }
 
-        LinearLayout hud = new LinearLayout(this);
-        hud.setOrientation(LinearLayout.HORIZONTAL);
-        hud.setGravity(Gravity.CENTER_VERTICAL);
-        hud.setBackground(round((CARD & 0x00FFFFFF) | 0xEB000000, 16));
-        hud.setPadding((int) (10 * s), (int) (8 * s), (int) (10 * s), (int) (8 * s));
-        FrameLayout turnBox = new FrameLayout(this);
-        turnBox.setBackground(round(RED, 12));
-        navTurnIc = new Nav.ManeuverView(this);
-        turnBox.addView(navTurnIc, new FrameLayout.LayoutParams(-1, -1));
-        hud.addView(turnBox, new LinearLayout.LayoutParams((int) (48 * s), (int) (48 * s)));
-        LinearLayout hudMid = new LinearLayout(this);
-        hudMid.setOrientation(LinearLayout.VERTICAL);
-        hudMid.setPadding((int) (12 * s), 0, (int) (8 * s), 0);
-        LinearLayout hudTop = new LinearLayout(this);
-        hudTop.setGravity(Gravity.CENTER_VERTICAL);
-        navDistTv = tv("", 19, TEXT, true);
-        hudTop.addView(navDistTv, new LinearLayout.LayoutParams(0, -2, 1));
-        navEtaTv = tv("", 12, MUTED, false);
-        navEtaTv.setGravity(Gravity.RIGHT);
-        navEtaTv.setPadding((int) (8 * s), (int) (2 * s), (int) (4 * s), (int) (2 * s));
-        navEtaTv.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                boolean clock = !prefs.getBoolean("nav_eta_clock", false);
-                prefs.edit().putBoolean("nav_eta_clock", clock).apply();
-                updateNavHud();
-                toast(clock ? "Showing arrival time" : "Showing remaining time");
-            }
-        });
-        hudTop.addView(navEtaTv);
-        hudMid.addView(hudTop);
-        navStepTv = tv("", 13, SOFT, false);
-        navStepTv.setSingleLine(false);
-        navStepTv.setMaxLines(2);
-        navStepTv.setPadding(0, (int) (2 * s), 0, 0);
-        hudMid.addView(navStepTv);
-        hud.addView(hudMid, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView stopBtn = tv("✕", 14, TEXT, true);
-        stopBtn.setGravity(Gravity.CENTER);
-        stopBtn.setBackground(round(BTN, 17));
-        hud.addView(stopBtn, new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s)));
-        stopBtn.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { stopInternalNav(); }
-        });
-        hud.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { openNavMenu(); }
-        });
-        navHud = hud;
-        place(card, hud, 12, 12, mapW - 24, 72);
+        navHud = buildNavHudView();
+        place(card, navHud, 12, 12, mapW - 24, 72);
 
         // 2.18: qué botones de conexión se ven (Reinaldo, MIGSGx #12). Con uno o ninguno, el clima usa el espacio libre.
         String cm = prefs.getString("conn_buttons", "both");
@@ -4249,6 +4203,56 @@ public class Main extends Activity {
         updateFaroPill();
     }
 
+    private LinearLayout buildNavHudView() {
+        LinearLayout hud = new LinearLayout(this);
+        hud.setOrientation(LinearLayout.HORIZONTAL);
+        hud.setGravity(Gravity.CENTER_VERTICAL);
+        hud.setBackground(round((CARD & 0x00FFFFFF) | 0xEB000000, 16));
+        hud.setPadding((int) (10 * s), (int) (8 * s), (int) (10 * s), (int) (8 * s));
+        FrameLayout turnBox = new FrameLayout(this);
+        turnBox.setBackground(round(RED, 12));
+        navTurnIc = new Nav.ManeuverView(this);
+        turnBox.addView(navTurnIc, new FrameLayout.LayoutParams(-1, -1));
+        hud.addView(turnBox, new LinearLayout.LayoutParams((int) (48 * s), (int) (48 * s)));
+        LinearLayout hudMid = new LinearLayout(this);
+        hudMid.setOrientation(LinearLayout.VERTICAL);
+        hudMid.setPadding((int) (12 * s), 0, (int) (8 * s), 0);
+        LinearLayout hudTop = new LinearLayout(this);
+        hudTop.setGravity(Gravity.CENTER_VERTICAL);
+        navDistTv = tv("", 19, TEXT, true);
+        hudTop.addView(navDistTv, new LinearLayout.LayoutParams(0, -2, 1));
+        navEtaTv = tv("", 12, MUTED, false);
+        navEtaTv.setGravity(Gravity.RIGHT);
+        navEtaTv.setPadding((int) (8 * s), (int) (2 * s), (int) (4 * s), (int) (2 * s));
+        navEtaTv.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                boolean clock = !prefs.getBoolean("nav_eta_clock", false);
+                prefs.edit().putBoolean("nav_eta_clock", clock).apply();
+                updateNavHud();
+                toast(clock ? "Showing arrival time" : "Showing remaining time");
+            }
+        });
+        hudTop.addView(navEtaTv);
+        hudMid.addView(hudTop);
+        navStepTv = tv("", 13, SOFT, false);
+        navStepTv.setSingleLine(false);
+        navStepTv.setMaxLines(2);
+        navStepTv.setPadding(0, (int) (2 * s), 0, 0);
+        hudMid.addView(navStepTv);
+        hud.addView(hudMid, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView stopBtn = tv("✕", 14, TEXT, true);
+        stopBtn.setGravity(Gravity.CENTER);
+        stopBtn.setBackground(round(BTN, 17));
+        hud.addView(stopBtn, new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s)));
+        stopBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { stopInternalNav(); }
+        });
+        hud.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { openNavMenu(); }
+        });
+        return hud;
+    }
+
     private void updateNavHud() {
         Nav.Route r = Nav.active;
         boolean mph = useMph();
@@ -4266,16 +4270,16 @@ public class Main extends Activity {
                 }
             }
         }
-        if (navHud == null || mapTagBox == null) return;
+        if (navHud == null) return;
         if (r == null) {
             navHud.setVisibility(View.GONE);
             if (navLaneBox != null) navLaneBox.setVisibility(View.GONE);
             paintLimitSign();   // 2.48: speed limit is also shown without an active route
             if (camBadgeTv != null) camBadgeTv.setVisibility(View.GONE);
-            mapTagBox.setVisibility(View.VISIBLE);
+            if (mapTagBox != null) mapTagBox.setVisibility(View.VISIBLE);
             return;
         }
-        mapTagBox.setVisibility(View.GONE);
+        if (mapTagBox != null) mapTagBox.setVisibility(View.GONE);
         navHud.setVisibility(View.VISIBLE);
         if (navTurnIc != null) navTurnIc.setIcon(st != null ? st.icon : 0);
         if (navEtaTv != null) {
@@ -5002,6 +5006,14 @@ public class Main extends Activity {
                 }
             });
             box.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
+            if (!CruxThemes.HORIZON.equals(Prem.style)) {
+                navHud = buildNavHudView();
+                FrameLayout.LayoutParams hlp = new FrameLayout.LayoutParams(Math.round(Math.max(120, w - 44) * s), Math.round(68 * s));
+                hlp.leftMargin = Math.round(10 * s);
+                hlp.topMargin = Math.round(10 * s);
+                box.addView(navHud, hlp);
+                updateNavHud();
+            }
             seedLastLocation();
             return box;
         }
@@ -5011,6 +5023,10 @@ public class Main extends Activity {
             liveMap.setBottomCover((H - b) * s);
             liveMap.setControlsInset(t * s, (H - b) * s, 0, -1, 0);
             liveMap.setAttribution((l + 6) * s, (b - 4) * s);
+            if (navHud != null && navHud.getParent() instanceof ViewGroup) ((ViewGroup) navHud.getParent()).removeView(navHud);
+            navHud = buildNavHudView();
+            place(board, navHud, l, t + 4, Math.max(180f, r - l), 72);
+            updateNavHud();
         }
         public View createAdasView(boolean seamless, boolean glass, int stageBg, boolean topSpeed) {
             adasHomeCard = new AdasContainerView(Main.this, true);
@@ -5150,6 +5166,7 @@ public class Main extends Activity {
         weatherBox = null; navHud = null; speedSignTv = null; camBadgeTv = null;
         cruxDash = new CruxThemes.Dashboard(this, prefs, Prem.style, s, LIGHT, cruxHost);
         cruxDash.build(board, premW(), boardH);
+        updateNavHud();
         if (resumed) cruxDash.start();
     }
 

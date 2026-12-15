@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -87,6 +88,7 @@ public class Adas3dRoadView extends View {
     private final Paint pAsphalt = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pHeadlight = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pCarBmp = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+    private final Paint pShadow = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
     private Bitmap egoCarBmp, egoShadowBmp;
     private String egoCarColor;
     private int egoCarW, egoCarH;
@@ -132,7 +134,18 @@ public class Adas3dRoadView extends View {
         pTextBold.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
 
         refreshTranslations();
+        syncShadowFilter();
         ttcStr = I18n.t("Clear");
+    }
+
+    private void syncShadowFilter() {
+        float shOp = Main.LIGHT ? 0.36f : (glassMode ? 0.52f : 0.68f);
+        pShadow.setColorFilter(new ColorMatrixColorFilter(new float[]{
+                0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0,
+                shOp, 0, 0, 0, 0
+        }));
     }
 
     public void refreshTranslations() {
@@ -293,6 +306,7 @@ public class Adas3dRoadView extends View {
     private void rebuildShaders(int w, int h) {
         if (w <= 0 || h <= 0) return;
         lastLight = Main.LIGHT;
+        syncShadowFilter();
         vpX = w * 0.5f;
         vpY = seamlessMode ? (topSpeedMode ? h * 0.42f : glassMode ? h * 0.34f : h * 0.35f) : h * 0.36f;
         focalX = Math.max(w, h) * 0.62f;
@@ -876,15 +890,6 @@ public class Adas3dRoadView extends View {
                 pathA.close();
                 c.drawPath(pathA, pHeadlight);
 
-                // Drop shadow under top-down car
-                if (egoShadowBmp != null && !egoShadowBmp.isRecycled()) {
-                    float px = cw * Carbono.SH_X, py = ch * Carbono.SH_Y;
-                    rect.set(left - px, top - py, right + px, bot + py);
-                    pCarBmp.setAlpha(glassMode ? 170 : 215);
-                    c.drawBitmap(egoShadowBmp, null, rect, pCarBmp);
-                    pCarBmp.setAlpha(255);
-                }
-
                 // Soft red taillight glow at rear corners
                 pFill.setColor(egoBraking ? 0xCCFF2D20 : 0x62FF2D20);
                 float tlY = bot - ch * 0.07f;
@@ -892,8 +897,17 @@ public class Adas3dRoadView extends View {
                 c.drawCircle(left + cw * 0.24f, tlY, tlR, pFill);
                 c.drawCircle(right - cw * 0.24f, tlY, tlR, pFill);
 
+                // Carbono car assets point downward; rotate 180 deg so hood & headlights face forward
+                c.save();
+                c.rotate(180f, cx, top + ch * 0.5f);
+                if (egoShadowBmp != null && !egoShadowBmp.isRecycled()) {
+                    float px = cw * Carbono.SH_X, py = ch * Carbono.SH_Y;
+                    rect.set(left - px, top - py, right + px, bot + py);
+                    c.drawBitmap(egoShadowBmp, null, rect, pShadow);
+                }
                 rect.set(left, top, right, bot);
                 c.drawBitmap(egoCarBmp, null, rect, pCarBmp);
+                c.restore();
                 return;
             }
         }
