@@ -67,10 +67,17 @@ public class AdasContainerView extends FrameLayout {
     private final LinearLayout topBar;
     private final ImageView backBtn;
     private final TextView[] modeTabs = new TextView[3];
+    private final View barDivider;
+    private final LinearLayout sourceBtn;
     private final ImageView sourceIcon;
     private final TextView sourceBtnLabel;
+    private final ImageView calBtn;
     private final MuteIcon muteIcon;
     private final View expandBtn;
+    private final View moreBtn;
+
+    private boolean seamlessStyle, glassStyle;
+    private int stageBgColor = 0xFF0B0D12;
 
     // Status banner
     private final LinearLayout statusBanner;
@@ -185,15 +192,15 @@ public class AdasContainerView extends FrameLayout {
         }
 
         // Divider
-        View div = new View(context);
-        div.setBackgroundColor(0x28FFFFFF);
+        barDivider = new View(context);
+        barDivider.setBackgroundColor(0x28FFFFFF);
         LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(1), dp(18));
         dlp.leftMargin = dp(4);
         dlp.rightMargin = dp(4);
-        topBar.addView(div, dlp);
+        topBar.addView(barDivider, dlp);
 
         // Source button
-        LinearLayout sourceBtn = new LinearLayout(context);
+        sourceBtn = new LinearLayout(context);
         sourceBtn.setOrientation(LinearLayout.HORIZONTAL);
         sourceBtn.setGravity(Gravity.CENTER_VERTICAL);
         sourceBtn.setPadding(dp(8), dp(4), dp(8), dp(4));
@@ -227,7 +234,7 @@ public class AdasContainerView extends FrameLayout {
         topBar.addView(sourceBtn, sblp);
 
         // Calibrate button
-        ImageView calBtn = makeIconButton("ic/tune.png", 0xFFE2E8F0);
+        calBtn = makeIconButton("ic/tune.png", 0xFFE2E8F0);
         calBtn.setBackground(pillBg(0xFF222630, dp(14), 0, 0));
         calBtn.setOnClickListener(new OnClickListener() {
             @Override
@@ -261,6 +268,19 @@ public class AdasContainerView extends FrameLayout {
         });
         expandBtn = expView;
         topBar.addView(expView, iconLp(dp(28), dp(28), 0));
+
+        // Compact quick menu button (seamless embedded style)
+        ImageView mb = makeIconButton("ic/tune.png", 0xFFE2E8F0);
+        mb.setBackground(pillBg(0x33FFFFFF, dp(12), 0, 0));
+        mb.setVisibility(View.GONE);
+        mb.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showQuickMenu();
+            }
+        });
+        moreBtn = mb;
+        topBar.addView(mb, iconLp(dp(24), dp(24), 0));
 
         topBarScroll.addView(topBar);
         LayoutParams tblp = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
@@ -434,9 +454,57 @@ public class AdasContainerView extends FrameLayout {
         return embedded;
     }
 
+    public void setVisualStyle(boolean seamless, boolean glass, int stageBg, boolean topSpeed) {
+        seamlessStyle = seamless;
+        glassStyle = glass;
+        stageBgColor = stageBg;
+        road3dView.setVisualStyle(seamless, glass, stageBg, topSpeed);
+        String[] shortLabs = {I18n.t("Cam"), I18n.t("3D"), I18n.t("AR")};
+        String[] fullLabs = {I18n.t("Camera"), I18n.t("3D Road"), I18n.t("Reality")};
+        for (int i = 0; i < 3; i++) {
+            modeTabs[i].setText(seamless ? shortLabs[i] : fullLabs[i]);
+            modeTabs[i].setPadding(dp(seamless ? 8 : 10), dp(seamless ? 3 : 5), dp(seamless ? 8 : 10), dp(seamless ? 3 : 5));
+        }
+        barDivider.setVisibility(seamless ? View.GONE : View.VISIBLE);
+        sourceBtn.setVisibility(seamless ? View.GONE : View.VISIBLE);
+        calBtn.setVisibility(seamless ? View.GONE : View.VISIBLE);
+        muteIcon.setVisibility(seamless ? View.GONE : View.VISIBLE);
+        moreBtn.setVisibility(seamless ? View.VISIBLE : View.GONE);
+        updateEmbeddedState();
+        LayoutParams tblp = (LayoutParams) topBarScroll.getLayoutParams();
+        if (tblp != null) {
+            tblp.gravity = seamless ? (Gravity.TOP | Gravity.LEFT) : (Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            tblp.topMargin = dp(seamless ? 10 : 8);
+            tblp.leftMargin = dp(seamless ? 10 : 8);
+            tblp.rightMargin = dp(seamless ? 40 : 8);
+            topBarScroll.setLayoutParams(tblp);
+        }
+        topBar.setPadding(dp(seamless ? 4 : 6), dp(seamless ? 3 : 4), dp(seamless ? 4 : 6), dp(seamless ? 3 : 4));
+        topBar.setBackground(pillBg(
+                seamless ? (glass ? 0x6B0F172A : 0xB812151C) : 0xD812151C,
+                dp(20),
+                seamless ? 0x26FFFFFF : 0x33FFFFFF,
+                dp(1)));
+        int inset = dp(seamless ? 36 : 46);
+        cameraView.setTopInsetPx(inset);
+        road3dView.setTopInsetPx(inset);
+        realityView.setTopInsetPx(inset);
+        syncContainerBackground();
+    }
+
+    private void syncContainerBackground() {
+        if (glassStyle && mode == AdasTypes.MODE_ROAD_3D && !calibrating) {
+            setBackgroundColor(0x00000000);
+        } else if (seamlessStyle && mode == AdasTypes.MODE_ROAD_3D && !calibrating) {
+            setBackgroundColor(stageBgColor);
+        } else {
+            setBackgroundColor(0xFF0B0D12);
+        }
+    }
+
     private void updateEmbeddedState() {
         boolean showBack = !embedded && (hostCallbacks != null || onCloseRunnable != null);
-        boolean showExpand = embedded && (hostCallbacks != null || onExpandRunnable != null);
+        boolean showExpand = !seamlessStyle && embedded && (hostCallbacks != null || onExpandRunnable != null);
         backBtn.setVisibility(showBack ? View.VISIBLE : View.GONE);
         expandBtn.setVisibility(showExpand ? View.VISIBLE : View.GONE);
     }
@@ -514,6 +582,7 @@ public class AdasContainerView extends FrameLayout {
         calibrationView.setVisibility(View.VISIBLE);
         topBarScroll.setVisibility(View.GONE);
         statusBanner.setVisibility(View.GONE);
+        syncContainerBackground();
         road3dView.stop();
         realityView.stop();
         cameraView.setVisibility(View.VISIBLE);
@@ -537,6 +606,7 @@ public class AdasContainerView extends FrameLayout {
         if (started) {
             syncActiveRendererLoops();
         }
+        syncContainerBackground();
     }
 
     public boolean isCalibrating() {
@@ -605,6 +675,36 @@ public class AdasContainerView extends FrameLayout {
             modeTabs[i].setTextColor(active ? 0xFFFFFFFF : 0xFFB0B6C2);
             modeTabs[i].setBackground(active ? pillBg(Main.RED, dp(14), 0, 0) : null);
         }
+        syncContainerBackground();
+    }
+
+    private void showQuickMenu() {
+        if (!(ctx instanceof Activity) || ((Activity) ctx).isFinishing()) return;
+        String active = cameraSource.getActiveSource();
+        String shown = (active != null && active.length() > 0) ? active : sourceId;
+        CharSequence[] items = {
+                I18n.t("Camera Source") + " (" + shortSourceLabel(shown) + ")",
+                I18n.t("Calibrate horizon"),
+                I18n.t(muted ? "Unmute ADAS alerts" : "Mute ADAS alerts"),
+                I18n.t("Open fullscreen ADAS")
+        };
+        new TB(ctx, Main.dlg())
+                .raw()
+                .setTitle(I18n.t("ADAS Controls"))
+                .setItems(items, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == 0) showSourcePicker();
+                        else if (which == 1) openCalibration();
+                        else if (which == 2) toggleMute();
+                        else if (which == 3) {
+                            if (hostCallbacks != null) hostCallbacks.onExpandRequested();
+                            if (onExpandRunnable != null) onExpandRunnable.run();
+                        }
+                    }
+                })
+                .setNegativeButton(I18n.t("Close"), null)
+                .show();
     }
 
     private void toggleMute() {

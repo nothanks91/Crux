@@ -106,8 +106,8 @@ final class CruxThemes {
     interface Host {
         View createMapView(float w, float h);
         void setMapViewport(float l, float t, float r, float b, float H);
-        View createAdasView();
-        View createMusicView(boolean compact);
+        View createAdasView(boolean seamless, boolean glass, int stageBg, boolean topSpeed);
+        View createMusicView(boolean compact, float h);
         View createCarView();
         void openAdasFullscreen();
         void openObdPanel();
@@ -145,6 +145,7 @@ final class CruxThemes {
         private TextView weatherClockTv, weatherTempTv, weatherCityTv;
         private TextView faithTitleTv, faithCalTv, faithCountdownTv, faithSubTv;
         private LinearLayout faithRowsBox;
+        private float faithCardW;
 
         Dashboard(Context ctx, SharedPreferences prefs, String themeId, float scale, boolean light, Host host) {
             this.ctx = ctx;
@@ -263,33 +264,59 @@ final class CruxThemes {
                 faithSubTv.setVisibility(View.GONE);
                 faithRowsBox.setVisibility(View.VISIBLE);
                 faithRowsBox.removeAllViews();
-                int max = Math.min(5, sn.rows.size());
-                for (int i = 0; i < max; i++) {
-                    Faith.Row r = sn.rows.get(i);
-                    LinearLayout col = new LinearLayout(ctx);
-                    col.setOrientation(LinearLayout.VERTICAL);
-                    col.setGravity(Gravity.CENTER);
-                    col.setPadding(px(4), px(5), px(4), px(5));
-                    if (r.active) col.setBackground(round(Main.RED_DARK, 10));
-                    TextView lb = tv(r.label, 10.5f, r.active ? Main.RED : Main.MUTED, r.active);
-                    lb.setGravity(Gravity.CENTER);
-                    lb.setSingleLine(true);
-                    lb.setEllipsize(TextUtils.TruncateAt.END);
-                    TextView tm = tv(r.time, 12.5f, r.active ? Main.RED : Main.TEXT, true);
-                    tm.setGravity(Gravity.CENTER);
-                    tm.setSingleLine(true);
-                    tm.setPadding(0, px(2), 0, 0);
-                    col.addView(lb, new LinearLayout.LayoutParams(-2, -2));
-                    col.addView(tm, new LinearLayout.LayoutParams(-2, -2));
-                    LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1);
-                    if (i > 0) clp.leftMargin = px(4);
-                    faithRowsBox.addView(col, clp);
+                int max = Math.min(6, sn.rows.size());
+                boolean singleRow = max <= 5 || faithCardW <= 0f || faithCardW >= 310f;
+                if (singleRow) {
+                    faithRowsBox.setOrientation(LinearLayout.HORIZONTAL);
+                    float lblSp = max >= 6 ? 9.5f : 10.5f;
+                    float tmSp = max >= 6 ? 11.5f : 12.5f;
+                    for (int i = 0; i < max; i++) {
+                        LinearLayout col = makeFaithCell(sn.rows.get(i), lblSp, tmSp, max >= 6 ? 2 : 4);
+                        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1);
+                        if (i > 0) clp.leftMargin = px(max >= 6 ? 2 : 4);
+                        faithRowsBox.addView(col, clp);
+                    }
+                } else {
+                    faithRowsBox.setOrientation(LinearLayout.VERTICAL);
+                    for (int rowIdx = 0; rowIdx < 2; rowIdx++) {
+                        LinearLayout row = new LinearLayout(ctx);
+                        for (int c = 0; c < 3; c++) {
+                            int idx = rowIdx * 3 + c;
+                            if (idx >= max) break;
+                            LinearLayout col = makeFaithCell(sn.rows.get(idx), 9.5f, 11.5f, 3);
+                            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1);
+                            if (c > 0) clp.leftMargin = px(4);
+                            row.addView(col, clp);
+                        }
+                        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+                        if (rowIdx > 0) rlp.topMargin = px(4);
+                        faithRowsBox.addView(row, rlp);
+                    }
                 }
             } else {
                 faithSubTv.setVisibility(View.VISIBLE);
                 faithSubTv.setText(sn.footerNote != null ? sn.footerNote : I18n.t("Tap to open schedule & compass"));
                 if (faithRowsBox != null) faithRowsBox.setVisibility(View.GONE);
             }
+        }
+
+        private LinearLayout makeFaithCell(Faith.Row r, float lblSp, float tmSp, int padH) {
+            LinearLayout col = new LinearLayout(ctx);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setGravity(Gravity.CENTER);
+            col.setPadding(px(padH), px(4), px(padH), px(4));
+            if (r.active) col.setBackground(round(Main.RED_DARK, 10));
+            TextView lb = tv(r.label, lblSp, r.active ? Main.RED : Main.MUTED, r.active);
+            lb.setGravity(Gravity.CENTER);
+            lb.setSingleLine(true);
+            lb.setEllipsize(TextUtils.TruncateAt.END);
+            TextView tm = tv(r.time, tmSp, r.active ? Main.RED : Main.TEXT, true);
+            tm.setGravity(Gravity.CENTER);
+            tm.setSingleLine(true);
+            tm.setPadding(0, px(2), 0, 0);
+            col.addView(lb, new LinearLayout.LayoutParams(-2, -2));
+            col.addView(tm, new LinearLayout.LayoutParams(-2, -2));
+            return col;
         }
 
         // ── CONCEPT C: HORIZON GLASS (Full-bleed Map + Floating Glass) ──
@@ -299,8 +326,14 @@ final class CruxThemes {
 
             float pad = 14;
             float leftW = Math.min(370, Math.max(290, W * 0.34f));
-            float topH = (H - pad * 3) * 0.54f;
-            float botH = (H - pad * 3) - topH;
+            float dockH = 54;
+            float musH = 96;
+            float rightStackH = musH + 10 + dockH;
+            String botMod = getSlot(prefs, themeId, 1);
+            boolean compactBot = "faith".equals(botMod) || "obd".equals(botMod)
+                    || "cluster".equals(botMod) || "weather".equals(botMod) || "music".equals(botMod);
+            float botH = compactBot ? rightStackH : Math.min(245f, (H - pad * 3) * 0.44f);
+            float topH = (H - pad * 3) - botH;
 
             placeSlot(board, 0, pad, pad, leftW, topH, true);
             placeSlot(board, 1, pad, pad * 2 + topH, leftW, botH, true);
@@ -322,8 +355,6 @@ final class CruxThemes {
 
             float rightX = pad * 2 + leftW;
             float rightW = W - rightX - pad;
-            float dockH = 54;
-            float musH = 96;
             host.setMapViewport(rightX, pad + 40, W - pad, H - pad - dockH - 10 - musH - 8, H);
             placeSlot(board, 2, rightX, H - pad - dockH - 10 - musH, rightW, musH, true);
             buildFloatingDock(board, rightX, H - pad - dockH, rightW, dockH, true);
@@ -446,11 +477,14 @@ final class CruxThemes {
 
         private void placeSlot(FrameLayout board, final int slotIdx, float x, float y, float w, float h, boolean glass) {
             String mod = getSlot(prefs, themeId, slotIdx);
+            boolean borderlessApex = APEX.equals(themeId) && slotIdx == 0 && "adas".equals(mod);
             FrameLayout wrap = new FrameLayout(ctx);
-            wrap.setBackground(cardBg(glass, 20));
-            if (android.os.Build.VERSION.SDK_INT >= 21) wrap.setClipToOutline(true);
+            if (borderlessApex) wrap.setBackground(null);
+            else if (glass && "adas".equals(mod)) wrap.setBackground(cardBgGlassAdas(20));
+            else wrap.setBackground(cardBg(glass, 20));
+            if (android.os.Build.VERSION.SDK_INT >= 21 && !borderlessApex) wrap.setClipToOutline(true);
 
-            View content = buildModuleView(mod, w, h);
+            View content = buildModuleView(mod, w, h, slotIdx);
             if (content != null) wrap.addView(content, new FrameLayout.LayoutParams(-1, -1));
 
             TextView swap = tv("⋮", 15, Main.MUTED, true);
@@ -467,9 +501,12 @@ final class CruxThemes {
             place(board, wrap, x, y, w, h);
         }
 
-        private View buildModuleView(String mod, float w, float h) {
+        private View buildModuleView(String mod, float w, float h, int slotIdx) {
             if ("adas".equals(mod)) {
-                View v = host.createAdasView();
+                boolean glass = HORIZON.equals(themeId);
+                boolean topSpeed = APEX.equals(themeId) && slotIdx == 0;
+                int stageBg = light ? (APEX.equals(themeId) ? 0xFFEEF1F6 : 0xFFFFFFFF) : (APEX.equals(themeId) ? 0xFF0B0E14 : 0xFF1A1F28);
+                View v = host.createAdasView(true, glass, stageBg, topSpeed);
                 if (v != null) return v;
             }
             if ("map".equals(mod)) {
@@ -477,7 +514,7 @@ final class CruxThemes {
                 if (v != null) return v;
             }
             if ("music".equals(mod)) {
-                View v = host.createMusicView(h < 130);
+                View v = host.createMusicView(h < 160 || w > h * 1.45f, h);
                 if (v != null) return v;
             }
             if ("car".equals(mod)) {
@@ -486,7 +523,7 @@ final class CruxThemes {
             }
             if ("cluster".equals(mod)) return buildClusterCard();
             if ("obd".equals(mod)) return buildObdCard(w > h * 1.8f);
-            if ("faith".equals(mod)) return buildFaithCard();
+            if ("faith".equals(mod)) return buildFaithCard(w);
             if ("weather".equals(mod)) return buildWeatherCard();
             if ("quick".equals(mod)) return buildQuickGrid();
             return buildObdCard(w > h * 1.8f);
@@ -578,7 +615,8 @@ final class CruxThemes {
             return c;
         }
 
-        private View buildFaithCard() {
+        private View buildFaithCard(float w) {
+            faithCardW = w;
             LinearLayout box = new LinearLayout(ctx);
             box.setOrientation(LinearLayout.VERTICAL);
             box.setGravity(Gravity.CENTER_VERTICAL);
@@ -638,7 +676,7 @@ final class CruxThemes {
         private View buildQuickGrid() {
             LinearLayout box = new LinearLayout(ctx);
             box.setOrientation(LinearLayout.VERTICAL);
-            box.setPadding(px(10), px(10), px(10), px(10));
+            box.setPadding(px(10), px(22), px(10), px(10));
             String[][][] grid = {
                 {{"directions_car", "OBD", "obd"}, {"photo_camera", "ADAS", "adas"}},
                 {{"apps", "Apps", "apps"}, {"tune", "Settings", "settings"}}
@@ -715,6 +753,14 @@ final class CruxThemes {
                 })
                 .setNegativeButton(I18n.t("Close"), null)
                 .show();
+        }
+
+        private GradientDrawable cardBgGlassAdas(float r) {
+            GradientDrawable d = new GradientDrawable();
+            d.setColor(light ? 0x8CFFFFFF : 0x6E0B111C);
+            d.setCornerRadius(px(r));
+            d.setStroke(Math.max(1, px(1)), light ? 0x1E000000 : 0x28FFFFFF);
+            return d;
         }
 
         private GradientDrawable cardBg(boolean glass, float r) {
@@ -817,8 +863,8 @@ final class CruxThemes {
             if (HORIZON.equals(id)) {
                 p.setColor(mapCol); c.drawRoundRect(r, 10 * s, 10 * s, p);
                 p.setColor(card);
-                r.set(pad, pad, w * 0.36f, h * 0.56f); c.drawRoundRect(r, 6 * s, 6 * s, p);
-                r.set(pad, h * 0.60f, w * 0.36f, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(pad, pad, w * 0.36f, h * 0.60f); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(pad, h * 0.64f, w * 0.36f, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
                 r.set(w * 0.40f, h * 0.64f, w - pad, h * 0.84f); c.drawRoundRect(r, 6 * s, 6 * s, p);
                 p.setColor(Main.RED);
                 r.set(w * 0.40f, h * 0.87f, w - pad, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);

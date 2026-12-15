@@ -2,6 +2,8 @@ package com.crux.launcher;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
@@ -12,6 +14,7 @@ import android.graphics.Typeface;
 import android.os.SystemClock;
 import android.view.View;
 
+import java.io.InputStream;
 import java.util.Locale;
 
 /**
@@ -79,6 +82,16 @@ public class Adas3dRoadView extends View {
     private String watermarkStr = "ADAS · Assist Only";
 
     // Reusable Paints, Paths, Rects (zero allocation in onDraw)
+    private boolean seamlessMode, glassMode, topSpeedMode;
+    private int stageBgColor = 0xFF0B0E14;
+    private final Paint pAsphalt = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint pHeadlight = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint pCarBmp = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+    private Bitmap egoCarBmp, egoShadowBmp;
+    private String egoCarColor;
+    private int egoCarW, egoCarH;
+    private float headCacheBot, headCacheReach;
+
     private final Paint pSky = new Paint();
     private final Paint pGround = new Paint();
     private final Paint pHorizon = new Paint();
@@ -133,6 +146,16 @@ public class Adas3dRoadView extends View {
 
     public void setTopInsetPx(int px) {
         topInsetPx = px;
+    }
+
+    public void setVisualStyle(boolean seamless, boolean glass, int stageBg, boolean topSpeed) {
+        if (seamlessMode == seamless && glassMode == glass && stageBgColor == stageBg && topSpeedMode == topSpeed) return;
+        seamlessMode = seamless;
+        glassMode = glass;
+        stageBgColor = stageBg;
+        topSpeedMode = topSpeed;
+        if (getWidth() > 0 && getHeight() > 0) rebuildShaders(getWidth(), getHeight());
+        invalidate();
     }
 
     public void start() {
@@ -262,6 +285,8 @@ public class Adas3dRoadView extends View {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
+        egoCarBmp = null;
+        headCacheBot = -1f;
         rebuildShaders(w, h);
     }
 
@@ -269,11 +294,53 @@ public class Adas3dRoadView extends View {
         if (w <= 0 || h <= 0) return;
         lastLight = Main.LIGHT;
         vpX = w * 0.5f;
-        vpY = h * 0.36f;
+        vpY = seamlessMode ? (topSpeedMode ? h * 0.42f : glassMode ? h * 0.34f : h * 0.35f) : h * 0.36f;
         focalX = Math.max(w, h) * 0.62f;
         focalY = h * 1.02f;
 
-        if (Main.LIGHT) {
+        if (seamlessMode && glassMode) {
+            if (Main.LIGHT) {
+                pSky.setShader(new LinearGradient(0, 0, 0, vpY + 6f * dp,
+                        new int[]{0x14FFFFFF, 0x2EE2E8F0, 0x3CE2E8F0},
+                        new float[]{0f, 0.65f, 1f}, Shader.TileMode.CLAMP));
+                pGround.setShader(new LinearGradient(0, vpY, 0, h,
+                        new int[]{0x3CE2E8F0, 0x58CBD5E1, 0x70CBD5E1},
+                        new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+                pHorizon.setShader(new LinearGradient(0, vpY - 12f * dp, 0, vpY + 18f * dp,
+                        new int[]{0x00FFFFFF, 0x44FFFFFF, 0x00E2E8F0},
+                        new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+                pAsphalt.setShader(new LinearGradient(0, vpY, 0, h,
+                        new int[]{0x004B5563, 0x2E4B5563, 0x46334155},
+                        new float[]{0f, 0.35f, 1f}, Shader.TileMode.CLAMP));
+            } else {
+                pSky.setShader(new LinearGradient(0, 0, 0, vpY + 6f * dp,
+                        new int[]{0x0A080D16, 0x220D1524, 0x34111B2E},
+                        new float[]{0f, 0.65f, 1f}, Shader.TileMode.CLAMP));
+                pGround.setShader(new LinearGradient(0, vpY, 0, h,
+                        new int[]{0x34101828, 0x4E0C121E, 0x68090D16},
+                        new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+                pHorizon.setShader(new LinearGradient(0, vpY - 12f * dp, 0, vpY + 18f * dp,
+                        new int[]{0x0038BDF8, 0x2638BDF8, 0x00101828},
+                        new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+                pAsphalt.setShader(new LinearGradient(0, vpY, 0, h,
+                        new int[]{0x00101826, 0x38131B2B, 0x52101724},
+                        new float[]{0f, 0.35f, 1f}, Shader.TileMode.CLAMP));
+            }
+        } else if (seamlessMode) {
+            int midTint = Main.LIGHT ? 0xFFE2E8F0 : 0xFF101827;
+            pSky.setShader(new LinearGradient(0, 0, 0, vpY + 6f * dp,
+                    new int[]{stageBgColor, stageBgColor, midTint},
+                    new float[]{0f, 0.35f, 1f}, Shader.TileMode.CLAMP));
+            pGround.setShader(new LinearGradient(0, vpY, 0, h,
+                    new int[]{midTint, Main.LIGHT ? 0xFFD8E0EC : 0xFF0E1420, stageBgColor},
+                    new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
+            pHorizon.setShader(new LinearGradient(0, vpY - 12f * dp, 0, vpY + 18f * dp,
+                    new int[]{0x0038BDF8, Main.LIGHT ? 0x44FFFFFF : 0x2438BDF8, 0x00101827},
+                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+            pAsphalt.setShader(new LinearGradient(0, vpY, 0, h,
+                    new int[]{0x00151C28, Main.LIGHT ? 0x664B5563 : 0xFF151C28, stageBgColor},
+                    new float[]{0f, 0.4f, 0.96f}, Shader.TileMode.CLAMP));
+        } else if (Main.LIGHT) {
             pSky.setShader(new LinearGradient(0, 0, 0, vpY + 6f * dp,
                     new int[]{0xFF9EC5E8, 0xFFD2E5F7, 0xFFEDF4FB},
                     new float[]{0f, 0.65f, 1f}, Shader.TileMode.CLAMP));
@@ -411,8 +478,12 @@ public class Adas3dRoadView extends View {
         }
         pathC.close();
 
-        pFill.setColor(light ? 0xFF4B5563 : 0xFF1A1F2B);
-        c.drawPath(pathC, pFill);
+        if (seamlessMode) {
+            c.drawPath(pathC, pAsphalt);
+        } else {
+            pFill.setColor(light ? 0xFF4B5563 : 0xFF1A1F2B);
+            c.drawPath(pathC, pFill);
+        }
 
         // Ego lane corridor highlight
         pathC.rewind();
@@ -742,7 +813,90 @@ public class Adas3dRoadView extends View {
         }
     }
 
+    private void ensureEgoCar(int w, int h) {
+        String col = Carbono.car(getContext().getSharedPreferences("launcher", Context.MODE_PRIVATE).getString("carb_car", "silver"));
+        float carW = Math.min(w * 0.26f, Math.min(h * 0.21f, 84f * dp));
+        float carH = carW / Carbono.CAR_ASPECT;
+        if (carH > h * 0.33f) {
+            carH = h * 0.33f;
+            carW = carH * Carbono.CAR_ASPECT;
+        }
+        int cw = Math.max(1, Math.round(carW));
+        int ch = Math.max(1, Math.round(carH));
+        if (egoCarBmp != null && !egoCarBmp.isRecycled() && col.equals(egoCarColor) && cw == egoCarW && ch == egoCarH) return;
+        egoCarColor = col;
+        egoCarW = cw;
+        egoCarH = ch;
+        egoCarBmp = Carbono.carBitmap(getContext(), col, cw, ch);
+        if (egoShadowBmp == null) {
+            InputStream in = null;
+            try {
+                in = getContext().getAssets().open("carbono/shadow.png");
+                egoShadowBmp = BitmapFactory.decodeStream(in);
+            } catch (Throwable ignored) { } finally {
+                if (in != null) try { in.close(); } catch (Throwable ignored) { }
+            }
+        }
+    }
+
     private void drawEgoVehicle(Canvas c, int w, int h, AdasTypes.FrameState fs) {
+        if (seamlessMode) {
+            ensureEgoCar(w, h);
+            if (egoCarBmp != null && !egoCarBmp.isRecycled()) {
+                float cx = w * 0.5f;
+                float bot = h - (topSpeedMode ? 36f : 12f) * dp;
+                float cw = egoCarW, ch = egoCarH;
+                float top = bot - ch;
+                float left = cx - cw * 0.5f, right = cx + cw * 0.5f;
+                float reach = Math.min(ch * 1.15f, Math.max(36f * dp, top - vpY));
+                if (Math.abs(headCacheBot - top) > 0.5f || Math.abs(headCacheReach - reach) > 0.5f) {
+                    headCacheBot = top;
+                    headCacheReach = reach;
+                    pHeadlight.setShader(new LinearGradient(cx, top + ch * 0.08f, cx, top - reach,
+                            new int[]{Main.LIGHT ? 0x44FFF4D6 : 0x5EFFF4D6, 0x1EFFF4D6, 0x00FFF4D6},
+                            new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+                }
+                // Warm headlight beam cones sweeping forward into the lane
+                float lampY = top + ch * 0.08f;
+                float lLampX = cx - cw * 0.28f, rLampX = cx + cw * 0.28f;
+                float spread = cw * 0.58f;
+                pathA.rewind();
+                pathA.moveTo(lLampX - cw * 0.06f, lampY);
+                pathA.lineTo(lLampX - spread, top - reach);
+                pathA.lineTo(lLampX + cw * 0.22f, top - reach);
+                pathA.lineTo(lLampX + cw * 0.08f, lampY);
+                pathA.close();
+                c.drawPath(pathA, pHeadlight);
+
+                pathA.rewind();
+                pathA.moveTo(rLampX - cw * 0.08f, lampY);
+                pathA.lineTo(rLampX - cw * 0.22f, top - reach);
+                pathA.lineTo(rLampX + spread, top - reach);
+                pathA.lineTo(rLampX + cw * 0.06f, lampY);
+                pathA.close();
+                c.drawPath(pathA, pHeadlight);
+
+                // Drop shadow under top-down car
+                if (egoShadowBmp != null && !egoShadowBmp.isRecycled()) {
+                    float px = cw * Carbono.SH_X, py = ch * Carbono.SH_Y;
+                    rect.set(left - px, top - py, right + px, bot + py);
+                    pCarBmp.setAlpha(glassMode ? 170 : 215);
+                    c.drawBitmap(egoShadowBmp, null, rect, pCarBmp);
+                    pCarBmp.setAlpha(255);
+                }
+
+                // Soft red taillight glow at rear corners
+                pFill.setColor(egoBraking ? 0xCCFF2D20 : 0x62FF2D20);
+                float tlY = bot - ch * 0.07f;
+                float tlR = Math.max(8f * dp, cw * 0.16f);
+                c.drawCircle(left + cw * 0.24f, tlY, tlR, pFill);
+                c.drawCircle(right - cw * 0.24f, tlY, tlR, pFill);
+
+                rect.set(left, top, right, bot);
+                c.drawBitmap(egoCarBmp, null, rect, pCarBmp);
+                return;
+            }
+        }
         float cx = w * 0.5f;
         float bot = h - 8f * dp;
         float carW = Math.min(w * 0.22f, 96f * dp);
@@ -788,18 +942,18 @@ public class Adas3dRoadView extends View {
 
     private void drawHudReadouts(Canvas c, int w, int h, AdasTypes.FrameState fs) {
         // Top-right TTC & distance pill
-        pTextBold.setTextSize(12f * dp);
+        pTextBold.setTextSize(seamlessMode ? 11f * dp : 12f * dp);
         pTextBold.setTextAlign(Paint.Align.LEFT);
         float tw = pTextBold.measureText(ttcStr);
-        float dotR = 4.5f * dp;
-        float padX = 11f * dp;
-        float pillW = tw + padX * 2f + dotR * 2f + 7f * dp;
-        float pillH = 28f * dp;
-        float right = w - 12f * dp;
-        float top = topInsetPx + 8f * dp;
+        float dotR = 4f * dp;
+        float padX = (seamlessMode ? 9f : 11f) * dp;
+        float pillW = tw + padX * 2f + dotR * 2f + 6f * dp;
+        float pillH = (seamlessMode ? 24f : 28f) * dp;
+        float right = w - (seamlessMode ? 36f : 12f) * dp;
+        float top = seamlessMode ? 11f * dp : topInsetPx + 8f * dp;
         rect.set(right - pillW, top, right, top + pillH);
 
-        pFill.setColor(Main.LIGHT ? 0xD9FFFFFF : 0xCC12141A);
+        pFill.setColor(Main.LIGHT ? (glassMode ? 0x99FFFFFF : 0xD9FFFFFF) : (glassMode ? 0x6B0F172A : 0xCC12141A));
         c.drawRoundRect(rect, pillH * 0.5f, pillH * 0.5f, pFill);
         int fcw = fs != null ? fs.fcwLevel : 0;
         int dotCol = fcw == AdasTypes.FCW_CRITICAL ? 0xFFFF3B30
@@ -808,40 +962,81 @@ public class Adas3dRoadView extends View {
         c.drawCircle(rect.left + padX + dotR, rect.centerY(), dotR, pFill);
         pTextBold.setColor(Main.LIGHT ? 0xFF14161A : 0xFFF2F3F5);
         float ty = rect.centerY() - (pTextBold.ascent() + pTextBold.descent()) * 0.5f;
-        c.drawText(ttcStr, rect.left + padX + dotR * 2f + 7f * dp, ty, pTextBold);
+        c.drawText(ttcStr, rect.left + padX + dotR * 2f + 6f * dp, ty, pTextBold);
 
-        // Speed + limit bottom-left
-        float left = 12f * dp;
-        float bot = h - 12f * dp;
-        float sH = 42f * dp;
-        pTextBold.setTextSize(19f * dp);
-        float nw = pTextBold.measureText(speedStr);
-        pText.setTextSize(10f * dp);
-        float uw = pText.measureText(unitStr);
-        rect.set(left, bot - sH, left + 22f * dp + nw + 5f * dp + uw, bot);
-
-        pFill.setColor(Main.LIGHT ? 0xD9FFFFFF : 0xCC12141A);
-        c.drawRoundRect(rect, 12f * dp, 12f * dp, pFill);
-        pTextBold.setColor(Main.LIGHT ? 0xFF14161A : 0xFFF2F3F5);
-        float sy = rect.centerY() - (pTextBold.ascent() + pTextBold.descent()) * 0.5f;
-        c.drawText(speedStr, left + 11f * dp, sy, pTextBold);
-        pText.setColor(Main.LIGHT ? 0xFF64748B : 0xFF9CA3AF);
-        c.drawText(unitStr, left + 11f * dp + nw + 5f * dp, sy, pText);
-
-        if (fs != null && fs.speedLimitKmh > 0 && limitStr.length() > 0) {
-            float rr = sH * 0.44f;
-            float lcx = rect.right + 10f * dp + rr;
-            float lcy = rect.centerY();
-            pFill.setColor(0xFFF8F9FA);
-            c.drawCircle(lcx, lcy, rr, pFill);
-            pStroke.setColor(fs.speedKmh > fs.speedLimitKmh + 2 ? 0xFFFF2D20 : 0xFFE53935);
-            pStroke.setStrokeWidth(3f * dp);
-            c.drawCircle(lcx, lcy, rr - 1.5f * dp, pStroke);
+        if (seamlessMode && topSpeedMode) {
+            float scx = w * 0.5f;
+            float scy = Math.max(topInsetPx + 36f * dp, h * 0.21f);
             pTextBold.setTextAlign(Paint.Align.CENTER);
-            pTextBold.setTextSize(limitStr.length() >= 3 ? 11f * dp : 13f * dp);
-            pTextBold.setColor(0xFF14161A);
-            c.drawText(limitStr, lcx, lcy - (pTextBold.ascent() + pTextBold.descent()) * 0.5f, pTextBold);
+            pTextBold.setTextSize(42f * dp);
+            pTextBold.setColor(Main.LIGHT ? 0xFF14161A : 0xFFF5F7FA);
+            c.drawText(speedStr, scx, scy, pTextBold);
+            pText.setTextAlign(Paint.Align.CENTER);
+            pText.setTextSize(12f * dp);
+            pText.setColor(Main.LIGHT ? 0xFF64748B : 0xFF94A3B8);
+            c.drawText(unitStr, scx, scy + 16f * dp, pText);
+            if (fs != null && fs.speedLimitKmh > 0 && limitStr.length() > 0) {
+                float rr = 15f * dp;
+                float lcx = scx + 48f * dp + rr;
+                float lcy = scy - 12f * dp;
+                pFill.setColor(0xFFF8F9FA);
+                c.drawCircle(lcx, lcy, rr, pFill);
+                pStroke.setColor(fs.speedKmh > fs.speedLimitKmh + 2 ? 0xFFFF2D20 : 0xFFE53935);
+                pStroke.setStrokeWidth(2.6f * dp);
+                c.drawCircle(lcx, lcy, rr - 1.3f * dp, pStroke);
+                pTextBold.setTextSize(limitStr.length() >= 3 ? 10f * dp : 12f * dp);
+                pTextBold.setColor(0xFF14161A);
+                c.drawText(limitStr, lcx, lcy - (pTextBold.ascent() + pTextBold.descent()) * 0.5f, pTextBold);
+            }
             pTextBold.setTextAlign(Paint.Align.LEFT);
+            pText.setTextSize(10f * dp);
+            pText.setTextAlign(Paint.Align.CENTER);
+            pText.setColor(Main.LIGHT ? 0x99334155 : 0x88CBD5E1);
+            c.drawText(watermarkStr, w * 0.5f, h - 10f * dp, pText);
+            pText.setTextAlign(Paint.Align.LEFT);
+        } else {
+            // Speed + limit bottom-left
+            float left = 12f * dp;
+            float bot = h - 12f * dp;
+            float sH = seamlessMode ? 36f * dp : 42f * dp;
+            pTextBold.setTextSize((seamlessMode ? 21f : 19f) * dp);
+            float nw = pTextBold.measureText(speedStr);
+            pText.setTextSize(10f * dp);
+            float uw = pText.measureText(unitStr);
+            rect.set(left, bot - sH, left + 22f * dp + nw + 5f * dp + uw, bot);
+
+            if (!seamlessMode) {
+                pFill.setColor(Main.LIGHT ? 0xD9FFFFFF : 0xCC12141A);
+                c.drawRoundRect(rect, 12f * dp, 12f * dp, pFill);
+            }
+            pTextBold.setColor(Main.LIGHT ? 0xFF14161A : 0xFFF2F3F5);
+            float sy = rect.centerY() - (pTextBold.ascent() + pTextBold.descent()) * 0.5f;
+            c.drawText(speedStr, left + (seamlessMode ? 2f * dp : 11f * dp), sy, pTextBold);
+            pText.setColor(Main.LIGHT ? 0xFF64748B : 0xFF9CA3AF);
+            c.drawText(unitStr, left + (seamlessMode ? 2f * dp : 11f * dp) + nw + 5f * dp, sy, pText);
+
+            if (fs != null && fs.speedLimitKmh > 0 && limitStr.length() > 0) {
+                float rr = sH * 0.44f;
+                float lcx = rect.right + (seamlessMode ? 0f : 10f * dp) + rr;
+                float lcy = rect.centerY();
+                pFill.setColor(0xFFF8F9FA);
+                c.drawCircle(lcx, lcy, rr, pFill);
+                pStroke.setColor(fs.speedKmh > fs.speedLimitKmh + 2 ? 0xFFFF2D20 : 0xFFE53935);
+                pStroke.setStrokeWidth(3f * dp);
+                c.drawCircle(lcx, lcy, rr - 1.5f * dp, pStroke);
+                pTextBold.setTextAlign(Paint.Align.CENTER);
+                pTextBold.setTextSize(limitStr.length() >= 3 ? 11f * dp : 13f * dp);
+                pTextBold.setColor(0xFF14161A);
+                c.drawText(limitStr, lcx, lcy - (pTextBold.ascent() + pTextBold.descent()) * 0.5f, pTextBold);
+                pTextBold.setTextAlign(Paint.Align.LEFT);
+            }
+
+            // Watermark
+            pText.setTextSize(10f * dp);
+            pText.setTextAlign(Paint.Align.RIGHT);
+            pText.setColor(Main.LIGHT ? 0x99334155 : 0x88CBD5E1);
+            c.drawText(watermarkStr, w - 12f * dp, h - 10f * dp, pText);
+            pText.setTextAlign(Paint.Align.LEFT);
         }
 
         // Alert banner
@@ -859,12 +1054,5 @@ public class Adas3dRoadView extends View {
             c.drawText(msg, w * 0.5f, rect.centerY() - (pTextBold.ascent() + pTextBold.descent()) * 0.5f, pTextBold);
             pTextBold.setTextAlign(Paint.Align.LEFT);
         }
-
-        // Watermark
-        pText.setTextSize(10f * dp);
-        pText.setTextAlign(Paint.Align.RIGHT);
-        pText.setColor(Main.LIGHT ? 0x99334155 : 0x99CBD5E1);
-        c.drawText(watermarkStr, w - 12f * dp, h - 10f * dp, pText);
-        pText.setTextAlign(Paint.Align.LEFT);
     }
 }

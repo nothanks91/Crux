@@ -584,6 +584,8 @@ public class Main extends Activity {
     private boolean idleSwallow;
 
     private final Runnable idleRun = new Runnable() { public void run() { showIdle(); } };
+    private boolean obdSwipeTrack, obdSwipeFired;
+    private float obdSwipeX0, obdSwipeY0;
 
     private void idleReset() {
         h.removeCallbacks(idleRun);
@@ -599,7 +601,43 @@ public class Main extends Activity {
             if (e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_CANCEL) { idleSwallow = false; idleReset(); }
             return true;
         }
-        if (e.getAction() == MotionEvent.ACTION_DOWN) idleReset();
+        int act = e.getActionMasked();
+        if (act == MotionEvent.ACTION_DOWN) idleReset();
+        if (prefs != null && prefs.getBoolean("obd_swipe_right", true) && obdOn()
+                && (vpanel == null || !vpanel.isOpen()) && (ppanel == null || !ppanel.isOpen())) {
+            if (act == MotionEvent.ACTION_DOWN) {
+                obdSwipeFired = false;
+                float edge = Math.max(36f, 44f * (s > 0 ? s : 1f));
+                if (e.getRawX() <= edge) {
+                    obdSwipeTrack = true;
+                    obdSwipeX0 = e.getRawX();
+                    obdSwipeY0 = e.getRawY();
+                } else {
+                    obdSwipeTrack = false;
+                }
+            } else if (act == MotionEvent.ACTION_MOVE && obdSwipeTrack && !obdSwipeFired) {
+                float k = s > 0 ? s : 1f;
+                float dx = e.getRawX() - obdSwipeX0, dy = Math.abs(e.getRawY() - obdSwipeY0);
+                if (dy > 48f * k && dx < 28f * k) {
+                    obdSwipeTrack = false;
+                } else if (dx > 64f * k && dx > dy * 1.4f) {
+                    obdSwipeFired = true;
+                    obdSwipeTrack = false;
+                    MotionEvent cancel = MotionEvent.obtain(e);
+                    cancel.setAction(MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(cancel);
+                    cancel.recycle();
+                    openVehiclePanel();
+                    return true;
+                }
+            } else if (obdSwipeFired) {
+                if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
+                    obdSwipeFired = false;
+                    obdSwipeTrack = false;
+                }
+                return true;
+            }
+        }
         return super.dispatchTouchEvent(e);
     }
 
@@ -4974,8 +5012,9 @@ public class Main extends Activity {
             liveMap.setControlsInset(t * s, (H - b) * s, 0, -1, 0);
             liveMap.setAttribution((l + 6) * s, (b - 4) * s);
         }
-        public View createAdasView() {
+        public View createAdasView(boolean seamless, boolean glass, int stageBg, boolean topSpeed) {
             adasHomeCard = new AdasContainerView(Main.this, true);
+            adasHomeCard.setVisualStyle(seamless, glass, stageBg, topSpeed);
             adasHomeCard.setMapBridge(adasMapBridge);
             adasHomeCard.setHostCallbacks(new AdasContainerView.HostCallbacks() {
                 public void onCloseRequested() { }
@@ -4988,32 +5027,33 @@ public class Main extends Activity {
             if (resumed && adasFullscreen == null) adasHomeCard.start();
             return adasHomeCard;
         }
-        public View createMusicView(boolean compact) {
+        public View createMusicView(boolean compact, float h) {
             LinearLayout card = new LinearLayout(Main.this);
             card.setOrientation(compact ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
             card.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
-            int p = (int) (12 * s);
-            card.setPadding(p, p, (int) ((compact ? 24 : 12) * s), p);
+            boolean wideTall = compact && h >= 150f;
+            int p = (int) ((wideTall ? 16 : 12) * s);
+            card.setPadding(p, p, (int) ((compact ? 26 : 12) * s), p);
 
             playerArt = new PlayerArt(Main.this, s, asset("ic/music_note.png"));
             playerArt.setSquare(LIGHT ? 0x1F000000 : 0x2EFFFFFF, LIGHT ? 0x14000000 : 0x1AFFFFFF);
-            int artSz = (int) ((compact ? 70 : 96) * s);
+            int artSz = (int) ((wideTall ? 88 : compact ? 70 : 96) * s);
             card.addView(playerArt, new LinearLayout.LayoutParams(artSz, artSz));
 
             LinearLayout info = new LinearLayout(Main.this);
             info.setOrientation(LinearLayout.VERTICAL);
             info.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER_HORIZONTAL);
-            if (compact) info.setPadding((int) (12 * s), 0, (int) (8 * s), 0);
+            if (compact) info.setPadding((int) ((wideTall ? 14 : 12) * s), 0, (int) (8 * s), 0);
             else info.setPadding(0, (int) (10 * s), 0, (int) (8 * s));
 
             sourceTv = tv("", 10, MUTED, true);
             sourceTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             sourceTv.setSingleLine(true);
-            trackTv = tv("Nothing playing", compact ? 15 : 17, TEXT, true);
+            trackTv = tv("Nothing playing", wideTall ? 17 : compact ? 15 : 17, TEXT, true);
             trackTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             trackTv.setSingleLine(true);
             trackTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            artistTv = tv("Radio, Bluetooth or USB", compact ? 12 : 13, MUTED, false);
+            artistTv = tv("Radio, Bluetooth or USB", wideTall ? 13 : compact ? 12 : 13, MUTED, false);
             artistTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             artistTv.setSingleLine(true);
             artistTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -5023,7 +5063,7 @@ public class Main extends Activity {
             info.addView(sourceTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
             info.addView(trackTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
             info.addView(artistTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
-            if (!compact) info.addView(timePosTv, new LinearLayout.LayoutParams(-2, -2));
+            if (!compact || wideTall) info.addView(timePosTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
             card.addView(info, compact ? new LinearLayout.LayoutParams(0, -2, 1) : new LinearLayout.LayoutParams(-1, -2));
 
             LinearLayout ctrls = new LinearLayout(Main.this);
@@ -18327,8 +18367,10 @@ public class Main extends Activity {
             obdHomePill.setBackground(bg);
             obdHomePill.setVisibility(View.GONE);
             obdHomePill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openVehiclePanel(); } });
-            FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-2, -2,
+                Prem.crux() ? (Gravity.TOP | Gravity.CENTER_HORIZONTAL) : (Gravity.TOP | Gravity.RIGHT));
             plp.topMargin = (int) (10 * s);
+            if (!Prem.crux()) plp.rightMargin = (int) (132 * s);
             at = vpanel != null && vpanel.getParent() == root ? root.indexOfChild(vpanel) : -1;
             if (at >= 0) root.addView(obdHomePill, at, plp);
             else root.addView(obdHomePill, plp);
@@ -18340,7 +18382,8 @@ public class Main extends Activity {
     private void updateObdHomePill() {
         if (obdHomePill == null) return;
         boolean show = obdOn() && Obd.running() && Obd.status == Obd.LIVE
-            && (vpanel == null || !vpanel.isOpen()) && settingsView == null;
+            && (vpanel == null || !vpanel.isOpen()) && settingsView == null
+            && !(Prem.crux() && CruxThemes.BENTO.equals(Prem.style));
         if (!show) { obdHomePill.setVisibility(View.GONE); return; }
         StringBuilder sb = new StringBuilder();
         if (Obd.COOLANT.has()) sb.append(Obd.COOLANT.text()).append("°C");
@@ -18646,6 +18689,9 @@ public class Main extends Activity {
             toggle(pn, "Edge tab", "Tap or swipe the tab to open the panel. Without it, open it with a bar button",
                 prefs.getBoolean("obd_handle", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("obd_handle", i == 1).apply(); attachVehicle(); showSettings(C_VEHICLE); }});
+            toggle(pn, "Global swipe right for OBD", "Swipe right from the left edge anywhere in Crux to open the vehicle panel",
+                prefs.getBoolean("obd_swipe_right", true), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("obd_swipe_right", i == 1).apply(); showSettings(C_VEHICLE); }});
             toggle(pn, "Home screen OBD mini-bar", "Compact live coolant, battery & fuel economy pill at the top of the home screen",
                 prefs.getBoolean("obd_home_pill", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("obd_home_pill", i == 1).apply(); attachVehicle(); showSettings(C_VEHICLE); }});
