@@ -5154,8 +5154,17 @@ public class Main extends Activity {
         public String weatherText() {
             return weatherNow != null ? Math.round(weatherNow.temp) + "°" + weatherNow.unit : "";
         }
+        public String weatherSummary() {
+            if (!prefs.getBoolean("weather_on", true) || weatherNow == null) return "";
+            String t = Math.round(weatherNow.temp) + "°" + weatherNow.unit;
+            String desc = I18n.t(Weather.describe(weatherNow.code));
+            return desc != null && desc.length() > 0 ? t + " " + desc : t;
+        }
         public String cityText() {
             return weatherNow != null && weatherNow.city != null ? weatherNow.city : "";
+        }
+        public String userName() {
+            return prefs.getString("user_name", "").trim();
         }
     };
 
@@ -12424,21 +12433,28 @@ public class Main extends Activity {
     private android.app.Dialog wizardDlg;
 
     private void wizardWelcome() {
+        if (!prefs.contains("premium_theme")) {
+            prefs.edit().putString("premium_theme", CruxThemes.HORIZON).apply();
+        }
         new TB(this, dlg())
             .setTitle("Welcome to Crux")
-            .setMessage("Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.")
+            .setMessage("Let's set up Crux in under a minute: your name, vehicle, dashboard theme (Horizon Glass by default), and accent color. Tap ⋮ on any widget to customize it anytime.")
             .setPositiveButton("Start", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     ask("user_name", "What's your name?", "", new Runnable() { public void run() {
-                    ask("car_name", "Vehicle name (e.g. Mazda 2, Spark GT)", "My vehicle", new Runnable() { public void run() {
+                    ask("car_name", "Vehicle name (e.g. Honda Civic, Mazda 2)", "My vehicle", new Runnable() { public void run() {
                     ask("car_tag", "Short tag (trim or plate). Leave it empty if you don't want one", "", new Runnable() { public void run() {
+                    chooseThemeQuick(new Runnable() { public void run() {
                     chooseAccent(new Runnable() { public void run() {
                     chooseFontSize(new Runnable() { public void run() {
                         prefs.edit().putBoolean("setup_done", true).apply();
                         rebuild();
                         reviewShortcuts(new Runnable() { public void run() {
-                            if (!askDefaultHome(new Runnable() { public void run() { pickPhoto(); } })) pickPhoto();
+                            final boolean wantPhoto = "".equals(prefs.getString("premium_theme", CruxThemes.HORIZON));
+                            Runnable done = wantPhoto ? new Runnable() { public void run() { pickPhoto(); } } : null;
+                            if (!askDefaultHome(done) && wantPhoto) pickPhoto();
                         } });
+                    }});
                     }});
                     }});
                     }});
@@ -12449,6 +12465,31 @@ public class Main extends Activity {
             .setNegativeButton("Later", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { prefs.edit().putBoolean("setup_done", true).apply(); }
             })
+            .show();
+    }
+
+    private void chooseThemeQuick(final Runnable next) {
+        final String[] ids = {CruxThemes.HORIZON, CruxThemes.APEX, CruxThemes.BENTO, ""};
+        String[] labels = {
+            "Horizon Glass (" + I18n.t("Default") + ")",
+            "Apex Cockpit",
+            "Bento Grid",
+            I18n.t("Classic")
+        };
+        String cur = prefs.getString("premium_theme", CruxThemes.HORIZON);
+        int sel = 0;
+        for (int i = 0; i < ids.length; i++) if (ids[i].equals(cur)) { sel = i; break; }
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("Dashboard theme"))
+            .setSingleChoiceItems(labels, sel, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    d.dismiss();
+                    prefs.edit().putString("premium_theme", ids[w]).apply();
+                    rebuild();
+                    if (next != null) next.run();
+                }
+            })
+            .setCancelable(false)
             .show();
     }
 
@@ -18400,7 +18441,7 @@ public class Main extends Activity {
         if (obdHomePill == null) return;
         boolean show = obdOn() && Obd.running() && Obd.status == Obd.LIVE
             && (vpanel == null || !vpanel.isOpen()) && settingsView == null
-            && !(Prem.crux() && CruxThemes.BENTO.equals(Prem.style));
+            && !(Prem.crux() && (CruxThemes.BENTO.equals(Prem.style) || CruxThemes.HORIZON.equals(Prem.style)));
         if (!show) { obdHomePill.setVisibility(View.GONE); return; }
         StringBuilder sb = new StringBuilder();
         if (Obd.COOLANT.has()) sb.append(Obd.COOLANT.text()).append("°C");

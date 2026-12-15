@@ -13,10 +13,10 @@ function whenVisible(el,on,off){if(!('IntersectionObserver' in window)){on();ret
 /* ===== Temas: cambia solo de tema con una transición circular desde el engranaje ===== */
 (function(){
  var A=$('#tsA'),B=$('#tsB'),scr=$('#tsScreen');if(!A)return;
- var SEQ=[['clasico','oscuro'],['clasico','claro'],['aurora','oscuro'],['aurora','claro'],['cobalto','oscuro'],['cobalto','claro'],['faro','oscuro'],['faro','claro'],['carbono','oscuro'],['carbono','claro'],['cards','oscuro'],['cards','claro'],['cockpit','oscuro'],['cockpit','claro'],['mirage','oscuro'],['mirage','claro']];
- var NAMES={clasico:'Clásico',aurora:'Aurora',cobalto:'Cobalto',faro:'Faro',carbono:'Carbono',cards:'Premium Cards',cockpit:'Sport Cockpit',mirage:'Mirage Glass'},MODES={oscuro:'Oscuro',claro:'Claro'};
+ var SEQ=[['horizon','oscuro'],['apex','oscuro'],['bento','oscuro'],['clasico','oscuro'],['clasico','claro'],['aurora','oscuro'],['aurora','claro'],['cobalto','oscuro'],['cobalto','claro'],['faro','oscuro'],['faro','claro'],['carbono','oscuro'],['carbono','claro'],['cards','oscuro'],['cards','claro'],['cockpit','oscuro'],['cockpit','claro'],['mirage','oscuro'],['mirage','claro']];
+ var NAMES={horizon:'Horizon Glass',apex:'Apex Cockpit',bento:'Bento Grid',clasico:'Classic',aurora:'Aurora',cobalto:'Cobalto',faro:'Faro',carbono:'Carbono',cards:'Premium Cards',cockpit:'Sport Cockpit',mirage:'Mirage Glass'},MODES={oscuro:'Oscuro',claro:'Claro'};
  var cur=0,timer=null,busy=false,running=false,hold=0,DWELL=4200,prog=$('#tsProg');
- function src(i){return 'img/tema-'+SEQ[i][0]+'-'+SEQ[i][1]+'-'+L()+'.webp'}
+ function src(i){var th=SEQ[i][0];if(th==='horizon'||th==='apex'||th==='bento')return 'img/crux-'+th+'.jpg';return 'img/tema-'+th+'-'+SEQ[i][1]+'-'+L()+'.webp'}
  function ui(i){var th=SEQ[i][0],md=SEQ[i][1];
   $$('#tsThemes button').forEach(function(b){b.classList.toggle('on',b.dataset.th===th)});
   $$('#tsModes button').forEach(function(b){b.classList.toggle('on',b.dataset.md===md)});

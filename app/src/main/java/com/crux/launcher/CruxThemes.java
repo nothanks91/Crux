@@ -126,7 +126,9 @@ final class CruxThemes {
         String clockText();
         String dateText();
         String weatherText();
+        String weatherSummary();
         String cityText();
+        String userName();
     }
 
     /** Live dashboard controller attached to Main.board for Horizon, Apex, and Bento. */
@@ -138,7 +140,7 @@ final class CruxThemes {
         private final boolean light;
         private final Host host;
 
-        private TextView topClockTv, topInfoTv;
+        private TextView topClockTv, topInfoTv, horizonGreetTv;
         private TextView clusterSpeedTv, clusterUnitTv, clusterLimitTv, clusterMetricsTv;
         private RpmBar clusterRpmBar;
         private final TextView[] obdValTvs = new TextView[4];
@@ -181,10 +183,40 @@ final class CruxThemes {
             String clk = host.clockText();
             String wx = host.weatherText();
             if (topClockTv != null) topClockTv.setText(clk);
+            if (horizonGreetTv != null) {
+                int hr = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+                String tod = I18n.t(hr >= 5 && hr < 12 ? "Good morning"
+                        : hr >= 12 && hr < 17 ? "Good afternoon"
+                        : hr >= 17 && hr < 21 ? "Good evening" : "Good night");
+                String nm = host.userName();
+                StringBuilder g = new StringBuilder();
+                if (nm != null && nm.length() > 0) g.append(I18n.t("Hi")).append(" ").append(nm).append("  ·  ");
+                g.append(tod);
+                String ws = host.weatherSummary();
+                if (ws != null && ws.length() > 0) g.append("  ·  ").append(ws);
+                horizonGreetTv.setText(g.toString());
+            }
             if (topInfoTv != null) {
-                String info = wx != null && wx.length() > 0 ? wx : host.dateText();
-                if (Obd.running() && Obd.status == Obd.LIVE) info = info + "  ·  OBD";
-                topInfoTv.setText(info);
+                if (HORIZON.equals(themeId)) {
+                    if (Obd.running() && Obd.status == Obd.LIVE) {
+                        StringBuilder ob = new StringBuilder();
+                        if (Obd.COOLANT.has()) ob.append(Obd.COOLANT.text()).append("°C");
+                        if (Obd.VOLT.has()) {
+                            if (ob.length() > 0) ob.append(" · ");
+                            ob.append(Obd.VOLT.text()).append("V");
+                        }
+                        if (ob.length() == 0) ob.append("OBD");
+                        topInfoTv.setText(ob.toString());
+                        topInfoTv.setVisibility(View.VISIBLE);
+                    } else {
+                        topInfoTv.setVisibility(View.GONE);
+                    }
+                } else {
+                    String info = wx != null && wx.length() > 0 ? wx : host.dateText();
+                    if (Obd.running() && Obd.status == Obd.LIVE) info = info + "  ·  OBD";
+                    topInfoTv.setText(info);
+                    topInfoTv.setVisibility(View.VISIBLE);
+                }
             }
             if (weatherClockTv != null) weatherClockTv.setText(clk);
             if (weatherTempTv != null) weatherTempTv.setText(wx != null && wx.length() > 0 ? wx : "--°");
@@ -364,24 +396,43 @@ final class CruxThemes {
             }
             place(board, sidebar, pad, pad, leftW, sideH);
 
+            float rightX = pad * 2 + leftW;
+            float rightW = W - rightX - pad;
+
+            LinearLayout topRow = new LinearLayout(ctx);
+            topRow.setGravity(Gravity.CENTER_VERTICAL);
+
+            FrameLayout greetWrap = new FrameLayout(ctx);
+            LinearLayout greetPill = new LinearLayout(ctx);
+            greetPill.setGravity(Gravity.CENTER);
+            greetPill.setPadding(px(14), px(6), px(14), px(6));
+            greetPill.setBackground(cardBg(true, 18));
+            horizonGreetTv = tv("", 12.5f, Main.TEXT, true);
+            horizonGreetTv.setSingleLine(true);
+            horizonGreetTv.setEllipsize(TextUtils.TruncateAt.END);
+            horizonGreetTv.setGravity(Gravity.CENTER);
+            greetPill.addView(horizonGreetTv);
+            greetPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { host.openSettings(); } });
+            greetWrap.addView(greetPill, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+            topRow.addView(greetWrap, new LinearLayout.LayoutParams(0, -2, 1f));
+
             LinearLayout statusPill = new LinearLayout(ctx);
             statusPill.setGravity(Gravity.CENTER_VERTICAL);
-            statusPill.setPadding(px(14), px(6), px(14), px(6));
+            statusPill.setPadding(px(12), px(6), px(12), px(6));
             statusPill.setBackground(cardBg(true, 18));
-            topClockTv = tv("", 15, Main.TEXT, true);
-            topInfoTv = tv("", 12.5f, Main.SOFT, false);
-            topInfoTv.setPadding(px(10), 0, 0, 0);
+            topClockTv = tv("", 14.5f, Main.TEXT, true);
+            topInfoTv = tv("", 12f, Main.SOFT, false);
+            topInfoTv.setPadding(px(8), 0, 0, 0);
             statusPill.addView(topClockTv);
             statusPill.addView(topInfoTv);
             statusPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showLayoutEditor(); } });
-            FrameLayout.LayoutParams stLp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.RIGHT);
-            stLp.topMargin = px(pad);
-            stLp.rightMargin = px(pad);
-            board.addView(statusPill, stLp);
+            statusPill.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { host.openObdPanel(); return true; } });
+            LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(-2, -2);
+            stLp.leftMargin = px(8);
+            topRow.addView(statusPill, stLp);
+            place(board, topRow, rightX, pad, rightW, 38);
 
-            float rightX = pad * 2 + leftW;
-            float rightW = W - rightX - pad;
-            host.setMapViewport(rightX, pad + 40, W - pad, H - pad - dockH - 10 - musH - 8, H);
+            host.setMapViewport(rightX, pad + 42, W - pad, H - pad - dockH - 10 - musH - 8, H);
             placeSlot(board, 2, rightX, H - pad - dockH - 10 - musH, rightW, musH, true);
             buildFloatingDock(board, rightX, H - pad - dockH, rightW, dockH, true);
         }
