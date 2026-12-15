@@ -154,8 +154,14 @@ public class Obd {
             return OK;
         }
 
+        String unitLabel() {
+            if (this == CONSUMPTION) return econLabel(econUnit);
+            return unit;
+        }
+
         String text() {
             if (!has()) return "—";
+            if (this == CONSUMPTION) return formatEcon(value, econUnit);
             if (oneDecimal || "V".equals(unit) || pid == -2 || pid == -3) return String.format(I18n.num, "%.1f", value);
             if (!Float.isNaN(abs1)) return String.format(I18n.num, "%+.0f", value);
             return I18n.integer(Math.round(value));
@@ -204,17 +210,210 @@ public class Obd {
     static final Sensor O2_TRIM_1 = new Sensor("o2_trim_1", "O2 trim bank 1", "%", 0x55, false, -100, 100).dec();
     static final Sensor O2_TRIM_2 = new Sensor("o2_trim_2", "O2 trim bank 1 sensor 2", "%", 0x56, false, -100, 100).dec();
     /** Calculado con el MAF, el PID 5E o el MAP y la velocidad (bencina, mezcla 14,7:1): no lo entrega el auto. */
-    static final Sensor CONSUMPTION = new Sensor("consumption", "Fuel consumption", "L/100 km", -2, true, 0, 30);
+    static final Sensor CONSUMPTION = new Sensor("consumption", "Fuel economy", "L/100 km", -2, true, 0, 30);
     /** Calculado en litros por hora; también se usa para el combustible del viaje. */
     static final Sensor FUEL_H = new Sensor("fuel_h", "Fuel rate", "L/h", -3, true, 0, 40);
+    /** Boost / Vacuum in psi calculated live from MAP - BARO (or 101.325 kPa fallback). */
+    static final Sensor BOOST = new Sensor("boost", "Boost / Vac", "psi", -4, true, -15, 25).dec();
+    /** Estimated engine horsepower calculated from MAF/MAP. */
+    static final Sensor POWER = new Sensor("power", "Est. Power", "hp", -5, true, 0, 350);
+    /** Estimated engine torque in Nm calculated from Power & RPM. */
+    static final Sensor TORQUE = new Sensor("torque", "Est. Torque", "Nm", -6, true, 0, 450);
+    /** Extended CAN Mode-22: Transmission Fluid Temperature (AT/CVT), auto-probed on CAN ECUs. */
+    static final Sensor ATFT = new Sensor("atft", "Trans. oil", "°C", -7, false, 0, 140).high(115, 128).hold(15);
+    /** Extended CAN Mode-22: Ignition Knock Retard (degrees), auto-probed on CAN ECUs. */
+    static final Sensor KNOCK = new Sensor("knock", "Knock retard", "°", -8, false, 0, 15).dec();
     /**
      * Vehicle odometer (PID A6, #52). Few cars report it (mostly 2019+); if supported, Crux uses this
      * exact mileage for maintenance. Changes slowly: polled every ~15 s.
      */
     static final Sensor ODO = new Sensor("odo", "Odometer", "km", 0xA6, false, 0, 2000000);
-    static final Sensor[] ALL = {COOLANT, VOLT, RPM, SPEED, LOAD, THROTTLE, INTAKE, FUEL, STFT, LTFT, MAF, MAP, CONSUMPTION, FUEL_H, OILT, AMBIENT, FUEL_RATE,
+    static final Sensor[] ALL = {COOLANT, VOLT, RPM, SPEED, BOOST, CONSUMPTION, LOAD, THROTTLE, POWER, TORQUE, INTAKE, FUEL, STFT, LTFT, MAF, MAP, FUEL_H, OILT, ATFT, KNOCK, AMBIENT, FUEL_RATE,
         TIMING, O2_1, O2_2, RUN_TIME, MIL_DIST, EGR, WARMUPS, CLEAR_DIST, BARO, CAT1, CAT2, ABS_LOAD, LAMBDA, THROTTLE_REL, THROTTLE_B, PEDAL_D, PEDAL_E,
         THROTTLE_CMD, MIL_TIME, CLEAR_TIME, O2_TRIM_1, O2_TRIM_2, ODO};
+
+    static Sensor byKey(String key) {
+        if (key == null) return null;
+        for (Sensor s : ALL) if (s.key.equals(key)) return s;
+        return null;
+    }
+
+    // ── Fuel economy unit (0 = L/100 km, 1 = km/L, 2 = MPG) ──
+    static volatile int econUnit = 0;
+
+    static void loadEconUnit(Context c) {
+        if (c != null) econUnit = prefs(c).getInt("obd_econ_unit", 0);
+    }
+
+    static void setEconUnit(Context c, int u) {
+        econUnit = Math.max(0, Math.min(2, u));
+        if (c != null) prefs(c).edit().putInt("obd_econ_unit", econUnit).apply();
+        CONSUMPTION.pushes++;
+        changed();
+    }
+
+    static String econLabel(int u) {
+        return u == 1 ? "km/L" : u == 2 ? "MPG" : "L/100 km";
+    }
+
+    static String formatEcon(float l100, int u) {
+        if (Float.isNaN(l100) || l100 <= 0.05f) return "—";
+        float val = u == 1 ? (100f / l100) : u == 2 ? (235.215f / l100) : l100;
+        return String.format(I18n.num, "%.1f", Math.min(99.9f, val));
+    }
+
+    // ── Live OBD Trip Fuel & Economy ──
+    static volatile float tripDistKm;
+    static volatile float tripFuelL;
+    private static long tripLastAt;
+
+    static float tripAvgL100() {
+        return tripDistKm >= 0.1f && tripFuelL > 0 ? Math.min(99.9f, tripFuelL / tripDistKm * 100f) : Float.NaN;
+    }
+
+    static void resetTrip() {
+        tripDistKm = 0f;
+        tripFuelL = 0f;
+        tripLastAt = 0;
+        changed();
+    }
+
+    // ── 0-100 km/h (0-60 mph) Performance Timer ──
+    static final int PERF_IDLE = 0, PERF_ARMED = 1, PERF_RUNNING = 2, PERF_DONE = 3;
+    static volatile int perfState = PERF_IDLE;
+    static volatile long perfStartMs, perfLastMs, perfBestMs;
+    static volatile boolean perfMph;
+
+    static void resetPerf() {
+        perfState = PERF_IDLE;
+        perfStartMs = 0;
+        perfLastMs = 0;
+        perfBestMs = 0;
+        changed();
+    }
+
+    private static void updatePerfTimer() {
+        if (!SPEED.has()) return;
+        float spd = SPEED.value;
+        float target = perfMph ? 96.56f : 100f;
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (spd < 1.5f) {
+            if (perfState != PERF_ARMED) { perfState = PERF_ARMED; perfStartMs = 0; }
+        } else if (perfState == PERF_ARMED && spd >= 2.5f) {
+            perfState = PERF_RUNNING;
+            perfStartMs = now;
+        } else if (perfState == PERF_RUNNING) {
+            long elapsed = now - perfStartMs;
+            if (elapsed > 45000L) {
+                perfState = PERF_IDLE;
+            } else if (spd >= target) {
+                perfLastMs = elapsed;
+                if (perfBestMs == 0 || elapsed < perfBestMs) perfBestMs = elapsed;
+                perfState = PERF_DONE;
+            }
+        }
+    }
+
+    // ── Health Summary helpers ──
+    static String batteryHealth() {
+        if (!VOLT.has()) return "—";
+        boolean engineOn = RPM.has() && RPM.value > 400;
+        float v = VOLT.value;
+        if (!engineOn) return v < 11.9f ? I18n.t("Low battery") : I18n.t("Engine off");
+        if (v < 13.0f) return I18n.t("Not charging");
+        if (v > 15.0f) return I18n.t("Overcharging");
+        return I18n.t("Charging OK");
+    }
+
+    static String fuelTrimHealth() {
+        if (!STFT.has() && !LTFT.has()) return "—";
+        float total = (STFT.has() ? STFT.value : 0f) + (LTFT.has() ? LTFT.value : 0f);
+        String pct = String.format(I18n.num, "%+.1f%%", total);
+        if (total > 12f) return I18n.t("Lean") + " (" + pct + ")";
+        if (total < -12f) return I18n.t("Rich") + " (" + pct + ")";
+        return I18n.t("Normal") + " (" + pct + ")";
+    }
+
+    static String readinessSummary() {
+        byte[] st = status01;
+        if (st == null || st.length < 4) return "—";
+        int b = st[1] & 0xFF, c = st[2] & 0xFF, d = st[3] & 0xFF;
+        int inc = 0, total = 0;
+        for (int i = 0; i < 3; i++) if ((b & (1 << i)) != 0) { total++; if ((b & (0x10 << i)) != 0) inc++; }
+        if ((b & 0x08) == 0) for (int i = 0; i < 8; i++) if ((c & (1 << i)) != 0) { total++; if ((d & (1 << i)) != 0) inc++; }
+        if (total == 0) return "—";
+        return inc == 0 ? I18n.t("All ready") : inc + " " + I18n.t("incomplete");
+    }
+
+    // ── Extended CAN Mode-22 probing (AT/CVT Oil Temp & Knock Retard) ──
+    private static int extAtftMode = 0;   // 0=untested, 1=7E1/221E1C, 2=7E1/2101, -1=unsupported
+    private static int extKnockMode = 0;  // 0=untested, 1=7E0/220116, -1=unsupported
+
+    private static void pollExtended(int round) {
+        if (elm == null || !elm.can) return;
+        if (app != null && !prefs(app).getBoolean("obd_ext_pids", true)) return;
+        if (round % 25 != 3) return;
+        if (extAtftMode >= 0) {
+            try {
+                elm.cmd("ATSH7E1", 1200);
+                if (extAtftMode == 0 || extAtftMode == 1) {
+                    String r = elm.cmd("221E1C", 1500);
+                    Float t = parseMode22Temp(r, "621E1C");
+                    if (t != null) { extAtftMode = 1; ATFT.push(t); }
+                    else if (extAtftMode == 0) {
+                        String r2 = elm.cmd("2101", 1500);
+                        Float t2 = parseMode21Atft(r2);
+                        if (t2 != null) { extAtftMode = 2; ATFT.push(t2); }
+                        else extAtftMode = -1;
+                    }
+                } else if (extAtftMode == 2) {
+                    Float t2 = parseMode21Atft(elm.cmd("2101", 1500));
+                    if (t2 != null) ATFT.push(t2);
+                }
+            } catch (Throwable ignored) { extAtftMode = -1; }
+            try { elm.cmd("ATSH7DF", 1200); } catch (Throwable ignored) { }
+        }
+        if (extKnockMode >= 0) {
+            try {
+                elm.cmd("ATSH7E0", 1200);
+                String r = elm.cmd("220116", 1500);
+                Float k = parseMode22Byte(r, "620116", 0.5f);
+                if (k != null) { extKnockMode = 1; KNOCK.push(k); }
+                else if (extKnockMode == 0) extKnockMode = -1;
+            } catch (Throwable ignored) { extKnockMode = -1; }
+            try { elm.cmd("ATSH7DF", 1200); } catch (Throwable ignored) { }
+        }
+    }
+
+    private static Float parseMode22Temp(String resp, String prefix) {
+        if (resp == null || resp.contains("NODATA") || resp.contains("ERROR") || resp.contains("7F")) return null;
+        String hex = resp.replaceAll("[^0-9A-Fa-f]", "").toUpperCase(Locale.US);
+        int idx = hex.indexOf(prefix);
+        if (idx < 0 || idx + prefix.length() + 2 > hex.length()) return null;
+        int raw = Integer.parseInt(hex.substring(idx + prefix.length(), idx + prefix.length() + 2), 16);
+        float c = raw - 40f;
+        return (c >= -30f && c <= 160f) ? c : null;
+    }
+
+    private static Float parseMode21Atft(String resp) {
+        if (resp == null || resp.contains("NODATA") || resp.contains("ERROR") || resp.contains("7F")) return null;
+        String hex = resp.replaceAll("[^0-9A-Fa-f]", "").toUpperCase(Locale.US);
+        int idx = hex.indexOf("6101");
+        if (idx < 0 || idx + 10 > hex.length()) return null;
+        int raw = Integer.parseInt(hex.substring(idx + 6, idx + 8), 16);
+        float c = raw - 40f;
+        return (c >= -30f && c <= 160f) ? c : null;
+    }
+
+    private static Float parseMode22Byte(String resp, String prefix, float scale) {
+        if (resp == null || resp.contains("NODATA") || resp.contains("ERROR") || resp.contains("7F")) return null;
+        String hex = resp.replaceAll("[^0-9A-Fa-f]", "").toUpperCase(Locale.US);
+        int idx = hex.indexOf(prefix);
+        if (idx < 0 || idx + prefix.length() + 2 > hex.length()) return null;
+        int raw = Integer.parseInt(hex.substring(idx + prefix.length(), idx + prefix.length() + 2), 16);
+        float v = raw * scale;
+        return (v >= 0f && v <= 45f) ? v : null;
+    }
 
     /** Todos los demás datos estándar que el auto entrega (PID → bytes), leídos de a poco para no frenar las alertas. */
     static final java.util.TreeMap<Integer, byte[]> extra = new java.util.TreeMap<Integer, byte[]>();
@@ -229,6 +428,7 @@ public class Obd {
     /** Lee los umbrales y alertas que eligió el usuario. */
     static void reloadPrefs(Context c) {
         SharedPreferences p = prefs(c);
+        loadEconUnit(c);
         for (Sensor s : ALL) s.load(p);
     }
 
@@ -479,6 +679,26 @@ public class Obd {
                 if (SPEED.has() && SPEED.value > 3)
                     CONSUMPTION.push(Math.min(99, lph / SPEED.value * 100f));
             }
+            // Derived metrics: Boost/Vac, Est. Power & Torque, Trip Fuel, 0-100 Timer, and Extended Mode-22
+            if (MAP.has()) {
+                float baro = BARO.has() && BARO.value > 60f ? BARO.value : 101.325f;
+                BOOST.push((MAP.value - baro) * 0.145038f);
+            }
+            float airGps = MAF.has() && MAF.value > 0 ? MAF.value : (!Float.isNaN(lph) ? lph * (14.7f * 745f) / 3600f : Float.NaN);
+            if (!Float.isNaN(airGps) && RPM.has() && RPM.value > 400) {
+                float hp = Math.max(0f, Math.min(600f, airGps * 1.25f));
+                POWER.push(hp);
+                TORQUE.push(Math.max(0f, Math.min(800f, hp * 7127f / RPM.value)));
+            }
+            long tNow = android.os.SystemClock.elapsedRealtime();
+            if (tripLastAt > 0 && tNow - tripLastAt < 10000L) {
+                float dtH = (tNow - tripLastAt) / 3600000f;
+                if (SPEED.has() && SPEED.value > 1f) tripDistKm += SPEED.value * dtH;
+                if (!Float.isNaN(lph) && lph > 0f) tripFuelL += lph * dtH;
+            }
+            tripLastAt = tNow;
+            updatePerfTimer();
+            pollExtended(round);
             // de a dos por vuelta, el resto de los datos que el auto entrega (para «Todos los datos»); con la lectura
             // agrupada, de a seis una de cada cuatro vueltas
             if (!grouped) readExtra(round);
@@ -577,7 +797,7 @@ public class Obd {
         List<Sensor> fast = new ArrayList<Sensor>(), slow = new ArrayList<Sensor>();
         int got = 0;
         for (Sensor s : ALL) {
-            if (s.pid == -2 || s.pid == -3) continue;
+            if (s.pid <= -2) continue;
             if (s == ODO) {                       // no se agrupa (PID A6) y cambia despacio: cada ~40 vueltas
                 if (round % 40 == 0) { Float v = read(s); if (v != null) { s.push(v); got++; } }
                 continue;
@@ -699,7 +919,7 @@ public class Obd {
     }
 
     private static Float read(Sensor s) throws java.io.IOException {
-        if (s.pid == -2 || s.pid == -3) return null;          // calculados, no se le piden al auto
+        if (s.pid <= -2) return null;          // derived or extended Mode-22, not polled via Mode 01
         if (s.pid < 0) {
             // voltaje: el que mide el computador del motor (PID 42) si lo entrega; el del escáner (ATRV) solo si no.
             // Los ELM327 clon suelen medir casi 1 V de menos (Kia Sorento: ATRV 11,3 V con el computador en 12,2 V).

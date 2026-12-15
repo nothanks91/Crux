@@ -44,17 +44,22 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         void onClosed();
     }
 
-    private static final Obd.Sensor[] BIG = {Obd.COOLANT, Obd.VOLT, Obd.RPM};
+    private static final String DEFAULT_GAUGES = "coolant,volt,rpm,boost,consumption,load";
+    private static final int GAUGE_COUNT = 6;
 
-    private final float k;
+    private final float k, boardW;
     private final Host host;
     private final boolean left;
     private final ImageView blur;
     private final View dim;
     private final LinearLayout sheet;
-    private final float sheetW;
-    private final TextView status;
-    private final Ring[] rings = new Ring[BIG.length];
+    private float sheetW;
+    private boolean expanded;
+    private final TextView status, econBtn, expandBtn;
+    private final Obd.Sensor[] gaugeSensors = new Obd.Sensor[GAUGE_COUNT];
+    private final Ring[] rings = new Ring[GAUGE_COUNT];
+    private final TextView[] ringLabels = new TextView[GAUGE_COUNT];
+    private final TextView perfValTv, tripValTv, healthBatTv, healthTrimTv, healthEmisTv, scanBtn;
     private final LinearLayout minis, alertsBox, codesBox;
     private final TextView milPill;
     private String listKey = "", miniKey = "";
@@ -64,8 +69,11 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
     VehiclePanel(Context c, float scale, float boardW, float boardH, boolean left, Host host) {
         super(c);
         this.k = scale;
+        this.boardW = boardW;
         this.host = host;
         this.left = left;
+        Obd.loadEconUnit(c);
+        loadGaugeConfig(c);
         setVisibility(GONE);
         setClickable(true);
 
@@ -124,56 +132,202 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         milPill = pill(I18n.t("Check engine"), ObdDialogs.DANGER, 0xFFFFFFFF);
         milPill.setVisibility(GONE);
         head.addView(milPill, lp(-2, px(36), px(8), 0));
+        econBtn = pill(Obd.econLabel(Obd.econUnit), Main.BTN, Main.TEXT);
+        econBtn.setOnClickListener(new OnClickListener() { public void onClick(View v) {
+            Obd.setEconUnit(getContext(), (Obd.econUnit + 1) % 3);
+            econBtn.setText(Obd.econLabel(Obd.econUnit));
+            onObd();
+        }});
+        head.addView(econBtn, lp(-2, px(38), px(8), 0));
+        expandBtn = pill("⤢", Main.BTN, Main.TEXT);
+        expandBtn.setOnClickListener(new OnClickListener() { public void onClick(View v) { toggleExpand(); } });
+        head.addView(expandBtn, lp(px(42), px(38), px(8), 0));
         TextView set = pill(I18n.t("Settings"), Main.BTN, Main.TEXT);
         set.setOnClickListener(new OnClickListener() { public void onClick(View v) { closeNow(); VehiclePanel.this.host.openSettings("obd"); } });
-        head.addView(set, lp(-2, px(40), px(8), 0));
+        head.addView(set, lp(-2, px(38), px(8), 0));
         TextView x = pill("✕", Main.BTN, Main.TEXT);
         x.setOnClickListener(new OnClickListener() { public void onClick(View v) { close(); } });
-        head.addView(x, lp(px(44), px(40), px(8), 0));
+        head.addView(x, lp(px(42), px(38), px(8), 0));
         sheet.addView(head);
 
-        // ── tres medidores ──
-        LinearLayout gauges = new LinearLayout(c);
-        for (int i = 0; i < BIG.length; i++) {
-            final Obd.Sensor sensor = BIG[i];
-            LinearLayout cell = new LinearLayout(c);
-            cell.setOrientation(LinearLayout.VERTICAL);
-            cell.setGravity(Gravity.CENTER_HORIZONTAL);
-            cell.setPadding(0, px(10), 0, px(8));
-            cell.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 18));
-            rings[i] = new Ring(c, sensor);
-            cell.addView(rings[i], new LinearLayout.LayoutParams(px(118), px(118)));
-            TextView l = tv(I18n.t(sensor.label), 13, Main.SOFT, false);
-            l.setGravity(Gravity.CENTER);
-            cell.addView(l, new LinearLayout.LayoutParams(-1, -2));
-            cell.setOnClickListener(new OnClickListener() { public void onClick(View v) { closeNow(); VehiclePanel.this.host.openChart(sensor.key); } });
-            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, -2, 1);
-            if (i > 0) cl.leftMargin = px(12);
-            gauges.addView(cell, cl);
+        // ── scrollable body ──
+        android.widget.ScrollView sc = new android.widget.ScrollView(c);
+        sc.setVerticalScrollBarEnabled(false);
+        LinearLayout body = new LinearLayout(c);
+        body.setOrientation(LinearLayout.VERTICAL);
+        sc.addView(body, new LayoutParams(-1, -2));
+        LinearLayout.LayoutParams sclp = new LinearLayout.LayoutParams(-1, 0, 1);
+        sclp.topMargin = px(10);
+        sheet.addView(sc, sclp);
+
+        // ── 6 customizable live gauges (2 rows × 3 cols) ──
+        for (int rowIdx = 0; rowIdx < 2; rowIdx++) {
+            LinearLayout row = new LinearLayout(c);
+            for (int colIdx = 0; colIdx < 3; colIdx++) {
+                final int idx = rowIdx * 3 + colIdx;
+                LinearLayout cell = new LinearLayout(c);
+                cell.setOrientation(LinearLayout.VERTICAL);
+                cell.setGravity(Gravity.CENTER_HORIZONTAL);
+                cell.setPadding(0, px(8), 0, px(6));
+                cell.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 16));
+                rings[idx] = new Ring(c, gaugeSensors[idx]);
+                cell.addView(rings[idx], new LinearLayout.LayoutParams(px(104), px(104)));
+                TextView l = tv(I18n.t(gaugeSensors[idx].label), 12.5f, Main.SOFT, false);
+                l.setGravity(Gravity.CENTER);
+                l.setSingleLine(true);
+                l.setEllipsize(TextUtils.TruncateAt.END);
+                ringLabels[idx] = l;
+                cell.addView(l, new LinearLayout.LayoutParams(-1, -2));
+                cell.setOnClickListener(new OnClickListener() { public void onClick(View v) { closeNow(); VehiclePanel.this.host.openChart(gaugeSensors[idx].key); } });
+                cell.setOnLongClickListener(new OnLongClickListener() { public boolean onLongClick(View v) { pickGaugeSensor(idx); return true; } });
+                LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, -2, 1);
+                if (colIdx > 0) cl.leftMargin = px(10);
+                row.addView(cell, cl);
+            }
+            LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+            if (rowIdx > 0) rl.topMargin = px(10);
+            body.addView(row, rl);
         }
-        LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-1, -2);
-        gl.topMargin = px(14);
-        sheet.addView(gauges, gl);
+        TextView hint = tv(I18n.t("Tap a gauge for chart · Long-press to swap sensor"), 11, Main.MUTED, false);
+        hint.setGravity(Gravity.CENTER);
+        hint.setPadding(0, px(5), 0, px(2));
+        body.addView(hint);
 
-        // ── datos chicos (los que el auto entrega) ──
+        // ── Performance timer (0-100) + Trip fuel economy ──
+        LinearLayout perfRow = new LinearLayout(c);
+        LinearLayout perfCard = new LinearLayout(c);
+        perfCard.setOrientation(LinearLayout.VERTICAL);
+        perfCard.setPadding(px(12), px(8), px(12), px(8));
+        perfCard.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 14));
+        perfCard.addView(tv(I18n.t(Obd.perfMph ? "0–60 MPH TIMER" : "0–100 KM/H TIMER"), 10.5f, Main.MUTED, true));
+        perfValTv = tv(I18n.t("Stop to arm"), 14.5f, Main.TEXT, true);
+        perfValTv.setSingleLine(true);
+        perfValTv.setEllipsize(TextUtils.TruncateAt.END);
+        perfCard.addView(perfValTv, lp(-1, -2, 0, px(2)));
+        perfCard.setOnClickListener(new OnClickListener() { public void onClick(View v) { Obd.resetPerf(); } });
+        perfRow.addView(perfCard, new LinearLayout.LayoutParams(0, -2, 1));
+
+        LinearLayout tripCard = new LinearLayout(c);
+        tripCard.setOrientation(LinearLayout.VERTICAL);
+        tripCard.setPadding(px(12), px(8), px(12), px(8));
+        tripCard.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 14));
+        tripCard.addView(tv(I18n.t("OBD TRIP FUEL"), 10.5f, Main.MUTED, true));
+        tripValTv = tv("0.0 km · 0.0 L", 14.5f, Main.TEXT, true);
+        tripValTv.setSingleLine(true);
+        tripValTv.setEllipsize(TextUtils.TruncateAt.END);
+        tripCard.addView(tripValTv, lp(-1, -2, 0, px(2)));
+        tripCard.setOnClickListener(new OnClickListener() { public void onClick(View v) { Obd.resetTrip(); } });
+        LinearLayout.LayoutParams tclp = new LinearLayout.LayoutParams(0, -2, 1);
+        tclp.leftMargin = px(10);
+        perfRow.addView(tripCard, tclp);
+        LinearLayout.LayoutParams prlp = new LinearLayout.LayoutParams(-1, -2);
+        prlp.topMargin = px(8);
+        body.addView(perfRow, prlp);
+
+        // ── Health Summary + 1-tap Full Scan ──
+        LinearLayout healthRow = new LinearLayout(c);
+        healthRow.setGravity(Gravity.CENTER_VERTICAL);
+        healthRow.setPadding(px(12), px(8), px(10), px(8));
+        healthRow.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 14));
+        healthBatTv = healthCol(healthRow, I18n.t("BATTERY"));
+        healthTrimTv = healthCol(healthRow, I18n.t("FUEL TRIM"));
+        healthEmisTv = healthCol(healthRow, I18n.t("EMISSIONS"));
+        scanBtn = pill(I18n.t("Full Scan"), Main.RED, 0xFFFFFFFF);
+        scanBtn.setOnClickListener(new OnClickListener() { public void onClick(View v) {
+            if (!Obd.scanning) Obd.requestScan();
+            onObd();
+        }});
+        healthRow.addView(scanBtn, lp(-2, px(34), px(8), 0));
+        LinearLayout.LayoutParams hrlp = new LinearLayout.LayoutParams(-1, -2);
+        hrlp.topMargin = px(8);
+        body.addView(healthRow, hrlp);
+
+        // ── Extra mini tiles ──
         minis = new LinearLayout(c);
-        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, px(58));
-        ml.topMargin = px(10);
-        sheet.addView(minis, ml);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, px(54));
+        ml.topMargin = px(8);
+        body.addView(minis, ml);
 
-        // ── alertas y códigos ──
+        // ── Alerts & Trouble codes ──
         LinearLayout cols = new LinearLayout(c);
         alertsBox = new LinearLayout(c);
         alertsBox.setOrientation(LinearLayout.VERTICAL);
         codesBox = new LinearLayout(c);
         codesBox.setOrientation(LinearLayout.VERTICAL);
-        cols.addView(alertsBox, new LinearLayout.LayoutParams(0, -1, 1));
-        LinearLayout.LayoutParams cbl = new LinearLayout.LayoutParams(0, -1, 1);
+        cols.addView(alertsBox, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams cbl = new LinearLayout.LayoutParams(0, -2, 1);
         cbl.leftMargin = px(12);
         cols.addView(codesBox, cbl);
-        LinearLayout.LayoutParams colsLp = new LinearLayout.LayoutParams(-1, 0, 1);
-        colsLp.topMargin = px(12);
-        sheet.addView(cols, colsLp);
+        LinearLayout.LayoutParams colsLp = new LinearLayout.LayoutParams(-1, -2);
+        colsLp.topMargin = px(10);
+        body.addView(cols, colsLp);
+    }
+
+    private TextView healthCol(LinearLayout parent, String title) {
+        LinearLayout col = new LinearLayout(getContext());
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.addView(tv(title, 10, Main.MUTED, true));
+        TextView val = tv("—", 13, Main.TEXT, true);
+        val.setSingleLine(true);
+        val.setEllipsize(TextUtils.TruncateAt.END);
+        col.addView(val, lp(-1, -2, 0, px(2)));
+        parent.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
+        return val;
+    }
+
+    private void loadGaugeConfig(Context c) {
+        String raw = Obd.prefs(c).getString("obd_gauges", DEFAULT_GAUGES);
+        String[] parts = raw.split(",");
+        String[] defs = DEFAULT_GAUGES.split(",");
+        for (int i = 0; i < GAUGE_COUNT; i++) {
+            Obd.Sensor s = i < parts.length ? Obd.byKey(parts[i].trim()) : null;
+            if (s == null) s = Obd.byKey(defs[i]);
+            gaugeSensors[i] = s != null ? s : Obd.COOLANT;
+        }
+    }
+
+    private void saveGaugeConfig() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < GAUGE_COUNT; i++) {
+            if (i > 0) sb.append(',');
+            sb.append(gaugeSensors[i].key);
+        }
+        Obd.prefs(getContext()).edit().putString("obd_gauges", sb.toString()).apply();
+    }
+
+    private void pickGaugeSensor(final int slot) {
+        final List<Obd.Sensor> list = new ArrayList<Obd.Sensor>();
+        for (Obd.Sensor s : Obd.ALL) if (s.has()) list.add(s);
+        for (Obd.Sensor s : Obd.ALL) if (!s.has()) list.add(s);
+        String[] labels = new String[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            Obd.Sensor s = list.get(i);
+            labels[i] = (s.has() ? "● " : "○ ") + I18n.t(s.label) + (s.unitLabel().length() > 0 ? " (" + s.unitLabel() + ")" : "");
+        }
+        new android.app.AlertDialog.Builder(getContext())
+            .setTitle(I18n.t("Choose gauge sensor"))
+            .setItems(labels, new android.content.DialogInterface.OnClickListener() {
+                public void onClick(android.content.DialogInterface d, int w) {
+                    Obd.Sensor chosen = list.get(w);
+                    gaugeSensors[slot] = chosen;
+                    rings[slot].setSensor(chosen);
+                    ringLabels[slot].setText(I18n.t(chosen.label));
+                    saveGaugeConfig();
+                    miniKey = "";
+                    onObd();
+                }
+            })
+            .setNegativeButton(I18n.t("Cancel"), null)
+            .show();
+    }
+
+    private void toggleExpand() {
+        expanded = !expanded;
+        sheetW = (expanded ? 0.96f : (boardW < 600 ? 0.92f : 0.75f)) * boardW;
+        LayoutParams slp = (LayoutParams) sheet.getLayoutParams();
+        slp.width = px(sheetW);
+        sheet.setLayoutParams(slp);
+        expandBtn.setText(expanded ? "⤡" : "⤢");
     }
 
     boolean isOpen() { return open; }
@@ -315,16 +469,55 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
             : Obd.statusMsg.length() > 0 ? I18n.t(Obd.statusMsg) : I18n.t("Connecting…"));
         status.setTextColor(st == Obd.LIVE && on ? ObdDialogs.GOOD : st == Obd.ERROR ? ObdDialogs.DANGER : Main.MUTED);
         milPill.setVisibility(Obd.mil ? VISIBLE : GONE);
+        econBtn.setText(Obd.econLabel(Obd.econUnit));
         for (Ring r : rings) if (r.drawn != r.s.pushes || r.drawnLevel != r.s.level) r.invalidate();
+        updatePerfAndHealth();
         fillMinis();
         fillLists(on);
     }
 
+    private void updatePerfAndHealth() {
+        // 0-100 Timer
+        if (Obd.perfState == Obd.PERF_RUNNING && Obd.perfStartMs > 0) {
+            float sec = (android.os.SystemClock.elapsedRealtime() - Obd.perfStartMs) / 1000f;
+            perfValTv.setText(String.format(I18n.num, "%.1f s…", sec));
+            perfValTv.setTextColor(ObdDialogs.AMBER);
+        } else if (Obd.perfState == Obd.PERF_DONE && Obd.perfLastMs > 0) {
+            String s = String.format(I18n.num, "%.2f s", Obd.perfLastMs / 1000f);
+            if (Obd.perfBestMs > 0 && Obd.perfBestMs < Obd.perfLastMs)
+                s += " · " + I18n.t("Best") + " " + String.format(I18n.num, "%.2f s", Obd.perfBestMs / 1000f);
+            perfValTv.setText(s);
+            perfValTv.setTextColor(ObdDialogs.GOOD);
+        } else if (Obd.perfState == Obd.PERF_ARMED) {
+            perfValTv.setText(I18n.t("ARMED · Launch to start"));
+            perfValTv.setTextColor(ObdDialogs.GOOD);
+        } else {
+            perfValTv.setText(Obd.perfBestMs > 0
+                ? I18n.t("Best") + " " + String.format(I18n.num, "%.2f s", Obd.perfBestMs / 1000f) + " · " + I18n.t("Stop to arm")
+                : I18n.t("Stop car to arm"));
+            perfValTv.setTextColor(Main.TEXT);
+        }
+        // Trip fuel
+        float avg = Obd.tripAvgL100();
+        String avgStr = Float.isNaN(avg) ? "" : " · " + Obd.formatEcon(avg, Obd.econUnit) + " " + Obd.econLabel(Obd.econUnit);
+        tripValTv.setText(String.format(I18n.num, "%.1f km · %.1f L", Obd.tripDistKm, Obd.tripFuelL) + avgStr);
+        // Health
+        healthBatTv.setText(Obd.batteryHealth());
+        healthTrimTv.setText(Obd.fuelTrimHealth());
+        healthEmisTv.setText(Obd.readinessSummary());
+        scanBtn.setText(Obd.scanning ? I18n.t("Scanning…") : I18n.t("Full Scan"));
+    }
+
+    private boolean inRings(Obd.Sensor s) {
+        for (Obd.Sensor g : gaugeSensors) if (g == s) return true;
+        return false;
+    }
+
     private void fillMinis() {
         List<Obd.Sensor> show = new ArrayList<Obd.Sensor>();
-        Obd.Sensor[] want = {Obd.SPEED, Obd.LOAD, Obd.CONSUMPTION, Obd.FUEL, Obd.INTAKE, Obd.OILT};
-        for (Obd.Sensor s : want) if (s.has() && show.size() < 3) show.add(s);
-        if (show.isEmpty()) { show.add(Obd.SPEED); show.add(Obd.LOAD); show.add(Obd.FUEL); }
+        Obd.Sensor[] want = {Obd.SPEED, Obd.POWER, Obd.TORQUE, Obd.THROTTLE, Obd.ATFT, Obd.OILT, Obd.INTAKE, Obd.FUEL, Obd.TIMING, Obd.LOAD};
+        for (Obd.Sensor s : want) if (!inRings(s) && s.has() && show.size() < 3) show.add(s);
+        if (show.isEmpty()) { show.add(Obd.SPEED); show.add(Obd.THROTTLE); show.add(Obd.INTAKE); }
         StringBuilder key = new StringBuilder();
         for (Obd.Sensor s : show) key.append(s.key).append(',');
         if (!key.toString().equals(miniKey)) {
@@ -354,7 +547,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         for (int i = 0; i < minis.getChildCount(); i++) {
             TextView val = (TextView) ((LinearLayout) minis.getChildAt(i)).getChildAt(1);
             Obd.Sensor s = (Obd.Sensor) val.getTag();
-            String t = s.has() ? s.text() + " " + s.unit : "—";
+            String t = s.has() ? s.text() + (s.unitLabel().length() > 0 ? " " + s.unitLabel() : "") : "—";
             if (!t.contentEquals(val.getText())) val.setText(t);
             val.setTextColor(s.level == Obd.CRIT ? ObdDialogs.DANGER : s.level == Obd.WARN ? ObdDialogs.AMBER : Main.TEXT);
         }
@@ -493,7 +686,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
 
     /** Medidor de arco (270°) con el valor al centro; el color sigue el nivel de la alerta. */
     private class Ring extends View {
-        final Obd.Sensor s;
+        Obd.Sensor s;
         long drawn = -1; int drawnLevel = -1;
         private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG), arc = new Paint(Paint.ANTI_ALIAS_FLAG), txt = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF box = new RectF();
@@ -508,9 +701,16 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
             txt.setTextAlign(Paint.Align.CENTER);
         }
 
+        void setSensor(Obd.Sensor next) {
+            this.s = next;
+            this.drawn = -1;
+            this.drawnLevel = -1;
+            invalidate();
+        }
+
         @Override protected void onDraw(Canvas c) {
             drawn = s.pushes; drawnLevel = s.level;
-            float w = getWidth(), h = getHeight(), sw = px(9);
+            float w = getWidth(), h = getHeight(), sw = px(8);
             float d = Math.min(w, h) - sw;
             box.set((w - d) / 2, (h - d) / 2, (w + d) / 2, (h + d) / 2);
             track.setStrokeWidth(sw);
@@ -520,19 +720,18 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
             if (has) {
                 float f = Math.max(0f, Math.min(1f, (s.value - s.min) / (s.max - s.min)));
                 arc.setStrokeWidth(sw);
-                // verde = normal, ámbar = aviso, rojo = alerta (no el color de acento: rojo por defecto, se leería como peligro)
                 arc.setColor(s.level == Obd.CRIT ? ObdDialogs.DANGER : s.level == Obd.WARN ? ObdDialogs.AMBER : ObdDialogs.GOOD);
                 if (f > 0.004f) c.drawArc(box, 135, 270 * f, false, arc);
             }
             txt.setColor(has ? Main.TEXT : Main.MUTED);
             txt.setTypeface(Typeface.DEFAULT_BOLD);
             String v = has ? s.text() : "—";
-            txt.setTextSize(px(v.length() > 4 ? 24 : 30) * Main.FONT);
-            c.drawText(v, w / 2, h / 2 + px(8), txt);
+            txt.setTextSize(px(v.length() > 4 ? 21 : 26) * Main.FONT);
+            c.drawText(v, w / 2, h / 2 + px(7), txt);
             txt.setTypeface(Typeface.DEFAULT);
             txt.setColor(Main.MUTED);
-            txt.setTextSize(px(12) * Main.FONT);
-            c.drawText(s.unit, w / 2, h / 2 + px(28), txt);
+            txt.setTextSize(px(11) * Main.FONT);
+            c.drawText(s.unitLabel(), w / 2, h / 2 + px(24), txt);
         }
     }
 

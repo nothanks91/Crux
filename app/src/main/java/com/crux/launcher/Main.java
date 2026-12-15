@@ -18079,12 +18079,17 @@ public class Main extends Activity {
     };
 
     /** Pone (o quita) el panel y la pestaña del borde según el ajuste; van encima del tema y debajo de Ajustes. */
+    private TextView obdHomePill;
+
     private void attachVehicle() {
         if (root == null) return;
         boolean wasOpen = vpanel != null && vpanel.isOpen();
         if (vhandle != null) { root.removeView(vhandle); vhandle = null; }
+        if (obdHomePill != null) { root.removeView(obdHomePill); obdHomePill = null; }
         if (vpanel != null) { vpanel.closeNow(); root.removeView(vpanel); vpanel = null; }
         if (!obdOn() || root.getWidth() <= 0 || s <= 0) return;
+        Obd.perfMph = useMph();
+        Obd.loadEconUnit(this);
         boolean left = vehicleLeft();
         vpanel = new VehiclePanel(this, s, root.getWidth() / s, root.getHeight() / s, left, vhost);
         int at = settingsView != null && settingsView.getParent() == root ? root.indexOfChild(settingsView) : -1;
@@ -18098,7 +18103,50 @@ public class Main extends Activity {
             if (at >= 0) root.addView(vhandle, at, lp);
             else root.addView(vhandle, lp);
         }
+        if (prefs.getBoolean("obd_home_pill", true)) {
+            obdHomePill = tv("", 12, TEXT, true);
+            obdHomePill.setSingleLine(true);
+            obdHomePill.setGravity(Gravity.CENTER);
+            obdHomePill.setPadding((int) (14 * s), (int) (5 * s), (int) (14 * s), (int) (5 * s));
+            GradientDrawable bg = round((CARD & 0x00FFFFFF) | (LIGHT ? 0xE6000000 : 0xD9000000), 16);
+            bg.setStroke(Math.max(1, (int) s), LIGHT ? 0x22000000 : 0x30FFFFFF);
+            obdHomePill.setBackground(bg);
+            obdHomePill.setVisibility(View.GONE);
+            obdHomePill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openVehiclePanel(); } });
+            FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            plp.topMargin = (int) (10 * s);
+            at = vpanel != null && vpanel.getParent() == root ? root.indexOfChild(vpanel) : -1;
+            if (at >= 0) root.addView(obdHomePill, at, plp);
+            else root.addView(obdHomePill, plp);
+            updateObdHomePill();
+        }
         if (wasOpen) vpanel.open();
+    }
+
+    private void updateObdHomePill() {
+        if (obdHomePill == null) return;
+        boolean show = obdOn() && Obd.running() && Obd.status == Obd.LIVE
+            && (vpanel == null || !vpanel.isOpen()) && settingsView == null;
+        if (!show) { obdHomePill.setVisibility(View.GONE); return; }
+        StringBuilder sb = new StringBuilder();
+        if (Obd.COOLANT.has()) sb.append(Obd.COOLANT.text()).append("°C");
+        if (Obd.VOLT.has()) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(Obd.VOLT.text()).append("V");
+        }
+        if (Obd.CONSUMPTION.has()) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(Obd.CONSUMPTION.text()).append(" ").append(Obd.CONSUMPTION.unitLabel());
+        } else if (Obd.BOOST.has()) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(Obd.BOOST.text()).append(" psi");
+        } else if (Obd.RPM.has()) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(Obd.RPM.text()).append(" rpm");
+        }
+        if (sb.length() == 0) { obdHomePill.setVisibility(View.GONE); return; }
+        obdHomePill.setText("OBD  " + sb.toString());
+        obdHomePill.setVisibility(View.VISIBLE);
     }
 
     /** Abre el panel del vehículo; con el monitor apagado lleva a sus ajustes. */
@@ -18128,6 +18176,7 @@ public class Main extends Activity {
         try { odoFromObd(); } catch (Throwable ignored) { }
         if (speedFromObd || !Float.isNaN(obdKmh())) showSpeed();   // velocímetro del inicio con la velocidad del escáner
         showRpm();
+        updateObdHomePill();
         java.util.HashSet<String> now = new java.util.HashSet<String>();
         boolean fresh = false;
         synchronized (Obd.alerts) {
@@ -18383,6 +18432,15 @@ public class Main extends Activity {
             toggle(pn, "Edge tab", "Tap or swipe the tab to open the panel. Without it, open it with a bar button",
                 prefs.getBoolean("obd_handle", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("obd_handle", i == 1).apply(); attachVehicle(); showSettings(C_VEHICLE); }});
+            toggle(pn, "Home screen OBD mini-bar", "Compact live coolant, battery & fuel economy pill at the top of the home screen",
+                prefs.getBoolean("obd_home_pill", true), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("obd_home_pill", i == 1).apply(); attachVehicle(); showSettings(C_VEHICLE); }});
+            segmented(pn, "Fuel economy unit", "Shown on OBD gauges, mini-bar, and trip fuel card",
+                new String[]{"L/100 km", "km/L", "MPG"}, prefs.getInt("obd_econ_unit", 0), new IntCb() { public void on(int i) {
+                    Obd.setEconUnit(Main.this, i); showSettings(C_VEHICLE); }});
+            toggle(pn, "Extended CAN PIDs (Mode 22)", "Auto-probes transmission oil temp and knock retard on supported CAN ECUs (e.g. Honda)",
+                prefs.getBoolean("obd_ext_pids", true), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("obd_ext_pids", i == 1).apply(); showSettings(C_VEHICLE); }});
             LinearLayout sc = section(body, "Diagnostics");
             row(sc, "Scan everything the car provides", "Report of every standard value and the manufacturer's own. Read-only", null,
                 new Runnable() { public void run() { d.scanAll(); } });
