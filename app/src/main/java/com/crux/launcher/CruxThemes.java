@@ -1,0 +1,772 @@
+package com.crux.launcher;
+
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/**
+ * Crux flagship modular themes (v3.7.0):
+ *  - Horizon Glass (horizon): Full-bleed live map with floating frosted-glass cards (default)
+ *  - Apex Cockpit  (apex):    3-column obsidian driver cockpit (ADAS | Map+OBD | Music+Quick)
+ *  - Bento Grid    (bento):   Scandinavian 2x2 rounded tile grid with left vertical dock rail
+ *
+ * Every slot on every theme is long-press editable to swap between ADAS, Map, OBD, Digital Cluster,
+ * Music, Faith Companion, Weather & Clock, Quick Actions, or Vehicle Card.
+ */
+final class CruxThemes {
+    private CruxThemes() { }
+
+    static final String HORIZON = "horizon";
+    static final String APEX = "apex";
+    static final String BENTO = "bento";
+
+    static boolean isCrux(String id) {
+        return HORIZON.equals(id) || APEX.equals(id) || BENTO.equals(id);
+    }
+
+    static final String[] MODULE_KEYS = {"adas", "map", "obd", "cluster", "music", "faith", "weather", "quick", "car"};
+    static final String[] MODULE_NAMES = {
+        "ADAS Vision (Camera / 3D Road)",
+        "Live Navigation Map",
+        "OBD-II Live Telemetry",
+        "Digital Speed & OBD Cluster",
+        "Now Playing Music",
+        "Faith Companion",
+        "Weather & Clock",
+        "Quick Launch Tiles",
+        "Vehicle Card"
+    };
+
+    static String moduleName(String key) {
+        for (int i = 0; i < MODULE_KEYS.length; i++) if (MODULE_KEYS[i].equals(key)) return MODULE_NAMES[i];
+        return MODULE_NAMES[0];
+    }
+
+    static String[] defaultSlots(String themeId) {
+        if (APEX.equals(themeId)) return new String[]{"adas", "map", "obd", "music", "quick"};
+        if (BENTO.equals(themeId)) return new String[]{"map", "adas", "obd", "music"};
+        return new String[]{"adas", "cluster", "music"}; // HORIZON (map is full-bleed background)
+    }
+
+    static String[] slotLabels(String themeId) {
+        if (APEX.equals(themeId)) return new String[]{"Left column", "Center top", "Center bottom", "Right top", "Right bottom"};
+        if (BENTO.equals(themeId)) return new String[]{"Top-left tile", "Top-right tile", "Bottom-left tile", "Bottom-right tile"};
+        return new String[]{"Left top card", "Left bottom card", "Bottom-right card"};
+    }
+
+    static String getSlot(SharedPreferences prefs, String themeId, int idx) {
+        String[] defs = defaultSlots(themeId);
+        String def = idx >= 0 && idx < defs.length ? defs[idx] : "obd";
+        return prefs.getString("crux_slot_" + themeId + "_" + idx, def);
+    }
+
+    static void setSlot(SharedPreferences prefs, String themeId, int idx, String mod) {
+        prefs.edit().putString("crux_slot_" + themeId + "_" + idx, mod).apply();
+    }
+
+    static void resetSlots(SharedPreferences prefs, String themeId) {
+        SharedPreferences.Editor e = prefs.edit();
+        String[] defs = defaultSlots(themeId);
+        for (int i = 0; i < defs.length; i++) e.remove("crux_slot_" + themeId + "_" + i);
+        e.apply();
+    }
+
+    static int base(String id, boolean light) {
+        if (light) return 0xFFEEF1F6;
+        if (APEX.equals(id)) return 0xFF0B0E14;
+        if (BENTO.equals(id)) return 0xFF101318;
+        return 0xFF0D1117;
+    }
+
+    static void paintBg(Canvas c, int w, int h, String id, boolean light, int accent) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        int top = light ? 0xFFF4F6FA : APEX.equals(id) ? 0xFF0B0E14 : BENTO.equals(id) ? 0xFF101318 : 0xFF0D1117;
+        int bot = light ? 0xFFE5E9F0 : APEX.equals(id) ? 0xFF111622 : BENTO.equals(id) ? 0xFF151A22 : 0xFF121822;
+        p.setShader(new LinearGradient(0, 0, w, h, top, bot, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, p);
+    }
+
+    /** Bridge back to Main so CruxThemes stays modular while reusing live Map, ADAS, Music, OBD & Faith. */
+    interface Host {
+        View createMapView(float w, float h);
+        View createAdasView();
+        View createMusicView(boolean compact);
+        View createCarView();
+        void openAdasFullscreen();
+        void openObdPanel();
+        void openFaithPanel();
+        void openNav();
+        void openDrawer();
+        void openSettings();
+        void onSlotChanged();
+        ImageView icon(String name, float dp);
+        boolean useMph();
+        float speedKmh();
+        boolean speedOk();
+        int speedLimitKmh();
+        String clockText();
+        String dateText();
+        String weatherText();
+        String cityText();
+    }
+
+    /** Live dashboard controller attached to Main.board for Horizon, Apex, and Bento. */
+    static final class Dashboard implements Obd.Listener {
+        private final Context ctx;
+        private final SharedPreferences prefs;
+        private final String themeId;
+        private final float s;
+        private final boolean light;
+        private final Host host;
+
+        private TextView topClockTv, topInfoTv;
+        private TextView clusterSpeedTv, clusterUnitTv, clusterLimitTv, clusterMetricsTv;
+        private RpmBar clusterRpmBar;
+        private final TextView[] obdValTvs = new TextView[4];
+        private final TextView[] obdLblTvs = new TextView[4];
+        private TextView weatherClockTv, weatherTempTv, weatherCityTv;
+        private TextView faithTitleTv, faithCountdownTv, faithSubTv;
+
+        Dashboard(Context ctx, SharedPreferences prefs, String themeId, float scale, boolean light, Host host) {
+            this.ctx = ctx;
+            this.prefs = prefs;
+            this.themeId = themeId;
+            this.s = scale;
+            this.light = light;
+            this.host = host;
+        }
+
+        void build(FrameLayout board, float W, float H) {
+            Obd.loadEconUnit(ctx);
+            if (APEX.equals(themeId)) buildApex(board, W, H);
+            else if (BENTO.equals(themeId)) buildBento(board, W, H);
+            else buildHorizon(board, W, H);
+            refreshAll();
+        }
+
+        void start() { Obd.addListener(this); refreshAll(); }
+        void stop() { Obd.removeListener(this); }
+
+        @Override public void onObd() { refreshTelemetry(); }
+
+        void refreshAll() {
+            refreshClock();
+            refreshSpeed();
+            refreshTelemetry();
+            refreshFaith();
+        }
+
+        void refreshClock() {
+            String clk = host.clockText();
+            String wx = host.weatherText();
+            if (topClockTv != null) topClockTv.setText(clk);
+            if (topInfoTv != null) {
+                String info = wx != null && wx.length() > 0 ? wx : host.dateText();
+                if (Obd.running() && Obd.status == Obd.LIVE) info = info + "  ·  OBD";
+                topInfoTv.setText(info);
+            }
+            if (weatherClockTv != null) weatherClockTv.setText(clk);
+            if (weatherTempTv != null) weatherTempTv.setText(wx != null && wx.length() > 0 ? wx : "--°");
+            if (weatherCityTv != null) weatherCityTv.setText(host.cityText() + " · " + host.dateText());
+        }
+
+        void refreshSpeed() {
+            boolean mph = host.useMph();
+            boolean ok = host.speedOk();
+            float kmh = host.speedKmh();
+            float v = mph ? kmh * 0.621371f : kmh;
+            if (clusterSpeedTv != null) clusterSpeedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
+            if (clusterUnitTv != null) clusterUnitTv.setText(mph ? "mph" : "km/h");
+            if (clusterLimitTv != null) {
+                int lim = host.speedLimitKmh();
+                if (lim > 0) {
+                    int lv = mph ? Math.max(5, (int) (Math.round((lim / 1.60934) / 5.0) * 5)) : lim;
+                    clusterLimitTv.setText(String.valueOf(lv));
+                    clusterLimitTv.setVisibility(View.VISIBLE);
+                } else {
+                    clusterLimitTv.setVisibility(View.GONE);
+                }
+            }
+        }
+
+        void refreshTelemetry() {
+            if (clusterRpmBar != null) {
+                float rpm = Obd.RPM.has() ? Obd.RPM.value : 0f;
+                clusterRpmBar.setRpm(rpm);
+            }
+            if (clusterMetricsTv != null) {
+                String c = Obd.COOLANT.has() ? Obd.COOLANT.text() + "°C" : "--°C";
+                String v = Obd.VOLT.has() ? Obd.VOLT.text() + "V" : "--V";
+                String e = Obd.CONSUMPTION.has() ? Obd.CONSUMPTION.text() + " " + Obd.CONSUMPTION.unitLabel()
+                    : Obd.BOOST.has() ? Obd.BOOST.text() + " psi" : "-- " + Obd.econLabel(Obd.econUnit);
+                clusterMetricsTv.setText(c + "   ·   " + v + "   ·   " + e);
+            }
+            Obd.Sensor[] m4 = {Obd.COOLANT, Obd.VOLT, Obd.CONSUMPTION, Obd.BOOST};
+            for (int i = 0; i < 4; i++) {
+                if (obdValTvs[i] != null) {
+                    Obd.Sensor sn = m4[i];
+                    obdValTvs[i].setText(sn.has() ? sn.text() + (sn.unitLabel().length() > 0 ? " " + sn.unitLabel() : "") : "—");
+                    obdValTvs[i].setTextColor(sn.level == Obd.CRIT ? ObdDialogs.DANGER : sn.level == Obd.WARN ? ObdDialogs.AMBER : Main.TEXT);
+                }
+                if (obdLblTvs[i] != null) obdLblTvs[i].setText(I18n.t(m4[i].label));
+            }
+            refreshClock();
+        }
+
+        void refreshFaith() {
+            if (faithTitleTv == null) return;
+            String mode = Faith.mode(prefs);
+            if (!Faith.isEnabled(prefs)) {
+                faithTitleTv.setText(I18n.t("Faith Companion"));
+                faithCountdownTv.setText(I18n.t("Tap to enable"));
+                faithSubTv.setText(I18n.t("Schedules, compass & radio"));
+                return;
+            }
+            faithTitleTv.setText(Faith.modeDisplayName(mode));
+            if (Faith.ISLAM.equals(mode)) {
+                faithCountdownTv.setText(I18n.t("Prayer Times & Qibla"));
+                faithSubTv.setText(I18n.t("Tap for Hijri, Qibla compass & Quran radio"));
+            } else {
+                faithCountdownTv.setText(I18n.t("Daily Schedule & Compass"));
+                faithSubTv.setText(I18n.t("Tap to open Faith Companion"));
+            }
+        }
+
+        // ── CONCEPT C: HORIZON GLASS (Full-bleed Map + Floating Glass) ──
+        private void buildHorizon(FrameLayout board, float W, float H) {
+            View map = host.createMapView(W, H);
+            if (map != null) place(board, map, 0, 0, W, H);
+
+            float pad = 14;
+            float leftW = Math.min(370, Math.max(290, W * 0.34f));
+            float topH = (H - pad * 3) * 0.54f;
+            float botH = (H - pad * 3) - topH;
+
+            placeSlot(board, 0, pad, pad, leftW, topH, true);
+            placeSlot(board, 1, pad, pad * 2 + topH, leftW, botH, true);
+
+            LinearLayout statusPill = new LinearLayout(ctx);
+            statusPill.setGravity(Gravity.CENTER_VERTICAL);
+            statusPill.setPadding(px(14), px(6), px(14), px(6));
+            statusPill.setBackground(cardBg(true, 18));
+            topClockTv = tv("", 15, Main.TEXT, true);
+            topInfoTv = tv("", 12.5f, Main.SOFT, false);
+            topInfoTv.setPadding(px(10), 0, 0, 0);
+            statusPill.addView(topClockTv);
+            statusPill.addView(topInfoTv);
+            statusPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showLayoutEditor(); } });
+            placeWrap(board, statusPill, W - pad - 240, pad);
+
+            float rightX = pad * 2 + leftW;
+            float rightW = W - rightX - pad;
+            float dockH = 54;
+            float musH = 96;
+            placeSlot(board, 2, rightX, H - pad - dockH - 10 - musH, rightW, musH, true);
+            buildFloatingDock(board, rightX, H - pad - dockH, rightW, dockH, true);
+        }
+
+        // ── CONCEPT A: APEX COCKPIT (3-column Obsidian Split) ──
+        private void buildApex(FrameLayout board, float W, float H) {
+            float pad = 12, topBarH = 38;
+            buildTopBar(board, pad, 6, W - pad * 2, topBarH);
+            float y0 = topBarH + 10;
+            float bodyH = H - y0 - pad;
+            float col1W = (W - pad * 4) * 0.32f;
+            float col2W = (W - pad * 4) * 0.42f;
+            float col3W = (W - pad * 4) - col1W - col2W;
+
+            placeSlot(board, 0, pad, y0, col1W, bodyH, false);
+
+            float c2TopH = (bodyH - pad) * 0.74f;
+            float c2BotH = (bodyH - pad) - c2TopH;
+            float x2 = pad * 2 + col1W;
+            placeSlot(board, 1, x2, y0, col2W, c2TopH, false);
+            placeSlot(board, 2, x2, y0 + c2TopH + pad, col2W, c2BotH, false);
+
+            float c3TopH = (bodyH - pad) * 0.56f;
+            float c3BotH = (bodyH - pad) - c3TopH;
+            float x3 = x2 + col2W + pad;
+            placeSlot(board, 3, x3, y0, col3W, c3TopH, false);
+            placeSlot(board, 4, x3, y0 + c3TopH + pad, col3W, c3BotH, false);
+        }
+
+        // ── CONCEPT B: BENTO GRID (Left Vertical Rail + 2x2 Rounded Grid) ──
+        private void buildBento(FrameLayout board, float W, float H) {
+            float pad = 12, railW = 64;
+            buildLeftRail(board, pad, pad, railW, H - pad * 2);
+
+            float gx = pad * 2 + railW;
+            float gw = W - gx - pad;
+            float gh = H - pad * 2;
+            float topH = (gh - pad) * 0.58f;
+            float botH = (gh - pad) - topH;
+            float leftW = (gw - pad) * 0.55f;
+            float rightW = (gw - pad) - leftW;
+
+            placeSlot(board, 0, gx, pad, leftW, topH, false);
+            placeSlot(board, 1, gx + leftW + pad, pad, rightW, topH, false);
+            placeSlot(board, 2, gx, pad * 2 + topH, leftW, botH, false);
+            placeSlot(board, 3, gx + leftW + pad, pad * 2 + topH, rightW, botH, false);
+        }
+
+        private void buildTopBar(FrameLayout board, float x, float y, float w, float h) {
+            LinearLayout bar = new LinearLayout(ctx);
+            bar.setGravity(Gravity.CENTER_VERTICAL);
+            bar.setPadding(px(12), 0, px(12), 0);
+            topClockTv = tv("", 16, Main.TEXT, true);
+            bar.addView(topClockTv);
+            topInfoTv = tv("", 13, Main.SOFT, false);
+            topInfoTv.setPadding(px(14), 0, 0, 0);
+            bar.addView(topInfoTv, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView editBtn = tv("✎ " + I18n.t("Edit layout"), 12, Main.RED, true);
+            editBtn.setPadding(px(10), px(4), px(10), px(4));
+            editBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showLayoutEditor(); } });
+            bar.addView(editBtn);
+            place(board, bar, x, y, w, h);
+        }
+
+        private void buildLeftRail(FrameLayout board, float x, float y, float w, float h) {
+            LinearLayout rail = new LinearLayout(ctx);
+            rail.setOrientation(LinearLayout.VERTICAL);
+            rail.setGravity(Gravity.CENTER_HORIZONTAL);
+            rail.setPadding(0, px(14), 0, px(12));
+            rail.setBackground(cardBg(false, 20));
+            topClockTv = tv("", 14, Main.TEXT, true);
+            topClockTv.setGravity(Gravity.CENTER);
+            rail.addView(topClockTv, new LinearLayout.LayoutParams(-1, -2));
+
+            String[][] btns = {
+                {"map", "nav"}, {"photo_camera", "adas"}, {"directions_car", "obd"},
+                {"apps", "apps"}, {"tune", "settings"}
+            };
+            for (final String[] b : btns) {
+                ImageView ic = host.icon(b[0], 24);
+                ic.setColorFilter(Main.TEXT);
+                FrameLayout cell = new FrameLayout(ctx);
+                cell.addView(ic, new FrameLayout.LayoutParams(px(24), px(24), Gravity.CENTER));
+                cell.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runAction(b[1]); } });
+                cell.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showLayoutEditor(); return true; } });
+                rail.addView(cell, new LinearLayout.LayoutParams(-1, 0, 1));
+            }
+            place(board, rail, x, y, w, h);
+        }
+
+        private void buildFloatingDock(FrameLayout board, float x, float y, float w, float h, boolean glass) {
+            LinearLayout dock = new LinearLayout(ctx);
+            dock.setGravity(Gravity.CENTER_VERTICAL);
+            dock.setBackground(cardBg(glass, 22));
+            dock.setPadding(px(10), 0, px(10), 0);
+            String[][] btns = {
+                {"map", "nav"}, {"photo_camera", "adas"}, {"directions_car", "obd"},
+                {"apps", "apps"}, {"tune", "settings"}
+            };
+            for (final String[] b : btns) {
+                ImageView ic = host.icon(b[0], 22);
+                ic.setColorFilter(Main.TEXT);
+                FrameLayout cell = new FrameLayout(ctx);
+                cell.addView(ic, new FrameLayout.LayoutParams(px(22), px(22), Gravity.CENTER));
+                cell.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runAction(b[1]); } });
+                cell.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showLayoutEditor(); return true; } });
+                dock.addView(cell, new LinearLayout.LayoutParams(0, -1, 1));
+            }
+            place(board, dock, x, y, w, h);
+        }
+
+        private void runAction(String act) {
+            if ("adas".equals(act)) host.openAdasFullscreen();
+            else if ("obd".equals(act)) host.openObdPanel();
+            else if ("nav".equals(act)) host.openNav();
+            else if ("apps".equals(act)) host.openDrawer();
+            else if ("settings".equals(act)) host.openSettings();
+        }
+
+        private void placeSlot(FrameLayout board, final int slotIdx, float x, float y, float w, float h, boolean glass) {
+            String mod = getSlot(prefs, themeId, slotIdx);
+            FrameLayout wrap = new FrameLayout(ctx);
+            wrap.setBackground(cardBg(glass, 20));
+            if (android.os.Build.VERSION.SDK_INT >= 21) wrap.setClipToOutline(true);
+
+            View content = buildModuleView(mod, w, h);
+            if (content != null) wrap.addView(content, new FrameLayout.LayoutParams(-1, -1));
+
+            TextView swap = tv("⋮", 15, Main.MUTED, true);
+            swap.setGravity(Gravity.CENTER);
+            swap.setPadding(px(8), px(4), px(8), px(4));
+            swap.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickModuleForSlot(slotIdx); } });
+            FrameLayout.LayoutParams slp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.RIGHT);
+            slp.topMargin = px(4); slp.rightMargin = px(4);
+            wrap.addView(swap, slp);
+
+            wrap.setOnLongClickListener(new View.OnLongClickListener() {
+                public boolean onLongClick(View v) { pickModuleForSlot(slotIdx); return true; }
+            });
+            place(board, wrap, x, y, w, h);
+        }
+
+        private View buildModuleView(String mod, float w, float h) {
+            if ("adas".equals(mod)) {
+                View v = host.createAdasView();
+                if (v != null) return v;
+            }
+            if ("map".equals(mod)) {
+                View v = host.createMapView(w, h);
+                if (v != null) return v;
+            }
+            if ("music".equals(mod)) {
+                View v = host.createMusicView(h < 130);
+                if (v != null) return v;
+            }
+            if ("car".equals(mod)) {
+                View v = host.createCarView();
+                if (v != null) return v;
+            }
+            if ("cluster".equals(mod)) return buildClusterCard();
+            if ("obd".equals(mod)) return buildObdCard(w > h * 1.8f);
+            if ("faith".equals(mod)) return buildFaithCard();
+            if ("weather".equals(mod)) return buildWeatherCard();
+            if ("quick".equals(mod)) return buildQuickGrid();
+            return buildObdCard(w > h * 1.8f);
+        }
+
+        private View buildClusterCard() {
+            LinearLayout box = new LinearLayout(ctx);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setGravity(Gravity.CENTER_VERTICAL);
+            box.setPadding(px(16), px(12), px(16), px(12));
+
+            LinearLayout top = new LinearLayout(ctx);
+            top.setGravity(Gravity.CENTER_VERTICAL);
+            clusterSpeedTv = tv("--", 48, Main.TEXT, true);
+            top.addView(clusterSpeedTv);
+            clusterUnitTv = tv(host.useMph() ? "mph" : "km/h", 14, Main.MUTED, true);
+            clusterUnitTv.setPadding(px(6), px(16), 0, 0);
+            top.addView(clusterUnitTv, new LinearLayout.LayoutParams(0, -2, 1));
+
+            clusterLimitTv = tv("", 15, 0xFF181A1F, true);
+            clusterLimitTv.setGravity(Gravity.CENTER);
+            GradientDrawable sg = new GradientDrawable();
+            sg.setShape(GradientDrawable.OVAL);
+            sg.setColor(0xFFFDFDFE);
+            sg.setStroke(Math.max(2, px(3)), 0xFFD92B2B);
+            clusterLimitTv.setBackground(sg);
+            clusterLimitTv.setVisibility(View.GONE);
+            top.addView(clusterLimitTv, new LinearLayout.LayoutParams(px(40), px(40)));
+            box.addView(top);
+
+            clusterRpmBar = new RpmBar(ctx, s);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, px(10));
+            rlp.topMargin = px(8); rlp.bottomMargin = px(10);
+            box.addView(clusterRpmBar, rlp);
+
+            clusterMetricsTv = tv("--°C  ·  --V  ·  --", 12.5f, Main.SOFT, true);
+            clusterMetricsTv.setSingleLine(true);
+            clusterMetricsTv.setEllipsize(TextUtils.TruncateAt.END);
+            box.addView(clusterMetricsTv);
+
+            box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { host.openObdPanel(); } });
+            return box;
+        }
+
+        private View buildObdCard(boolean wideStrip) {
+            LinearLayout box = new LinearLayout(ctx);
+            box.setOrientation(wideStrip ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+            box.setGravity(Gravity.CENTER_VERTICAL);
+            box.setPadding(px(12), px(10), px(12), px(10));
+            if (wideStrip) {
+                for (int i = 0; i < 4; i++) {
+                    LinearLayout col = obdCell(i);
+                    box.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
+                }
+            } else {
+                TextView hdr = tv(I18n.t("OBD-II TELEMETRY"), 10.5f, Main.MUTED, true);
+                hdr.setPadding(px(2), 0, 0, px(8));
+                box.addView(hdr);
+                LinearLayout r1 = new LinearLayout(ctx);
+                r1.addView(obdCell(0), new LinearLayout.LayoutParams(0, -2, 1));
+                r1.addView(obdCell(1), new LinearLayout.LayoutParams(0, -2, 1));
+                box.addView(r1, new LinearLayout.LayoutParams(-1, 0, 1));
+                LinearLayout r2 = new LinearLayout(ctx);
+                r2.addView(obdCell(2), new LinearLayout.LayoutParams(0, -2, 1));
+                r2.addView(obdCell(3), new LinearLayout.LayoutParams(0, -2, 1));
+                box.addView(r2, new LinearLayout.LayoutParams(-1, 0, 1));
+            }
+            box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { host.openObdPanel(); } });
+            return box;
+        }
+
+        private LinearLayout obdCell(int i) {
+            LinearLayout c = new LinearLayout(ctx);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.setGravity(Gravity.CENTER_VERTICAL);
+            c.setPadding(px(6), px(2), px(6), px(2));
+            obdLblTvs[i] = tv("", 10.5f, Main.MUTED, false);
+            obdLblTvs[i].setSingleLine(true);
+            obdValTvs[i] = tv("—", 16.5f, Main.TEXT, true);
+            obdValTvs[i].setSingleLine(true);
+            c.addView(obdLblTvs[i]);
+            c.addView(obdValTvs[i]);
+            return c;
+        }
+
+        private View buildFaithCard() {
+            LinearLayout box = new LinearLayout(ctx);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setGravity(Gravity.CENTER_VERTICAL);
+            box.setPadding(px(16), px(12), px(16), px(12));
+            faithTitleTv = tv(I18n.t("Faith Companion"), 11.5f, Main.RED, true);
+            faithCountdownTv = tv("", 20, Main.TEXT, true);
+            faithCountdownTv.setPadding(0, px(4), 0, px(4));
+            faithSubTv = tv("", 12, Main.SOFT, false);
+            box.addView(faithTitleTv);
+            box.addView(faithCountdownTv);
+            box.addView(faithSubTv);
+            box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { host.openFaithPanel(); } });
+            return box;
+        }
+
+        private View buildWeatherCard() {
+            LinearLayout box = new LinearLayout(ctx);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setGravity(Gravity.CENTER_VERTICAL);
+            box.setPadding(px(16), px(12), px(16), px(12));
+            weatherClockTv = tv("", 34, Main.TEXT, true);
+            weatherTempTv = tv("", 20, Main.RED, true);
+            weatherCityTv = tv("", 12.5f, Main.SOFT, false);
+            box.addView(weatherClockTv);
+            box.addView(weatherTempTv);
+            box.addView(weatherCityTv);
+            return box;
+        }
+
+        private View buildQuickGrid() {
+            LinearLayout box = new LinearLayout(ctx);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setPadding(px(10), px(10), px(10), px(10));
+            String[][][] grid = {
+                {{"directions_car", "OBD", "obd"}, {"photo_camera", "ADAS", "adas"}},
+                {{"apps", "Apps", "apps"}, {"tune", "Settings", "settings"}}
+            };
+            for (int r = 0; r < 2; r++) {
+                LinearLayout row = new LinearLayout(ctx);
+                for (int c = 0; c < 2; c++) {
+                    final String[] it = grid[r][c];
+                    LinearLayout tile = new LinearLayout(ctx);
+                    tile.setOrientation(LinearLayout.VERTICAL);
+                    tile.setGravity(Gravity.CENTER);
+                    tile.setBackground(round(light ? 0x10000000 : 0x14FFFFFF, 14));
+                    ImageView ic = host.icon(it[0], 22);
+                    ic.setColorFilter(Main.TEXT);
+                    tile.addView(ic, new LinearLayout.LayoutParams(px(22), px(22)));
+                    TextView l = tv(I18n.t(it[1]), 11.5f, Main.SOFT, true);
+                    l.setPadding(0, px(4), 0, 0);
+                    tile.addView(l);
+                    tile.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runAction(it[2]); } });
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
+                    if (c > 0) lp.leftMargin = px(8);
+                    row.addView(tile, lp);
+                }
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, 0, 1);
+                if (r > 0) rlp.topMargin = px(8);
+                box.addView(row, rlp);
+            }
+            return box;
+        }
+
+        void pickModuleForSlot(final int slotIdx) {
+            String cur = getSlot(prefs, themeId, slotIdx);
+            int sel = 0;
+            String[] items = new String[MODULE_NAMES.length];
+            for (int i = 0; i < MODULE_KEYS.length; i++) {
+                items[i] = I18n.t(MODULE_NAMES[i]);
+                if (MODULE_KEYS[i].equals(cur)) sel = i;
+            }
+            String[] labels = slotLabels(themeId);
+            String title = slotIdx < labels.length ? I18n.t(labels[slotIdx]) : I18n.t("Widget slot");
+            new AlertDialog.Builder(ctx)
+                .setTitle(title)
+                .setSingleChoiceItems(items, sel, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        d.dismiss();
+                        setSlot(prefs, themeId, slotIdx, MODULE_KEYS[w]);
+                        host.onSlotChanged();
+                    }
+                })
+                .setNeutralButton(I18n.t("Reset layout"), new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        resetSlots(prefs, themeId);
+                        host.onSlotChanged();
+                    }
+                })
+                .setNegativeButton(I18n.t("Cancel"), null)
+                .show();
+        }
+
+        void showLayoutEditor() {
+            String[] labels = slotLabels(themeId);
+            String[] items = new String[labels.length];
+            for (int i = 0; i < labels.length; i++) {
+                items[i] = I18n.t(labels[i]) + "  →  " + I18n.t(moduleName(getSlot(prefs, themeId, i)));
+            }
+            new AlertDialog.Builder(ctx)
+                .setTitle(I18n.t("Customize dashboard widgets"))
+                .setItems(items, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { pickModuleForSlot(w); }
+                })
+                .setNeutralButton(I18n.t("Reset defaults"), new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { resetSlots(prefs, themeId); host.onSlotChanged(); }
+                })
+                .setNegativeButton(I18n.t("Close"), null)
+                .show();
+        }
+
+        private GradientDrawable cardBg(boolean glass, float r) {
+            GradientDrawable d = new GradientDrawable();
+            int fill = glass
+                ? (light ? 0xD9FFFFFF : 0xCC111622)
+                : (light ? 0xFFFFFFFF : APEX.equals(themeId) ? 0xFF141923 : 0xFF1A1F28);
+            d.setColor(fill);
+            d.setCornerRadius(px(r));
+            d.setStroke(Math.max(1, px(1)), light ? 0x1A000000 : 0x22FFFFFF);
+            return d;
+        }
+
+        private GradientDrawable round(int color, float r) {
+            GradientDrawable d = new GradientDrawable();
+            d.setColor(color);
+            d.setCornerRadius(px(r));
+            return d;
+        }
+
+        private TextView tv(String text, float size, int col, boolean bold) {
+            TextView t = new TextView(ctx);
+            t.setText(text);
+            t.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * s * Main.FONT);
+            t.setTextColor(col);
+            t.setIncludeFontPadding(false);
+            if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+            return t;
+        }
+
+        private int px(float v) { return Math.round(v * s); }
+
+        private void place(FrameLayout parent, View v, float x, float y, float w, float h) {
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Math.max(1, px(w)), Math.max(1, px(h)));
+            lp.leftMargin = px(x);
+            lp.topMargin = px(y);
+            parent.addView(v, lp);
+        }
+
+        private void placeWrap(FrameLayout parent, View v, float x, float y) {
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2);
+            lp.leftMargin = Math.max(0, px(x));
+            lp.topMargin = Math.max(0, px(y));
+            parent.addView(v, lp);
+        }
+    }
+
+    /** Crisp horizontal RPM progress bar for Digital Cluster card. */
+    private static final class RpmBar extends View {
+        private final float s;
+        private float rpm;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF r = new RectF();
+
+        RpmBar(Context c, float s) { super(c); this.s = s; }
+        void setRpm(float v) { if (Math.abs(v - rpm) > 30f) { rpm = v; invalidate(); } }
+
+        @Override protected void onDraw(Canvas c) {
+            float w = getWidth(), h = getHeight(), rad = h / 2f;
+            r.set(0, 0, w, h);
+            p.setColor(Main.LIGHT ? 0x1A000000 : 0x24FFFFFF);
+            c.drawRoundRect(r, rad, rad, p);
+            float f = Math.max(0f, Math.min(1f, rpm / 7000f));
+            if (f > 0.01f) {
+                r.set(0, 0, w * f, h);
+                p.setColor(rpm >= 5800 ? ObdDialogs.DANGER : rpm >= 4800 ? ObdDialogs.AMBER : Main.RED);
+                c.drawRoundRect(r, rad, rad, p);
+            }
+        }
+    }
+
+    /** Vector preview thumbnail for Themes Gallery. */
+    static final class Thumb extends View {
+        private final String id;
+        private final float s;
+        private final boolean light;
+        boolean selected;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF r = new RectF();
+
+        Thumb(Context c, String id, float s, boolean light) {
+            super(c);
+            this.id = id;
+            this.s = s;
+            this.light = light;
+        }
+
+        @Override protected void onMeasure(int ws, int hs) {
+            int w = MeasureSpec.getSize(ws);
+            setMeasuredDimension(w, Math.round(w * 9f / 16f));
+        }
+
+        @Override protected void onDraw(Canvas c) {
+            float w = getWidth(), h = getHeight(), pad = 4 * s;
+            r.set(0, 0, w, h);
+            p.setColor(base(id, light));
+            c.drawRoundRect(r, 10 * s, 10 * s, p);
+            int card = light ? 0xE6FFFFFF : 0xCC1B2230;
+            int mapCol = light ? 0xFFDCE5F2 : 0xFF15202E;
+            if (HORIZON.equals(id)) {
+                p.setColor(mapCol); c.drawRoundRect(r, 10 * s, 10 * s, p);
+                p.setColor(card);
+                r.set(pad, pad, w * 0.36f, h * 0.56f); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(pad, h * 0.60f, w * 0.36f, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(w * 0.40f, h * 0.64f, w - pad, h * 0.84f); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                p.setColor(Main.RED);
+                r.set(w * 0.40f, h * 0.87f, w - pad, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+            } else if (APEX.equals(id)) {
+                p.setColor(card);
+                r.set(pad, pad * 2.5f, w * 0.32f, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                p.setColor(mapCol);
+                r.set(w * 0.35f, pad * 2.5f, w * 0.72f, h * 0.72f); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                p.setColor(card);
+                r.set(w * 0.35f, h * 0.76f, w * 0.72f, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(w * 0.75f, pad * 2.5f, w - pad, h * 0.58f); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(w * 0.75f, h * 0.62f, w - pad, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+            } else {
+                p.setColor(card);
+                r.set(pad, pad, w * 0.11f, h - pad); c.drawRoundRect(r, 5 * s, 5 * s, p);
+                p.setColor(mapCol);
+                r.set(w * 0.14f, pad, w * 0.58f, h * 0.56f); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                p.setColor(card);
+                r.set(w * 0.61f, pad, w - pad, h * 0.56f); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(w * 0.14f, h * 0.60f, w * 0.58f, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+                r.set(w * 0.61f, h * 0.60f, w - pad, h - pad); c.drawRoundRect(r, 6 * s, 6 * s, p);
+            }
+            if (selected) {
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(2.5f * s);
+                p.setColor(Main.RED);
+                r.set(1.5f * s, 1.5f * s, w - 1.5f * s, h - 1.5f * s);
+                c.drawRoundRect(r, 10 * s, 10 * s, p);
+                p.setStyle(Paint.Style.FILL);
+            }
+        }
+    }
+}

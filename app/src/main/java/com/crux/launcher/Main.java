@@ -522,6 +522,7 @@ public class Main extends Activity {
         FaithRadio.stop();
         if (adasFullscreen != null) { adasFullscreen.release(); adasFullscreen = null; adasOverlay = null; }
         if (adasHomeCard != null) { adasHomeCard.release(); adasHomeCard = null; }
+        if (cruxDash != null) { cruxDash.stop(); cruxDash = null; }
         Nav.shutdownTts();
         try { LinkServer.stop(); } catch (Throwable ignored) { }
         Guard.stopWatchdog();
@@ -536,6 +537,7 @@ public class Main extends Activity {
         if (videoCard != null) videoCard.onResume();
         if (adasFullscreen != null) { adasFullscreen.reloadPrefs(); adasFullscreen.start(); }
         else if (adasHomeCard != null) { adasHomeCard.reloadPrefs(); adasHomeCard.start(); }
+        if (cruxDash != null) cruxDash.start();
         Obd.addListener(obdWatch);
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
@@ -735,6 +737,7 @@ public class Main extends Activity {
         if (videoCard != null) videoCard.onPause();
         if (adasFullscreen != null) adasFullscreen.stop();
         if (adasHomeCard != null) adasHomeCard.stop();
+        if (cruxDash != null) cruxDash.stop();
         Obd.removeListener(obdWatch);
         if (obdDlg != null) obdDlg.stopDiscovery();
         h.removeCallbacks(idleRun);
@@ -1504,6 +1507,7 @@ public class Main extends Activity {
 
     private void build0(int W, int H) {
         if (adasHomeCard != null) { adasHomeCard.release(); adasHomeCard = null; }
+        if (cruxDash != null) { cruxDash.stop(); cruxDash = null; }
         if (adasFullscreen != null) closeAdasPanel();
         root.removeAllViews();
         idleView = null; idleClock = idleDate = idleSpeedTv = null; idleGauge = null;
@@ -1548,7 +1552,7 @@ public class Main extends Activity {
         dockLabels = prefs.getBoolean("dock_labels", true);
         // 2.24: tema premium «Aurora»: su propia distribución (la barra lateral y la compacta no aplican)
         premium = premiumActive();
-        Prem.style = premium ? prefs.getString("premium_theme", Aurora.ID) : Aurora.ID;
+        Prem.style = premium ? prefs.getString("premium_theme", CruxThemes.HORIZON) : Aurora.ID;
         mapOnly = premium && Prem.mapOnlyOk() && prefs.getBoolean("prem_map_only", false);   // Cobalto y Faro son fijos: sin «Solo mapa»
         // Faro (2.25): qué tan visible es el mapa sobre el fondo. Auto (por defecto): suave en pantallas de alta
         // resolución y más fuerte en las pantallas sencillas de los radios (lado corto ≤ 720 px y densidad baja)
@@ -4851,10 +4855,10 @@ public class Main extends Activity {
         }});
     }
 
-    /** Tema premium elegido y desbloqueado. */
+    /** Tema premium elegido y desbloqueado (por defecto Horizon Glass). */
     private boolean premiumActive() {
-        String id = prefs.getString("premium_theme", null);
-        return id != null && premiumUnlocked(id);
+        String id = prefs.getString("premium_theme", CruxThemes.HORIZON);
+        return id != null && id.length() > 0 && premiumUnlocked(id);
     }
 
     /** Aurora y Cobalto son gratis para todos desde la 2.24. Los temas siguientes: en StradaOS Prueba sin código
@@ -4888,6 +4892,10 @@ public class Main extends Activity {
         premPillH = noDock ? 0 : vertical ? 68 : 64;
         dockTop = noDock ? boardH : boardH - 16 - premPillH;
         premHeadY = 60;
+        if (Prem.crux()) {
+            mapX = 0; mapY = 0; mapW = premW(); mapH = boardH; premHeadH = 0;
+            return;
+        }
         if (Prem.mirage()) { mirageMetrics(); return; }
         if (Prem.cockpit()) { cockpitMetrics(); return; }
         if (Prem.cards()) { cardsMetrics(); return; }
@@ -4915,6 +4923,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
+        if (Prem.crux()) { buildCruxTheme(); setGps(false, 0); return; }
         if (Prem.mirage()) { buildMirage(); setGps(false, 0); return; }
         if (Prem.cockpit()) { buildCockpit(); setGps(false, 0); return; }
         if (Prem.cards()) { buildCards(); setGps(false, 0); return; }
@@ -4927,6 +4936,164 @@ public class Main extends Activity {
         else buildPremiumHeader();
         if (!noDock) buildPremiumDock();
         setGps(false, 0);
+    }
+
+    private CruxThemes.Dashboard cruxDash;
+
+    private final CruxThemes.Host cruxHost = new CruxThemes.Host() {
+        public View createMapView(float w, float h) {
+            FrameLayout box = new FrameLayout(Main.this);
+            float rad = CruxThemes.HORIZON.equals(Prem.style) ? 0f : 20 * s;
+            box.addView(new MapView(Main.this, s, rad), new FrameLayout.LayoutParams(-1, -1));
+            if (!prefs.getBoolean("map_live", true)) {
+                liveMap = null;
+                seedLastLocation();
+                return box;
+            }
+            liveMap = new LiveMapView(Main.this, s, rad);
+            liveMap.setDragExplores(true);
+            liveMap.setOwnButtons(true);
+            liveMap.setVisibility(View.VISIBLE);
+            liveMap.setOnLongClickListener(new View.OnLongClickListener() {
+                public boolean onLongClick(View v) {
+                    double[] p = "internal".equals(prefs.getString("nav_app", null)) && liveMap != null ? liveMap.pressedLatLon() : null;
+                    if (p != null) askNavHere(p[0], p[1]);
+                    else showMapDiag();
+                    return true;
+                }
+            });
+            box.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
+            seedLastLocation();
+            return box;
+        }
+        public View createAdasView() {
+            adasHomeCard = new AdasContainerView(Main.this, true);
+            adasHomeCard.setMapBridge(adasMapBridge);
+            adasHomeCard.setHostCallbacks(new AdasContainerView.HostCallbacks() {
+                public void onCloseRequested() { }
+                public void onExpandRequested() { openAdasPanel(); }
+                public void onCameraPermissionRequested() {
+                    if (SDK >= 23) requestPermissions(new String[]{android.Manifest.permission.CAMERA}, REQ_ADAS_CAM);
+                }
+            });
+            feedAdasSpeed();
+            if (resumed && adasFullscreen == null) adasHomeCard.start();
+            return adasHomeCard;
+        }
+        public View createMusicView(boolean compact) {
+            LinearLayout card = new LinearLayout(Main.this);
+            card.setOrientation(compact ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            int p = (int) (12 * s);
+            card.setPadding(p, p, p, p);
+
+            playerArt = new PlayerArt(Main.this, s, asset("ic/music_note.png"));
+            playerArt.setSquare(LIGHT ? 0x1F000000 : 0x2EFFFFFF, LIGHT ? 0x14000000 : 0x1AFFFFFF);
+            int artSz = (int) ((compact ? 64 : 88) * s);
+            card.addView(playerArt, new LinearLayout.LayoutParams(artSz, artSz));
+
+            LinearLayout info = new LinearLayout(Main.this);
+            info.setOrientation(LinearLayout.VERTICAL);
+            info.setGravity(Gravity.CENTER_VERTICAL);
+            if (compact) info.setPadding((int) (12 * s), 0, (int) (8 * s), 0);
+            else info.setPadding(0, (int) (10 * s), 0, (int) (8 * s));
+
+            sourceTv = tv("", 10, MUTED, true);
+            sourceTv.setSingleLine(true);
+            trackTv = tv("Nothing playing", compact ? 15 : 17, TEXT, true);
+            trackTv.setSingleLine(true);
+            trackTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            artistTv = tv("Radio, Bluetooth or USB", compact ? 12 : 13, MUTED, false);
+            artistTv.setSingleLine(true);
+            artistTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            timePosTv = tv("", 10.5f, MUTED, false);
+            timePosTv.setSingleLine(true);
+            info.addView(sourceTv);
+            info.addView(trackTv);
+            info.addView(artistTv);
+            if (!compact) info.addView(timePosTv);
+            card.addView(info, compact ? new LinearLayout.LayoutParams(0, -2, 1) : new LinearLayout.LayoutParams(-1, -2));
+
+            LinearLayout ctrls = new LinearLayout(Main.this);
+            ctrls.setGravity(Gravity.CENTER_VERTICAL);
+            float bs = compact ? 42 : 48, ps = compact ? 50 : 58;
+            FrameLayout prev = circleIcon("skip_previous", bs, bs * 0.48f, BTN);
+            FrameLayout play = circleIcon("play_arrow", ps, ps * 0.47f, RED);
+            FrameLayout next = circleIcon("skip_next", bs, bs * 0.48f, BTN);
+            playIc = (ImageView) play.getChildAt(0);
+            prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+            play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+            next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
+            ctrls.addView(prev, new LinearLayout.LayoutParams((int) (bs * s), (int) (bs * s)));
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams((int) (ps * s), (int) (ps * s));
+            plp.leftMargin = plp.rightMargin = (int) (8 * s);
+            ctrls.addView(play, plp);
+            ctrls.addView(next, new LinearLayout.LayoutParams((int) (bs * s), (int) (bs * s)));
+            card.addView(ctrls);
+
+            card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { startMusicApp(); } });
+            renderTrack();
+            updatePlayIcon();
+            return card;
+        }
+        public View createCarView() {
+            LinearLayout box = new LinearLayout(Main.this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setGravity(Gravity.CENTER);
+            box.setPadding((int) (14 * s), (int) (12 * s), (int) (14 * s), (int) (12 * s));
+            ImageView iv = new ImageView(Main.this);
+            Bitmap bm = CarPhoto.load(Main.this);
+            if (bm != null) { iv.setImageBitmap(bm); iv.setScaleType(ImageView.ScaleType.FIT_CENTER); }
+            else { iv.setImageBitmap(asset("ic/directions_car.png")); iv.setColorFilter(RED); }
+            box.addView(iv, new LinearLayout.LayoutParams(-1, 0, 1));
+            TextView nm = tv(prefs.getString("car_name", "My vehicle"), 15, TEXT, true);
+            nm.setGravity(Gravity.CENTER);
+            nm.setPadding(0, (int) (6 * s), 0, 0);
+            box.addView(nm);
+            box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_VEHICLE); } });
+            return box;
+        }
+        public void openAdasFullscreen() { openAdasPanel(); }
+        public void openObdPanel() { openVehiclePanel(); }
+        public void openFaithPanel() { showSettings(C_ISLAMIC); }
+        public void openNav() { openNavApp(); }
+        public void openDrawer() { Main.this.openDrawer(); }
+        public void openSettings() { Main.this.openSettings(); }
+        public void onSlotChanged() { rebuild(); }
+        public ImageView icon(String name, float dp) { return Main.this.icon(name, dp); }
+        public boolean useMph() { return Main.this.useMph(); }
+        public float speedKmh() {
+            float ob = obdKmh();
+            return !Float.isNaN(ob) ? ob : lastKmh;
+        }
+        public boolean speedOk() {
+            return !Float.isNaN(obdKmh()) || lastOk;
+        }
+        public int speedLimitKmh() { return roadLimitKmh(); }
+        public String clockText() {
+            String fmt = prefs.getString("clock", "auto");
+            boolean h24 = "24".equals(fmt) || ("auto".equals(fmt) && android.text.format.DateFormat.is24HourFormat(Main.this));
+            return I18n.sdf(h24 ? "HH:mm" : "h:mm a").format(new Date());
+        }
+        public String dateText() {
+            String d = I18n.sdf("EEE d MMM").format(new Date());
+            return d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1);
+        }
+        public String weatherText() {
+            return weatherNow != null ? Math.round(weatherNow.temp) + "°" + weatherNow.unit : "";
+        }
+        public String cityText() {
+            return weatherNow != null && weatherNow.city != null ? weatherNow.city : "";
+        }
+    };
+
+    private void buildCruxTheme() {
+        liveMap = null; speedTv = null; timeTv = null; topSpeedTv = null;
+        trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
+        weatherBox = null; navHud = null; speedSignTv = null; camBadgeTv = null;
+        cruxDash = new CruxThemes.Dashboard(this, prefs, Prem.style, s, LIGHT, cruxHost);
+        cruxDash.build(board, premW(), boardH);
+        if (resumed) cruxDash.start();
     }
 
     // ───────────────────────── tema premium «Cobalto» (2.24) ─────────────────────────
@@ -9326,7 +9493,7 @@ public class Main extends Activity {
     private void applyPremium(String id) {
         if (id != null && !Prem.known(id)) id = null;
         SharedPreferences.Editor e = prefs.edit();
-        if (id != null) e.putString("premium_theme", id); else e.remove("premium_theme");
+        e.putString("premium_theme", id != null ? id : "");
         e.apply();
         rebuild();
         showSettings(C_STYLE);
@@ -9371,6 +9538,7 @@ public class Main extends Activity {
     }
 
     private View premiumThumb(String id, boolean portrait, boolean light, boolean sel) {
+        if (CruxThemes.isCrux(id)) { CruxThemes.Thumb t = new CruxThemes.Thumb(this, id, s, light); t.selected = sel; return t; }
         if (Cobalto.ID.equals(id)) { Cobalto.Thumb t = new Cobalto.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Faro.ID.equals(id)) { Faro.Thumb t = new Faro.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Carbono.ID.equals(id)) { Carbono.Thumb t = new Carbono.Thumb(this, s, portrait, light); t.selected = sel; return t; }
@@ -10903,6 +11071,7 @@ public class Main extends Activity {
 
     private void updateClock() {
         updateIdleClock();
+        if (cruxDash != null) cruxDash.refreshClock();
         if (timeTv == null) return;
         Date now = new Date();
         String fmt = prefs.getString("clock", "auto");
@@ -11219,6 +11388,7 @@ public class Main extends Activity {
         if (ppanel != null) ppanel.setSpeed(kmh < 2 ? 0 : conv, ok);
         try { speedWarn(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
         try { limitCheck(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
+        if (cruxDash != null) cruxDash.refreshSpeed();
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(spdStr);
@@ -13076,6 +13246,7 @@ public class Main extends Activity {
 
     private void showWeather() {
         showPanelWeather();
+        if (cruxDash != null) cruxDash.refreshClock();
         if (ppanel != null) ppanel.refreshCards();
         if (weatherBox == null) return;
         if (!prefs.getBoolean("weather_on", true) || weatherNow == null) { weatherBox.setVisibility(View.GONE); return; }
@@ -13372,7 +13543,7 @@ public class Main extends Activity {
             .putString("nav_btn_side", "auto")
             .putBoolean("aa_panel_open", t.panel)
             .putString("dock_mode", t.compact ? "compact" : "normal")
-            .remove("premium_theme");   // un tema gratis quita el premium
+            .putString("premium_theme", "");   // classic theme selected explicitly
         if (!t.car) e.putBoolean("map_gauge", t.gauge).putBoolean("car_speed", true).putString("map_gauge_corner", t.corner);
         e.apply();
         rebuild();
@@ -13619,7 +13790,7 @@ public class Main extends Activity {
     // Barra de apps. Las que no usa se ven atenuadas, no se pueden tocar y dicen por qué; vuelven solas al cambiar de tema.
 
     /** El tema premium en uso, o null con un tema gratis (el diseño clásico, donde todo aplica). */
-    private String themeId() { return premiumActive() ? prefs.getString("premium_theme", Aurora.ID) : null; }
+    private String themeId() { return premiumActive() ? prefs.getString("premium_theme", CruxThemes.HORIZON) : null; }
 
     /** Por qué la opción no cambia nada con el tema puesto (en español, con el nombre del tema), o null si aplica. */
     private String themeOff(String opt) {
@@ -13980,7 +14151,7 @@ public class Main extends Activity {
                     prefs.edit().putBoolean("cobalto_accent", i == 1).apply(); applyAccent(); rebuild(); showSettings(settingsCat);
                 }});
         LinearLayout cu = section(body, "Customize");
-        String activeTheme = premiumActive() ? Prem.name(prefs.getString("premium_theme", Aurora.ID)) : I18n.t("Default");
+        String activeTheme = premiumActive() ? Prem.name(prefs.getString("premium_theme", CruxThemes.HORIZON)) : I18n.t("Classic");
         row(cu, "Themes", "Choose from all 7 dashboard themes", activeTheme, new Runnable() { public void run() { showSettings(C_STYLE); } });
         row(cu, "Home screen & cards", "Layout, visible cards, top bar, and idle screen", null, new Runnable() { public void run() { showSettings(C_HOME); } });
         row(cu, "Button bar & app drawer", "Dock layout, shortcuts, and hidden apps", null, new Runnable() { public void run() { showSettings(C_DOCK); } });
@@ -14182,7 +14353,32 @@ public class Main extends Activity {
     /** Lo propio del tema premium en uso (color del carro, intensidad del mapa), arriba en Personalización (2.42). */
     private void secThemeOwn(LinearLayout body) {
         if (!premiumActive()) return;
-        String pid = prefs.getString("premium_theme", Aurora.ID);
+        final String pid = prefs.getString("premium_theme", CruxThemes.HORIZON);
+        if (CruxThemes.isCrux(pid)) {
+            LinearLayout pn = section(body, "Customize " + Prem.name(pid));
+            String[] labels = CruxThemes.slotLabels(pid);
+            for (int i = 0; i < labels.length; i++) {
+                final int idx = i;
+                row(pn, labels[i], "Tap to swap widget (ADAS, Map, OBD, Music, Faith…)",
+                    I18n.t(CruxThemes.moduleName(CruxThemes.getSlot(prefs, pid, i))), new Runnable() {
+                        public void run() {
+                            if (cruxDash != null) cruxDash.pickModuleForSlot(idx);
+                            else {
+                                String cur = CruxThemes.getSlot(prefs, pid, idx);
+                                int next = 0;
+                                for (int m = 0; m < CruxThemes.MODULE_KEYS.length; m++)
+                                    if (CruxThemes.MODULE_KEYS[m].equals(cur)) next = (m + 1) % CruxThemes.MODULE_KEYS.length;
+                                CruxThemes.setSlot(prefs, pid, idx, CruxThemes.MODULE_KEYS[next]);
+                                rebuild(); showSettings(settingsCat);
+                            }
+                        }
+                    });
+            }
+            row(pn, "Reset layout to defaults", "Restores original widgets for " + Prem.name(pid), null, new Runnable() {
+                public void run() { CruxThemes.resetSlots(prefs, pid); rebuild(); showSettings(settingsCat); }
+            });
+            return;
+        }
         if (Mirage.ID.equals(pid)) {
             // Mirage Glass (2.46): el fondo (también con un toque sostenido en un espacio libre del inicio) y el lado de
             // la ventana del celular
