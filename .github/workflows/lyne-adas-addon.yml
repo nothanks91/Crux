@@ -38,7 +38,17 @@ jobs:
 
           g = Path('lyne_build/app/build.gradle.kts')
           txt = g.read_text(encoding='utf-8')
+          assert 'applicationId = "com.lyne.adas.l1"' in txt
+          assert 'targetSdk = 36' in txt
+          assert 'keyPassword = releaseSigning.getValue("keyPassword")' in txt
           txt = txt.replace('applicationId = "com.lyne.adas.l1"', 'applicationId = "com.crux.lyne.adas"')
+          txt = txt.replace('targetSdk = 36', 'targetSdk = 35')
+          txt = txt.replace('versionCode = 4', 'versionCode = 5')
+          txt = txt.replace('versionName = "2.2"', 'versionName = "2.2.1-crux"')
+          txt = txt.replace(
+              'keyPassword = releaseSigning.getValue("keyPassword")',
+              'keyPassword = releaseSigning.getValue("keyPassword")\n                enableV1Signing = true\n                enableV2Signing = true\n                enableV3Signing = true'
+          )
           g.write_text(txt, encoding='utf-8')
 
           s = Path('lyne_build/app/src/main/res/values/strings.xml')
@@ -79,6 +89,9 @@ jobs:
           test -n "$APK"
           cp "$APK" out_lyne/Crux-Lyne-ADAS.apk
           ls -lh out_lyne/Crux-Lyne-ADAS.apk
+          BT=$(ls -d "${ANDROID_HOME}"/build-tools/* | sort -V | tail -n 1)
+          "$BT/apksigner" verify --verbose --min-sdk-version 26 out_lyne/Crux-Lyne-ADAS.apk
+          "$BT/zipalign" -c -P 16 4 out_lyne/Crux-Lyne-ADAS.apk
           if gh release view adas-models-v1 >/dev/null 2>&1; then
             gh release upload adas-models-v1 out_lyne/Crux-Lyne-ADAS.apk --clobber
           else
