@@ -91,9 +91,12 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         sheet.setOrientation(LinearLayout.VERTICAL);
         sheet.setPadding(px(20), px(16), px(20), px(16));
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor((Main.CARD & 0x00FFFFFF) | (Main.LIGHT ? 0xF2000000 : 0xEB000000));
+        final M3Theme.Palette panelM3 = M3Theme.fromSeed(Main.RED, Main.LIGHT);
+        bg.setColor((panelM3.surface & 0x00FFFFFF) | (Main.LIGHT ? 0xF5000000 : 0xF0000000));
         bg.setCornerRadius(px(24));
         bg.setStroke(Math.max(1, px(1)), Main.LIGHT ? 0x14000000 : 0x1FFFFFFF);
+        bg.setCornerRadius(px(24));
+        bg.setStroke(Math.max(1, px(1)), M3Theme.withAlpha(M3Theme.fromSeed(Main.RED, Main.LIGHT).outlineVariant, 0x55));
         sheet.setBackground(bg);
         sheet.setClickable(true);   // los toques dentro del panel no lo cierran
         LayoutParams slp = new LayoutParams(px(sheetW), -1);
@@ -129,23 +132,24 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         status.setEllipsize(TextUtils.TruncateAt.END);
         titles.addView(status);
         head.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
+        final M3Theme.Palette m3 = M3Theme.fromSeed(Main.RED, Main.LIGHT);
         milPill = pill(I18n.t("Check engine"), ObdDialogs.DANGER, 0xFFFFFFFF);
         milPill.setVisibility(GONE);
         head.addView(milPill, lp(-2, px(36), px(8), 0));
-        econBtn = pill(Obd.econLabel(Obd.econUnit), Main.BTN, Main.TEXT);
+        econBtn = pill(Obd.econLabel(Obd.econUnit), m3.surfaceHigh, m3.onSurface);
         econBtn.setOnClickListener(new OnClickListener() { public void onClick(View v) {
             Obd.setEconUnit(getContext(), (Obd.econUnit + 1) % 3);
             econBtn.setText(Obd.econLabel(Obd.econUnit));
             onObd();
         }});
         head.addView(econBtn, lp(-2, px(38), px(8), 0));
-        expandBtn = pill("⤢", Main.BTN, Main.TEXT);
+        expandBtn = pill("⤢", m3.surfaceHigh, m3.onSurface);
         expandBtn.setOnClickListener(new OnClickListener() { public void onClick(View v) { toggleExpand(); } });
         head.addView(expandBtn, lp(px(42), px(38), px(8), 0));
-        TextView set = pill(I18n.t("Settings"), Main.BTN, Main.TEXT);
+        TextView set = pill(I18n.t("Settings"), m3.surfaceHigh, m3.onSurface);
         set.setOnClickListener(new OnClickListener() { public void onClick(View v) { closeNow(); VehiclePanel.this.host.openSettings("obd"); } });
         head.addView(set, lp(-2, px(38), px(8), 0));
-        TextView x = pill("✕", Main.BTN, Main.TEXT);
+        TextView x = pill("✕", m3.surfaceHigh, m3.onSurface);
         x.setOnClickListener(new OnClickListener() { public void onClick(View v) { close(); } });
         head.addView(x, lp(px(42), px(38), px(8), 0));
         sheet.addView(head);
@@ -169,7 +173,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
                 cell.setOrientation(LinearLayout.VERTICAL);
                 cell.setGravity(Gravity.CENTER_HORIZONTAL);
                 cell.setPadding(0, px(8), 0, px(6));
-                cell.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 16));
+                cell.setBackground(M3Theme.cardDrawable(m3.surfaceContainer, M3Theme.withAlpha(m3.outlineVariant, 0x35), px(18), Math.max(1, px(1))));
                 rings[idx] = new Ring(c, gaugeSensors[idx]);
                 cell.addView(rings[idx], new LinearLayout.LayoutParams(px(104), px(104)));
                 TextView l = tv(I18n.t(gaugeSensors[idx].label), 12.5f, Main.SOFT, false);
@@ -198,7 +202,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         LinearLayout perfCard = new LinearLayout(c);
         perfCard.setOrientation(LinearLayout.VERTICAL);
         perfCard.setPadding(px(12), px(8), px(12), px(8));
-        perfCard.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 14));
+        perfCard.setBackground(M3Theme.cardDrawable(m3.surfaceContainer, M3Theme.withAlpha(m3.outlineVariant, 0x35), px(18), Math.max(1, px(1))));
         perfCard.addView(tv(I18n.t(Obd.perfMph ? "0–60 MPH TIMER" : "0–100 KM/H TIMER"), 10.5f, Main.MUTED, true));
         perfValTv = tv(I18n.t("Stop to arm"), 14.5f, Main.TEXT, true);
         perfValTv.setSingleLine(true);
@@ -210,7 +214,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         LinearLayout tripCard = new LinearLayout(c);
         tripCard.setOrientation(LinearLayout.VERTICAL);
         tripCard.setPadding(px(12), px(8), px(12), px(8));
-        tripCard.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 14));
+        tripCard.setBackground(M3Theme.cardDrawable(m3.surfaceContainer, M3Theme.withAlpha(m3.outlineVariant, 0x35), px(18), Math.max(1, px(1))));
         tripCard.addView(tv(I18n.t("OBD TRIP FUEL"), 10.5f, Main.MUTED, true));
         tripValTv = tv("0.0 km · 0.0 L", 14.5f, Main.TEXT, true);
         tripValTv.setSingleLine(true);
@@ -228,11 +232,11 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         LinearLayout healthRow = new LinearLayout(c);
         healthRow.setGravity(Gravity.CENTER_VERTICAL);
         healthRow.setPadding(px(12), px(8), px(10), px(8));
-        healthRow.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 14));
+        healthRow.setBackground(M3Theme.cardDrawable(m3.surfaceContainer, M3Theme.withAlpha(m3.outlineVariant, 0x35), px(18), Math.max(1, px(1))));
         healthBatTv = healthCol(healthRow, I18n.t("BATTERY"));
         healthTrimTv = healthCol(healthRow, I18n.t("FUEL TRIM"));
         healthEmisTv = healthCol(healthRow, I18n.t("EMISSIONS"));
-        scanBtn = pill(I18n.t("Full Scan"), Main.RED, 0xFFFFFFFF);
+        scanBtn = pill(I18n.t("Full Scan"), m3.secondaryContainer, m3.onSecondaryContainer);
         scanBtn.setOnClickListener(new OnClickListener() { public void onClick(View v) {
             if (!Obd.scanning) Obd.requestScan();
             onObd();
@@ -667,7 +671,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         t.setPadding(px(14), 0, px(14), 0);
         // ancho del texto medido más un margen: algunos equipos miden la negrita unos píxeles corta y la cortaban
         t.setMinWidth((int) Math.ceil(t.getPaint().measureText(s)) + px(28) + px(6));
-        t.setBackground(round(bg, 12));
+        t.setBackground(round(bg, 18));
         return t;
     }
 

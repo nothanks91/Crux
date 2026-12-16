@@ -498,12 +498,13 @@ final class CruxThemes {
         }
 
         private void buildLeftRail(FrameLayout board, float x, float y, float w, float h) {
+            M3Theme.Palette pal = M3Theme.fromSeed(Main.RED, light);
             LinearLayout rail = new LinearLayout(ctx);
             rail.setOrientation(LinearLayout.VERTICAL);
             rail.setGravity(Gravity.CENTER_HORIZONTAL);
             rail.setPadding(0, px(14), 0, px(12));
-            rail.setBackground(cardBg(false, 20));
-            topClockTv = tv("", 14, Main.TEXT, true);
+            rail.setBackground(M3Theme.cardDrawable(pal.surfaceLow, M3Theme.withAlpha(pal.outlineVariant, 0x45), px(24), Math.max(1, px(1))));
+            topClockTv = tv("", 14, pal.onSurface, true);
             topClockTv.setGravity(Gravity.CENTER);
             rail.addView(topClockTv, new LinearLayout.LayoutParams(-1, -2));
 
@@ -511,11 +512,16 @@ final class CruxThemes {
                 {"map", "nav"}, {"photo_camera", "adas"}, {"directions_car", "obd"},
                 {"apps", "apps"}, {"tune", "settings"}
             };
-            for (final String[] b : btns) {
-                ImageView ic = host.icon(b[0], 24);
-                ic.setColorFilter(Main.TEXT);
+            for (int i = 0; i < btns.length; i++) {
+                final String[] b = btns[i];
+                boolean active = i == 0;
+                ImageView ic = host.icon(b[0], 22);
+                ic.setColorFilter(active ? pal.onSecondaryContainer : pal.onSurfaceVariant);
                 FrameLayout cell = new FrameLayout(ctx);
-                cell.addView(ic, new FrameLayout.LayoutParams(px(24), px(24), Gravity.CENTER));
+                FrameLayout pill = new FrameLayout(ctx);
+                if (active) pill.setBackground(M3Theme.pillDrawable(pal.secondaryContainer, 0, 0));
+                pill.addView(ic, new FrameLayout.LayoutParams(px(22), px(22), Gravity.CENTER));
+                cell.addView(pill, new FrameLayout.LayoutParams(px(48), px(32), Gravity.CENTER));
                 cell.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runAction(b[1]); } });
                 cell.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showLayoutEditor(); return true; } });
                 rail.addView(cell, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -524,19 +530,29 @@ final class CruxThemes {
         }
 
         private void buildFloatingDock(FrameLayout board, float x, float y, float w, float h, boolean glass) {
+            M3Theme.Palette pal = M3Theme.fromSeed(Main.RED, light);
             LinearLayout dock = new LinearLayout(ctx);
             dock.setGravity(Gravity.CENTER_VERTICAL);
-            dock.setBackground(cardBg(glass, 22));
-            dock.setPadding(px(10), 0, px(10), 0);
+            if (glass) {
+                dock.setBackground(cardBg(true, 28));
+            } else {
+                dock.setBackground(M3Theme.cardDrawable(pal.surfaceContainer, M3Theme.withAlpha(pal.outlineVariant, 0x45), px(28), Math.max(1, px(1))));
+            }
+            dock.setPadding(px(12), 0, px(12), 0);
             String[][] btns = {
                 {"map", "nav"}, {"photo_camera", "adas"}, {"directions_car", "obd"},
                 {"apps", "apps"}, {"tune", "settings"}
             };
-            for (final String[] b : btns) {
-                ImageView ic = host.icon(b[0], 22);
-                ic.setColorFilter(Main.TEXT);
+            for (int i = 0; i < btns.length; i++) {
+                final String[] b = btns[i];
+                boolean active = i == 0;
+                ImageView ic = host.icon(b[0], 21);
+                ic.setColorFilter(active ? pal.onSecondaryContainer : pal.onSurfaceVariant);
                 FrameLayout cell = new FrameLayout(ctx);
-                cell.addView(ic, new FrameLayout.LayoutParams(px(22), px(22), Gravity.CENTER));
+                FrameLayout pill = new FrameLayout(ctx);
+                if (active) pill.setBackground(M3Theme.pillDrawable(pal.secondaryContainer, 0, 0));
+                pill.addView(ic, new FrameLayout.LayoutParams(px(21), px(21), Gravity.CENTER));
+                cell.addView(pill, new FrameLayout.LayoutParams(px(48), px(32), Gravity.CENTER));
                 cell.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runAction(b[1]); } });
                 cell.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showLayoutEditor(); return true; } });
                 dock.addView(cell, new LinearLayout.LayoutParams(0, -1, 1));

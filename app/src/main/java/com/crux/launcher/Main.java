@@ -174,6 +174,16 @@ public class Main extends Activity {
     private boolean askedPerms;
     static final int SDK = android.os.Build.VERSION.SDK_INT;
     private PlayerArt playerArt;
+    // Material 3 Expressive Now Playing & Drawer mini-player refs
+    private View m3MusicCard, m3PrevBtn, m3NextBtn, m3PlayBtn;
+    private TextView m3SourceChip;
+    private M3WaveProgressView m3WaveBar, m3DrawerWave;
+    private View m3DrawerBar;
+    private ImageView m3DrawerArt, m3DrawerPlayIc;
+    private TextView m3DrawerTitle, m3DrawerSub;
+    private M3Theme.Palette m3ArtPal;
+    private Bitmap m3ArtPalSrc;
+    private boolean m3MusicGlass, m3MusicCompact;
     // estado de la pista
     private String curTitle, curArtist, curSource;
     private Bitmap curArt;
@@ -5048,50 +5058,82 @@ public class Main extends Activity {
             return adasHomeCard;
         }
         public View createMusicView(boolean compact, float h) {
+            boolean glass = CruxThemes.HORIZON.equals(prefs.getString("premium_theme", CruxThemes.HORIZON));
+            m3MusicGlass = glass;
+            m3MusicCompact = compact;
+            boolean wideTall = compact && h >= 150f;
+            M3Theme.Palette pal = currentM3Palette();
+
             LinearLayout card = new LinearLayout(Main.this);
             card.setOrientation(compact ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
             card.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
-            boolean wideTall = compact && h >= 150f;
-            int p = (int) ((wideTall ? 16 : 12) * s);
-            card.setPadding(p, p, (int) ((compact ? 26 : 12) * s), p);
+            int pH = (int) ((wideTall ? 16 : 12) * s);
+            int pV = (int) ((wideTall ? 14 : compact ? 8 : 12) * s);
+            card.setPadding(pH, pV, (int) ((compact ? 26 : 12) * s), pV);
+            m3MusicCard = card;
 
             playerArt = new PlayerArt(Main.this, s, asset("ic/music_note.png"));
-            playerArt.setSquare(LIGHT ? 0x1F000000 : 0x2EFFFFFF, LIGHT ? 0x14000000 : 0x1AFFFFFF);
-            int artSz = (int) ((wideTall ? 88 : compact ? 70 : 96) * s);
+            playerArt.setTile(pal.surfaceHigh);
+            int artSz = (int) ((wideTall ? 82 : compact ? 64 : 90) * s);
             card.addView(playerArt, new LinearLayout.LayoutParams(artSz, artSz));
 
             LinearLayout info = new LinearLayout(Main.this);
             info.setOrientation(LinearLayout.VERTICAL);
             info.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER_HORIZONTAL);
-            if (compact) info.setPadding((int) ((wideTall ? 14 : 12) * s), 0, (int) (8 * s), 0);
-            else info.setPadding(0, (int) (10 * s), 0, (int) (8 * s));
+            if (compact) info.setPadding((int) ((wideTall ? 14 : 12) * s), 0, (int) (10 * s), 0);
+            else info.setPadding(0, (int) (8 * s), 0, (int) (8 * s));
 
-            sourceTv = tv("", 10, MUTED, true);
-            sourceTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
+            LinearLayout metaRow = new LinearLayout(Main.this);
+            metaRow.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
+            sourceTv = tv("", 9.5f, pal.onSecondaryContainer, true);
             sourceTv.setSingleLine(true);
-            trackTv = tv("Nothing playing", wideTall ? 17 : compact ? 15 : 17, TEXT, true);
+            sourceTv.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
+            sourceTv.setBackground(M3Theme.pillDrawable(pal.secondaryContainer, 0, 0));
+            m3SourceChip = sourceTv;
+            timePosTv = tv("", 10f, pal.onSurfaceVariant, false);
+            timePosTv.setSingleLine(true);
+            timePosTv.setGravity(compact ? Gravity.RIGHT : Gravity.CENTER);
+            metaRow.addView(sourceTv, new LinearLayout.LayoutParams(-2, -2));
+            if (compact) {
+                LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -2, 1f);
+                tlp.leftMargin = (int) (8 * s);
+                metaRow.addView(timePosTv, tlp);
+            }
+            info.addView(metaRow, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
+
+            trackTv = tv("Nothing playing", wideTall ? 16.5f : compact ? 15f : 16.5f, pal.onSurface, true);
             trackTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             trackTv.setSingleLine(true);
             trackTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            artistTv = tv("Radio, Bluetooth or USB", wideTall ? 13 : compact ? 12 : 13, MUTED, false);
+            trackTv.setPadding(0, (int) (2 * s), 0, 0);
+            artistTv = tv("Radio, Bluetooth or USB", wideTall ? 12.5f : compact ? 11.5f : 12.5f, pal.onSurfaceVariant, false);
             artistTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
             artistTv.setSingleLine(true);
             artistTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            timePosTv = tv("", 10.5f, MUTED, false);
-            timePosTv.setGravity(compact ? Gravity.LEFT : Gravity.CENTER);
-            timePosTv.setSingleLine(true);
-            info.addView(sourceTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
             info.addView(trackTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
             info.addView(artistTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
-            if (!compact || wideTall) info.addView(timePosTv, new LinearLayout.LayoutParams(compact ? -1 : -2, -2));
+
+            m3WaveBar = new M3WaveProgressView(Main.this, s);
+            m3WaveBar.setColors(pal.primary, M3Theme.withAlpha(pal.onSurfaceVariant, 0x55));
+            LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(-1, (int) (18 * s));
+            wlp.topMargin = (int) ((compact ? 2 : 6) * s);
+            info.addView(m3WaveBar, wlp);
+            if (!compact) {
+                timePosTv.setPadding(0, (int) (2 * s), 0, 0);
+                info.addView(timePosTv, new LinearLayout.LayoutParams(-1, -2));
+            }
+
             card.addView(info, compact ? new LinearLayout.LayoutParams(0, -2, 1) : new LinearLayout.LayoutParams(-1, -2));
 
             LinearLayout ctrls = new LinearLayout(Main.this);
             ctrls.setGravity(compact ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
-            float bs = compact ? 42 : 48, ps = compact ? 50 : 58;
-            FrameLayout prev = circleIcon("skip_previous", bs, bs * 0.48f, BTN);
-            FrameLayout play = circleIcon("play_arrow", ps, ps * 0.47f, RED);
-            FrameLayout next = circleIcon("skip_next", bs, bs * 0.48f, BTN);
+            float bs = compact ? 42 : 46, ps = compact ? 52 : 56;
+            FrameLayout prev = circleIcon("skip_previous", bs, bs * 0.48f, pal.secondaryContainer);
+            FrameLayout play = circleIcon("play_arrow", ps, ps * 0.46f, pal.primary);
+            FrameLayout next = circleIcon("skip_next", bs, bs * 0.48f, pal.secondaryContainer);
+            m3PrevBtn = prev;
+            m3PlayBtn = play;
+            m3NextBtn = next;
             playIc = (ImageView) play.getChildAt(0);
             prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
             play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
@@ -5106,6 +5148,7 @@ public class Main extends Activity {
             card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
             renderTrack();
             updatePlayIcon();
+            applyM3MusicUi();
             return card;
         }
         public View createCarView() {
@@ -5176,6 +5219,7 @@ public class Main extends Activity {
         LiveMapView.speedSrc = new LiveMapView.Speed() { public float kmh() { return currentKmh(); } };
         liveMap = null; speedTv = null; timeTv = null; topSpeedTv = null;
         trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
+        m3MusicCard = null; m3PrevBtn = null; m3NextBtn = null; m3PlayBtn = null; m3SourceChip = null; m3WaveBar = null;
         weatherBox = null; navHud = null; speedSignTv = null; camBadgeTv = null;
         cruxDash = new CruxThemes.Dashboard(this, prefs, Prem.style, s, LIGHT, cruxHost);
         cruxDash.build(board, premW(), boardH);
@@ -7108,7 +7152,10 @@ public class Main extends Activity {
         renderMirageWx();
     }
 
-    private void clearPlayerViews() { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
+    private void clearPlayerViews() {
+        trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
+        m3MusicCard = null; m3PrevBtn = null; m3NextBtn = null; m3PlayBtn = null; m3SourceChip = null; m3WaveBar = null;
+    }
 
     /** La fila de abajo de la ventana: el estado y, con el celular conectado, Atrás · Inicio · Recientes (· Girar) y Ampliar. */
     private void renderMirageLink() {
@@ -9287,6 +9334,7 @@ public class Main extends Activity {
         carTv = null;
         oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
         trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
+        m3MusicCard = null; m3PrevBtn = null; m3NextBtn = null; m3PlayBtn = null; m3SourceChip = null; m3WaveBar = null;
         updateOilBadge();
     }
 
@@ -11617,16 +11665,148 @@ public class Main extends Activity {
     }
 
     private void updatePlayIcon() {
-        if (playIc == null) return;
+        boolean on;
         if (FaithRadio.isActive()) {
-            boolean qOn = FaithRadio.isPlaying() || FaithRadio.isBuffering();
-            playIc.setImageBitmap(asset(qOn ? "ic/pause.png" : "ic/play_arrow.png"));
-            return;
+            on = FaithRadio.isPlaying() || FaithRadio.isBuffering();
+        } else {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            on = playingState != null ? playingState : am.isMusicActive();
         }
-        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-        boolean on = playingState != null ? playingState : am.isMusicActive();
-        playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
-        if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+        if (playIc != null) {
+            playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
+            if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+        }
+        if (m3DrawerPlayIc != null) {
+            m3DrawerPlayIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
+        }
+        applyM3MusicUi();
+    }
+
+    private M3Theme.Palette currentM3Palette() {
+        return M3Theme.fromSeed(RED, LIGHT);
+    }
+
+    private Bitmap currentMediaArt() {
+        if (FaithRadio.isActive()) return null;
+        boolean aaOff = curArt == null && curOrigin == null && android.os.SystemClock.elapsedRealtime() - otherAt < 4000;
+        return curArt != null || aaOff ? curArt : coverArt;
+    }
+
+    private M3Theme.Palette musicM3Palette(Bitmap art) {
+        boolean dyn = prefs != null && prefs.getBoolean("m3_dynamic_art", true);
+        if (dyn && art != null && !art.isRecycled()) {
+            if (m3ArtPal == null || m3ArtPalSrc != art) {
+                m3ArtPal = M3Theme.fromBitmap(art, RED, LIGHT);
+                m3ArtPalSrc = art;
+            }
+            return m3ArtPal;
+        }
+        return currentM3Palette();
+    }
+
+    private void applyM3MusicUi() {
+        Bitmap art = currentMediaArt();
+        M3Theme.Palette pal = musicM3Palette(art);
+        boolean on;
+        if (FaithRadio.isActive()) {
+            on = FaithRadio.isPlaying() || FaithRadio.isBuffering();
+        } else {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            on = playingState != null ? playingState : am.isMusicActive();
+        }
+
+        if (m3MusicCard != null) {
+            float sc = m3MusicCard.getContext() == this ? s : uiS;
+            if (m3MusicGlass) {
+                int tintFill = M3Theme.withAlpha(pal.primaryContainer, LIGHT ? 0x54 : 0x72);
+                int border = M3Theme.withAlpha(pal.primary, LIGHT ? 0x38 : 0x48);
+                m3MusicCard.setBackground(M3Theme.cardDrawable(tintFill, border, 20f * sc, Math.max(1, (int) sc)));
+            } else {
+                int cardFill = M3Theme.blend(pal.surfaceContainer, pal.primaryContainer, 0.36f);
+                int border = M3Theme.withAlpha(pal.primary, LIGHT ? 0x2A : 0x3A);
+                m3MusicCard.setBackground(M3Theme.cardDrawable(cardFill, border, 20f * sc, Math.max(1, (int) sc)));
+            }
+        }
+        if (playerArt != null && m3MusicCard != null) {
+            playerArt.setTile(pal.surfaceHigh);
+        }
+        if (m3SourceChip != null) {
+            boolean hasSrc = m3SourceChip.getText() != null && m3SourceChip.getText().length() > 0;
+            m3SourceChip.setVisibility(hasSrc ? View.VISIBLE : View.GONE);
+            m3SourceChip.setBackground(M3Theme.pillDrawable(pal.secondaryContainer, 0, 0));
+            m3SourceChip.setTextColor(pal.onSecondaryContainer);
+        }
+        if (m3MusicCard != null) {
+            if (trackTv != null) trackTv.setTextColor(pal.onSurface);
+            if (artistTv != null) artistTv.setTextColor(pal.onSurfaceVariant);
+            if (timePosTv != null) timePosTv.setTextColor(pal.onSurfaceVariant);
+        }
+        if (m3PrevBtn != null) {
+            m3PrevBtn.setBackground(M3Theme.pillDrawable(pal.secondaryContainer, 0, 0));
+            if (m3PrevBtn instanceof FrameLayout && ((FrameLayout) m3PrevBtn).getChildAt(0) instanceof ImageView) {
+                ((ImageView) ((FrameLayout) m3PrevBtn).getChildAt(0)).setColorFilter(pal.onSecondaryContainer);
+            }
+        }
+        if (m3NextBtn != null) {
+            m3NextBtn.setBackground(M3Theme.pillDrawable(pal.secondaryContainer, 0, 0));
+            if (m3NextBtn instanceof FrameLayout && ((FrameLayout) m3NextBtn).getChildAt(0) instanceof ImageView) {
+                ((ImageView) ((FrameLayout) m3NextBtn).getChildAt(0)).setColorFilter(pal.onSecondaryContainer);
+            }
+        }
+        if (m3PlayBtn != null) {
+            float corner = (on ? 16f : 28f) * s;
+            m3PlayBtn.setBackground(M3Theme.cardDrawable(pal.primary, 0, corner, 0));
+            if (playIc != null) playIc.setColorFilter(pal.onPrimary);
+        }
+        if (m3WaveBar != null) {
+            m3WaveBar.setColors(pal.primary, M3Theme.withAlpha(pal.onSurfaceVariant, 0x50));
+            m3WaveBar.setPlaying(on);
+        }
+
+        // Update Drawer Expressive Now Playing mini-bar if open
+        if (m3DrawerBar != null) {
+            float dsc = uiS > 0f ? uiS : s;
+            int barFill = M3Theme.blend(pal.surfaceContainer, pal.primaryContainer, 0.45f);
+            m3DrawerBar.setBackground(M3Theme.cardDrawable(barFill, M3Theme.withAlpha(pal.primary, 0x3D), 22f * dsc, Math.max(1, (int) dsc)));
+            if (m3DrawerArt != null) {
+                if (art != null && !art.isRecycled()) {
+                    m3DrawerArt.setImageBitmap(art);
+                    m3DrawerArt.clearColorFilter();
+                    m3DrawerArt.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                } else {
+                    m3DrawerArt.setImageBitmap(asset("ic/music_note.png"));
+                    m3DrawerArt.setColorFilter(pal.onSecondaryContainer);
+                    m3DrawerArt.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+                }
+            }
+            if (m3DrawerTitle != null) {
+                FaithRadio.Station fst = FaithRadio.isActive() ? FaithRadio.currentStation(this) : null;
+                String tt = FaithRadio.isActive()
+                        ? (fst != null ? fst.name : FaithRadio.radioTitle(FaithRadio.activeMode()))
+                        : (curTitle != null && curTitle.length() > 0 ? curTitle : I18n.t("Nothing playing"));
+                m3DrawerTitle.setText(tt);
+                m3DrawerTitle.setTextColor(pal.onSurface);
+            }
+            if (m3DrawerSub != null) {
+                FaithRadio.Station fst = FaithRadio.isActive() ? FaithRadio.currentStation(this) : null;
+                String sub = FaithRadio.isActive()
+                        ? (fst != null && fst.subtitle != null ? fst.subtitle : FaithRadio.radioTitle(FaithRadio.activeMode()))
+                        : (curArtist != null && curArtist.length() > 0 ? curArtist : I18n.t("Tap to open music player"));
+                m3DrawerSub.setText(sub);
+                m3DrawerSub.setTextColor(pal.onSurfaceVariant);
+            }
+            if (m3DrawerWave != null) {
+                m3DrawerWave.setColors(pal.primary, M3Theme.withAlpha(pal.onSurfaceVariant, 0x50));
+                m3DrawerWave.setPlaying(on);
+                float pfrac = durMs > 0 ? Math.max(0f, Math.min(1f, (posBaseMs + (on ? android.os.SystemClock.elapsedRealtime() - posBaseAt : 0L)) / (float) durMs)) : 0f;
+                m3DrawerWave.setProgress(pfrac);
+            }
+            if (m3DrawerPlayIc != null && m3DrawerPlayIc.getParent() instanceof View) {
+                View playBox = (View) m3DrawerPlayIc.getParent();
+                playBox.setBackground(M3Theme.cardDrawable(pal.primary, 0, (on ? 14f : 22f) * dsc, 0));
+                m3DrawerPlayIc.setColorFilter(pal.onPrimary);
+            }
+        }
     }
 
     // ───────────────────────── pista en reproducción ─────────────────────────
@@ -12153,6 +12333,8 @@ public class Main extends Activity {
             timePosTv.setText(FaithRadio.isPlaying() ? I18n.t("LIVE") : FaithRadio.isBuffering() ? "…" : I18n.t("Paused"));
             playerArt.setArt(null);
             playerArt.setProgress(-1);
+            if (m3WaveBar != null) m3WaveBar.setProgress(0f);
+            applyM3MusicUi();
             if (playIc != null) playIc.setImageBitmap(asset(FaithRadio.isPlaying() || FaithRadio.isBuffering() ? "ic/pause.png" : "ic/play_arrow.png"));
             return;
         }
@@ -12164,6 +12346,8 @@ public class Main extends Activity {
             timePosTv.setText("");
             playerArt.setArt(null);
             playerArt.setProgress(-1);
+            if (m3WaveBar != null) m3WaveBar.setProgress(0f);
+            applyM3MusicUi();
             if (faroBar != null) faroBar.set(-1);
             if (cdPosTv != null) { cdPosTv.setText(""); cdDurTv.setText(""); }
         } else {
@@ -12174,6 +12358,7 @@ public class Main extends Activity {
             sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
             playerArt.setArt(curArt != null || aaOff ? curArt : onlineCover());
             updateProgress();
+            applyM3MusicUi();
         }
         if (playIc != null) {
             boolean on = playingState != null ? playingState
@@ -12248,7 +12433,10 @@ public class Main extends Activity {
         if (playerArt == null || (curTitle == null && curArtist == null)) return;
         if (durMs > 0 && posKnown) {
             long p = currentPos();
-            playerArt.setProgress(p / (float) durMs);
+            float frac = p / (float) durMs;
+            playerArt.setProgress(frac);
+            if (m3WaveBar != null) m3WaveBar.setProgress(frac);
+            if (m3DrawerWave != null) m3DrawerWave.setProgress(frac);
             timePosTv.setText(fmt(p) + "  /  " + fmt(durMs));
             if (faroBar != null) faroBar.set(p / (float) durMs);
         } else if (durMs > 0) {
@@ -13453,12 +13641,13 @@ public class Main extends Activity {
         if (vertical) settingsTabs(panel, cat);
         else {
         // barra lateral
+        M3Theme.Palette sPal = currentM3Palette();
         LinearLayout side = new LinearLayout(this);
         side.setOrientation(LinearLayout.VERTICAL);
         side.setPadding((int) (10 * s), (int) (12 * s), (int) (10 * s), (int) (12 * s));
         android.widget.ScrollView sideSc = new android.widget.ScrollView(this);
         sideSc.setVerticalScrollBarEnabled(false);
-        sideSc.setBackground(round(CARD, 20));
+        sideSc.setBackground(M3Theme.cardDrawable(sPal.surfaceLow, M3Theme.withAlpha(sPal.outlineVariant, 0x40), 22 * s, Math.max(1, (int) s)));
         sideSc.addView(side, new FrameLayout.LayoutParams(-1, -2));
         place(panel, sideSc, 16, 16, 240, 568);
         LinearLayout brand = new LinearLayout(this);
@@ -13467,7 +13656,7 @@ public class Main extends Activity {
         ImageView logo = new ImageView(this);
         logo.setImageBitmap(asset("logo.png"));
         brand.addView(logo, new LinearLayout.LayoutParams((int) (30 * s), (int) (30 * s)));
-        TextView bt = tv("Crux", 18, TEXT, true);
+        TextView bt = tv("Crux", 18, sPal.onSurface, true);
         bt.setPadding((int) (10 * s), 0, 0, 0);
         brand.addView(bt);
         side.addView(brand);
@@ -13477,20 +13666,19 @@ public class Main extends Activity {
             boolean sel = i == cat || (i > 0 && parentCat(cat) == i);
             String grp = catGroup(i);
             if (grp != null) {
-                TextView gt = tv("", 10.5f, MUTED, true);
+                TextView gt = tv("", 10.5f, sPal.onSurfaceVariant, true);
                 gt.setText("Crux".equals(grp) ? "CRUX" : I18n.t(grp).toUpperCase(I18n.loc));
                 gt.setPadding((int) (12 * s), (int) (6 * s), 0, (int) (3 * s));
                 side.addView(gt);
             }
             LinearLayout it = new LinearLayout(this);
             it.setGravity(Gravity.CENTER_VERTICAL);
-            it.setPadding((int) (12 * s), 0, (int) (8 * s), 0);
-            if (sel) it.setBackground(round(RED_DARK, 12));
+            it.setPadding((int) (14 * s), 0, (int) (10 * s), 0);
+            if (sel) it.setBackground(M3Theme.pillDrawable(sPal.secondaryContainer, 0, 0));
             ImageView ic = icon(CAT_ICONS[i], 20);
-            if (sel) ic.setColorFilter(RED);
-            else if (ICON == 0xFFFFFFFF) ic.setAlpha(0.7f);
+            ic.setColorFilter(sel ? sPal.onSecondaryContainer : sPal.onSurfaceVariant);
             it.addView(ic, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
-            TextView lt = tv(CAT_NAMES[i], 14.5f, sel ? RED : SOFT, sel);
+            TextView lt = tv(CAT_NAMES[i], 14.5f, sel ? sPal.onSecondaryContainer : sPal.onSurfaceVariant, sel);
             lt.setPadding((int) (12 * s), 0, 0, 0);
             it.addView(lt);
             LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(-1, (int) (44 * s));
@@ -13803,9 +13991,10 @@ public class Main extends Activity {
         TextView h2 = tv(I18n.t(name).toUpperCase(I18n.loc), 11, MUTED, true);
         h2.setPadding((int) (6 * s), (int) (10 * s), 0, (int) (8 * s));
         body.addView(h2);
+        M3Theme.Palette pal = currentM3Palette();
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(round(CARD, 16));
+        card.setBackground(M3Theme.cardDrawable(pal.surfaceContainer, M3Theme.withAlpha(pal.outlineVariant, 0x38), 20 * s, Math.max(1, (int) s)));
         card.setPadding((int) (18 * s), (int) (4 * s), (int) (18 * s), (int) (4 * s));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.bottomMargin = (int) (10 * s);
@@ -13873,19 +14062,20 @@ public class Main extends Activity {
 
     private void segmented(LinearLayout card, String title, String sub, String[] opts, int sel, final IntCb cb) {
         LinearLayout r = rowBase(card, title, sub);
+        M3Theme.Palette pal = currentM3Palette();
         LinearLayout g = new LinearLayout(this);
-        g.setBackground(round(BTN, 18));
+        g.setBackground(M3Theme.pillDrawable(pal.surfaceLow, pal.outlineVariant, Math.max(1, (int) s)));
         int p = (int) (3 * s);
         g.setPadding(p, p, p, p);
         for (int i = 0; i < opts.length; i++) {
             final int idx = i;
-            TextView o = tv(opts[i], 13, i == sel ? Color.WHITE : SOFT, i == sel);
+            TextView o = tv(opts[i], 13, i == sel ? pal.onSecondaryContainer : pal.onSurfaceVariant, i == sel);
             o.setGravity(Gravity.CENTER);
             // en Android 11+ la «o» final salía cortada («Clarc»): un espacio al final le da aire a la última letra
-            o.setText(o.getText() + " ");
+            o.setText((i == sel ? "✓ " : "") + o.getText() + " ");
             o.setEllipsize(null);
-            o.setPadding((int) (15 * s), (int) (7 * s), (int) (12 * s), (int) (7 * s));
-            if (i == sel) o.setBackground(round(RED, 15));
+            o.setPadding((int) (14 * s), (int) (7 * s), (int) (12 * s), (int) (7 * s));
+            if (i == sel) o.setBackground(M3Theme.pillDrawable(pal.secondaryContainer, 0, 0));
             o.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cb.on(idx); } });
             g.addView(o);
         }
@@ -13894,18 +14084,8 @@ public class Main extends Activity {
 
     private void toggle(LinearLayout card, String title, String sub, final boolean on, final IntCb cb) {
         LinearLayout r = rowBase(card, title, sub);
-        FrameLayout sw = new FrameLayout(this);
-        sw.setBackground(round(on ? RED : BTN, 14));
-        View knob = new View(this);
-        GradientDrawable k = new GradientDrawable();
-        k.setShape(GradientDrawable.OVAL);
-        k.setColor(Color.WHITE);
-        knob.setBackground(k);
-        FrameLayout.LayoutParams klp = new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s));
-        klp.gravity = (on ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL;
-        klp.leftMargin = klp.rightMargin = (int) (3 * s);
-        sw.addView(knob, klp);
-        r.addView(sw, new LinearLayout.LayoutParams((int) (50 * s), (int) (28 * s)));
+        FrameLayout sw = M3Theme.createSwitch(this, s, on, currentM3Palette());
+        r.addView(sw, new LinearLayout.LayoutParams((int) (52 * s), (int) (32 * s)));
         r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cb.on(on ? 0 : 1); } });
     }
 
@@ -14268,6 +14448,13 @@ public class Main extends Activity {
             }});
         }
         r.addView(dots);
+        toggle(a, "Dynamic color from album art", "Tints Now Playing controls and progress wave using track artwork",
+            prefs.getBoolean("m3_dynamic_art", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("m3_dynamic_art", i == 1).apply();
+                m3ArtPal = null; m3ArtPalSrc = null;
+                applyM3MusicUi();
+                showSettings(settingsCat);
+            }});
         // 2.50 (#130): Cobalto can use the chosen accent color instead of default blue
         if (Prem.cob())
             toggle(a, "Cobalto with accent color", "Uses your accent color for Cobalto glow, cards, and bar instead of blue",
@@ -17509,33 +17696,69 @@ public class Main extends Activity {
     private void openDrawer0() {
         if (drawer != null) return;
         loadApps();
+        final M3Theme.Palette dPal = currentM3Palette();
         drawer = new FrameLayout(this);
-        drawer.setBackgroundColor((BG & 0x00FFFFFF) | 0xF5000000);
+        drawer.setBackgroundColor((dPal.surface & 0x00FFFFFF) | 0xF7000000);
         drawer.setClickable(true);
+        drawer.setFocusableInTouchMode(true);
+        drawer.requestFocus();
 
-        TextView title = tv("Apps  ·  Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")", 18, TEXT, true);
-        FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(-2, -2);
-        tlp.leftMargin = (int) (28 * s);
-        tlp.topMargin = (int) (20 * s);
-        drawer.addView(title, tlp);
-
-        // Apps ocultas (issue #6): no se muestran aquí, pero siguen instaladas y se pueden elegir para los botones.
+        final PackageManager pm = getPackageManager();
         final java.util.HashSet<String> hidden = hiddenApps();
-        final List<ResolveInfo> shown = new ArrayList<ResolveInfo>();
-        for (ResolveInfo r : apps) if (!hidden.contains(compKey(r))) shown.add(r);
-        int nHidden = apps.size() - shown.size();
-        sortApps(shown);
+        final List<ResolveInfo> allShown = new ArrayList<ResolveInfo>();
+        for (ResolveInfo r : apps) if (!hidden.contains(compKey(r))) allShown.add(r);
+        int nHidden = apps.size() - allShown.size();
+        sortApps(allShown);
+        final List<ResolveInfo> shown = new ArrayList<ResolveInfo>(allShown);
+
+        LinearLayout headerRow = new LinearLayout(this);
+        headerRow.setOrientation(LinearLayout.HORIZONTAL);
+        headerRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        final TextView title = tv("Apps", 20, dPal.onSurface, true);
+        headerRow.addView(title, new LinearLayout.LayoutParams(-2, -2));
+
+        // Material 3 pill Search Bar
+        LinearLayout searchPill = new LinearLayout(this);
+        searchPill.setOrientation(LinearLayout.HORIZONTAL);
+        searchPill.setGravity(Gravity.CENTER_VERTICAL);
+        searchPill.setBackground(M3Theme.pillDrawable(dPal.surfaceHigh, dPal.outlineVariant, Math.max(1, (int) s)));
+        searchPill.setPadding((int) (14 * s), 0, (int) (10 * s), 0);
+        ImageView sIc = icon("search", 20);
+        sIc.setColorFilter(dPal.onSurfaceVariant);
+        searchPill.addView(sIc, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
+
+        final android.widget.EditText searchEt = new android.widget.EditText(this);
+        searchEt.setHint(I18n.t("Search apps…"));
+        searchEt.setHintTextColor(dPal.onSurfaceVariant);
+        searchEt.setTextColor(dPal.onSurface);
+        searchEt.setTextSize(TypedValue.COMPLEX_UNIT_PX, 14f * s * FONT);
+        searchEt.setSingleLine(true);
+        searchEt.setBackground(null);
+        searchEt.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        searchEt.setPadding((int) (10 * s), 0, (int) (6 * s), 0);
+        searchPill.addView(searchEt, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        final TextView searchClr = tv("✕", 14, dPal.onSurfaceVariant, true);
+        searchClr.setPadding((int) (8 * s), (int) (6 * s), (int) (8 * s), (int) (6 * s));
+        searchClr.setVisibility(View.GONE);
+        searchPill.addView(searchClr, new LinearLayout.LayoutParams(-2, -2));
+
+        LinearLayout.LayoutParams splp = new LinearLayout.LayoutParams(0, (int) (44 * s), 1f);
+        splp.leftMargin = (int) (16 * s);
+        splp.rightMargin = (int) (14 * s);
+        headerRow.addView(searchPill, splp);
 
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         final int oi = Math.max(0, java.util.Arrays.asList(APP_ORDERS).indexOf(prefs.getString("apps_order", "az")));
-        TextView ord = tv(I18n.t("Order") + ": " + I18n.t(APP_ORDER_NAMES[oi]), 15, SOFT, false);
+        TextView ord = tv(I18n.t("Order") + ": " + I18n.t(APP_ORDER_NAMES[oi]), 14, dPal.onSurface, false);
         ord.setGravity(Gravity.CENTER);
-        ord.setBackground(round(BTN, 18));
-        ord.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
+        ord.setBackground(M3Theme.pillDrawable(dPal.surfaceHigh, dPal.outlineVariant, Math.max(1, (int) s)));
+        ord.setPadding((int) (14 * s), (int) (8 * s), (int) (14 * s), (int) (8 * s));
         LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(-2, -2);
-        olp.rightMargin = (int) (10 * s);
+        olp.rightMargin = (int) (8 * s);
         bar.addView(ord, olp);
         ord.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -17546,7 +17769,7 @@ public class Main extends Activity {
                     .setSingleChoiceItems(tr, oi, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                         d.dismiss();
                         if (w == 4 && manualOrder().isEmpty()) {
-                            saveManual(shown);   // arranca del orden que se ve
+                            saveManual(allShown);   // arranca del orden que se ve
                             toast("Long-press an app and choose “Move” to change its place");
                         }
                         prefs.edit().putString("apps_order", APP_ORDERS[w]).apply();
@@ -17556,42 +17779,106 @@ public class Main extends Activity {
             }
         });
         if (nHidden > 0) {
-            TextView hid = tv(I18n.t("Hidden: " + nHidden), 15, SOFT, false);
+            TextView hid = tv(I18n.t("Hidden: " + nHidden), 14, dPal.onSurface, false);
             hid.setGravity(Gravity.CENTER);
-            hid.setBackground(round(BTN, 18));
-            hid.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
+            hid.setBackground(M3Theme.pillDrawable(dPal.surfaceHigh, dPal.outlineVariant, Math.max(1, (int) s)));
+            hid.setPadding((int) (14 * s), (int) (8 * s), (int) (14 * s), (int) (8 * s));
             LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(-2, -2);
-            hlp.rightMargin = (int) (10 * s);
+            hlp.rightMargin = (int) (8 * s);
             bar.addView(hid, hlp);
             hid.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { manageHidden(new Runnable() { public void run() { closeDrawer(); openDrawer(); } }); }
             });
         }
-        TextView close = tv("Close  ✕", 15, SOFT, false);
+        TextView close = tv("Close  ✕", 14, dPal.onSecondaryContainer, true);
         close.setGravity(Gravity.CENTER);
-        close.setBackground(round(BTN, 18));
+        close.setBackground(M3Theme.pillDrawable(dPal.secondaryContainer, 0, 0));
         close.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
         bar.addView(close, new LinearLayout.LayoutParams(-2, -2));
-        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-2, -2);
-        clp.gravity = Gravity.TOP | Gravity.RIGHT;
-        clp.rightMargin = (int) (24 * s);
-        clp.topMargin = (int) (16 * s);
-        drawer.addView(bar, clp);
+        headerRow.addView(bar, new LinearLayout.LayoutParams(-2, -2));
+        FrameLayout.LayoutParams hlp = new FrameLayout.LayoutParams(-1, -2);
+        hlp.leftMargin = (int) (24 * s);
+        hlp.rightMargin = (int) (24 * s);
+        hlp.topMargin = (int) (16 * s);
+        drawer.addView(headerRow, hlp);
         close.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { closeDrawer(); }
         });
 
-        final PackageManager pm = getPackageManager();
+        // Material 3 Filter Chips row
+        final int[] filterIdx = {0};
+        final String[] chipLabels = {"All", "Media", "Navigation", "Vehicle"};
+        final TextView[] chipViews = new TextView[chipLabels.length];
+        LinearLayout chipRow = new LinearLayout(this);
+        chipRow.setOrientation(LinearLayout.HORIZONTAL);
+        chipRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        final BaseAdapter[] adapterRef = new BaseAdapter[1];
+        final Runnable applyFilter = new Runnable() {
+            public void run() {
+                String q = searchEt.getText().toString().trim().toLowerCase(java.util.Locale.US);
+                searchClr.setVisibility(q.length() > 0 ? View.VISIBLE : View.GONE);
+                shown.clear();
+                for (ResolveInfo r : allShown) {
+                    if (!matchesDrawerCategory(r, filterIdx[0])) continue;
+                    if (q.length() > 0) {
+                        String lbl = String.valueOf(r.loadLabel(pm)).toLowerCase(java.util.Locale.US);
+                        String pkg = r.activityInfo.packageName.toLowerCase(java.util.Locale.US);
+                        if (!lbl.contains(q) && !pkg.contains(q)) continue;
+                    }
+                    shown.add(r);
+                }
+                for (int ci = 0; ci < chipViews.length; ci++) {
+                    boolean sel = ci == filterIdx[0];
+                    TextView cv = chipViews[ci];
+                    cv.setText((sel ? "✓ " : "") + I18n.t(chipLabels[ci]));
+                    cv.setTextColor(sel ? dPal.onSecondaryContainer : dPal.onSurfaceVariant);
+                    cv.setTypeface(sel ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                    cv.setBackground(sel
+                            ? M3Theme.cardDrawable(dPal.secondaryContainer, 0, 10f * s, 0)
+                            : M3Theme.cardDrawable(0x00000000, dPal.outlineVariant, 10f * s, Math.max(1, (int) s)));
+                }
+                if (adapterRef[0] != null) adapterRef[0].notifyDataSetChanged();
+            }
+        };
+        for (int ci = 0; ci < chipLabels.length; ci++) {
+            final int fIdx = ci;
+            TextView chip = tv(chipLabels[ci], 13, dPal.onSurfaceVariant, false);
+            chip.setPadding((int) (14 * s), (int) (7 * s), (int) (14 * s), (int) (7 * s));
+            chip.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { filterIdx[0] = fIdx; applyFilter.run(); }
+            });
+            chipViews[ci] = chip;
+            LinearLayout.LayoutParams clp2 = new LinearLayout.LayoutParams(-2, -2);
+            if (ci > 0) clp2.leftMargin = (int) (8 * s);
+            chipRow.addView(chip, clp2);
+        }
+        FrameLayout.LayoutParams crlp = new FrameLayout.LayoutParams(-1, -2);
+        crlp.leftMargin = (int) (24 * s);
+        crlp.rightMargin = (int) (24 * s);
+        crlp.topMargin = (int) (70 * s);
+        drawer.addView(chipRow, crlp);
+
+        searchEt.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s2, int st, int c, int a) {}
+            public void onTextChanged(CharSequence s2, int st, int b, int c) { applyFilter.run(); }
+            public void afterTextChanged(android.text.Editable s2) {}
+        });
+        searchClr.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { searchEt.setText(""); }
+        });
+
         GridView grid = new GridView(this);
         grid.setNumColumns(vertical ? 4 : 6);
-        grid.setVerticalSpacing((int) (18 * s));
+        grid.setVerticalSpacing((int) (16 * s));
         grid.setSelector(new ColorDrawable(Color.TRANSPARENT));
-        grid.setAdapter(new BaseAdapter() {
+        adapterRef[0] = new BaseAdapter() {
             public int getCount() { return shown.size(); }
             public Object getItem(int p) { return shown.get(p); }
             public long getItemId(int p) { return p; }
             public View getView(int p, View cv, ViewGroup parent) {
                 LinearLayout cell;
+                FrameLayout iconBox;
                 ImageView im;
                 TextView lb;
                 if (cv == null) {
@@ -17601,16 +17888,22 @@ public class Main extends Activity {
                     cell.setOrientation(LinearLayout.VERTICAL);
                     cell.setGravity(Gravity.CENTER_HORIZONTAL);
                     cell.setPadding(0, (int) (6 * s), 0, (int) (6 * s));
+                    iconBox = new FrameLayout(Main.this);
+                    iconBox.setBackground(M3Theme.cardDrawable(dPal.surfaceContainer, M3Theme.withAlpha(dPal.outlineVariant, 0x35), 18f * s, Math.max(1, (int) s)));
                     im = new ImageView(Main.this);
-                    cell.addView(im, new LinearLayout.LayoutParams((int) (56 * s), (int) (56 * s)));
-                    lb = tv("", 13, SOFT, false);
+                    iconBox.addView(im, new FrameLayout.LayoutParams((int) (42 * s), (int) (42 * s), Gravity.CENTER));
+                    cell.addView(iconBox, new LinearLayout.LayoutParams((int) (64 * s), (int) (64 * s)));
+                    lb = tv("", 12.5f, dPal.onSurface, false);
+                    lb.setSingleLine(true);
+                    lb.setEllipsize(TextUtils.TruncateAt.END);
                     lb.setGravity(Gravity.CENTER);
-                    lb.setPadding((int) (4 * s), (int) (8 * s), (int) (4 * s), 0);
+                    lb.setPadding((int) (6 * s), (int) (7 * s), (int) (6 * s), 0);
                     cell.addView(lb, new LinearLayout.LayoutParams(-1, -2));
                     s = keep;
                 } else {
                     cell = (LinearLayout) cv;
-                    im = (ImageView) cell.getChildAt(0);
+                    iconBox = (FrameLayout) cell.getChildAt(0);
+                    im = (ImageView) iconBox.getChildAt(0);
                     lb = (TextView) cell.getChildAt(1);
                 }
                 ResolveInfo r = shown.get(p);
@@ -17619,7 +17912,9 @@ public class Main extends Activity {
                 lb.setText(r.loadLabel(pm));
                 return cell;
             }
-        });
+        };
+        grid.setAdapter(adapterRef[0]);
+        applyFilter.run();
         final ResolveInfo[] moving = new ResolveInfo[1];
         final TextView titleTv = title;
         grid.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -17628,9 +17923,11 @@ public class Main extends Activity {
                     // modo «Mover»: la app elegida pasa al lugar tocado
                     ResolveInfo m = moving[0];
                     moving[0] = null;
-                    shown.remove(m);
-                    shown.add(Math.min(p, shown.size()), m);
-                    saveManual(shown);
+                    ResolveInfo target = shown.get(p);
+                    allShown.remove(m);
+                    int ti = allShown.indexOf(target);
+                    allShown.add(ti >= 0 ? ti : Math.min(p, allShown.size()), m);
+                    saveManual(allShown);
                     closeDrawer(); openDrawer();
                     return;
                 }
@@ -17648,7 +17945,7 @@ public class Main extends Activity {
                             if (w == 4) { editIcon(r); return; }
                             if (w == 3) {
                                 moving[0] = r;
-                                titleTv.setText(I18n.t("Tap where you want to place “" + r.loadLabel(pm) + "”"));
+                                titleTv.setText(I18n.t("Tap destination"));
                                 titleTv.setTextColor(RED);
                                 return;
                             }
@@ -17680,12 +17977,92 @@ public class Main extends Activity {
             }
         });
         FrameLayout.LayoutParams glp = new FrameLayout.LayoutParams(-1, -1);
-        glp.topMargin = (int) (76 * s);
+        glp.topMargin = (int) (116 * s);
+        glp.bottomMargin = (int) (90 * s);
         glp.leftMargin = (int) (16 * s);
         glp.rightMargin = (int) (16 * s);
         drawer.addView(grid, glp);
 
+        // Material 3 Expressive Now Playing Mini-Bar docked at bottom of drawer
+        LinearLayout npBar = new LinearLayout(this);
+        npBar.setOrientation(LinearLayout.HORIZONTAL);
+        npBar.setGravity(Gravity.CENTER_VERTICAL);
+        npBar.setPadding((int) (14 * s), (int) (8 * s), (int) (12 * s), (int) (8 * s));
+        m3DrawerBar = npBar;
+
+        FrameLayout artWrap = new FrameLayout(this);
+        artWrap.setBackground(M3Theme.cardDrawable(dPal.surfaceHigh, 0, 12f * s, 0));
+        if (SDK >= 21) artWrap.setClipToOutline(true);
+        m3DrawerArt = new ImageView(this);
+        artWrap.addView(m3DrawerArt, new FrameLayout.LayoutParams(-1, -1));
+        npBar.addView(artWrap, new LinearLayout.LayoutParams((int) (46 * s), (int) (46 * s)));
+
+        LinearLayout npInfo = new LinearLayout(this);
+        npInfo.setOrientation(LinearLayout.VERTICAL);
+        npInfo.setPadding((int) (12 * s), 0, (int) (12 * s), 0);
+        m3DrawerTitle = tv("Nothing playing", 14.5f, dPal.onSurface, true);
+        m3DrawerTitle.setSingleLine(true);
+        m3DrawerTitle.setEllipsize(TextUtils.TruncateAt.END);
+        m3DrawerSub = tv("Tap to open music player", 11.5f, dPal.onSurfaceVariant, false);
+        m3DrawerSub.setSingleLine(true);
+        m3DrawerSub.setEllipsize(TextUtils.TruncateAt.END);
+        m3DrawerWave = new M3WaveProgressView(this, s);
+        npInfo.addView(m3DrawerTitle);
+        npInfo.addView(m3DrawerSub);
+        LinearLayout.LayoutParams wlp2 = new LinearLayout.LayoutParams(-1, (int) (14 * s));
+        wlp2.topMargin = (int) (3 * s);
+        npInfo.addView(m3DrawerWave, wlp2);
+        npBar.addView(npInfo, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        FrameLayout dPrev = circleIcon("skip_previous", 36, 17, dPal.secondaryContainer);
+        FrameLayout dPlay = circleIcon("play_arrow", 44, 21, dPal.primary);
+        FrameLayout dNext = circleIcon("skip_next", 36, 17, dPal.secondaryContainer);
+        if (dPrev.getChildAt(0) instanceof ImageView) ((ImageView) dPrev.getChildAt(0)).setColorFilter(dPal.onSecondaryContainer);
+        if (dNext.getChildAt(0) instanceof ImageView) ((ImageView) dNext.getChildAt(0)).setColorFilter(dPal.onSecondaryContainer);
+        m3DrawerPlayIc = (ImageView) dPlay.getChildAt(0);
+        dPrev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+        dPlay.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+        dNext.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
+        npBar.addView(dPrev, new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s)));
+        LinearLayout.LayoutParams dplp = new LinearLayout.LayoutParams((int) (44 * s), (int) (44 * s));
+        dplp.leftMargin = dplp.rightMargin = (int) (8 * s);
+        npBar.addView(dPlay, dplp);
+        npBar.addView(dNext, new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s)));
+        npBar.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { closeDrawer(); openMusicApp(); }
+        });
+
+        FrameLayout.LayoutParams nplp = new FrameLayout.LayoutParams(-1, (int) (68 * s));
+        nplp.gravity = Gravity.BOTTOM;
+        nplp.leftMargin = (int) (24 * s);
+        nplp.rightMargin = (int) (24 * s);
+        nplp.bottomMargin = (int) (14 * s);
+        drawer.addView(npBar, nplp);
+
         root.addView(drawer, new FrameLayout.LayoutParams(-1, -1));
+        applyM3MusicUi();
+    }
+
+    private boolean matchesDrawerCategory(ResolveInfo r, int cat) {
+        if (cat <= 0) return true;
+        String pkg = r.activityInfo.packageName.toLowerCase(java.util.Locale.US);
+        String lbl = String.valueOf(r.loadLabel(getPackageManager())).toLowerCase(java.util.Locale.US);
+        String s2 = pkg + " " + lbl;
+        if (cat == 1) {
+            return s2.contains("music") || s2.contains("spotify") || s2.contains("youtube") || s2.contains("radio")
+                    || s2.contains("audio") || s2.contains("player") || s2.contains("podcast") || s2.contains("tidal")
+                    || s2.contains("deezer") || s2.contains("plex") || s2.contains("vlc") || s2.contains("poweramp")
+                    || s2.contains("flow") || s2.contains("musicolet") || s2.contains("soundcloud");
+        }
+        if (cat == 2) {
+            return s2.contains("map") || s2.contains("nav") || s2.contains("waze") || s2.contains("osmand")
+                    || s2.contains("gps") || s2.contains("transit") || s2.contains("sygic") || s2.contains("tomtom")
+                    || s2.contains("here") || s2.contains("radar") || s2.contains("earth");
+        }
+        return s2.contains("obd") || s2.contains("torque") || s2.contains("car") || s2.contains("auto")
+                || s2.contains("adas") || s2.contains("dvr") || s2.contains("dash") || s2.contains("zlink")
+                || s2.contains("canbus") || s2.contains("crux") || s2.contains("tpms") || s2.contains("vehicle")
+                || s2.contains("settings");
     }
 
     // ── apps ocultas del cajón ──
@@ -17806,6 +18183,12 @@ public class Main extends Activity {
     }
 
     private void closeDrawer() {
+        m3DrawerBar = null;
+        m3DrawerArt = null;
+        m3DrawerPlayIc = null;
+        m3DrawerTitle = null;
+        m3DrawerSub = null;
+        m3DrawerWave = null;
         if (drawer != null) {
             root.removeView(drawer);
             drawer = null;
