@@ -1,0 +1,86 @@
+name: Build & Publish Crux Lyne ADAS Addon
+
+# Builds standalone Crux-Lyne-ADAS.apk (com.crux.lyne.adas) from Sherin-SEF-AI/Lyne-ADAS (MIT)
+# overlaid with Crux's USB UVC dashcam & GPS LocationManager fallback, then uploads it
+# alongside the ADAS Companion APK and model bundles under the "adas-models-v1" GitHub Release.
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'companion/lyne-adas-overlay/**', '.github/workflows/lyne-adas-addon.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-lyne-addon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Crux overlay
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Clone Lyne-ADAS & apply head-unit overlay
+        run: |
+          rm -rf lyne_build
+          git clone --depth 1 https://github.com/Sherin-SEF-AI/Lyne-ADAS.git lyne_build
+          cp -rf companion/lyne-adas-overlay/app/* lyne_build/app/
+          python3 - <<'PY'
+          from pathlib import Path
+
+          g = Path('lyne_build/app/build.gradle.kts')
+          txt = g.read_text(encoding='utf-8')
+          txt = txt.replace('applicationId = "com.lyne.adas.l1"', 'applicationId = "com.crux.lyne.adas"')
+          g.write_text(txt, encoding='utf-8')
+
+          s = Path('lyne_build/app/src/main/res/values/strings.xml')
+          s.write_text(s.read_text(encoding='utf-8').replace('>Lyne ADAS<', '>Crux Lyne ADAS<'), encoding='utf-8')
+
+          m = Path('lyne_build/app/src/main/AndroidManifest.xml')
+          mtxt = m.read_text(encoding='utf-8')
+          mtxt = mtxt.replace(
+              '<uses-feature android:name="android.hardware.camera.any" android:required="true" />',
+              '<uses-feature android:name="android.hardware.camera.any" android:required="false" />\n    <uses-feature android:name="android.hardware.usb.host" android:required="false" />'
+          )
+          m.write_text(mtxt, encoding='utf-8')
+          PY
+
+      - name: Configure signing keystore (if available)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/lyne_release.jks"
+            echo "LYNE_KEYSTORE_FILE=$RUNNER_TEMP/lyne_release.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Crux Lyne ADAS (release)
+        env:
+          LYNE_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          LYNE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          LYNE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        working-directory: lyne_build
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Prepare APK & upload to "adas-models-v1"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out_lyne
+          APK=$(find lyne_build/app/build/outputs/apk/release -name '*.apk' | head -n 1)
+          test -n "$APK"
+          cp "$APK" out_lyne/Crux-Lyne-ADAS.apk
+          ls -lh out_lyne/Crux-Lyne-ADAS.apk
+          if gh release view adas-models-v1 >/dev/null 2>&1; then
+            gh release upload adas-models-v1 out_lyne/Crux-Lyne-ADAS.apk --clobber
+          else
+            gh release create adas-models-v1 out_lyne/Crux-Lyne-ADAS.apk --title "Crux ADAS Engine & Models v1" --prerelease=false --latest=false
+          fi

@@ -18963,6 +18963,18 @@ public class Main extends Activity {
         if (adasHomeCard != null) adasHomeCard.reloadPrefs();
     }
 
+    private String findLyneAddonPkg() {
+        PackageManager pm = getPackageManager();
+        if (pm == null) return null;
+        for (String p : new String[]{"com.crux.lyne.adas", "com.crux.lyne.adas.debug", "com.lyne.adas.l1", "com.lyne.adas.l1.debug"}) {
+            try {
+                pm.getPackageInfo(p, 0);
+                return p;
+            } catch (Throwable ignored) { }
+        }
+        return null;
+    }
+
     private void openAdasPanel() {
         if (root == null) return;
         if (!prefs.getBoolean("adas_enabled", true)) {
@@ -18973,6 +18985,13 @@ public class Main extends Activity {
         }
         if (settingsView != null) closeSettings();
         closeDrawer();
+        if (prefs.getBoolean("adas_fullscreen_lyne", false)) {
+            String lynePkg = findLyneAddonPkg();
+            if (lynePkg != null) {
+                if (adasHomeCard != null) adasHomeCard.stop();
+                if (launchPkg(lynePkg)) return;
+            }
+        }
         if (adasFullscreen != null && adasOverlay != null) {
             adasOverlay.bringToFront();
             feedAdasSpeed();
@@ -19193,5 +19212,50 @@ public class Main extends Activity {
                 showSettings(C_VEHICLE);
             }});
         dimLast(t2, t2Ready ? null : I18n.t("Requires Android 5.0+, model pack & Companion Engine APK"));
+
+        LinearLayout ob = section(body, "Backup Standalone ADAS (Full Lyne-ADAS)");
+        final String lynePkg = findLyneAddonPkg();
+        rowIc(ob, "photo_camera", "Lyne-ADAS Full App",
+            "Full Lyne-ADAS UI: green drivable carpet, brake lights, signs & USB dashcam",
+            lynePkg != null ? "Installed" : "Not installed", new Runnable() {
+                public void run() {
+                    final String apkUrl = AdasDownload.DEFAULT_BASE_URL + "Crux-Lyne-ADAS.apk";
+                    TB tb = new TB(Main.this, dlg())
+                        .setTitle(lynePkg != null ? "Crux Lyne ADAS installed" : "Install Crux Lyne ADAS")
+                        .setMessage(lynePkg != null
+                            ? "Full standalone Lyne-ADAS (" + lynePkg + ") is installed with drivable-area segmentation, brake light alerts, sign recognition, and USB dashcam support."
+                            : "Backup standalone app built from MIT-licensed Lyne-ADAS with head-unit USB UVC dashcam & GPS support (Android 8.0+).")
+                        .setPositiveButton("Download APK", new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface d, int w) {
+                                try {
+                                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                                } catch (Throwable e) {
+                                    toast("Open in browser: " + apkUrl);
+                                }
+                            }
+                        })
+                        .setNegativeButton("Close", null);
+                    if (lynePkg != null) {
+                        tb.setNeutralButton("Launch", new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface d, int w) {
+                                if (adasHomeCard != null) adasHomeCard.stop();
+                                launchPkg(lynePkg);
+                            }
+                        });
+                    }
+                    tb.show();
+                }
+            });
+        toggle(ob, "Use Lyne-ADAS for fullscreen ADAS",
+            lynePkg != null ? "Opens full Lyne-ADAS when tapping ADAS fullscreen" : "Install Crux Lyne ADAS APK first",
+            prefs.getBoolean("adas_fullscreen_lyne", false), new IntCb() { public void on(int i) {
+                if (i == 1 && lynePkg == null) {
+                    toast("Install Crux Lyne ADAS APK first");
+                    return;
+                }
+                prefs.edit().putBoolean("adas_fullscreen_lyne", i == 1).apply();
+                showSettings(C_VEHICLE);
+            }});
+        dimLast(ob, lynePkg != null ? null : I18n.t("Install Crux Lyne ADAS APK first"));
     }
 }
