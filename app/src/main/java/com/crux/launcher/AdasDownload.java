@@ -30,9 +30,17 @@ import java.util.Locale;
 public class AdasDownload {
     static final String DEFAULT_BASE_URL = "https://github.com/nothanks91/Crux/releases/download/adas-models-v1/";
 
+    static final String PREF_MODEL_PACK = "adas_model_pack";
+    static final String PACK_LYNE = "lyne";
+    static final String PACK_CRUX = "crux";
+
     static final String FILE_MANIFEST = "manifest.json";
     static final String FILE_DET_MODEL = "adas_det_int8.bin";
     static final String FILE_LANE_MODEL = "adas_lane_int8.bin";
+
+    static final String FILE_LYNE_MANIFEST = "manifest_lyne.json";
+    static final String FILE_LYNE_DET = "lyne_det_int8.tflite";
+    static final String FILE_LYNE_LANE = "lyne_lane_int8.tflite";
 
     private static final String PREFS = "launcher";
     private static final String PREF_URL = "adas_model_url";
@@ -67,20 +75,70 @@ public class AdasDownload {
         return new File(c.getApplicationContext().getFilesDir(), "adas");
     }
 
+    public static String selectedPack(Context c) {
+        if (c == null) return PACK_LYNE;
+        SharedPreferences p = c.getApplicationContext().getSharedPreferences(PREFS, 0);
+        String saved = p.getString(PREF_MODEL_PACK, null);
+        if (PACK_CRUX.equals(saved)) return PACK_CRUX;
+        if (PACK_LYNE.equals(saved)) return PACK_LYNE;
+        File cruxDet = new File(dir(c), FILE_DET_MODEL);
+        return cruxDet.isFile() && cruxDet.length() > 0 ? PACK_CRUX : PACK_LYNE;
+    }
+
+    public static void setSelectedPack(Context c, String pack) {
+        if (c == null) return;
+        String clean = PACK_CRUX.equals(pack) ? PACK_CRUX : PACK_LYNE;
+        c.getApplicationContext().getSharedPreferences(PREFS, 0)
+                .edit().putString(PREF_MODEL_PACK, clean).apply();
+    }
+
+    public static String packLabel(String pack) {
+        return PACK_CRUX.equals(pack) ? "Crux NanoDet-m (NCNN)" : "Lyne-ADAS (YOLOv8n + TwinLiteNet)";
+    }
+
+    static String manifestName(Context c) {
+        return PACK_CRUX.equals(selectedPack(c)) ? FILE_MANIFEST : FILE_LYNE_MANIFEST;
+    }
+
+    static String detModelName(Context c) {
+        return PACK_CRUX.equals(selectedPack(c)) ? FILE_DET_MODEL : FILE_LYNE_DET;
+    }
+
+    static String laneModelName(Context c) {
+        return PACK_CRUX.equals(selectedPack(c)) ? FILE_LANE_MODEL : FILE_LYNE_LANE;
+    }
+
+    static String detSha(Context c) {
+        if (c == null) return "";
+        SharedPreferences p = c.getApplicationContext().getSharedPreferences(PREFS, 0);
+        String pack = selectedPack(c);
+        String v = p.getString(PREF_DET_SHA + "_" + pack, "");
+        return v.length() > 0 || !PACK_CRUX.equals(pack) ? v : p.getString(PREF_DET_SHA, "");
+    }
+
+    static String laneSha(Context c) {
+        if (c == null) return "";
+        SharedPreferences p = c.getApplicationContext().getSharedPreferences(PREFS, 0);
+        String pack = selectedPack(c);
+        String v = p.getString(PREF_LANE_SHA + "_" + pack, "");
+        return v.length() > 0 || !PACK_CRUX.equals(pack) ? v : p.getString(PREF_LANE_SHA, "");
+    }
+
     static File manifestFile(Context c) {
-        return new File(dir(c), FILE_MANIFEST);
+        return new File(dir(c), manifestName(c));
     }
 
     static File detModelFile(Context c) {
-        return new File(dir(c), FILE_DET_MODEL);
+        return new File(dir(c), detModelName(c));
     }
 
     static File laneModelFile(Context c) {
-        return new File(dir(c), FILE_LANE_MODEL);
+        return new File(dir(c), laneModelName(c));
     }
 
     static boolean isAllowlistedFile(String name) {
-        return FILE_MANIFEST.equals(name) || FILE_DET_MODEL.equals(name) || FILE_LANE_MODEL.equals(name);
+        return FILE_MANIFEST.equals(name) || FILE_DET_MODEL.equals(name) || FILE_LANE_MODEL.equals(name)
+                || FILE_LYNE_MANIFEST.equals(name) || FILE_LYNE_DET.equals(name) || FILE_LYNE_LANE.equals(name);
     }
 
     static boolean isRunning() {
@@ -88,11 +146,16 @@ public class AdasDownload {
     }
 
     static boolean isPaused(Context c) {
-        if (running) return false;
-        SharedPreferences p = c.getApplicationContext().getSharedPreferences(PREFS, 0);
-        if (p.getBoolean(PREF_PAUSED, false)) return true;
+        if (running || c == null) return false;
+        String detName = detModelName(c);
+        String laneName = laneModelName(c);
+        String manName = manifestName(c);
         File d = dir(c);
-        return new File(d, FILE_DET_MODEL + ".part").exists() || new File(d, FILE_LANE_MODEL + ".part").exists();
+        if (new File(d, detName + ".part").exists() || new File(d, laneName + ".part").exists()) return true;
+        SharedPreferences p = c.getApplicationContext().getSharedPreferences(PREFS, 0);
+        String active = p.getString(PREF_ACTIVE_FILE, "");
+        return p.getBoolean(PREF_PAUSED, false)
+                && (detName.equals(active) || laneName.equals(active) || manName.equals(active));
     }
 
     static int percent() {
@@ -113,7 +176,7 @@ public class AdasDownload {
         if (!man.isFile() || !det.isFile() || !lane.isFile()) return false;
         if (man.length() <= 0 || det.length() <= 0 || lane.length() <= 0) return false;
         try {
-            ManifestSpec spec = parseManifest(readBytes(man, 256 * 1024));
+            ManifestSpec spec = parseManifest(readBytes(man, 256 * 1024), detModelName(c), laneModelName(c));
             if (spec == null) return false;
             if (spec.detSize > 0 && det.length() != spec.detSize) return false;
             if (spec.laneSize > 0 && lane.length() != spec.laneSize) return false;
@@ -127,7 +190,7 @@ public class AdasDownload {
     public static String status(Context c) {
         if (c == null) return "";
         if (running) {
-            String f = currentFile != null ? currentFile : FILE_DET_MODEL;
+            String f = currentFile != null ? currentFile : detModelName(c);
             String base = I18n.t("Downloading") + " " + f + " · " + percent() + "%";
             if (totalBytes > 0) base += " (" + mb(doneBytes) + " / " + mb(totalBytes) + ")";
             if (speedBps > 0) base += " · " + Math.round(speedBps / 1024.0) + " KB/s";
@@ -169,46 +232,54 @@ public class AdasDownload {
                 android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
                 Net.init(c);
                 try {
+                    final String pack = selectedPack(c);
+                    final String manName = manifestName(c);
+                    final String detName = detModelName(c);
+                    final String laneName = laneModelName(c);
                     String baseUrl = normalizeBaseUrl(p.getString(PREF_URL, DEFAULT_BASE_URL));
                     File root = dir(c);
                     if (!root.isDirectory() && !root.mkdirs()) {
                         throw new IOException("Cannot create adas directory");
                     }
 
-                    // 1. Download and validate manifest.json
-                    currentFile = FILE_MANIFEST;
+                    // 1. Download and validate manifest
+                    currentFile = manName;
                     notifyCallback(cb);
-                    File manFile = new File(root, FILE_MANIFEST);
-                    File manPart = new File(root, FILE_MANIFEST + ".part");
-                    downloadFile(c, p, baseUrl + FILE_MANIFEST, manPart, false, cb);
+                    File manFile = new File(root, manName);
+                    File manPart = new File(root, manName + ".part");
+                    downloadFile(c, p, baseUrl + manName, manPart, false, cb);
                     if (stopRequested) return;
                     byte[] manBytes = readBytes(manPart, 256 * 1024);
-                    ManifestSpec spec = parseManifest(manBytes);
+                    ManifestSpec spec = parseManifest(manBytes, detName, laneName);
                     if (spec == null) {
                         manPart.delete();
-                        throw new IOException("Invalid manifest.json");
+                        throw new IOException("Invalid " + manName);
                     }
                     atomicReplace(manPart, manFile);
 
-                    // If manifest changed hashes, discard stale .part/.bin files for that model
-                    String prevDetSha = p.getString(PREF_DET_SHA, "");
+                    // If manifest changed hashes, discard stale .part/.bin/.tflite files for that model
+                    String detKey = PREF_DET_SHA + "_" + pack;
+                    String laneKey = PREF_LANE_SHA + "_" + pack;
+                    String prevDetSha = p.getString(detKey, PACK_CRUX.equals(pack) ? p.getString(PREF_DET_SHA, "") : "");
                     if (prevDetSha.length() > 0 && !prevDetSha.equalsIgnoreCase(spec.detSha256)) {
-                        new File(root, FILE_DET_MODEL + ".part").delete();
-                        new File(root, FILE_DET_MODEL).delete();
+                        new File(root, detName + ".part").delete();
+                        new File(root, detName).delete();
                     }
-                    String prevLaneSha = p.getString(PREF_LANE_SHA, "");
+                    String prevLaneSha = p.getString(laneKey, PACK_CRUX.equals(pack) ? p.getString(PREF_LANE_SHA, "") : "");
                     if (prevLaneSha.length() > 0 && !prevLaneSha.equalsIgnoreCase(spec.laneSha256)) {
-                        new File(root, FILE_LANE_MODEL + ".part").delete();
-                        new File(root, FILE_LANE_MODEL).delete();
+                        new File(root, laneName + ".part").delete();
+                        new File(root, laneName).delete();
                     }
-                    p.edit().putString(PREF_DET_SHA, spec.detSha256).putString(PREF_LANE_SHA, spec.laneSha256).apply();
+                    SharedPreferences.Editor ed = p.edit().putString(detKey, spec.detSha256).putString(laneKey, spec.laneSha256);
+                    if (PACK_CRUX.equals(pack)) ed.putString(PREF_DET_SHA, spec.detSha256).putString(PREF_LANE_SHA, spec.laneSha256);
+                    ed.apply();
 
-                    // 2. Download + verify adas_det_int8.bin
-                    downloadAndVerifyModel(c, p, baseUrl, root, FILE_DET_MODEL, spec.detSha256, spec.detSize, cb);
+                    // 2. Download + verify detection model
+                    downloadAndVerifyModel(c, p, baseUrl, root, detName, spec.detSha256, spec.detSize, cb);
                     if (stopRequested) return;
 
-                    // 3. Download + verify adas_lane_int8.bin
-                    downloadAndVerifyModel(c, p, baseUrl, root, FILE_LANE_MODEL, spec.laneSha256, spec.laneSize, cb);
+                    // 3. Download + verify lane/drivable model
+                    downloadAndVerifyModel(c, p, baseUrl, root, laneName, spec.laneSha256, spec.laneSize, cb);
                     if (stopRequested) return;
 
                     p.edit().remove(PREF_PAUSED).remove(PREF_ACTIVE_FILE).remove(PREF_DONE)
@@ -247,29 +318,28 @@ public class AdasDownload {
         if (c == null) return;
         Context app = c.getApplicationContext();
         File root = dir(app);
+        String pack = selectedPack(app);
+        String manName = manifestName(app);
+        String detName = detModelName(app);
+        String laneName = laneModelName(app);
         String[] names = {
-            FILE_MANIFEST, FILE_DET_MODEL, FILE_LANE_MODEL,
-            FILE_MANIFEST + ".part", FILE_DET_MODEL + ".part", FILE_LANE_MODEL + ".part",
-            FILE_MANIFEST + ".old", FILE_DET_MODEL + ".old", FILE_LANE_MODEL + ".old"
+            manName, detName, laneName,
+            manName + ".part", detName + ".part", laneName + ".part",
+            manName + ".old", detName + ".old", laneName + ".old"
         };
         for (String n : names) {
             try { new File(root, n).delete(); } catch (Throwable ignored) { }
-        }
-        File[] extra = root.listFiles();
-        if (extra != null) {
-            for (File f : extra) {
-                try { if (f.isFile()) f.delete(); } catch (Throwable ignored) { }
-            }
         }
         lastErr = null;
         doneBytes = 0;
         totalBytes = 0;
         speedBps = 0;
-        app.getSharedPreferences(PREFS, 0).edit()
+        SharedPreferences.Editor ed = app.getSharedPreferences(PREFS, 0).edit()
                 .remove(PREF_PAUSED).remove(PREF_ACTIVE_FILE).remove(PREF_DONE)
                 .remove(PREF_TOTAL).remove(PREF_ETAG)
-                .remove(PREF_DET_SHA).remove(PREF_LANE_SHA)
-                .apply();
+                .remove(PREF_DET_SHA + "_" + pack).remove(PREF_LANE_SHA + "_" + pack);
+        if (PACK_CRUX.equals(pack)) ed.remove(PREF_DET_SHA).remove(PREF_LANE_SHA);
+        ed.apply();
     }
 
     private static void downloadAndVerifyModel(Context c, SharedPreferences p, String baseUrl,
@@ -433,7 +503,7 @@ public class AdasDownload {
         throw new IOException("Too many redirects");
     }
 
-    private static ManifestSpec parseManifest(byte[] bytes) {
+    private static ManifestSpec parseManifest(byte[] bytes, String detName, String laneName) {
         if (bytes == null || bytes.length == 0) return null;
         try {
             JSONObject root = new JSONObject(new String(bytes, "UTF-8"));
@@ -441,8 +511,8 @@ public class AdasDownload {
 
             JSONObject filesObj = root.optJSONObject("files");
             if (filesObj != null) {
-                JSONObject det = filesObj.optJSONObject(FILE_DET_MODEL);
-                JSONObject lane = filesObj.optJSONObject(FILE_LANE_MODEL);
+                JSONObject det = filesObj.optJSONObject(detName);
+                JSONObject lane = filesObj.optJSONObject(laneName);
                 if (det != null) {
                     spec.detSha256 = det.optString("sha256", "");
                     spec.detSize = det.optLong("size", 0L);
@@ -454,14 +524,14 @@ public class AdasDownload {
             }
 
             if (isEmpty(spec.detSha256)) {
-                JSONObject det = root.optJSONObject(FILE_DET_MODEL);
+                JSONObject det = root.optJSONObject(detName);
                 if (det != null) {
                     spec.detSha256 = det.optString("sha256", "");
                     spec.detSize = det.optLong("size", 0L);
                 }
             }
             if (isEmpty(spec.laneSha256)) {
-                JSONObject lane = root.optJSONObject(FILE_LANE_MODEL);
+                JSONObject lane = root.optJSONObject(laneName);
                 if (lane != null) {
                     spec.laneSha256 = lane.optString("sha256", "");
                     spec.laneSize = lane.optLong("size", 0L);
@@ -478,10 +548,10 @@ public class AdasDownload {
                         if (n.endsWith(".dex") || n.endsWith(".so") || n.endsWith(".apk") || n.endsWith(".jar")) {
                             return null;
                         }
-                        if (FILE_DET_MODEL.equals(n)) {
+                        if (detName.equals(n)) {
                             spec.detSha256 = item.optString("sha256", "");
                             spec.detSize = item.optLong("size", 0L);
-                        } else if (FILE_LANE_MODEL.equals(n)) {
+                        } else if (laneName.equals(n)) {
                             spec.laneSha256 = item.optString("sha256", "");
                             spec.laneSize = item.optLong("size", 0L);
                         }

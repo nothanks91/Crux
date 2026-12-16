@@ -49,8 +49,11 @@ public class AdasModelProvider extends ContentProvider {
     public String getType(Uri uri) {
         enforceCallerAllowed();
         String name = uri != null ? uri.getLastPathSegment() : null;
-        if (AdasDownload.FILE_MANIFEST.equals(name)) return "application/json";
-        if (AdasDownload.FILE_DET_MODEL.equals(name) || AdasDownload.FILE_LANE_MODEL.equals(name)) {
+        if (AdasDownload.FILE_MANIFEST.equals(name) || AdasDownload.FILE_LYNE_MANIFEST.equals(name)) {
+            return "application/json";
+        }
+        if (AdasDownload.FILE_DET_MODEL.equals(name) || AdasDownload.FILE_LANE_MODEL.equals(name)
+                || AdasDownload.FILE_LYNE_DET.equals(name) || AdasDownload.FILE_LYNE_LANE.equals(name)) {
             return "application/octet-stream";
         }
         return null;

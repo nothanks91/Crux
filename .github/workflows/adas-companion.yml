@@ -63,7 +63,11 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/nanodet-m.param" "https://raw.githubusercontent.com/nihui/ncnn-android-nanodet/master/app/src/main/assets/nanodet-m.param"
           curl -fsSL -o "$RUNNER_TEMP/nanodet-m.bin" "https://raw.githubusercontent.com/nihui/ncnn-android-nanodet/master/app/src/main/assets/nanodet-m.bin"
 
-          # Pack NanoDet-m (.param + .bin) into adas_det_int8.bin (CRUXNCN1 container) & SHA-256 manifest.json
+          # Download MIT-licensed Lyne-ADAS INT8 TFLite models (YOLOv8n Nano + TwinLiteNet drivable segmentation)
+          curl -fsSL -o "out_adas/lyne_det_int8.tflite" "https://raw.githubusercontent.com/Sherin-SEF-AI/Lyne-ADAS/main/app/src/main/assets/models/object_yolov8n_nano_int8.tflite"
+          curl -fsSL -o "out_adas/lyne_lane_int8.tflite" "https://raw.githubusercontent.com/Sherin-SEF-AI/Lyne-ADAS/main/app/src/main/assets/models/drivable_twinlite.tflite"
+
+          # Pack NanoDet-m (.param + .bin) into adas_det_int8.bin (CRUXNCN1 container) & SHA-256 manifests
           python3 - <<'PY'
           import hashlib, json, os, struct
 
@@ -99,7 +103,25 @@ jobs:
           with open('out_adas/manifest.json', 'w', encoding='utf-8') as f:
               json.dump(manifest, f, indent=2)
               f.write('\n')
+
+          with open('out_adas/lyne_det_int8.tflite', 'rb') as f:
+              ldet_data = f.read()
+          with open('out_adas/lyne_lane_int8.tflite', 'rb') as f:
+              llane_data = f.read()
+          manifest_lyne = {
+              "version": "1.3.0",
+              "engine": "lyne-adas-yolov8n-nano-twinlite-tflite",
+              "files": {
+                  "lyne_det_int8.tflite": {"size": len(ldet_data), "sha256": hashlib.sha256(ldet_data).hexdigest()},
+                  "lyne_lane_int8.tflite": {"size": len(llane_data), "sha256": hashlib.sha256(llane_data).hexdigest()}
+              }
+          }
+          with open('out_adas/manifest_lyne.json', 'w', encoding='utf-8') as f:
+              json.dump(manifest_lyne, f, indent=2)
+              f.write('\n')
+
           print(json.dumps(manifest, indent=2))
+          print(json.dumps(manifest_lyne, indent=2))
           PY
           ls -lh out_adas/
 
@@ -107,7 +129,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES=$(printf 'Crux ADAS Tier 2 Companion Engine APK and verified model bundle.\n\n- **Companion APK:** `Crux-ADAS-Engine.apk` (`com.crux.launcher.adas`, Android 5.0+)\n- **Model Pack:** `manifest.json`, `adas_det_int8.bin`, `adas_lane_int8.bin` (downloaded automatically in **Settings -> Your vehicle -> ADAS**)')
+          NOTES=$(printf 'Crux ADAS Tier 2 Companion Engine APK and verified model bundles.\n\n- **Companion APK:** `Crux-ADAS-Engine.apk` (v1.3.0, `com.crux.launcher.adas`, Android 5.0+)\n- **Lyne-ADAS Pack (MIT):** `manifest_lyne.json`, `lyne_det_int8.tflite` (YOLOv8n Nano INT8), `lyne_lane_int8.tflite` (TwinLiteNet)\n- **Crux NanoDet-m Pack:** `manifest.json`, `adas_det_int8.bin`, `adas_lane_int8.bin`\n- Download and switch between either pack in **Settings -> Your vehicle -> ADAS**')
           git tag -f adas-models-v1
           git push -f origin refs/tags/adas-models-v1
           if gh release view adas-models-v1 >/dev/null 2>&1; then

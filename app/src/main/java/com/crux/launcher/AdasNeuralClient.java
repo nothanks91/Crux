@@ -107,6 +107,17 @@ public class AdasNeuralClient implements AdasTypes.Detector {
         return findCompanionPackage(c) != null;
     }
 
+    static int companionVersionCode(Context c) {
+        String pkg = findCompanionPackage(c);
+        if (pkg == null) return 0;
+        try {
+            PackageInfo pi = c.getApplicationContext().getPackageManager().getPackageInfo(pkg, 0);
+            return pi.versionCode;
+        } catch (Throwable e) {
+            return 0;
+        }
+    }
+
     /** Human-readable Companion Engine status for ADAS settings. */
     public static String companionStatus(Context c) {
         if (c == null) return "";
@@ -192,9 +203,8 @@ public class AdasNeuralClient implements AdasTypes.Detector {
             detPfd = ParcelFileDescriptor.open(detFile, ParcelFileDescriptor.MODE_READ_ONLY);
             lanePfd = ParcelFileDescriptor.open(laneFile, ParcelFileDescriptor.MODE_READ_ONLY);
 
-            SharedPreferences p = app.getSharedPreferences("launcher", 0);
-            String detSha = p.getString("adas_dl_det_sha", "");
-            String laneSha = p.getString("adas_dl_lane_sha", "");
+            String detSha = AdasDownload.detSha(app);
+            String laneSha = AdasDownload.laneSha(app);
 
             synchronized (lock) {
                 if (sharedBuf != null) sharedBuf.close();

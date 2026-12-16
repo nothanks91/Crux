@@ -11,8 +11,10 @@ import android.os.ParcelFileDescriptor;
 import android.os.Process;
 import android.os.RemoteException;
 
+import java.io.FileInputStream;
 import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 
 /**
  * Standalone Companion ADAS Engine service matching Crux's AdasNeuralIpc protocol verbatim.
@@ -21,7 +23,7 @@ import java.nio.ByteBuffer;
 public class AdasEngineService extends Service {
     private static final String DESCRIPTOR = "com.crux.launcher.adas.IAdasEngine";
     private static final int PROTOCOL_VERSION = 1;
-    private static final int ENGINE_VERSION_CODE = 2;
+    private static final int ENGINE_VERSION_CODE = 3;
     private static final String ENGINE_NAME = "Crux ADAS Engine";
 
     private static final int TX_INIT = 1;
@@ -42,6 +44,9 @@ public class AdasEngineService extends Service {
 
     private final Object sessionLock = new Object();
     private boolean modelsLoaded;
+    private boolean useLyne;
+    private LyneTfliteEngine lyneEngine;
+    private byte[] frameCopyBuf;
     private int sharedKind = BUF_INLINE;
     private int sharedCapacity;
     private Object sharedMemory;       // android.os.SharedMemory (API 27+)
@@ -143,23 +148,50 @@ public class AdasEngineService extends Service {
         int status;
         String info;
         try {
-            if (!NativeBridge.isLoaded()) {
-                status = -10;
-                info = "native library unavailable";
-            } else if (clientProto != PROTOCOL_VERSION) {
+            if (clientProto != PROTOCOL_VERSION) {
                 status = -11;
                 info = "protocol mismatch";
+            } else if (LyneTfliteEngine.isTflitePfd(detPfd)) {
+                LyneTfliteEngine lyne = new LyneTfliteEngine();
+                status = lyne.init(detPfd, lanePfd);
+                synchronized (sessionLock) {
+                    closeSharedHandles(sharedMemory, mappedReadOnly, sharedPfd);
+                    if (lyneEngine != null) lyneEngine.release();
+                    lyneEngine = (status == 0) ? lyne : null;
+                    useLyne = (status == 0);
+                    sharedKind = bufKind;
+                    sharedCapacity = bufCapacity;
+                    sharedMemory = newShm;
+                    mappedReadOnly = newMapped;
+                    sharedPfd = newPfd;
+                    frameCopyBuf = null;
+                    modelsLoaded = (status == 0);
+                }
+                if (status != 0) lyne.release();
+                newShm = null;
+                newMapped = null;
+                newPfd = null;
+                info = (status == 0) ? lyne.getBackendName() : ("tflite init err " + status);
+            } else if (!NativeBridge.isLoaded()) {
+                status = -10;
+                info = "native library unavailable";
             } else {
                 int detFd = detPfd != null ? detPfd.getFd() : -1;
                 int laneFd = lanePfd != null ? lanePfd.getFd() : -1;
                 status = NativeBridge.nativeInit(detFd, laneFd, frameW, frameH, channels);
                 synchronized (sessionLock) {
                     closeSharedHandles(sharedMemory, mappedReadOnly, sharedPfd);
+                    if (lyneEngine != null) {
+                        lyneEngine.release();
+                        lyneEngine = null;
+                    }
+                    useLyne = false;
                     sharedKind = bufKind;
                     sharedCapacity = bufCapacity;
                     sharedMemory = newShm;
                     mappedReadOnly = newMapped;
                     sharedPfd = newPfd;
+                    frameCopyBuf = null;
                     modelsLoaded = (status == 0);
                 }
                 newShm = null;
@@ -203,8 +235,24 @@ public class AdasEngineService extends Service {
         }
 
         float[] packed = null;
-        if (NativeBridge.isLoaded()) {
-            synchronized (sessionLock) {
+        synchronized (sessionLock) {
+            if (useLyne && lyneEngine != null) {
+                byte[] src = null;
+                int avail = 0;
+                if (hasInline && inlineBytes != null) {
+                    src = inlineBytes;
+                    avail = Math.min(byteLen, inlineBytes.length);
+                } else if (sharedKind == BUF_SHARED_MEMORY && mappedReadOnly != null) {
+                    avail = Math.min(byteLen, sharedCapacity);
+                    src = copyMappedBytes(avail);
+                } else if (sharedKind == BUF_MEMORY_FILE_FD && sharedPfd != null) {
+                    avail = Math.min(byteLen, sharedCapacity);
+                    src = copyPfdBytes(avail);
+                }
+                if (src != null && avail > 0) {
+                    packed = lyneEngine.detect(src, avail, width, height, horizonY, hoodY, centerX, fovDeg, speedKmh);
+                }
+            } else if (NativeBridge.isLoaded()) {
                 if (hasInline && inlineBytes != null) {
                     packed = NativeBridge.nativeDetectInline(
                             inlineBytes, Math.min(byteLen, inlineBytes.length),
@@ -356,16 +404,56 @@ public class AdasEngineService extends Service {
         reply.writeInt(PROTOCOL_VERSION);
         reply.writeInt(ENGINE_VERSION_CODE);
         reply.writeString(ENGINE_NAME);
-        reply.writeString(NativeBridge.isLoaded() ? NativeBridge.nativeGetBackend() : "unavailable");
+        String backendStr;
+        boolean loaded;
         synchronized (sessionLock) {
-            reply.writeInt(modelsLoaded ? 1 : 0);
+            loaded = modelsLoaded;
+            backendStr = (useLyne && lyneEngine != null)
+                    ? lyneEngine.getBackendName()
+                    : (NativeBridge.isLoaded() ? NativeBridge.nativeGetBackend() : "lyne-tflite-ready");
         }
+        reply.writeString(backendStr);
+        reply.writeInt(loaded ? 1 : 0);
         reply.writeInt(NativeBridge.isLoaded() && NativeBridge.nativeSupportsIsocUvc() ? 1 : 0);
         return true;
     }
 
+    private byte[] copyMappedBytes(int len) {
+        if (len <= 0 || mappedReadOnly == null) return null;
+        if (frameCopyBuf == null || frameCopyBuf.length < len) frameCopyBuf = new byte[Math.max(len, sharedCapacity)];
+        ByteBuffer dup = mappedReadOnly.duplicate();
+        dup.position(0);
+        dup.get(frameCopyBuf, 0, len);
+        return frameCopyBuf;
+    }
+
+    private byte[] copyPfdBytes(int len) {
+        if (len <= 0 || sharedPfd == null) return null;
+        if (frameCopyBuf == null || frameCopyBuf.length < len) frameCopyBuf = new byte[Math.max(len, sharedCapacity)];
+        try {
+            FileInputStream fis = new FileInputStream(sharedPfd.getFileDescriptor());
+            FileChannel ch = fis.getChannel();
+            ByteBuffer wrap = ByteBuffer.wrap(frameCopyBuf, 0, len);
+            int read = 0;
+            while (read < len) {
+                int n = ch.read(wrap, read);
+                if (n <= 0) break;
+                read += n;
+            }
+            return read > 0 ? frameCopyBuf : null;
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
     private void releaseSession() {
         synchronized (sessionLock) {
+            if (lyneEngine != null) {
+                lyneEngine.release();
+                lyneEngine = null;
+            }
+            useLyne = false;
+            frameCopyBuf = null;
             closeSharedHandles(sharedMemory, mappedReadOnly, sharedPfd);
             sharedMemory = null;
             mappedReadOnly = null;

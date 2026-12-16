@@ -19094,10 +19094,29 @@ public class Main extends Activity {
                 }
             }
         };
+        final String curPack = AdasDownload.selectedPack(this);
+        final String[] packIds = {AdasDownload.PACK_LYNE, AdasDownload.PACK_CRUX};
+        final String[] packLabels = {"Lyne-ADAS (YOLOv8n + TwinLiteNet)", "Crux NanoDet-m (NCNN)"};
+        int packSel = AdasDownload.PACK_CRUX.equals(curPack) ? 1 : 0;
+        choice(t2, "Neural model engine",
+            AdasDownload.PACK_CRUX.equals(curPack)
+                ? "Lightweight ~2 MB NCNN detector + CV lanes"
+                : "MIT YOLOv8n + TwinLiteNet (~5 MB INT8 TFLite, Companion v1.3.0+)",
+            packLabels, packSel, new IntCb() { public void on(int i) {
+                String picked = packIds[Math.max(0, Math.min(packIds.length - 1, i))];
+                if (!picked.equals(AdasDownload.selectedPack(Main.this))) {
+                    AdasDownload.pause(Main.this);
+                    AdasDownload.setSelectedPack(Main.this, picked);
+                    reloadAdasPrefs();
+                }
+                showSettings(C_VEHICLE);
+            }});
         String dlSub = AdasDownload.isRunning() ? "Tap to pause download"
-                : AdasDownload.isReady(this) ? "INT8 detection & lane models installed"
+                : AdasDownload.isReady(this) ? AdasDownload.packLabel(curPack) + " installed"
                 : AdasDownload.isPaused(this) ? "Tap to resume download"
-                : "Optional ~3 MB INT8 neural models (Android 5.0+)";
+                : (AdasDownload.PACK_CRUX.equals(curPack)
+                    ? "Optional ~2 MB Crux NanoDet-m NCNN models"
+                    : "Optional ~5 MB Lyne-ADAS INT8 TFLite models (Companion v1.3.0+)");
         rowIc(t2, "download", "Neural model pack", dlSub, AdasDownload.status(this), new Runnable() {
             public void run() {
                 if (AdasDownload.isRunning()) {
@@ -19134,8 +19153,12 @@ public class Main extends Activity {
             });
         }
         final boolean compInstalled = AdasNeuralClient.isCompanionInstalled(this);
+        final boolean needLyneCompUpdate = AdasDownload.PACK_LYNE.equals(curPack)
+                && compInstalled && AdasNeuralClient.companionVersionCode(this) < 6;
         rowIc(t2, "android", "Companion engine",
-            compInstalled ? "Crux ADAS Engine APK installed (IPC + libuvc ISOC)" : "Tap to download Crux ADAS Engine APK",
+            needLyneCompUpdate ? "Update Companion APK to v1.3.0+ for Lyne-ADAS"
+                : compInstalled ? "Crux ADAS Engine APK installed (IPC + libuvc ISOC)"
+                : "Tap to download Crux ADAS Engine APK",
             AdasNeuralClient.companionStatus(this), new Runnable() {
                 public void run() {
                     final String apkUrl = AdasDownload.DEFAULT_BASE_URL + "Crux-ADAS-Engine.apk";
