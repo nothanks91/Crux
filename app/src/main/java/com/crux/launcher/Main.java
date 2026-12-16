@@ -4217,13 +4217,19 @@ public class Main extends Activity {
         LinearLayout hudMid = new LinearLayout(this);
         hudMid.setOrientation(LinearLayout.VERTICAL);
         hudMid.setPadding((int) (12 * s), 0, (int) (8 * s), 0);
-        LinearLayout hudTop = new LinearLayout(this);
-        hudTop.setGravity(Gravity.CENTER_VERTICAL);
         navDistTv = tv("", 19, TEXT, true);
-        hudTop.addView(navDistTv, new LinearLayout.LayoutParams(0, -2, 1));
+        navDistTv.setSingleLine(true);
+        hudMid.addView(navDistTv);
+        navStepTv = tv("", 13, SOFT, false);
+        navStepTv.setSingleLine(false);
+        navStepTv.setMaxLines(2);
+        navStepTv.setPadding(0, (int) (2 * s), 0, 0);
+        hudMid.addView(navStepTv);
+        hud.addView(hudMid, new LinearLayout.LayoutParams(0, -2, 1));
         navEtaTv = tv("", 12, MUTED, false);
-        navEtaTv.setGravity(Gravity.RIGHT);
-        navEtaTv.setPadding((int) (8 * s), (int) (2 * s), (int) (4 * s), (int) (2 * s));
+        navEtaTv.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        navEtaTv.setSingleLine(true);
+        navEtaTv.setPadding((int) (6 * s), (int) (4 * s), (int) (8 * s), (int) (4 * s));
         navEtaTv.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 boolean clock = !prefs.getBoolean("nav_eta_clock", false);
@@ -4232,14 +4238,9 @@ public class Main extends Activity {
                 toast(clock ? "Showing arrival time" : "Showing remaining time");
             }
         });
-        hudTop.addView(navEtaTv);
-        hudMid.addView(hudTop);
-        navStepTv = tv("", 13, SOFT, false);
-        navStepTv.setSingleLine(false);
-        navStepTv.setMaxLines(2);
-        navStepTv.setPadding(0, (int) (2 * s), 0, 0);
-        hudMid.addView(navStepTv);
-        hud.addView(hudMid, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams etaLp = new LinearLayout.LayoutParams(-2, -2);
+        etaLp.gravity = Gravity.CENTER_VERTICAL;
+        hud.addView(navEtaTv, etaLp);
         TextView stopBtn = tv("✕", 14, TEXT, true);
         stopBtn.setGravity(Gravity.CENTER);
         stopBtn.setBackground(round(BTN, 17));
@@ -4318,7 +4319,7 @@ public class Main extends Activity {
             if (navStepTv != null) navStepTv.setText(stepTxt);
         } else if (Nav.offlineOffRoute) {
             if (navDistTv != null) navDistTv.setText(Nav.fmtStepDist(Nav.offRouteM, mph));
-            if (navStepTv != null) navStepTv.setText(I18n.t("Offline · return to route"));
+            if (navStepTv != null) navStepTv.setText(Nav.hasNetwork(this) ? I18n.t("Drive to route") : I18n.t("Offline · return to route"));
         } else {
             if (navDistTv != null) navDistTv.setText(Nav.fmtStepDist(Nav.distToStepM, mph));
             if (navStepTv != null) navStepTv.setText(stepTxt);

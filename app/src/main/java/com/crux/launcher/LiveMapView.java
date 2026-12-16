@@ -217,6 +217,7 @@ public class LiveMapView extends View {
     private final Paint routeIn = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint routeBack = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint destPin = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final float[] clipBuf = new float[4];
     private final Path corners = new Path();
     // Tema Aurora (2.24): el fondo de la pantalla detrás del mapa. Con él se tapan las esquinas (en vez del color
     // liso, que en Aurora se veía como puntas) y las teselas se dibujan un poco transparentes encima. Barato: es un
@@ -2130,6 +2131,36 @@ public class LiveMapView extends View {
         return cy + (float) ((py - fy) * ts);
     }
 
+    private static boolean clipSegment(float x0, float y0, float x1, float y1,
+                                       float minX, float minY, float maxX, float maxY, float[] out) {
+        float dx = x1 - x0, dy = y1 - y0;
+        float t0 = 0f, t1 = 1f;
+        for (int edge = 0; edge < 4; edge++) {
+            float p, q;
+            if (edge == 0) { p = -dx; q = x0 - minX; }
+            else if (edge == 1) { p = dx; q = maxX - x0; }
+            else if (edge == 2) { p = -dy; q = y0 - minY; }
+            else { p = dy; q = maxY - y0; }
+            if (p == 0f) {
+                if (q < 0f) return false;
+            } else {
+                float r = q / p;
+                if (p < 0f) {
+                    if (r > t1) return false;
+                    if (r > t0) t0 = r;
+                } else {
+                    if (r < t0) return false;
+                    if (r < t1) t1 = r;
+                }
+            }
+        }
+        out[0] = x0 + t0 * dx;
+        out[1] = y0 + t0 * dy;
+        out[2] = x0 + t1 * dx;
+        out[3] = y0 + t1 * dy;
+        return true;
+    }
+
     private void drawRoute(Canvas c, double fx, double fy, float cx, float cy, float ts, int n) {
         java.util.List<Nav.Route> alts = Nav.altRoutes;
         if (alts != null && alts.size() > 1) {
@@ -2174,40 +2205,49 @@ public class LiveMapView extends View {
                 startY = p0y + dy * t;
             }
         }
-        float mg = getWidth() + getHeight();
+        float mg = Math.max(getWidth(), getHeight()) * 0.75f;
+        float minX = -mg, minY = -mg, maxX = getWidth() + mg, maxY = getHeight() + mg;
         float distPx = (float) Math.hypot(carX - startX, carY - startY);
-        if ((offRoute || distPx > 28f * s) && distPx <= mg) {
-            routePath.reset();
-            routePath.moveTo(carX, carY);
-            routePath.lineTo(startX, startY);
-            routeBack.setColor(Main.MAP_LIGHT ? 0xAA000000 : 0xCCFFFFFF);
-            c.drawPath(routePath, routeBack);
+        if (offRoute || distPx > 24f * s) {
+            if (clipSegment(carX, carY, startX, startY, minX, minY, maxX, maxY, clipBuf)) {
+                routePath.reset();
+                routePath.moveTo(clipBuf[0], clipBuf[1]);
+                routePath.lineTo(clipBuf[2], clipBuf[3]);
+                routeBack.setColor(Main.MAP_LIGHT ? 0xAA000000 : 0xCCFFFFFF);
+                c.drawPath(routePath, routeBack);
+            }
         }
         routePath.reset();
-        routePath.moveTo(startX, startY);
-        float lastX = startX, lastY = startY;
-        float minX = -mg, minY = -mg, maxX = getWidth() + mg, maxY = getHeight() + mg;
-        boolean penUp = startX < minX || startX > maxX || startY < minY || startY > maxY;
+        boolean hasPen = false;
+        float penX = 0f, penY = 0f;
+        float prevX = startX, prevY = startY;
         for (int i = start + 1; i < nPts; i++) {
             float sx = mapX(r.pts[i * 2 + 1], fx, cx, ts, n);
             float sy = mapY(r.pts[i * 2], fy, cy, ts, n);
-            boolean out = sx < minX || sx > maxX || sy < minY || sy > maxY;
-            if (out) {
-                if (!penUp) { routePath.lineTo(sx, sy); penUp = true; }
-                lastX = sx; lastY = sy;
-                continue;
+            boolean last = (i == nPts - 1);
+            if (!last && Math.abs(sx - prevX) < 2.5f && Math.abs(sy - prevY) < 2.5f) continue;
+            if (clipSegment(prevX, prevY, sx, sy, minX, minY, maxX, maxY, clipBuf)) {
+                float cx0 = clipBuf[0], cy0 = clipBuf[1];
+                float cx1 = clipBuf[2], cy1 = clipBuf[3];
+                if (!hasPen || Math.abs(cx0 - penX) > 1f || Math.abs(cy0 - penY) > 1f) {
+                    routePath.moveTo(cx0, cy0);
+                }
+                routePath.lineTo(cx1, cy1);
+                penX = cx1;
+                penY = cy1;
+                hasPen = true;
+            } else {
+                hasPen = false;
             }
-            if (penUp) { routePath.moveTo(lastX, lastY); penUp = false; }
-            if (i == nPts - 1 || Math.abs(sx - lastX) >= 3f || Math.abs(sy - lastY) >= 3f) {
-                routePath.lineTo(sx, sy);
-                lastX = sx;
-                lastY = sy;
-            }
+            prevX = sx;
+            prevY = sy;
         }
-        routeOut.setColor(MapStyle.routeEdge(Main.MAP_LIGHT));
-        routeIn.setColor(Main.RED);
-        c.drawPath(routePath, routeOut);
-        c.drawPath(routePath, routeIn);
+        if (!routePath.isEmpty()) {
+            routeOut.setColor(MapStyle.routeEdge(Main.MAP_LIGHT));
+            routeIn.setColor(Main.RED);
+            c.drawPath(routePath, routeOut);
+            c.drawPath(routePath, routeIn);
+        }
 
         // paradas intermedias
         if (!r.waypoints.isEmpty()) {
