@@ -143,6 +143,7 @@ public class MediaWatcher {
 
     /** true si hay una sesión activa de cualquier app (aunque esté en pausa). */
     public boolean hasSession() { return current != null; }
+    String activePkg() { return current != null ? current.getPackageName() : null; }
 
     private final MediaController.Callback cb = new MediaController.Callback() {
         public void onMetadataChanged(MediaMetadata m) { emit(); }

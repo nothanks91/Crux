@@ -4026,7 +4026,10 @@ public class Main extends Activity {
             sunSpot(wLat, wLon);
             float kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0f;
             boolean hasBr = l.hasBearing() && kmh > 3f;
-            if (hasBr) curHeadingDeg = l.getBearing();
+            if (hasBr) {
+                curHeadingDeg = l.getBearing();
+                Nav.startHeadingDeg = curHeadingDeg;
+            }
             Prayer.saveCoord(prefs, wLat, wLon, curHeadingDeg, hasBr);
             if (!autoDuaSafarDone && Faith.isEnabled(prefs) && prefs.getBoolean("auto_dua_safar", false) && kmh >= 15f) {
                 autoDuaSafarDone = true;
@@ -5100,7 +5103,7 @@ public class Main extends Activity {
             ctrls.addView(next, new LinearLayout.LayoutParams((int) (bs * s), (int) (bs * s)));
             card.addView(ctrls, new LinearLayout.LayoutParams(compact ? -2 : -1, -2));
 
-            card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { startMusicApp(); } });
+            card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
             renderTrack();
             updatePlayIcon();
             return card;
@@ -10311,6 +10314,10 @@ public class Main extends Activity {
     private void openMusicApp() {
         if (FaithRadio.isActive()) { showFaithRadioDialog(); return; }
         if (notifHint && wantsNotifAccess()) { askNotifAccess(); return; }
+        if (!"Bluetooth".equals(curSource) && !"Android Auto".equals(curSource) && mediaWatcher != null) {
+            String mp = mediaWatcher.activePkg();
+            if (mp != null && !mp.equals(getPackageName()) && launchPkg(mp)) return;
+        }
         if (launchSaved("music_app")) return;
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }
@@ -10802,6 +10809,7 @@ public class Main extends Activity {
         }
         Nav.saveRecent(this, dest);
         if (Nav.active == null) Nav.savedHeadingUp = prefs.getBoolean("map_heading", false);
+        if (!Float.isNaN(curHeadingDeg)) Nav.startHeadingDeg = curHeadingDeg;
         toast("Calculating route…");
         Nav.fetchRoutes(this, wLat, wLon, stops, wantAlt && stops.size() == 1, new Nav.RoutesCb() {
             public void onRoutes(List<Nav.Route> routes, String error) {

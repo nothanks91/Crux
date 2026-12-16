@@ -131,6 +131,7 @@ public class Nav {
     public static volatile Camera nearbyCamera;
     public static volatile double nearbyCameraDistM;
     public static boolean savedHeadingUp;
+    public static volatile float startHeadingDeg = Float.NaN;
 
     private static volatile int routeGen;
     private static int offRouteCount;
@@ -853,9 +854,7 @@ public class Nav {
                     }
                 }
                 if (routes != null && !routes.isEmpty()) {
-                    for (int ri = 0; ri < routes.size(); ri++) {
-                        Route rt = prependOfflineFeeder(routes.get(ri), lat1, lon1, avoidTolls, avoidHighways);
-                        routes.set(ri, rt);
+                    for (Route rt : routes) {
                         rt.waypoints.clear();
                         for (int i = 0; i < stopsCopy.size() - 1; i++) rt.waypoints.add(stopsCopy.get(i));
                     }
@@ -944,8 +943,10 @@ public class Nav {
         for (Place st : stops) coords.append(String.format(Locale.US, ";%.6f,%.6f", st.lon, st.lat));
         boolean tryMaxspeed = !osrmNoMaxspeed;
         boolean tryExclude = (avoidTolls || avoidHighways) && !osrmNoExclude;
+        float hdg = startHeadingDeg;
+        boolean tryBearing = !Float.isNaN(hdg) && hdg >= 0f && hdg <= 360f;
 
-        for (int attempt = 0; attempt < 3; attempt++) {
+        for (int attempt = 0; attempt < 4; attempt++) {
             StringBuilder tail = new StringBuilder(coords);
             tail.append("?overview=full&geometries=polyline&steps=true");
             if (wantAlternatives && stops.size() == 1) tail.append("&alternatives=true");
@@ -955,6 +956,10 @@ public class Nav {
                 if (avoidTolls && avoidHighways) tail.append("toll,motorway");
                 else if (avoidTolls) tail.append("toll");
                 else tail.append("motorway");
+            }
+            if (tryBearing) {
+                tail.append("&bearings=").append((Math.round(hdg) % 360 + 360) % 360).append(",45");
+                for (int si = 0; si < stops.size(); si++) tail.append(";");
             }
             String tailStr = tail.toString();
             boolean[] sslOut = new boolean[1];
@@ -975,6 +980,7 @@ public class Nav {
                 }
             }
             if (res != null && !res.isEmpty()) return res;
+            if (tryBearing) { tryBearing = false; continue; }
             if (!http400Out[0]) break;
             if (tryMaxspeed) { osrmNoMaxspeed = true; tryMaxspeed = false; }
             else if (tryExclude) { osrmNoExclude = true; tryExclude = false; }
@@ -1176,95 +1182,6 @@ public class Nav {
         List<Route> out = new ArrayList<Route>(1);
         out.add(r);
         return out;
-    }
-
-    /** If an online route starts >200 m from GPS (e.g. snapped to a highway outside a neighborhood), prepend a local .map A* feeder leg. */
-    private static Route prependOfflineFeeder(Route mainRoute, double lat1, double lon1,
-                                              boolean avoidTolls, boolean avoidHighways) {
-        if (mainRoute == null || mainRoute.pts == null || mainRoute.pts.length < 4 || mainRoute.offline) return mainRoute;
-        double startLat = mainRoute.pts[0], startLon = mainRoute.pts[1];
-        double snapM = approxDist(lat1, lon1, startLat, startLon);
-        if (snapM <= 200) return mainRoute;
-        OfflineMap fm = LiveMapView.fileMap;
-        if (fm == null || !fm.contains(lat1, lon1) || !fm.contains(startLat, startLon)) return mainRoute;
-        OfflineMap.RawRoute leg = fm.routeOffline(lat1, lon1, startLat, startLon, avoidTolls, avoidHighways);
-        if (leg == null || leg.hops.isEmpty()) return mainRoute;
-        Route feeder = fromOffline(leg, startLat, startLon, "");
-        if (feeder == null || feeder.pts == null || feeder.pts.length < 4) return mainRoute;
-        if (approxDist(lat1, lon1, feeder.pts[0], feeder.pts[1]) >= snapM * 0.65) return mainRoute;
-        double endGapM = approxDist(feeder.pts[feeder.pts.length - 2], feeder.pts[feeder.pts.length - 1], startLat, startLon);
-        if (endGapM > Math.max(250.0, snapM * 0.5)) return mainRoute;
-
-        int fVerts = feeder.pts.length / 2;
-        int mVerts = mainRoute.pts.length / 2;
-        boolean skipDup = endGapM < 5.0;
-        int mStart = skipDup ? 1 : 0;
-        int mShift = fVerts - mStart;
-        int totalVerts = fVerts + (mVerts - mStart);
-
-        Route merged = new Route();
-        merged.pts = new double[totalVerts * 2];
-        System.arraycopy(feeder.pts, 0, merged.pts, 0, fVerts * 2);
-        System.arraycopy(mainRoute.pts, mStart * 2, merged.pts, fVerts * 2, (mVerts - mStart) * 2);
-
-        merged.cumDistM = new double[totalVerts];
-        merged.cumDistM[0] = 0;
-        for (int i = 1; i < totalVerts; i++) {
-            merged.cumDistM[i] = merged.cumDistM[i - 1]
-                    + approxDist(merged.pts[(i - 1) * 2], merged.pts[(i - 1) * 2 + 1], merged.pts[i * 2], merged.pts[i * 2 + 1]);
-        }
-
-        if (feeder.segMaxSpeedKmh != null || mainRoute.segMaxSpeedKmh != null) {
-            short[] sp = new short[totalVerts - 1];
-            if (feeder.segMaxSpeedKmh != null) {
-                int fn = Math.min(fVerts - 1, feeder.segMaxSpeedKmh.length);
-                System.arraycopy(feeder.segMaxSpeedKmh, 0, sp, 0, fn);
-            }
-            if (mainRoute.segMaxSpeedKmh != null) {
-                for (int i = fVerts; i < totalVerts - 1; i++) {
-                    int mi = i - mShift;
-                    if (mi >= 0 && mi < mainRoute.segMaxSpeedKmh.length) sp[i] = mainRoute.segMaxSpeedKmh[mi];
-                }
-            }
-            merged.segMaxSpeedKmh = sp;
-        }
-
-        List<Integer> stepPts = new ArrayList<Integer>();
-        int fLast = Math.max(0, feeder.steps.size() - 1);
-        for (int i = 0; i < fLast; i++) {
-            merged.steps.add(feeder.steps.get(i));
-            stepPts.add(feeder.stepPtIdx != null && i < feeder.stepPtIdx.length ? feeder.stepPtIdx[i] : 0);
-        }
-        int mFirst = mainRoute.steps.size() > 1 ? 1 : 0;
-        for (int i = mFirst; i < mainRoute.steps.size(); i++) {
-            merged.steps.add(mainRoute.steps.get(i));
-            int pi = mainRoute.stepPtIdx != null && i < mainRoute.stepPtIdx.length ? mainRoute.stepPtIdx[i] : mStart;
-            int shifted = Math.max(fVerts - 1, Math.min(totalVerts - 1, pi + mShift));
-            stepPts.add(shifted);
-        }
-        if (merged.steps.isEmpty()) return mainRoute;
-        merged.stepPtIdx = new int[merged.steps.size()];
-        for (int i = 0; i < merged.steps.size(); i++) merged.stepPtIdx[i] = stepPts.get(i);
-        if (fLast > 0 && fLast < merged.steps.size()) {
-            Step bridge = merged.steps.get(fLast - 1);
-            int p0 = merged.stepPtIdx[fLast - 1];
-            int p1 = merged.stepPtIdx[fLast];
-            bridge.distM = Math.max(0, merged.cumDistM[p1] - merged.cumDistM[p0]);
-            bridge.durS = feeder.totalDistM > 1 ? feeder.totalDurS * (bridge.distM / feeder.totalDistM) : bridge.durS;
-        }
-
-        merged.totalDistM = merged.cumDistM[totalVerts - 1];
-        merged.totalDurS = feeder.totalDurS + mainRoute.totalDurS;
-        merged.trafficDelayS = mainRoute.trafficDelayS;
-        merged.destName = mainRoute.destName;
-        merged.destLat = mainRoute.destLat;
-        merged.destLon = mainRoute.destLon;
-        merged.offline = false;
-        merged.source = mainRoute.source;
-        merged.waypoints.addAll(mainRoute.waypoints);
-        merged.incidents.addAll(mainRoute.incidents);
-        merged.cameras.addAll(mainRoute.cameras);
-        return merged;
     }
 
     /** Convierte una ruta A* sin conexión en pasos de navegación compatibles con HUD y voz TTS. */
@@ -2266,6 +2183,7 @@ public class Nav {
         final Route r = active;
         if (r == null || l == null || r.pts == null || r.pts.length < 4) return;
         double lat = l.getLatitude(), lon = l.getLongitude();
+        if (l.hasBearing() && l.hasSpeed() && l.getSpeed() > 1.2f) startHeadingDeg = l.getBearing();
         int nPts = r.pts.length / 2;
 
         // buscar segmento más cercano primero en una ventana local alrededor de curPtIdx
@@ -2438,10 +2356,7 @@ public class Nav {
                         if (gen != routeGen || active == null) return;
                         rerouting = false;
                         Route nr = routes != null && !routes.isEmpty() ? routes.get(0) : null;
-                        double newSnapM = nr != null && nr.pts != null && nr.pts.length >= 4
-                                ? closestOnRange(nr.pts, curLat, curLon, 0, nr.pts.length / 2 - 2)[0]
-                                : Double.MAX_VALUE;
-                        if (nr != null && (newSnapM <= 80 || newSnapM < curCross * 0.75)) {
+                        if (nr != null) {
                             activate(c, nr);
                             speakRaw(c, I18n.t("Route recalculated"));
                         } else {
