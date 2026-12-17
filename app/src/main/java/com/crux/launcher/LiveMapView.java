@@ -20,6 +20,7 @@ import android.view.View;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 
@@ -119,17 +120,29 @@ public class LiveMapView extends View {
             return;
         }
         if (fileMap != null && fileMap.id.equals(p)) return;
-        if (fileMap != null) fileMap.close();
-        mem.evictAll();   // otro archivo: lo ya dibujado no sirve
-        labelMem.evictAll();
-        fileMap = null;
+        if (fileMap != null) {
+            fileMap.close();
+            fileMap = null;
+            mem.evictAll();
+            labelMem.evictAll();
+        }
+        // 2.53: keep cached online tiles intact if opening .map fails (missing permission / unmounted USB),
+        // otherwise fileRetry's 10s retries clear the cache repeatedly and flash the map.
         try {
-            fileMap = Canal.PLAY && Store.isContent(p) ? OfflineMap.open(android.net.Uri.parse(p)) : OfflineMap.open(new File(p));
+            OfflineMap m = Canal.PLAY && Store.isContent(p) ? OfflineMap.open(android.net.Uri.parse(p)) : OfflineMap.open(new File(p));
+            dropFileTiles();
+            fileMap = m;
             fileErr = null;
         } catch (Throwable e) {
             fileErr = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
             fileRetry(c);
         }
+    }
+
+    /** Evicts only offline .map tiles from memory, preserving online tiles. */
+    private static void dropFileTiles() {
+        for (Long k : mem.snapshot().keySet()) if (((int) (k >>> 61) & 3) == L_FILE) mem.remove(k);
+        labelMem.evictAll();
     }
 
     // ── «Explorar» (2.35) ──
@@ -167,12 +180,42 @@ public class LiveMapView extends View {
     // compartida entre vistas: al reconstruir el inicio (cambiar un ajuste) no se vuelve a dibujar todo
     // 2.43: ~20 MB como siempre; si la app tiene mucha memoria (pantallas densas, donde cada tesela del archivo pesa
     // hasta 4 veces más), hasta 40 MB: la vista inclinada muestra más teselas a la vez
-    private static final LruCache<Long, Bitmap> mem = new LruCache<Long, Bitmap>(memBytes()) {
+    static final LruCache<Long, Bitmap> mem = new LruCache<Long, Bitmap>(memBytes()) {
         @Override protected int sizeOf(Long k, Bitmap b) { return b.getRowBytes() * b.getHeight(); }
+        @Override protected void entryRemoved(boolean evicted, Long k, Bitmap old, Bitmap now) {
+            if (evicted && now == null) synchronized (dropped) { if (dropped.size() > 600) dropped.clear(); dropped.put(k, SystemClock.uptimeMillis()); }
+        }
     };
+    private static final HashMap<Long, Long> dropped = new HashMap<Long, Long>();
+    static int thrash;
+    private static void back(long k) {
+        synchronized (dropped) {
+            Long at = dropped.remove(k);
+            if (at != null && SystemClock.uptimeMillis() - at < 15000) thrash++;
+        }
+    }
     private static int memBytes() {
         long max = Runtime.getRuntime().maxMemory();
+        if (android.os.Build.VERSION.SDK_INT >= 26 && max >= 190L * 1024 * 1024) return (max >= 250L * 1024 * 1024 ? 96 : 64) * 1024 * 1024;
         return (int) Math.max(20L * 1024 * 1024, Math.min(40L * 1024 * 1024, max / 8));
+    }
+    boolean soft;
+    private static final int SOFT_MS = 260;
+    private final HashMap<Long, Long> born = new HashMap<Long, Long>();
+
+    private void arrived(long k) {
+        if (!soft) return;
+        if (born.size() > 400) born.clear();
+        born.put(k, SystemClock.uptimeMillis());
+    }
+
+    private float shown(long k, long now) {
+        if (!soft || born.isEmpty()) return 1f;
+        Long at = born.get(k);
+        if (at == null) return 1f;
+        float f = (now - at) / (float) SOFT_MS;
+        if (f >= 1f) { born.remove(k); return 1f; }
+        return Math.max(0f, f);
     }
     private final HashSet<Long> pending = new HashSet<Long>();
     private final HashSet<Long> failed = new HashSet<Long>();
@@ -495,7 +538,7 @@ public class LiveMapView extends View {
                 bottom = Math.min(bottom, fB - rad + (float) Math.sqrt(Math.max(0, rad * rad - k * k)));
             }
         }
-        float w = getWidth(), cx = focusOn ? (fL + fR) / 2f : leftInset + (w - leftInset - rightInset) / 2f;
+        float w = getWidth(), cx = focusOn ? (fL + fR) / 2f : midX(w);
         float mid = focusOn ? (fT + fB) / 2f : h / 2f;
         if (!bottomBlock.isEmpty() && bottomBlock.top > mid && bottomBlock.left < cx + 60 * s && bottomBlock.right > cx - 60 * s)
             bottom = Math.min(bottom, bottomBlock.top - 6 * s);
@@ -521,7 +564,7 @@ public class LiveMapView extends View {
         roadR.setEmpty();
         String n = RoadName.current();
         if (n == null) return;
-        float l = leftInset + 8 * s, r = w - rightInset - 8 * s;
+        float l = leftInset + padL + 8 * s, r = w - rightInset - padR - 8 * s;
         float bottom = roadBottom(h), top = 6 * s;
         if (focusOn) { l = Math.max(l, fL + 6 * s); r = Math.min(r, fR - 6 * s); top = fT + 6 * s; }
         float padX = 12 * s, ph = ROAD_PH;
@@ -535,7 +578,7 @@ public class LiveMapView extends View {
             float in = Math.max(holeInset(py), holeInset(py + ph));
             l = Math.max(l, fL + in + 4 * s); r = Math.min(r, fR - in - 4 * s);
         }
-        float maxW = Math.min(r - l, Math.min(380 * s, (w - leftInset - rightInset) * 0.7f));
+        float maxW = Math.min(r - l, Math.min(380 * s, (w - leftInset - rightInset - padL - padR) * 0.7f));
         if (maxW < 90 * s) return;
         roadTxt.setTextSize(14 * s);
         String t = android.text.TextUtils.ellipsize(n, new android.text.TextPaint(roadTxt), maxW - 2 * padX, android.text.TextUtils.TruncateAt.END).toString();
@@ -578,7 +621,7 @@ public class LiveMapView extends View {
                                 float vL, float vT, float vR, float vB, float w, float h, long now) {
         CrossNames.Label[] ls = CrossNames.labels();
         if (ls.length == 0) return;
-        float l = Math.max(vL, leftInset) + 6 * s, r = Math.min(vR, w - rightInset) - 6 * s;
+        float l = Math.max(vL, leftInset + padL) + 6 * s, r = Math.min(vR, w - rightInset - padR) - 6 * s;
         float top = vT + (tilted ? (vB - vT) * 0.16f : 6 * s);
         // 2.50 r3: el panel de abajo tal como está ahora (coverB); ctlBottom es el lugar de los botones de «Explorar»
         float bottom = Math.min(vB, h - coverB) - 6 * s;
@@ -691,6 +734,28 @@ public class LiveMapView extends View {
         rightInset = px;
         buildCorners(getWidth(), getHeight());
         invalidate();
+    }
+
+    private float padL, padR, padB;
+
+    void setPads(float l, float r, float b) {
+        l = Math.max(0, l); r = Math.max(0, r); b = Math.max(0, b);
+        if (l == padL && r == padR && b == padB) return;
+        padL = l; padR = r; padB = b;
+        invalidate();
+    }
+
+    private float midX(float w) {
+        float l = leftInset + padL, r = rightInset + padR;
+        return l + (w - l - r) / 2f;
+    }
+
+    int drawSeq;
+    private boolean snapping;
+
+    void snapshot(Canvas c) {
+        snapping = true;
+        try { onDraw(c); } finally { snapping = false; }
     }
 
     private File tileFile(int pv, int layer, int z, int x, int y) {
@@ -807,6 +872,7 @@ public class LiveMapView extends View {
                 + "\nNombre de la calle: " + (roadLabel ? RoadName.info() : "apagado")
                 + "\nCalles que cruzan: " + (crossLabels ? CrossNames.lastInfo : "apagado")
                 + "\nVista: " + (tilt3d ? "3D" : "2D") + " · teselas en el último cuadro: " + lastTiles
+                + "\nMemoria del mapa: " + (mem.size() >> 20) + " de " + (mem.maxSize() >> 20) + " MB · repetidas: " + thrash
                 + fps(0, "2D") + fps(1, "3D")
                 + (screenLabels && lblFrames > 0 ? "\nNombres al derecho: " + (Math.round(10.0 * lblMs / lblFrames) / 10.0) + " ms por cuadro" : "")
                 + "\nTeselas descargadas: " + okCount + " · en caché: " + cached
@@ -1206,7 +1272,7 @@ public class LiveMapView extends View {
     private void zoomAt(int dz, float px, float py) {
         int nz = Math.max(MINZ, Math.min(maxZoom(), zoom + dz));
         if (nz == zoom) return;
-        float cx = focusOn ? (fL + fR) / 2f : leftInset + (getWidth() - leftInset - rightInset) / 2f, cy = focusOn ? (fT + fB) / 2f : getHeight() / 2f;
+        float cx = focusOn ? (fL + fR) / 2f : midX(getWidth()), cy = focusOn ? (fT + fB) / 2f : getHeight() / 2f;
         double k0 = 256 * s * (double) (1 << zoom), k1 = 256 * s * (double) (1 << nz);
         double wxp = eX + (px - cx) / k0, wyp = eY + (py - cy) / k0;
         eX = wxp - (px - cx) / k1; eY = wyp - (py - cy) / k1;
@@ -1370,12 +1436,13 @@ public class LiveMapView extends View {
         if (bd) c.drawRect(0, 0, w, h, back);
         else c.drawColor(MapStyle.background(Main.MAP_LIGHT));
         long now = SystemClock.uptimeMillis();
-        if (lastDrawAt > 0 && now - lastDrawAt < 250) {   // cuadro seguido del anterior: cuenta para la fluidez
+        if (!snapping) drawSeq++;
+        if (!snapping && lastDrawAt > 0 && now - lastDrawAt < 250) {   // cuadro seguido del anterior: cuenta para la fluidez
             int k = viewTilt ? 1 : 0;
             fpsMs[k] += now - lastDrawAt; fpsN[k]++;
             if (fpsN[k] > 600) { fpsMs[k] /= 2; fpsN[k] /= 2; }
         }
-        lastDrawAt = now;
+        if (!snapping) lastDrawAt = now;
         boolean moving = step(now);
         final boolean ex = exploring;
         if (ex) { zv = zFrom = zoom; fadeLv = -1; backing = false; }   // explorando, el zoom cambia de golpe como siempre
@@ -1420,7 +1487,8 @@ public class LiveMapView extends View {
             float ts = 256 * s * (float) Math.pow(2, zv - lv);   // tamaño de tesela en pantalla
             boolean rot = !ex && headingUp && !Float.isNaN(dBr);   // explorando: norte arriba
             float mapBr = rot ? dBr + backBr * bk : 0;             // al volver al carro, el giro también se desliza
-            float cx = leftInset + (w - leftInset - rightInset) / 2f, cy = ex ? h / 2f : Nav.active != null ? (rot ? h * 0.54f : h * 0.50f) : h * 0.42f;
+            float hb = h - padB;
+            float cx = midX(w), cy = ex ? h / 2f : Nav.active != null ? (rot ? hb * 0.54f : hb * 0.50f) : hb * (padB > 0 ? 0.56f : 0.42f);
             if (focusOn) {
                 float fh = fB - fT;
                 cx = (fL + fR) / 2f;
@@ -1515,7 +1583,17 @@ public class LiveMapView extends View {
                         tile.setFilterBitmap(rot || tilted || b.getWidth() != dst.width());
                         Paint tp = tile;
                         if (toned) { tileTone.setAlpha(tile.getAlpha()); tileTone.setFilterBitmap(tile.isFilterBitmap()); tp = tileTone; }
-                        c.drawBitmap(b, null, dst, tp);
+                        float in = shown(key(fromFile ? L_FILE : L_BASE, fromFile ? 0 : provider, lv, wx, ty), now);
+                        if (in < 1f) {
+                            boolean fl = tp.isFilterBitmap();
+                            drawFallback(c, fm, lv, wx, ty, left, top, ts, zv > zoom);
+                            int al = tp.getAlpha();
+                            tp.setFilterBitmap(fl);
+                            tp.setAlpha(Math.round(al * in));
+                            c.drawBitmap(b, null, dst, tp);
+                            tp.setAlpha(al);
+                            fading = true;
+                        } else c.drawBitmap(b, null, dst, tp);
                         if (trTpl != null && lv >= 11) {
                             Bitmap tr = getTraffic(lv, wx, ty, trPv, ask);
                             if (tr != null) c.drawBitmap(tr, null, dst, tile);
@@ -1525,7 +1603,7 @@ public class LiveMapView extends View {
                             Bitmap l = get(lv, wx, ty, L_LABELS, ask);
                             if (l != null) c.drawBitmap(l, null, dst, toned ? tileTone : tile);
                         }
-                    } else if (!drawFallback(c, fm, lv, wx, ty, left, top, ts, zv > zoom)) {
+                    } else if (!drawFallback(c, fm, lv, wx, ty, left, top, ts, zv > zoom) && !soft) {
                         c.drawLine(dst.left, dst.top, dst.right, dst.top, grid);
                         c.drawLine(dst.left, dst.top, dst.left, dst.bottom, grid);
                     }
@@ -1589,6 +1667,7 @@ public class LiveMapView extends View {
             c.drawPath(corners, corner);
         }
         drawButtons(c, w, h);
+        if (snapping) return;
         if (moving || zooming || fading || backing || (carLow && !ex && lowMoving) || tiltMoving) postInvalidateDelayed(FRAME_MS);
     }
 
@@ -2317,6 +2396,7 @@ public class LiveMapView extends View {
         if (b != null || !ask) return b;
         synchronized (queue) {
             if (!pending.contains(k) && !failed.contains(k)) {
+                back(k);
                 pending.add(k);
                 queue.addFirst(k);
                 // explorando se piden muchas teselas seguidas: las más viejas (ya fuera de la vista) se descartan
@@ -2426,7 +2506,7 @@ public class LiveMapView extends View {
                                         final long fk0 = k;
                                         ui.post(new Runnable() { public void run() {
                                             synchronized (queue) { pending.remove(fk0); }
-                                            mem.put(fk0, ab); invalidate();
+                                            mem.put(fk0, ab); arrived(fk0); invalidate();
                                         }});
                                         continue;
                                     }
@@ -2461,7 +2541,7 @@ public class LiveMapView extends View {
                 ui.post(new Runnable() {
                     public void run() {
                         synchronized (queue) { pending.remove(fk); }
-                        if (fb != null) { mem.put(fk, fb); invalidate(); }
+                        if (fb != null) { mem.put(fk, fb); arrived(fk); invalidate(); }
                         else retryLater(fk);
                     }
                 });

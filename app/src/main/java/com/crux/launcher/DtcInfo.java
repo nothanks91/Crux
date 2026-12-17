@@ -211,7 +211,7 @@ public class DtcInfo {
         // El VIN identifica el auto de forma única: solo se envía si el usuario lo activa en ⚙ → Inteligencia artificial.
         boolean sendVin = Obd.prefs(c).getBoolean("obd_ai_vin", false);
         StringBuilder live = new StringBuilder();
-        for (Obd.Sensor s : Obd.ALL) if (s.has()) live.append(I18n.t(s.label)).append(' ').append(s.text()).append(' ').append(s.unit).append("; ");
+        for (Obd.Sensor s : Obd.ALL) if (s.has()) live.append(I18n.t(s.label)).append(' ').append(s.full()).append("; ");
         return "Vehículo: " + (vehicle.length() > 0 ? vehicle : "no indicado") + (sendVin && Obd.vin != null ? " (VIN " + Obd.vin + ")" : "") + "\n"
             + "Código de falla OBD-II: " + code + (Obd.pending.contains(code) && !Obd.dtcs.contains(code) ? " (pendiente, aún no confirmado)" : "") + "\n"
             + "Descripción genérica: " + (e.en != null ? e.en : e.es != null ? e.es : "desconocida (" + system(code) + ")") + "\n"
@@ -237,7 +237,7 @@ public class DtcInfo {
         background(cb, new Job() { public String run() throws Exception {
             String vehicle = Obd.prefs(c).getString("obd_vehicle", "").trim();
             StringBuilder live = new StringBuilder();
-            for (Obd.Sensor s : Obd.ALL) if (s.has()) live.append(I18n.t(s.label)).append(' ').append(s.text()).append(' ').append(s.unit).append("; ");
+            for (Obd.Sensor s : Obd.ALL) if (s.has()) live.append(I18n.t(s.label)).append(' ').append(s.full()).append("; ");
             String user = "Vehículo: " + (vehicle.length() > 0 ? vehicle : "no indicado") + "\n"
                 + "Alerta del monitor: " + title + "\n"
                 + "Datos del motor ahora: " + live + "\n"

@@ -510,12 +510,15 @@ final class LinkServer {
         }});
     }
 
+    private final Object viewLock = new Object();
+
     private void sendView() {
         final OutputStream o = out;
         if (o == null || state != CONNECTED) return;
-        final boolean on = showing;
-        thread("StradaLinkView", new Runnable() { public void run() {
-            try { Link.write(o, Link.VIEW, new byte[]{(byte) (on ? 1 : 0)}); } catch (Throwable ignored) { }
+        thread("CruxLinkView", new Runnable() { public void run() {
+            synchronized (viewLock) {
+                try { Link.write(o, Link.VIEW, new byte[]{(byte) (showing ? 1 : 0)}); } catch (Throwable ignored) { }
+            }
         }});
     }
 

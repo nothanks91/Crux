@@ -1549,7 +1549,7 @@ This device has no Bluetooth	此设备没有蓝牙
 Couldn't connect	无法连接
 Engine overheating: {}	发动机过热：{}
 Coolant high: {}	冷却液温度高：{}
-Coolant rising fast: {} °C	冷却液温度快速上升：{} °C
+Coolant rising fast: {}	冷却液温度快速上升：{}
 Voltage high: {}	电压过高：{}
 Voltage low: {}	电压过低：{}
 RPM very high: {}	转速过高：{}
@@ -2361,3 +2361,69 @@ Companion app not installed	æœªå®‰è£…ä¼´ä¾£å¼•æ“Žåº�
 Requires Android 5.0+	éœ€è¦� Android 5.0+
 Not downloaded	æœªä¸‹è½½
 Enable Tier 2 neural detector	å�¯ç”¨äºŒçº§ç¥žç»�ç½‘ç»œæ£€æµ‹å™¨
+Instant consumption	瞬时油耗
+Average consumption	平均油耗
+Fuel level	油量
+Engine data in the top bar	顶栏显示发动机数据
+Engine data at the top	发动机数据显示在顶部
+Engine data hidden	已隐藏发动机数据
+On screen	屏幕显示
+Up to 4 live engine readings at the top, in any theme	在任意主题顶部显示最多 4 项实时发动机数据
+For the scanner data, charts and alerts	用于扫描仪数据、图表和警报
+Automatic: like the rest of Crux	自动：与 Crux 其他部分一致
+Metric	公制
+US	美制
+UK	英制
+Waiting for scanner data	正在等待扫描仪数据
+In the top bar of any theme. Tap them to open the vehicle panel	显示在任意主题的顶栏。点按可打开车辆面板
+Button in the bar	顶栏按钮
+Next to Wi-Fi: tap it to show or hide the data; hold it to come here	位于 Wi-Fi 旁边：点按可显示或隐藏数据；长按可进入此页
+Readings (up to 4)	数据（最多 4 项）
+Position {}	第 {} 位
+There are already {}: remove one to pick this	已选 {} 项：请先移除一项再选择此项
+They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds	按你选择的顺序显示。如果屏幕放不下全部，会每隔几秒轮流显示
+Reset average consumption	重置平均油耗
+It also starts from zero on its own when you start the car after it was off for more than 30 minutes	如果车辆熄火超过 30 分钟，再次启动时也会自动从零开始
+Average consumption reset	平均油耗已重置
+Reset the scanner when connecting	连接时重置扫描仪
+Your scanner disconnected when reset: Crux connects without resetting it. Turn it on to try again	你的扫描仪在重置时会断开：Crux 现在不重置直接连接。开启可再次尝试
+The usual. Turn it off if your scanner keeps connecting and disconnecting	常规设置。如果扫描仪不停地连接又断开，请关闭
+Zoom in	放大
+Zoom out	缩小
+Previous	上一首
+Show the panel	显示面板
+Hide the panel	隐藏面板
+Move the panel to the other side	把面板移到另一侧
+You can also swipe it to the other side	也可以用手指把它滑到另一侧
+Live glass	实时玻璃
+The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow	地图在玻璃后面逐帧模糊。如果屏幕运行缓慢，请关闭
+With {}, the map fills the whole screen	使用 {} 时，地图占满整个屏幕
+The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。在 Android 9 或更高版本上，还可以在地图位置显示 Waze、Google 地图或其他应用。
+Home screen map	主屏幕地图
+Crux map	Crux 地图
+Which map is shown	显示哪个地图
+The Crux map or an app like Waze or Google Maps, which opens by itself at startup	Crux 地图，或 Waze、Google Maps 等开机后自动打开的应用
+Showing another app here needs Android 9 or newer	显示其他应用需要 Android 9 或更高版本
+Free-form windows are turned off	自由窗口尚未开启
+Tap to see how	点按查看方法
+To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the Crux map stays.	要在地图位置显示其他应用，Android 必须允许自由窗口。只需开启一次：\n\n1. 在车机设置 → 关于中，连续点按“版本号”7 次。\n2. 返回并进入“开发者选项”。\n3. 开启“启用可自由调整的窗口”（或“悬浮窗口”）。\n4. 关闭并重新启动车机。\n\n有些车机没有此选项：那里会保留 Crux 地图。
+Developer options	开发者选项
+Try anyway	仍然尝试
+Button to switch maps	切换地图按钮
+Tap it to switch between our map and the app, drag it to move it, hold it to choose another app	点按在我们的地图和应用之间切换，拖动可移动，长按可选择其他应用
+Reset its position	重置位置
+The app opened in full screen. Close it in Recents and try again from Crux	应用以全屏方式打开了。请在最近任务中关闭它，然后从 Crux 重试
+To be able to move and hide it, close the map app in Recents and open it again from Crux	要移动和隐藏它，请在最近任务中关闭地图应用，然后从 Crux 重新打开
+Which map to show	显示哪个地图
+Crux's built-in map or an app like Waze or Google Maps, which opens automatically at startup	Crux 地图，或 Waze、Google Maps 等开机后自动打开的应用
+Another app requires Android 9 or newer	显示其他应用需要 Android 9 或更高版本
+Freeform windows need to be enabled	自由窗口尚未开启
+To show another app in place of the map, Android needs freeform windows enabled. Enable it once:\n\n1. In system Settings → About, tap "Build number" 7 times.\n2. Go back and open "Developer options".\n3. Enable "Enable freeform windows" (or "Floating windows").\n4. Turn the screen off and back on.\n\nSome head units don't have this option and will keep using the Crux map.	要在地图位置显示其他应用，Android 必须允许自由窗口。只需开启一次：\n\n1. 在车机设置 → 关于中，连续点按“版本号”7 次。\n2. 返回并进入“开发者选项”。\n3. 开启“启用可自由调整的窗口”（或“悬浮窗口”）。\n4. 关闭并重新启动车机。\n\n有些车机没有此选项：那里会保留 Crux 地图。
+Map switch button	切换地图按钮
+Tap to switch between the Crux map and the app, drag to move it, long-press to choose another	点按在我们的地图和应用之间切换，拖动可移动，长按可选择其他应用
+Reset position	重置位置
+The app opened fullscreen. Close it from Recents and try again from Crux	应用以全屏方式打开了。请在最近任务中关闭它，然后从 Crux 重试
+To move and hide it, close the map app from Recents and reopen it from Crux	要移动和隐藏它，请在最近任务中关闭地图应用，然后从 Crux 重新打开
+Trip avg	平均油耗
+Instant fuel	瞬时油耗
+Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。在 Android 9 或更高版本上，还可以在地图位置显示 Waze、Google 地图或其他应用。

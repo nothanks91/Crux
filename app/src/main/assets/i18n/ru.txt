@@ -1473,7 +1473,7 @@ This device has no Bluetooth	В этом устройстве нет Bluetooth
 Couldn't connect	Не удалось подключиться
 Engine overheating: {}	Перегрев двигателя: {}
 Coolant high: {}	Высокая температура охлаждающей жидкости: {}
-Coolant rising fast: {} °C	Охлаждающая жидкость быстро нагревается: {} °C
+Coolant rising fast: {}	Охлаждающая жидкость быстро нагревается: {}
 Voltage high: {}	Высокое напряжение: {}
 Voltage low: {}	Низкое напряжение: {}
 RPM very high: {}	Очень высокие обороты: {}
@@ -2361,3 +2361,69 @@ Companion app not installed	ÐŸÑ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ-Ð´Ð²Ð
 Requires Android 5.0+	Ð¢Ñ€ÐµÐ±ÑƒÐµÑ‚Ñ�Ñ� Android 5.0+
 Not downloaded	Ð�Ðµ Ð·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½Ð¾
 Enable Tier 2 neural detector	Ð’ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ Ð½ÐµÐ¹Ñ€Ð¾Ñ�ÐµÑ‚ÑŒ ÑƒÑ€Ð¾Ð²Ð½Ñ� 2
+Instant consumption	Мгновенный расход
+Average consumption	Средний расход
+Fuel level	Уровень топлива
+Engine data in the top bar	Данные двигателя на панели
+Engine data at the top	Данные двигателя вверху
+Engine data hidden	Данные двигателя скрыты
+On screen	На экране
+Up to 4 live engine readings at the top, in any theme	До 4 данных двигателя в реальном времени вверху, в любой теме
+For the scanner data, charts and alerts	Для данных сканера, графиков и предупреждений
+Automatic: like the rest of Crux	Автоматически: как во всём Crux
+Metric	Метрические
+US	США
+UK	Великобритания
+Waiting for scanner data	Ожидание данных сканера
+In the top bar of any theme. Tap them to open the vehicle panel	На верхней панели любой темы. Нажмите, чтобы открыть панель автомобиля
+Button in the bar	Кнопка на панели
+Next to Wi-Fi: tap it to show or hide the data; hold it to come here	Рядом с Wi-Fi: нажмите, чтобы показать или скрыть данные; удерживайте, чтобы открыть эту страницу
+Readings (up to 4)	Данные (до 4)
+Position {}	Место {}
+There are already {}: remove one to pick this	Уже выбрано {}: уберите один, чтобы выбрать этот
+They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds	Показываются в порядке выбора. Если на вашем экране не помещаются все сразу, они сменяют друг друга каждые несколько секунд
+Reset average consumption	Сбросить средний расход
+It also starts from zero on its own when you start the car after it was off for more than 30 minutes	Также сам начинается с нуля при запуске, если машина была выключена больше 30 минут
+Average consumption reset	Средний расход сброшен
+Reset the scanner when connecting	Перезапускать сканер при подключении
+Your scanner disconnected when reset: Crux connects without resetting it. Turn it on to try again	Ваш сканер отключался при перезапуске: Crux подключается без перезапуска. Включите, чтобы попробовать снова
+The usual. Turn it off if your scanner keeps connecting and disconnecting	Обычный режим. Выключите, если сканер постоянно подключается и отключается
+Zoom in	Приблизить
+Zoom out	Отдалить
+Previous	Предыдущий
+Show the panel	Показать панель
+Hide the panel	Скрыть панель
+Move the panel to the other side	Перенести панель на другую сторону
+You can also swipe it to the other side	Можно и смахнуть её пальцем на другую сторону
+Live glass	Живое стекло
+The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow	Карта размывается кадр за кадром за стеклом. Отключите, если экран работает медленно
+With {}, the map fills the whole screen	В теме {} карта занимает весь экран
+The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.	Карта на весь экран, а поверх неё жидкое стекло. Большая панель с пятью вкладками: плеер с крупной обложкой и волнистой шкалой времени, обслуживание, погода, двенадцать ярлыков приложений и скорость с данными двигателя. Смахните её на другую сторону или спрячьте, и всё перестроится. Внизу штриховой спидометр с ограничением скорости, а сбоку панель приложений с часами. На Android 9 и новее вместо карты можно показать Waze, Google Maps или другое приложение.
+Home screen map	Карта главного экрана
+Crux map	Карта Crux
+Which map is shown	Какая карта показывается
+The Crux map or an app like Waze or Google Maps, which opens by itself at startup	Карта Crux или приложение вроде Waze или Google Maps, которое само открывается при включении
+Showing another app here needs Android 9 or newer	Для другого приложения нужен Android 9 или новее
+Free-form windows are turned off	Свободные окна выключены
+Tap to see how	Нажмите, чтобы узнать как
+To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the Crux map stays.	Чтобы вместо карты показывалось другое приложение, Android должен разрешать свободные окна. Включается один раз:\n\n1. В настройках экрана → «Об устройстве» нажмите 7 раз на «Номер сборки».\n2. Вернитесь и откройте «Для разработчиков».\n3. Включите «Разрешить окна произвольной формы» (или «Плавающие окна»).\n4. Выключите и включите экран.\n\nНа некоторых экранах этой опции нет: там остаётся карта Crux.
+Developer options	Для разработчиков
+Try anyway	Всё равно попробовать
+Button to switch maps	Кнопка переключения карты
+Tap it to switch between our map and the app, drag it to move it, hold it to choose another app	Нажмите, чтобы переключаться между нашей картой и приложением, перетащите, чтобы переместить, удерживайте, чтобы выбрать другое
+Reset its position	Сбросить положение
+The app opened in full screen. Close it in Recents and try again from Crux	Приложение открылось на весь экран. Закройте его в «Недавних» и попробуйте снова из Crux
+To be able to move and hide it, close the map app in Recents and open it again from Crux	Чтобы его можно было перемещать и скрывать, закройте приложение карт в «Недавних» и снова откройте его из Crux
+Which map to show	Какая карта показывается
+Crux's built-in map or an app like Waze or Google Maps, which opens automatically at startup	Карта Crux или приложение вроде Waze или Google Maps, которое само открывается при включении
+Another app requires Android 9 or newer	Для другого приложения нужен Android 9 или новее
+Freeform windows need to be enabled	Свободные окна выключены
+To show another app in place of the map, Android needs freeform windows enabled. Enable it once:\n\n1. In system Settings → About, tap "Build number" 7 times.\n2. Go back and open "Developer options".\n3. Enable "Enable freeform windows" (or "Floating windows").\n4. Turn the screen off and back on.\n\nSome head units don't have this option and will keep using the Crux map.	Чтобы вместо карты показывалось другое приложение, Android должен разрешать свободные окна. Включается один раз:\n\n1. В настройках экрана → «Об устройстве» нажмите 7 раз на «Номер сборки».\n2. Вернитесь и откройте «Для разработчиков».\n3. Включите «Разрешить окна произвольной формы» (или «Плавающие окна»).\n4. Выключите и включите экран.\n\nНа некоторых экранах этой опции нет: там остаётся карта Crux.
+Map switch button	Кнопка переключения карты
+Tap to switch between the Crux map and the app, drag to move it, long-press to choose another	Нажмите, чтобы переключаться между нашей картой и приложением, перетащите, чтобы переместить, удерживайте, чтобы выбрать другое
+Reset position	Сбросить положение
+The app opened fullscreen. Close it from Recents and try again from Crux	Приложение открылось на весь экран. Закройте его в «Недавних» и попробуйте снова из Crux
+To move and hide it, close the map app from Recents and reopen it from Crux	Чтобы его можно было перемещать и скрывать, закройте приложение карт в «Недавних» и снова откройте его из Crux
+Trip avg	Средний расход
+Instant fuel	Мгновенный расход
+Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Карта на весь экран, а поверх неё жидкое стекло. Большая панель с пятью вкладками: плеер с крупной обложкой и волнистой шкалой времени, обслуживание, погода, двенадцать ярлыков приложений и скорость с данными двигателя. Смахните её на другую сторону или спрячьте, и всё перестроится. Внизу штриховой спидометр с ограничением скорости, а сбоку панель приложений с часами. На Android 9 и новее вместо карты можно показать Waze, Google Maps или другое приложение.

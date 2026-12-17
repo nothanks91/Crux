@@ -69,9 +69,10 @@ public class ObdChart extends View implements Obd.Listener {
 
     int color(int level) { return level == Obd.CRIT ? ObdActivity.DANGER : level == Obd.WARN ? ObdActivity.AMBER : Main.RED; }
 
+    /** v already in active display unit (2.52 #115: °F, mph, psi, mpg/km/L). */
     String fmt(float v) {
-        float span = s.max - s.min;
-        return span <= 20 || "V".equals(s.unit) || s.oneDecimal || s.pid == -2 || s.pid == -3 ? String.format(I18n.num, "%.1f", v) : I18n.integer(Math.round(v));
+        float span = Math.abs(s.disp(s.max) - s.disp(s.min));
+        return span <= 20 || s.decimals() ? String.format(I18n.num, "%.1f", v) : I18n.integer(Math.round(v));
     }
 
     /** Paso «redondo» de la grilla (1, 2, 2,5 o 5 × 10^n) para unas 4 divisiones. */
@@ -88,6 +89,10 @@ public class ObdChart extends View implements Obd.Listener {
         c.drawRoundRect(r, px(16), px(16), bg);
         long now = System.currentTimeMillis();
         int n = s.since(now - win, vs, ts);
+        for (int i = 0; i < n; i++) vs[i] = s.disp(vs[i]);
+        float sMin = Math.min(s.disp(s.min), s.disp(s.max)), sMax = Math.max(s.disp(s.min), s.disp(s.max));
+        float hi1 = s.disp(s.hi1), hi2 = s.disp(s.hi2), lo1 = s.disp(s.lo1), lo2 = s.disp(s.lo2);
+        String unit = s.dunit();
         boolean small = h < px(230);
 
         // ── encabezado: nombre, valor actual y estadísticas del período ──
@@ -97,7 +102,7 @@ public class ObdChart extends View implements Obd.Listener {
         txt.setTextAlign(Paint.Align.LEFT);
         float min = Float.MAX_VALUE, max = -Float.MAX_VALUE, sum = 0;
         for (int i = 0; i < n; i++) { min = Math.min(min, vs[i]); max = Math.max(max, vs[i]); sum += vs[i]; }
-        String val = s.has() ? fmt(s.value) : "—";
+        String val = s.has() ? fmt(s.disp(s.value)) : "—";
         float headH;
         if (small) {
             txt.setTextSize(px(15)); txt.setColor(Main.SOFT);
@@ -107,7 +112,7 @@ public class ObdChart extends View implements Obd.Listener {
             c.drawText(val, pad + lw + px(12), pad + px(22), txt);
             float vw = txt.measureText(val);
             txt.setTypeface(Typeface.DEFAULT); txt.setTextSize(px(14)); txt.setColor(Main.MUTED);
-            c.drawText(s.unit, pad + lw + px(16) + vw, pad + px(22), txt);
+            c.drawText(unit, pad + lw + px(16) + vw, pad + px(22), txt);
             headH = px(40);
         } else {
             txt.setTextSize(px(16)); txt.setColor(Main.SOFT);
@@ -116,7 +121,7 @@ public class ObdChart extends View implements Obd.Listener {
             c.drawText(val, pad, pad + px(60), txt);
             float vw = txt.measureText(val);
             txt.setTypeface(Typeface.DEFAULT); txt.setTextSize(px(18)); txt.setColor(Main.MUTED);
-            c.drawText(s.unit, pad + vw + px(8), pad + px(60), txt);
+            c.drawText(unit, pad + vw + px(8), pad + px(60), txt);
             headH = px(84);
         }
         if (n > 0) {
@@ -138,28 +143,28 @@ public class ObdChart extends View implements Obd.Listener {
         float left = px(58), right = w - px(18), top = headH + px(12), bottom = h - px(30);
         if (bottom - top < px(30)) return;
         // escala: los datos del período con margen, sin hacer ruido de las variaciones mínimas
-        float lo = n > 0 ? min : s.min, hi = n > 0 ? max : s.max;
-        float minSpan = (s.max - s.min) * 0.08f;
+        float lo = n > 0 ? min : sMin, hi = n > 0 ? max : sMax;
+        float minSpan = (sMax - sMin) * 0.08f;
         if (hi - lo < minSpan) { float mid = (hi + lo) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
         float span = hi - lo;
         lo -= span * 0.12f; hi += span * 0.12f;
         // si un umbral está cerca, que se vea
-        for (float t : new float[]{s.hi1, s.hi2, s.lo1, s.lo2}) if (!Float.isNaN(t) && t > lo - span * 0.6f && t < hi + span * 0.6f) { lo = Math.min(lo, t - span * 0.05f); hi = Math.max(hi, t + span * 0.05f); }
+        for (float t : new float[]{hi1, hi2, lo1, lo2}) if (!Float.isNaN(t) && t > lo - span * 0.6f && t < hi + span * 0.6f) { lo = Math.min(lo, t - span * 0.05f); hi = Math.max(hi, t + span * 0.05f); }
         if (!Float.isNaN(s.abs1)) { lo = Math.min(lo, -s.abs1 * 1.1f); hi = Math.max(hi, s.abs1 * 1.1f); }
         final float flo = lo, fhi = hi, ftop = top, fbot = bottom;
         float plotH = bottom - top, plotW = right - left;
 
         // zonas de aviso (ámbar) y alerta (rojo)
         zone.setColor((ObdActivity.AMBER & 0x00FFFFFF) | 0x1C000000);
-        if (!Float.isNaN(s.hi1)) c.drawRect(left, yOf(Float.isNaN(s.hi2) ? fhi : Math.min(s.hi2, fhi), flo, fhi, ftop, fbot), right, yOf(s.hi1, flo, fhi, ftop, fbot), zone);
-        if (!Float.isNaN(s.lo1)) c.drawRect(left, yOf(s.lo1, flo, fhi, ftop, fbot), right, yOf(Float.isNaN(s.lo2) ? flo : Math.max(s.lo2, flo), flo, fhi, ftop, fbot), zone);
+        if (!Float.isNaN(hi1)) c.drawRect(left, yOf(Float.isNaN(hi2) ? fhi : Math.min(hi2, fhi), flo, fhi, ftop, fbot), right, yOf(hi1, flo, fhi, ftop, fbot), zone);
+        if (!Float.isNaN(lo1)) c.drawRect(left, yOf(lo1, flo, fhi, ftop, fbot), right, yOf(Float.isNaN(lo2) ? flo : Math.max(lo2, flo), flo, fhi, ftop, fbot), zone);
         if (!Float.isNaN(s.abs1)) {
             c.drawRect(left, yOf(Math.min(s.abs2, fhi), flo, fhi, ftop, fbot), right, yOf(s.abs1, flo, fhi, ftop, fbot), zone);
             c.drawRect(left, yOf(-s.abs1, flo, fhi, ftop, fbot), right, yOf(Math.max(-s.abs2, flo), flo, fhi, ftop, fbot), zone);
         }
         zone.setColor((ObdActivity.DANGER & 0x00FFFFFF) | 0x24000000);
-        if (!Float.isNaN(s.hi2) && s.hi2 < fhi) c.drawRect(left, top, right, yOf(s.hi2, flo, fhi, ftop, fbot), zone);
-        if (!Float.isNaN(s.lo2) && s.lo2 > flo) c.drawRect(left, yOf(s.lo2, flo, fhi, ftop, fbot), right, bottom, zone);
+        if (!Float.isNaN(hi2) && hi2 < fhi) c.drawRect(left, top, right, yOf(hi2, flo, fhi, ftop, fbot), zone);
+        if (!Float.isNaN(lo2) && lo2 > flo) c.drawRect(left, yOf(lo2, flo, fhi, ftop, fbot), right, bottom, zone);
         if (!Float.isNaN(s.abs2)) {
             if (s.abs2 < fhi) c.drawRect(left, top, right, yOf(s.abs2, flo, fhi, ftop, fbot), zone);
             if (-s.abs2 > flo) c.drawRect(left, yOf(-s.abs2, flo, fhi, ftop, fbot), right, bottom, zone);
@@ -187,7 +192,7 @@ public class ObdChart extends View implements Obd.Listener {
         }
         // umbrales con su nombre
         txt.setTextAlign(Paint.Align.LEFT); txt.setTextSize(px(12));
-        float[][] th = {{s.hi1, 1}, {s.hi2, 2}, {s.lo1, 1}, {s.lo2, 2}, {s.abs1, 1}, {s.abs2, 2}, {-s.abs1, 1}, {-s.abs2, 2}};
+        float[][] th = {{hi1, 1}, {hi2, 2}, {lo1, 1}, {lo2, 2}, {s.abs1, 1}, {s.abs2, 2}, {-s.abs1, 1}, {-s.abs2, 2}};
         for (float[] t : th) {
             if (Float.isNaN(t[0]) || t[0] < lo || t[0] > hi) continue;
             float y = yOf(t[0], flo, fhi, ftop, fbot);
@@ -243,7 +248,7 @@ public class ObdChart extends View implements Obd.Listener {
                 c.drawLine(x, top, x, bottom, grid);
                 dot.setColor(Main.TEXT);
                 c.drawCircle(x, y, px(6), dot);
-                String a = fmt(vs[best]) + " " + s.unit, b = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date(ts[best]))
+                String a = fmt(vs[best]) + " " + unit, b = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date(ts[best]))
                     + " · " + I18n.t("hace") + " " + ((now - ts[best]) >= 60000 ? ((now - ts[best]) / 60000) + " min" : ((now - ts[best]) / 1000) + " s");
                 txt.setTypeface(Typeface.DEFAULT_BOLD); txt.setTextSize(px(16));
                 float bw = Math.max(txt.measureText(a), txt.measureText(b) * 0.85f) + px(20), bh = px(48);

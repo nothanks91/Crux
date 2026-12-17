@@ -200,10 +200,19 @@ final class CruxThemes {
                 if (HORIZON.equals(themeId)) {
                     if (Obd.running() && Obd.status == Obd.LIVE) {
                         StringBuilder ob = new StringBuilder();
-                        if (Obd.COOLANT.has()) ob.append(Obd.COOLANT.text()).append("°C");
-                        if (Obd.VOLT.has()) {
+                        java.util.List<String> keys = ObdBar.chosen(prefs);
+                        for (int k = 0; k < keys.size() && k < 2; k++) {
+                            String kv = ObdBar.value(keys.get(k));
+                            if ("—".equals(kv)) continue;
                             if (ob.length() > 0) ob.append(" · ");
-                            ob.append(Obd.VOLT.text()).append("V");
+                            ob.append(kv).append(' ').append(ObdBar.unitOf(keys.get(k)));
+                        }
+                        if (ob.length() == 0) {
+                            if (Obd.COOLANT.has()) ob.append(Obd.COOLANT.full());
+                            if (Obd.VOLT.has()) {
+                                if (ob.length() > 0) ob.append(" · ");
+                                ob.append(Obd.VOLT.full());
+                            }
                         }
                         if (ob.length() == 0) ob.append("OBD");
                         topInfoTv.setText(ob.toString());
@@ -248,17 +257,17 @@ final class CruxThemes {
                 clusterRpmBar.setRpm(rpm);
             }
             if (clusterMetricsTv != null) {
-                String c = Obd.COOLANT.has() ? Obd.COOLANT.text() + "°C" : "--°C";
-                String v = Obd.VOLT.has() ? Obd.VOLT.text() + "V" : "--V";
-                String e = Obd.CONSUMPTION.has() ? Obd.CONSUMPTION.text() + " " + Obd.CONSUMPTION.unitLabel()
-                    : Obd.BOOST.has() ? Obd.BOOST.text() + " psi" : "-- " + Obd.econLabel(Obd.econUnit);
+                String c = Obd.COOLANT.has() ? Obd.COOLANT.full() : "--" + Obd.COOLANT.dunit();
+                String v = Obd.VOLT.has() ? Obd.VOLT.full() : "--V";
+                String e = Obd.CONSUMPTION.has() ? Obd.CONSUMPTION.full()
+                    : Obd.BOOST.has() ? Obd.BOOST.full() : "-- " + Obd.CONSUMPTION.dunit();
                 clusterMetricsTv.setText(c + "   ·   " + v + "   ·   " + e);
             }
             Obd.Sensor[] m4 = {Obd.COOLANT, Obd.VOLT, Obd.CONSUMPTION, Obd.BOOST};
             for (int i = 0; i < 4; i++) {
                 if (obdValTvs[i] != null) {
                     Obd.Sensor sn = m4[i];
-                    obdValTvs[i].setText(sn.has() ? sn.text() + (sn.unitLabel().length() > 0 ? " " + sn.unitLabel() : "") : "—");
+                    obdValTvs[i].setText(sn.full());
                     obdValTvs[i].setTextColor(sn.level == Obd.CRIT ? ObdDialogs.DANGER : sn.level == Obd.WARN ? ObdDialogs.AMBER : Main.TEXT);
                 }
                 if (obdLblTvs[i] != null) obdLblTvs[i].setText(I18n.t(m4[i].label));

@@ -1549,7 +1549,7 @@ This device has no Bluetooth	Peranti ini tiada Bluetooth
 Couldn't connect	Tidak dapat menyambung
 Engine overheating: {}	Enjin terlalu panas: {}
 Coolant high: {}	Penyejuk tinggi: {}
-Coolant rising fast: {} °C	Penyejuk naik dengan cepat: {} °C
+Coolant rising fast: {}	Penyejuk naik dengan cepat: {}
 Voltage high: {}	Voltan tinggi: {}
 Voltage low: {}	Voltan rendah: {}
 RPM very high: {}	RPM sangat tinggi: {}
@@ -2361,3 +2361,69 @@ Companion app not installed	Apl pendamping tidak dipasang
 Requires Android 5.0+	Perlukan Android 5.0+
 Not downloaded	Belum dimuat turun
 Enable Tier 2 neural detector	Aktifkan pengesan neural Tahap 2
+Instant consumption	Penggunaan semasa
+Average consumption	Purata penggunaan
+Fuel level	Paras bahan api
+Engine data in the top bar	Data enjin di bar
+Engine data at the top	Data enjin di atas
+Engine data hidden	Data enjin disembunyikan
+On screen	Pada skrin
+Up to 4 live engine readings at the top, in any theme	Sehingga 4 data enjin langsung di atas, dalam mana-mana tema
+For the scanner data, charts and alerts	Untuk data pengimbas, graf dan amaran
+Automatic: like the rest of Crux	Automatik: sama seperti Crux yang lain
+Metric	Metrik
+US	AS
+UK	UK
+Waiting for scanner data	Menunggu data pengimbas
+In the top bar of any theme. Tap them to open the vehicle panel	Di bar atas mana-mana tema. Ketik untuk membuka panel kenderaan
+Button in the bar	Butang di bar
+Next to Wi-Fi: tap it to show or hide the data; hold it to come here	Di sebelah Wi-Fi: ketik untuk tunjuk atau sembunyi data; tekan lama untuk datang ke sini
+Readings (up to 4)	Data (sehingga 4)
+Position {}	Kedudukan {}
+There are already {}: remove one to pick this	Sudah ada {}: buang satu untuk memilih ini
+They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds	Ia dipaparkan mengikut susunan yang anda pilih. Jika tidak muat semua sekali gus pada skrin anda, ia bergilir setiap beberapa saat
+Reset average consumption	Set semula purata penggunaan
+It also starts from zero on its own when you start the car after it was off for more than 30 minutes	Ia juga bermula semula dari sifar apabila kereta dihidupkan selepas dimatikan lebih 30 minit
+Average consumption reset	Purata penggunaan diset semula
+Reset the scanner when connecting	Set semula pengimbas semasa menyambung
+Your scanner disconnected when reset: Crux connects without resetting it. Turn it on to try again	Pengimbas anda terputus apabila diset semula: Crux menyambung tanpa set semula. Hidupkan untuk cuba lagi
+The usual. Turn it off if your scanner keeps connecting and disconnecting	Biasa. Matikan jika pengimbas anda asyik menyambung dan terputus
+Zoom in	Zum masuk
+Zoom out	Zum keluar
+Previous	Sebelumnya
+Show the panel	Tunjukkan panel
+Hide the panel	Sembunyikan panel
+Move the panel to the other side	Alihkan panel ke sebelah lain
+You can also swipe it to the other side	Juga dengan meleretnya ke sebelah lain
+Live glass	Kaca langsung
+The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow	Peta dikaburkan bingkai demi bingkai di belakang kaca. Matikan jika skrin anda perlahan
+With {}, the map fills the whole screen	Dengan {}, peta memenuhi seluruh skrin
+The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.	Peta skrin penuh dengan kaca cecair di atasnya. Panel besar dengan lima tab: pemain dengan kulit album besar dan garis masa beralun, penyelenggaraan anda, cuaca, dua belas pintasan ke aplikasi anda dan kelajuan bersama data enjin. Leret ke sebelah lain atau sembunyikannya dan semuanya disusun semula. Di bawah, meter kelajuan bergaris dengan had laju jalan, dan di sisi bar aplikasi dengan jam. Pada Android 9 atau lebih baharu, anda juga boleh melihat Waze, Google Maps atau aplikasi lain di tempat peta.
+Home screen map	Peta skrin utama
+Crux map	Peta Crux
+Which map is shown	Peta yang dipaparkan
+The Crux map or an app like Waze or Google Maps, which opens by itself at startup	Peta Crux atau aplikasi seperti Waze atau Google Maps yang terbuka sendiri semasa dihidupkan
+Showing another app here needs Android 9 or newer	Untuk aplikasi lain, Android 9 atau lebih baharu diperlukan
+Free-form windows are turned off	Tetingkap bebas belum dihidupkan
+Tap to see how	Ketik untuk melihat caranya
+To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the Crux map stays.	Untuk melihat aplikasi lain di tempat peta, Android perlu membenarkan tetingkap bebas. Hidupkan sekali sahaja:\n\n1. Dalam tetapan skrin → Perihal, ketik “Nombor binaan” 7 kali.\n2. Kembali dan buka “Pilihan pembangun”.\n3. Hidupkan “Dayakan tetingkap bentuk bebas” (atau “Tetingkap terapung”).\n4. Matikan dan hidupkan semula skrin.\n\nSesetengah skrin tiada pilihan ini: peta Crux kekal di situ.
+Developer options	Pilihan pembangun
+Try anyway	Cuba juga
+Button to switch maps	Butang tukar peta
+Tap it to switch between our map and the app, drag it to move it, hold it to choose another app	Ketik untuk bertukar antara peta kami dan aplikasi, seret untuk mengalihkannya, tekan lama untuk memilih yang lain
+Reset its position	Tetapkan semula kedudukan
+The app opened in full screen. Close it in Recents and try again from Crux	Aplikasi dibuka dalam skrin penuh. Tutup di Terkini dan cuba lagi dari Crux
+To be able to move and hide it, close the map app in Recents and open it again from Crux	Supaya ia boleh dialihkan dan disembunyikan, tutup aplikasi peta di Terkini dan buka semula dari Crux
+Which map to show	Peta yang dipaparkan
+Crux's built-in map or an app like Waze or Google Maps, which opens automatically at startup	Peta Crux atau aplikasi seperti Waze atau Google Maps yang terbuka sendiri semasa dihidupkan
+Another app requires Android 9 or newer	Untuk aplikasi lain, Android 9 atau lebih baharu diperlukan
+Freeform windows need to be enabled	Tetingkap bebas belum dihidupkan
+To show another app in place of the map, Android needs freeform windows enabled. Enable it once:\n\n1. In system Settings → About, tap "Build number" 7 times.\n2. Go back and open "Developer options".\n3. Enable "Enable freeform windows" (or "Floating windows").\n4. Turn the screen off and back on.\n\nSome head units don't have this option and will keep using the Crux map.	Untuk melihat aplikasi lain di tempat peta, Android perlu membenarkan tetingkap bebas. Hidupkan sekali sahaja:\n\n1. Dalam tetapan skrin → Perihal, ketik “Nombor binaan” 7 kali.\n2. Kembali dan buka “Pilihan pembangun”.\n3. Hidupkan “Dayakan tetingkap bentuk bebas” (atau “Tetingkap terapung”).\n4. Matikan dan hidupkan semula skrin.\n\nSesetengah skrin tiada pilihan ini: peta Crux kekal di situ.
+Map switch button	Butang tukar peta
+Tap to switch between the Crux map and the app, drag to move it, long-press to choose another	Ketik untuk bertukar antara peta kami dan aplikasi, seret untuk mengalihkannya, tekan lama untuk memilih yang lain
+Reset position	Tetapkan semula kedudukan
+The app opened fullscreen. Close it from Recents and try again from Crux	Aplikasi dibuka dalam skrin penuh. Tutup di Terkini dan cuba lagi dari Crux
+To move and hide it, close the map app from Recents and reopen it from Crux	Supaya ia boleh dialihkan dan disembunyikan, tutup aplikasi peta di Terkini dan buka semula dari Crux
+Trip avg	Purata penggunaan
+Instant fuel	Penggunaan semasa
+Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Peta skrin penuh dengan kaca cecair di atasnya. Panel besar dengan lima tab: pemain dengan kulit album besar dan garis masa beralun, penyelenggaraan anda, cuaca, dua belas pintasan ke aplikasi anda dan kelajuan bersama data enjin. Leret ke sebelah lain atau sembunyikannya dan semuanya disusun semula. Di bawah, meter kelajuan bergaris dengan had laju jalan, dan di sisi bar aplikasi dengan jam. Pada Android 9 atau lebih baharu, anda juga boleh melihat Waze, Google Maps atau aplikasi lain di tempat peta.

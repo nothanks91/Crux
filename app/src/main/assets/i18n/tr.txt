@@ -1549,7 +1549,7 @@ This device has no Bluetooth	Bu cihazda Bluetooth yok
 Couldn't connect	Bağlanılamadı
 Engine overheating: {}	Motor aşırı ısındı: {}
 Coolant high: {}	Soğutma suyu yüksek: {}
-Coolant rising fast: {} °C	Soğutma suyu hızla yükseliyor: {} °C
+Coolant rising fast: {}	Soğutma suyu hızla yükseliyor: {}
 Voltage high: {}	Voltaj yüksek: {}
 Voltage low: {}	Voltaj düşük: {}
 RPM very high: {}	Devir çok yüksek: {}
@@ -2361,3 +2361,69 @@ Companion app not installed	YardÄ±mcÄ± uygulama yÃ¼klÃ¼ deÄŸil
 Requires Android 5.0+	Android 5.0+ gerektirir
 Not downloaded	Ä°ndirilmedi
 Enable Tier 2 neural detector	2. Kademe nÃ¶ral algÄ±layÄ±cÄ±yÄ± aÃ§
+Instant consumption	Anlık tüketim
+Average consumption	Ortalama tüketim
+Fuel level	Yakıt seviyesi
+Engine data in the top bar	Çubukta motor verileri
+Engine data at the top	Motor verileri üstte
+Engine data hidden	Motor verileri gizlendi
+On screen	Ekranda
+Up to 4 live engine readings at the top, in any theme	Her temada üstte en fazla 4 canlı motor verisi
+For the scanner data, charts and alerts	Tarayıcı verileri, grafikler ve uyarılar için
+Automatic: like the rest of Crux	Otomatik: Crux'un geri kalanı gibi
+Metric	Metrik
+US	ABD
+UK	Birleşik Krallık
+Waiting for scanner data	Tarayıcı verileri bekleniyor
+In the top bar of any theme. Tap them to open the vehicle panel	Her temanın üst çubuğunda. Araç panelini açmak için dokunun
+Button in the bar	Çubukta düğme
+Next to Wi-Fi: tap it to show or hide the data; hold it to come here	Wi-Fi'nin yanında: verileri göstermek veya gizlemek için dokunun; buraya gelmek için basılı tutun
+Readings (up to 4)	Veriler (en fazla 4)
+Position {}	Sıra {}
+There are already {}: remove one to pick this	Zaten {} tane var: bunu seçmek için birini kaldırın
+They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds	Seçtiğiniz sırayla görünürler. Ekranınıza hepsi birden sığmazsa birkaç saniyede bir sırayla gösterilirler
+Reset average consumption	Ortalama tüketimi sıfırla
+It also starts from zero on its own when you start the car after it was off for more than 30 minutes	Araç 30 dakikadan uzun süre kapalı kaldıysa çalıştırınca kendiliğinden sıfırdan başlar
+Average consumption reset	Ortalama tüketim sıfırlandı
+Reset the scanner when connecting	Bağlanırken tarayıcıyı sıfırla
+Your scanner disconnected when reset: Crux connects without resetting it. Turn it on to try again	Tarayıcınız sıfırlanınca bağlantıyı kesiyordu: Crux sıfırlamadan bağlanıyor. Yeniden denemek için açın
+The usual. Turn it off if your scanner keeps connecting and disconnecting	Normal olan. Tarayıcınız sürekli bağlanıp kopuyorsa kapatın
+Zoom in	Yakınlaştır
+Zoom out	Uzaklaştır
+Previous	Önceki
+Show the panel	Paneli göster
+Hide the panel	Paneli gizle
+Move the panel to the other side	Paneli diğer tarafa al
+You can also swipe it to the other side	Parmağınla diğer tarafa kaydırarak da
+Live glass	Canlı cam
+The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow	Harita camın arkasında kare kare bulanıklaştırılır. Ekranın yavaşsa kapat
+With {}, the map fills the whole screen	{} ile harita tüm ekranı kaplar
+The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.	Tam ekran harita ve üstünde sıvı cam. Beş sekmeli büyük bir panel: büyük kapak ve dalga şeklinde zaman çizgisiyle oynatıcı, bakımların, hava durumu, uygulamalarına on iki kısayol ve motor verileriyle hız. Parmağınla diğer tarafa al ya da gizle, her şey yeniden yerleşir. Altta yol hız sınırını gösteren çizgili hız göstergesi, yanda saatli uygulama çubuğu. Android 9 veya daha yenisinde haritanın yerinde Waze, Google Maps ya da başka bir uygulama da görebilirsin.
+Home screen map	Ana ekran haritası
+Crux map	Crux haritası
+Which map is shown	Hangi harita görünsün
+The Crux map or an app like Waze or Google Maps, which opens by itself at startup	Crux haritası ya da açılışta kendiliğinden açılan Waze veya Google Maps gibi bir uygulama
+Showing another app here needs Android 9 or newer	Başka bir uygulama için Android 9 veya üstü gerekir
+Free-form windows are turned off	Serbest pencereler kapalı
+Tap to see how	Nasıl yapıldığını görmek için dokun
+To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the Crux map stays.	Haritanın yerinde başka bir uygulama görmek için Android’in serbest pencerelere izin vermesi gerekir. Yalnızca bir kez açılır:\n\n1. Ekranın ayarları → Hakkında bölümünde “Yapım numarası”na 7 kez dokun.\n2. Geri dön ve “Geliştirici seçenekleri”ne gir.\n3. “Serbest biçimli pencereleri etkinleştir”i (veya “Kayan pencereler”i) aç.\n4. Ekranı kapatıp aç.\n\nBazı ekranlarda bu seçenek yoktur: orada Crux haritası kalır.
+Developer options	Geliştirici seçenekleri
+Try anyway	Yine de dene
+Button to switch maps	Harita değiştirme düğmesi
+Tap it to switch between our map and the app, drag it to move it, hold it to choose another app	Haritamız ile uygulama arasında geçmek için dokun, taşımak için sürükle, başka birini seçmek için basılı tut
+Reset its position	Konumunu sıfırla
+The app opened in full screen. Close it in Recents and try again from Crux	Uygulama tam ekran açıldı. Son Uygulamalar’dan kapatıp Crux’tan yeniden dene
+To be able to move and hide it, close the map app in Recents and open it again from Crux	Taşıyıp gizleyebilmek için harita uygulamasını Son Uygulamalar’dan kapatıp Crux’tan yeniden aç
+Which map to show	Hangi harita görünsün
+Crux's built-in map or an app like Waze or Google Maps, which opens automatically at startup	Crux haritası ya da açılışta kendiliğinden açılan Waze veya Google Maps gibi bir uygulama
+Another app requires Android 9 or newer	Başka bir uygulama için Android 9 veya üstü gerekir
+Freeform windows need to be enabled	Serbest pencereler kapalı
+To show another app in place of the map, Android needs freeform windows enabled. Enable it once:\n\n1. In system Settings → About, tap "Build number" 7 times.\n2. Go back and open "Developer options".\n3. Enable "Enable freeform windows" (or "Floating windows").\n4. Turn the screen off and back on.\n\nSome head units don't have this option and will keep using the Crux map.	Haritanın yerinde başka bir uygulama görmek için Android’in serbest pencerelere izin vermesi gerekir. Yalnızca bir kez açılır:\n\n1. Ekranın ayarları → Hakkında bölümünde “Yapım numarası”na 7 kez dokun.\n2. Geri dön ve “Geliştirici seçenekleri”ne gir.\n3. “Serbest biçimli pencereleri etkinleştir”i (veya “Kayan pencereler”i) aç.\n4. Ekranı kapatıp aç.\n\nBazı ekranlarda bu seçenek yoktur: orada Crux haritası kalır.
+Map switch button	Harita değiştirme düğmesi
+Tap to switch between the Crux map and the app, drag to move it, long-press to choose another	Haritamız ile uygulama arasında geçmek için dokun, taşımak için sürükle, başka birini seçmek için basılı tut
+Reset position	Konumunu sıfırla
+The app opened fullscreen. Close it from Recents and try again from Crux	Uygulama tam ekran açıldı. Son Uygulamalar’dan kapatıp Crux’tan yeniden dene
+To move and hide it, close the map app from Recents and reopen it from Crux	Taşıyıp gizleyebilmek için harita uygulamasını Son Uygulamalar’dan kapatıp Crux’tan yeniden aç
+Trip avg	Ortalama tüketim
+Instant fuel	Anlık tüketim
+Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Tam ekran harita ve üstünde sıvı cam. Beş sekmeli büyük bir panel: büyük kapak ve dalga şeklinde zaman çizgisiyle oynatıcı, bakımların, hava durumu, uygulamalarına on iki kısayol ve motor verileriyle hız. Parmağınla diğer tarafa al ya da gizle, her şey yeniden yerleşir. Altta yol hız sınırını gösteren çizgili hız göstergesi, yanda saatli uygulama çubuğu. Android 9 veya daha yenisinde haritanın yerinde Waze, Google Maps ya da başka bir uygulama da görebilirsin.

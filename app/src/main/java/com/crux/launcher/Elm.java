@@ -168,15 +168,32 @@ public class Elm {
      */
     private void openTcp(String host, int port) throws IOException {
         IOException last = null;
-        Socket s = new Socket();
-        try {
-            s.connect(new InetSocketAddress(host, port), 6000);
-            use(s);
-            return;
-        } catch (IOException e) {
-            last = e;
-            try { s.close(); } catch (Throwable ignored) { }
+        // 2.52 (#137): Android 5+ where scanner Wi-Fi isn't the default network (4G/dual-network headunits):
+        // try routing explicitly over the Wi-Fi network first so Android doesn't send TCP over 4G.
+        android.content.Context ctx = Obd.ctx();
+        boolean wifiFirst = false;
+        if (android.os.Build.VERSION.SDK_INT >= 21 && ctx != null) {
+            try { wifiFirst = WifiNet.wifiNotDefault(ctx); } catch (Throwable ignored) { }
         }
+        for (int attempt = wifiFirst ? 0 : 1; attempt < 2; attempt++) {
+            boolean viaWifi = attempt == 0;
+            Socket s = null;
+            try {
+                if (viaWifi) {
+                    if (android.os.Build.VERSION.SDK_INT < 21 || ctx == null) continue;
+                    s = WifiNet.socket(ctx);
+                    if (s == null) continue;
+                } else s = new Socket();
+                s.connect(new InetSocketAddress(host, port), 6000);
+                use(s);
+                if (viaWifi) Obd.log("connected via scanner Wi-Fi network");
+                return;
+            } catch (Throwable e) {
+                last = e instanceof IOException ? (IOException) e : new IOException(e.toString());
+                try { if (s != null) s.close(); } catch (Throwable ignored) { }
+            }
+        }
+        Socket s;
         InetAddress target = null;
         try { target = InetAddress.getByName(host); } catch (Throwable ignored) { }
         for (InetAddress local : localAddresses(target)) {
@@ -199,6 +216,9 @@ public class Elm {
     private void use(Socket s) throws IOException {
         tcp = s;
         s.setSoTimeout(8000);
+        // 2.52 (#137): short per-PID queries; disable Nagle and enable keepalive to spot drops quickly
+        try { s.setTcpNoDelay(true); } catch (Throwable ignored) { }
+        try { s.setKeepAlive(true); } catch (Throwable ignored) { }
         in = s.getInputStream();
         out = s.getOutputStream();
     }
@@ -230,9 +250,19 @@ public class Elm {
 
     void protocol(String p) { protocolPref = p != null ? p : "auto"; }
 
+    /** Connection milestone for diagnostics/disconnect classification. */
+    volatile String step = "";
+    /** 2.52 (#137): avoid ATZ on Wi-Fi scanners that drop TCP when reset; use ATI + ATD instead. */
+    boolean noReset;
+    /** True if the scanner dropped during a grouped multi-PID query. */
+    volatile boolean groupDied;
+
     private void init() throws IOException {
-        String z = cmd("ATZ", 4000);          // reinicio: responde «ELM327 v1.5»
-        version = z.replace("ATZ", "").trim();
+        step = noReset ? "ATI" : "ATZ";
+        String z = noReset ? cmd("ATI", 2000) : cmd("ATZ", 4000);
+        version = z.replace("ATZ", "").replace("ATI", "").trim();
+        step = "ATE0";
+        if (noReset) cmd("ATD", 1500);
         cmd("ATE0", 1500);                    // sin eco
         cmd("ATL0", 1500);                    // sin saltos de línea extra
         cmd("ATS0", 1500);                    // sin espacios
@@ -243,6 +273,7 @@ public class Elm {
             : "8".equals(protocolPref) ? "ATSP8" : "9".equals(protocolPref) ? "ATSP9" : "ATSP0";
         cmd(sp, 1500);
         // la primera consulta busca el protocolo del auto (puede tardar varios segundos)
+        step = "0100";
         String r = cmd("0100", 15000);
         if (r.contains("UNABLETOCONNECT") || r.contains("NODATA") || r.contains("ERROR"))
             throw new IOException("The scanner can't talk to the car. Is the ignition on?");
@@ -258,6 +289,7 @@ public class Elm {
         }
         multi = can;
         counted = true;
+        step = "read";
     }
 
     /**
@@ -343,12 +375,18 @@ public class Elm {
     private synchronized String soft(String c, int timeoutMs) throws IOException {
         if (demo != null) return demo.answer(c);
         if (out == null) throw new IOException("Not connected");
-        while (in.available() > 0) in.read();
-        out.write((c + "\r").getBytes("US-ASCII"));
-        out.flush();
-        String r = readPrompt(timeoutMs);
+        String r;
+        try {
+            while (in.available() > 0) in.read();
+            out.write((c + "\r").getBytes("US-ASCII"));
+            out.flush();
+            r = readPrompt(timeoutMs);
+        } catch (IOException e) {
+            groupDied = true;
+            throw e;
+        }
         if (r == null) {
-            if (!resync()) throw new IOException("The scanner isn't responding");
+            if (!resync()) { groupDied = true; throw new IOException("The scanner isn't responding"); }
             return null;
         }
         String s = r.toUpperCase(Locale.US).replace("SEARCHING...", "").replace(" ", "");

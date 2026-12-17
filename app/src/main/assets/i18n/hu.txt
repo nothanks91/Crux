@@ -1293,7 +1293,7 @@ This device has no Bluetooth	Ennek az eszköznek nincs Bluetooth-a
 Couldn't connect	Nem sikerült csatlakozni
 Engine overheating: {}	A motor túlmelegedett: {}
 Coolant high: {}	Magas hűtőfolyadék-hőmérséklet: {}
-Coolant rising fast: {} °C	A hűtőfolyadék gyorsan melegszik: {} °C
+Coolant rising fast: {}	A hűtőfolyadék gyorsan melegszik: {}
 Voltage high: {}	Magas feszültség: {}
 Voltage low: {}	Alacsony feszültség: {}
 RPM very high: {}	Nagyon magas fordulatszám: {}
@@ -2107,3 +2107,69 @@ Companion app not installed	A kÃ­sÃ©rÅ‘ app nincs telepÃ­tve
 Requires Android 5.0+	Android 5.0+ szÃ¼ksÃ©ges
 Not downloaded	Nincs letÃ¶ltve
 Enable Tier 2 neural detector	2. szintÅ± neurÃ¡lis Ã©szlelÅ‘ engedÃ©lyezÃ©se
+Instant consumption	Pillanatnyi fogyasztás
+Average consumption	Átlagfogyasztás
+Fuel level	Üzemanyagszint
+Engine data in the top bar	Motoradatok a sávban
+Engine data at the top	Motoradatok felül
+Engine data hidden	Motoradatok elrejtve
+On screen	A képernyőn
+Up to 4 live engine readings at the top, in any theme	Legfeljebb 4 élő motoradat felül, bármelyik témában
+For the scanner data, charts and alerts	A szkenner adataihoz, a grafikonokhoz és a riasztásokhoz
+Automatic: like the rest of Crux	Automatikus: mint a Crux többi részén
+Metric	Metrikus
+US	USA
+UK	Egyesült Királyság
+Waiting for scanner data	Várakozás a szkenner adataira
+In the top bar of any theme. Tap them to open the vehicle panel	Bármelyik téma felső sávjában. Koppints rájuk a járműpanel megnyitásához
+Button in the bar	Gomb a sávban
+Next to Wi-Fi: tap it to show or hide the data; hold it to come here	A Wi-Fi mellett: koppints az adatok megjelenítéséhez vagy elrejtéséhez; tartsd lenyomva, hogy ide juss
+Readings (up to 4)	Adatok (legfeljebb 4)
+Position {}	Hely: {}
+There are already {}: remove one to pick this	Már {} van kiválasztva: vegyél ki egyet, hogy ezt választhasd
+They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds	A kiválasztás sorrendjében jelennek meg. Ha nem férnek el egyszerre a képernyőn, néhány másodpercenként váltakoznak
+Reset average consumption	Átlagfogyasztás nullázása
+It also starts from zero on its own when you start the car after it was off for more than 30 minutes	Magától is nulláról indul, ha az autó több mint 30 percig állt
+Average consumption reset	Átlagfogyasztás nullázva
+Reset the scanner when connecting	Szkenner újraindítása csatlakozáskor
+Your scanner disconnected when reset: Crux connects without resetting it. Turn it on to try again	A szkenner újraindításkor bontotta a kapcsolatot: a Crux újraindítás nélkül csatlakozik. Kapcsold be az újrapróbáláshoz
+The usual. Turn it off if your scanner keeps connecting and disconnecting	Alapbeállítás. Kapcsold ki, ha a szkenner folyton csatlakozik és lecsatlakozik
+Zoom in	Nagyítás
+Zoom out	Kicsinyítés
+Previous	Előző
+Show the panel	Panel megjelenítése
+Hide the panel	Panel elrejtése
+Move the panel to the other side	Panel áthelyezése a másik oldalra
+You can also swipe it to the other side	Ujjal a másik oldalra húzva is
+Live glass	Élő üveg
+The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow	A térkép képkockánként elmosódik az üveg mögött. Kapcsold ki, ha lassú a kijelződ
+With {}, the map fills the whole screen	A(z) {} témával a térkép kitölti a teljes képernyőt
+The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.	Teljes képernyős térkép, rajta folyékony üveggel. Nagy panel öt füllel: a lejátszó nagy borítóval és hullámzó idővonallal, a karbantartásaid, az időjárás, tizenkét alkalmazás-parancsikon, valamint a sebesség a motoradatokkal. Húzd át a másik oldalra vagy rejtsd el az ujjaddal, és minden átrendeződik. Alul vonalas sebességmérő az út sebességkorlátozásával, oldalt az alkalmazássáv az órával. Android 9-en vagy újabbon a térkép helyén a Waze, a Google Maps vagy más alkalmazás is megjelenhet.
+Home screen map	Kezdőképernyő térképe
+Crux map	Crux-térkép
+Which map is shown	Melyik térkép látszik
+The Crux map or an app like Waze or Google Maps, which opens by itself at startup	A Crux térképe vagy egy alkalmazás, például Waze vagy Google Maps, amely bekapcsoláskor magától megnyílik
+Showing another app here needs Android 9 or newer	Másik alkalmazáshoz Android 9 vagy újabb szükséges
+Free-form windows are turned off	A szabad ablakok ki vannak kapcsolva
+Tap to see how	Koppints a lépésekhez
+To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the Crux map stays.	Ahhoz, hogy a térkép helyén másik alkalmazás látszódjon, az Androidnak engedélyeznie kell a szabad ablakokat. Csak egyszer kell bekapcsolni:\n\n1. A kijelző beállításai → Névjegy menüben koppints 7-szer a „Buildszám” sorra.\n2. Lépj vissza, és nyisd meg a „Fejlesztői beállítások” menüt.\n3. Kapcsold be a „Szabad formájú ablakok engedélyezése” (vagy „Lebegő ablakok”) lehetőséget.\n4. Kapcsold ki, majd be a kijelzőt.\n\nNéhány kijelzőn nincs ilyen lehetőség: ott marad a Crux térképe.
+Developer options	Fejlesztői beállítások
+Try anyway	Próbáld meg mégis
+Button to switch maps	Térképváltó gomb
+Tap it to switch between our map and the app, drag it to move it, hold it to choose another app	Koppints rá a térképünk és az alkalmazás közti váltáshoz, húzd az áthelyezéshez, tartsd nyomva másik választásához
+Reset its position	Helyének visszaállítása
+The app opened in full screen. Close it in Recents and try again from Crux	Az alkalmazás teljes képernyőn nyílt meg. Zárd be a Legutóbbiak között, és próbáld újra a Crux-ből
+To be able to move and hide it, close the map app in Recents and open it again from Crux	Hogy áthelyezhető és elrejthető legyen, zárd be a térképalkalmazást a Legutóbbiak között, és nyisd meg újra a Crux-ből
+Which map to show	Melyik térkép látszik
+Crux's built-in map or an app like Waze or Google Maps, which opens automatically at startup	A Crux térképe vagy egy alkalmazás, például Waze vagy Google Maps, amely bekapcsoláskor magától megnyílik
+Another app requires Android 9 or newer	Másik alkalmazáshoz Android 9 vagy újabb szükséges
+Freeform windows need to be enabled	A szabad ablakok ki vannak kapcsolva
+To show another app in place of the map, Android needs freeform windows enabled. Enable it once:\n\n1. In system Settings → About, tap "Build number" 7 times.\n2. Go back and open "Developer options".\n3. Enable "Enable freeform windows" (or "Floating windows").\n4. Turn the screen off and back on.\n\nSome head units don't have this option and will keep using the Crux map.	Ahhoz, hogy a térkép helyén másik alkalmazás látszódjon, az Androidnak engedélyeznie kell a szabad ablakokat. Csak egyszer kell bekapcsolni:\n\n1. A kijelző beállításai → Névjegy menüben koppints 7-szer a „Buildszám” sorra.\n2. Lépj vissza, és nyisd meg a „Fejlesztői beállítások” menüt.\n3. Kapcsold be a „Szabad formájú ablakok engedélyezése” (vagy „Lebegő ablakok”) lehetőséget.\n4. Kapcsold ki, majd be a kijelzőt.\n\nNéhány kijelzőn nincs ilyen lehetőség: ott marad a Crux térképe.
+Map switch button	Térképváltó gomb
+Tap to switch between the Crux map and the app, drag to move it, long-press to choose another	Koppints rá a térképünk és az alkalmazás közti váltáshoz, húzd az áthelyezéshez, tartsd nyomva másik választásához
+Reset position	Helyének visszaállítása
+The app opened fullscreen. Close it from Recents and try again from Crux	Az alkalmazás teljes képernyőn nyílt meg. Zárd be a Legutóbbiak között, és próbáld újra a Crux-ből
+To move and hide it, close the map app from Recents and reopen it from Crux	Hogy áthelyezhető és elrejthető legyen, zárd be a térképalkalmazást a Legutóbbiak között, és nyisd meg újra a Crux-ből
+Trip avg	Átlagfogyasztás
+Instant fuel	Pillanatnyi fogyasztás
+Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Teljes képernyős térkép, rajta folyékony üveggel. Nagy panel öt füllel: a lejátszó nagy borítóval és hullámzó idővonallal, a karbantartásaid, az időjárás, tizenkét alkalmazás-parancsikon, valamint a sebesség a motoradatokkal. Húzd át a másik oldalra vagy rejtsd el az ujjaddal, és minden átrendeződik. Alul vonalas sebességmérő az út sebességkorlátozásával, oldalt az alkalmazássáv az órával. Android 9-en vagy újabbon a térkép helyén a Waze, a Google Maps vagy más alkalmazás is megjelenhet.

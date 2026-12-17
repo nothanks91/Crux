@@ -1216,7 +1216,7 @@ This device has no Bluetooth	To urządzenie nie ma Bluetooth
 Couldn't connect	Nie udało się połączyć
 Engine overheating: {}	Przegrzanie silnika: {}
 Coolant high: {}	Wysoka temperatura płynu chłodzącego: {}
-Coolant rising fast: {} °C	Płyn chłodzący szybko się nagrzewa: {} °C
+Coolant rising fast: {}	Płyn chłodzący szybko się nagrzewa: {}
 Voltage high: {}	Wysokie napięcie: {}
 Voltage low: {}	Niskie napięcie: {}
 RPM very high: {}	Bardzo wysokie obroty: {}
@@ -2107,3 +2107,69 @@ Companion app not installed	Brak aplikacji towarzyszÄ…cej
 Requires Android 5.0+	Wymaga Androida 5.0+
 Not downloaded	Nie pobrano
 Enable Tier 2 neural detector	WÅ‚Ä…cz detektor neuronowy poziom 2
+Instant consumption	Spalanie chwilowe
+Average consumption	Spalanie średnie
+Fuel level	Poziom paliwa
+Engine data in the top bar	Dane silnika na pasku
+Engine data at the top	Dane silnika u góry
+Engine data hidden	Dane silnika ukryte
+On screen	Na ekranie
+Up to 4 live engine readings at the top, in any theme	Do 4 danych silnika na żywo u góry, w każdym motywie
+For the scanner data, charts and alerts	Dla danych skanera, wykresów i alertów
+Automatic: like the rest of Crux	Automatyczne: jak w reszcie Crux
+Metric	Metryczne
+US	USA
+UK	Wielka Brytania
+Waiting for scanner data	Oczekiwanie na dane ze skanera
+In the top bar of any theme. Tap them to open the vehicle panel	Na górnym pasku każdego motywu. Dotknij, aby otworzyć panel pojazdu
+Button in the bar	Przycisk na pasku
+Next to Wi-Fi: tap it to show or hide the data; hold it to come here	Obok Wi-Fi: dotknij, aby pokazać lub ukryć dane; przytrzymaj, aby przejść tutaj
+Readings (up to 4)	Dane (do 4)
+Position {}	Pozycja {}
+There are already {}: remove one to pick this	Wybrano już {}: usuń jeden, aby wybrać ten
+They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds	Wyświetlają się w kolejności wyboru. Jeśli nie mieszczą się wszystkie naraz na ekranie, zmieniają się co kilka sekund
+Reset average consumption	Wyzeruj spalanie średnie
+It also starts from zero on its own when you start the car after it was off for more than 30 minutes	Zaczyna też sam od zera po uruchomieniu, jeśli auto było wyłączone dłużej niż 30 minut
+Average consumption reset	Spalanie średnie wyzerowane
+Reset the scanner when connecting	Resetuj skaner przy łączeniu
+Your scanner disconnected when reset: Crux connects without resetting it. Turn it on to try again	Twój skaner rozłączał się przy resecie: Crux łączy się bez resetu. Włącz, aby spróbować ponownie
+The usual. Turn it off if your scanner keeps connecting and disconnecting	Normalne ustawienie. Wyłącz, jeśli skaner ciągle się łączy i rozłącza
+Zoom in	Przybliż
+Zoom out	Oddal
+Previous	Poprzedni
+Show the panel	Pokaż panel
+Hide the panel	Ukryj panel
+Move the panel to the other side	Przenieś panel na drugą stronę
+You can also swipe it to the other side	Możesz też przesunąć go palcem na drugą stronę
+Live glass	Szkło na żywo
+The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow	Mapa jest rozmywana klatka po klatce za szkłem. Wyłącz, jeśli ekran działa wolno
+With {}, the map fills the whole screen	W motywie {} mapa wypełnia cały ekran
+The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.	Mapa na pełnym ekranie, a na niej płynne szkło. Duży panel z pięcioma kartami: odtwarzacz z dużą okładką i falującą osią czasu, serwisy, pogoda, dwanaście skrótów do aplikacji oraz prędkość z danymi silnika. Przesuń go na drugą stronę lub ukryj palcem, a wszystko się dopasuje. Na dole kreskowy prędkościomierz z ograniczeniem drogi, a z boku pasek aplikacji z godziną. W Androidzie 9 lub nowszym w miejscu mapy możesz też zobaczyć Waze, Google Maps lub inną aplikację.
+Home screen map	Mapa ekranu głównego
+Crux map	Mapa Crux
+Which map is shown	Która mapa jest widoczna
+The Crux map or an app like Waze or Google Maps, which opens by itself at startup	Mapa Crux albo aplikacja, np. Waze lub Google Maps, która otwiera się sama po włączeniu
+Showing another app here needs Android 9 or newer	Inna aplikacja wymaga Androida 9 lub nowszego
+Free-form windows are turned off	Swobodne okna są wyłączone
+Tap to see how	Dotknij, aby zobaczyć jak
+To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the Crux map stays.	Aby zobaczyć inną aplikację w miejscu mapy, Android musi zezwalać na swobodne okna. Włącza się to tylko raz:\n\n1. W ustawieniach ekranu → Informacje dotknij 7 razy „Numer kompilacji”.\n2. Wróć i wejdź w „Opcje programisty”.\n3. Włącz „Włącz dowolny rozmiar okien” (lub „Okna pływające”).\n4. Wyłącz i włącz ekran.\n\nNiektóre ekrany nie mają tej opcji: tam zostaje mapa Crux.
+Developer options	Opcje programisty
+Try anyway	Spróbuj mimo to
+Button to switch maps	Przycisk zmiany mapy
+Tap it to switch between our map and the app, drag it to move it, hold it to choose another app	Dotknij, aby przełączać między naszą mapą a aplikacją, przeciągnij, aby przenieść, przytrzymaj, aby wybrać inną
+Reset its position	Przywróć położenie
+The app opened in full screen. Close it in Recents and try again from Crux	Aplikacja otworzyła się na pełnym ekranie. Zamknij ją w Ostatnich i spróbuj ponownie ze Crux
+To be able to move and hide it, close the map app in Recents and open it again from Crux	Aby można ją było przesuwać i ukrywać, zamknij aplikację mapy w Ostatnich i otwórz ją ponownie ze Crux
+Which map to show	Która mapa jest widoczna
+Crux's built-in map or an app like Waze or Google Maps, which opens automatically at startup	Mapa Crux albo aplikacja, np. Waze lub Google Maps, która otwiera się sama po włączeniu
+Another app requires Android 9 or newer	Inna aplikacja wymaga Androida 9 lub nowszego
+Freeform windows need to be enabled	Swobodne okna są wyłączone
+To show another app in place of the map, Android needs freeform windows enabled. Enable it once:\n\n1. In system Settings → About, tap "Build number" 7 times.\n2. Go back and open "Developer options".\n3. Enable "Enable freeform windows" (or "Floating windows").\n4. Turn the screen off and back on.\n\nSome head units don't have this option and will keep using the Crux map.	Aby zobaczyć inną aplikację w miejscu mapy, Android musi zezwalać na swobodne okna. Włącza się to tylko raz:\n\n1. W ustawieniach ekranu → Informacje dotknij 7 razy „Numer kompilacji”.\n2. Wróć i wejdź w „Opcje programisty”.\n3. Włącz „Włącz dowolny rozmiar okien” (lub „Okna pływające”).\n4. Wyłącz i włącz ekran.\n\nNiektóre ekrany nie mają tej opcji: tam zostaje mapa Crux.
+Map switch button	Przycisk zmiany mapy
+Tap to switch between the Crux map and the app, drag to move it, long-press to choose another	Dotknij, aby przełączać między naszą mapą a aplikacją, przeciągnij, aby przenieść, przytrzymaj, aby wybrać inną
+Reset position	Przywróć położenie
+The app opened fullscreen. Close it from Recents and try again from Crux	Aplikacja otworzyła się na pełnym ekranie. Zamknij ją w Ostatnich i spróbuj ponownie ze Crux
+To move and hide it, close the map app from Recents and reopen it from Crux	Aby można ją było przesuwać i ukrywać, zamknij aplikację mapy w Ostatnich i otwórz ją ponownie ze Crux
+Trip avg	Spalanie średnie
+Instant fuel	Spalanie chwilowe
+Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Mapa na pełnym ekranie, a na niej płynne szkło. Duży panel z pięcioma kartami: odtwarzacz z dużą okładką i falującą osią czasu, serwisy, pogoda, dwanaście skrótów do aplikacji oraz prędkość z danymi silnika. Przesuń go na drugą stronę lub ukryj palcem, a wszystko się dopasuje. Na dole kreskowy prędkościomierz z ograniczeniem drogi, a z boku pasek aplikacji z godziną. W Androidzie 9 lub nowszym w miejscu mapy możesz też zobaczyć Waze, Google Maps lub inną aplikację.

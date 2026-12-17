@@ -10,10 +10,10 @@ import android.graphics.Canvas;
 final class Prem {
     private Prem() { }
 
-    static final String[] IDS = {CruxThemes.HORIZON, CruxThemes.APEX, CruxThemes.BENTO, Aurora.ID, Cobalto.ID, Faro.ID, Carbono.ID, Cards.ID, Cockpit.ID, Mirage.ID};
+    static final String[] IDS = {CruxThemes.HORIZON, CruxThemes.APEX, CruxThemes.BENTO, Cristal.ID, Aurora.ID, Cobalto.ID, Faro.ID, Carbono.ID, Cards.ID, Cockpit.ID, Mirage.ID};
     static String style = CruxThemes.HORIZON;
 
-    static boolean known(String id) { return CruxThemes.isCrux(id) || Aurora.ID.equals(id) || Cobalto.ID.equals(id) || Faro.ID.equals(id) || Carbono.ID.equals(id) || Cards.ID.equals(id) || Cockpit.ID.equals(id) || Mirage.ID.equals(id); }
+    static boolean known(String id) { return CruxThemes.isCrux(id) || Cristal.ID.equals(id) || Aurora.ID.equals(id) || Cobalto.ID.equals(id) || Faro.ID.equals(id) || Carbono.ID.equals(id) || Cards.ID.equals(id) || Cockpit.ID.equals(id) || Mirage.ID.equals(id); }
 
     /** All bundled themes are unlocked in Crux. */
     static boolean free(String id) { return known(id); }
@@ -33,6 +33,7 @@ final class Prem {
     static boolean cockpit() { return Cockpit.ID.equals(style); }
     /** Mirage Glass (2.46): vidrio sobre un fondo elegido; no es de la familia Faro (arma todo con sus propias piezas). */
     static boolean crux() { return CruxThemes.isCrux(style); }
+    static boolean cristal() { return Cristal.ID.equals(style); }
     static boolean mirage() { return Mirage.ID.equals(style); }
     /** Faro, Carbono, Premium Cards y Sport Cockpit comparten el mapa limpio y las piezas de las tarjetas. */
     static boolean faroFam() { return faro() || carb() || cards() || cockpit(); }
@@ -43,6 +44,7 @@ final class Prem {
         if (CruxThemes.HORIZON.equals(id)) return "Horizon Glass";
         if (CruxThemes.APEX.equals(id)) return "Apex Cockpit";
         if (CruxThemes.BENTO.equals(id)) return "Bento Grid";
+        if (Cristal.ID.equals(id)) return "Cristal";
         return Cobalto.ID.equals(id) ? "Cobalto" : Faro.ID.equals(id) ? "Faro" : Carbono.ID.equals(id) ? "Carbono" : Cards.ID.equals(id) ? "Premium Cards" : Cockpit.ID.equals(id) ? "Sport Cockpit" : Mirage.ID.equals(id) ? "Mirage Glass" : "Aurora";
     }
     static String desc(String id) {
@@ -52,6 +54,8 @@ final class Prem {
             return "3-column obsidian cockpit inspired by iDrive 9: ADAS Vision on the left, live map + 4-metric OBD telemetry bar in the center, Music + 2×2 quick launch tiles on the right. Every card is editable.";
         if (CruxThemes.BENTO.equals(id))
             return "Scandinavian minimalist 2×2 rounded card grid with a slim left vertical dock rail: live Map, ADAS Vision, OBD-II telemetry, and Music player. Long-press any tile to swap its module.";
+        if (Cristal.ID.equals(id))
+            return "Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.";
         if (Mirage.ID.equals(id))
             return "Glass cards over the wallpaper you choose (9 included or your own image). The Crux Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.";
         if (Cockpit.ID.equals(id))
@@ -67,7 +71,7 @@ final class Prem {
             : "Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.";
     }
 
-    static int base(boolean l) { return crux() ? CruxThemes.base(style, l) : mirage() ? Mirage.base(l) : faroFam() ? Faro.base(l) : cob() ? Cobalto.base(l) : Aurora.base(l); }
+    static int base(boolean l) { return crux() ? CruxThemes.base(style, l) : cristal() ? Cristal.base(l) : mirage() ? Mirage.base(l) : faroFam() ? Faro.base(l) : cob() ? Cobalto.base(l) : Aurora.base(l); }
     static int glass(boolean l) { return faroFam() ? Faro.glass(l) : cob() ? Cobalto.glassTop(l) : Aurora.glass(l); }
     static int glassEdge(boolean l) { return faroFam() ? Faro.glassEdge(l) : cob() ? Cobalto.glassEdge(l) : Aurora.glassEdge(l); }
     static int pill(boolean l) { return faroFam() ? Faro.pill(l) : cob() ? Cobalto.pill(l) : Aurora.pill(l); }

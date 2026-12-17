@@ -1549,7 +1549,7 @@ This device has no Bluetooth	هذا الجهاز لا يحتوي على بلوت
 Couldn't connect	تعذر الاتصال
 Engine overheating: {}	ارتفاع حرارة المحرك: {}
 Coolant high: {}	سائل التبريد مرتفع: {}
-Coolant rising fast: {} °C	سائل التبريد يرتفع بسرعة: {} °م
+Coolant rising fast: {}	سائل التبريد يرتفع بسرعة: {}
 Voltage high: {}	الجهد مرتفع: {}
 Voltage low: {}	الجهد منخفض: {}
 RPM very high: {}	دورات المحرك مرتفعة جدًا: {}
@@ -2361,3 +2361,69 @@ Companion app not installed	Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ù…Ø±Ø�
 Requires Android 5.0+	ÙŠØªØ·Ù„Ø¨ Android 5.0+
 Not downloaded	ØºÙŠØ± Ù…Ø­Ù…Ù‘Ù„
 Enable Tier 2 neural detector	ØªÙ�Ø¹ÙŠÙ„ Ø§Ù„ÙƒØ§Ø´Ù� Ø§Ù„Ø¹ØµØ¨ÙŠ Ø§Ù„Ù…Ø³ØªÙˆÙ‰ 2
+Instant consumption	الاستهلاك اللحظي
+Average consumption	متوسط الاستهلاك
+Fuel level	مستوى الوقود
+Engine data in the top bar	بيانات المحرك في الشريط
+Engine data at the top	بيانات المحرك في الأعلى
+Engine data hidden	تم إخفاء بيانات المحرك
+On screen	على الشاشة
+Up to 4 live engine readings at the top, in any theme	حتى 4 بيانات مباشرة للمحرك في الأعلى، مع أي سمة
+For the scanner data, charts and alerts	لبيانات الماسح والرسوم البيانية والتنبيهات
+Automatic: like the rest of Crux	تلقائية: مثل بقية Crux
+Metric	مترية
+US	الولايات المتحدة
+UK	المملكة المتحدة
+Waiting for scanner data	في انتظار بيانات الماسح
+In the top bar of any theme. Tap them to open the vehicle panel	في الشريط العلوي لأي سمة. المسها لفتح لوحة المركبة
+Button in the bar	زر في الشريط
+Next to Wi-Fi: tap it to show or hide the data; hold it to come here	بجانب الواي فاي: المسه لإظهار البيانات أو إخفائها؛ اضغط مطولًا للوصول إلى هنا
+Readings (up to 4)	البيانات (حتى 4)
+Position {}	الموضع {}
+There are already {}: remove one to pick this	يوجد {} بالفعل: أزل واحدًا لاختيار هذا
+They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds	تظهر بالترتيب الذي تختارها به. إذا لم تتسع كلها معًا على شاشتك، فإنها تتناوب كل بضع ثوانٍ
+Reset average consumption	إعادة ضبط متوسط الاستهلاك
+It also starts from zero on its own when you start the car after it was off for more than 30 minutes	يبدأ من الصفر تلقائيًا أيضًا عند تشغيل السيارة إذا كانت مطفأة أكثر من 30 دقيقة
+Average consumption reset	تمت إعادة ضبط متوسط الاستهلاك
+Reset the scanner when connecting	إعادة تشغيل الماسح عند الاتصال
+Your scanner disconnected when reset: Crux connects without resetting it. Turn it on to try again	كان الماسح ينقطع عند إعادة تشغيله: يتصل Crux دون إعادة تشغيله. فعّله للمحاولة مرة أخرى
+The usual. Turn it off if your scanner keeps connecting and disconnecting	الوضع المعتاد. أوقفه إذا كان الماسح يتصل وينقطع باستمرار
+Zoom in	تكبير
+Zoom out	تصغير
+Previous	السابق
+Show the panel	إظهار اللوحة
+Hide the panel	إخفاء اللوحة
+Move the panel to the other side	نقل اللوحة إلى الجانب الآخر
+You can also swipe it to the other side	أو اسحبها بإصبعك إلى الجانب الآخر
+Live glass	زجاج حي
+The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow	تُطمس الخريطة إطارًا بإطار خلف الزجاج. أوقفه إذا كانت شاشتك بطيئة
+With {}, the map fills the whole screen	مع {} تملأ الخريطة الشاشة كلها
+The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.	الخريطة بملء الشاشة وفوقها زجاج سائل. لوحة كبيرة بخمس علامات تبويب: المشغّل بغلاف كبير وشريط زمني متموج، وصياناتك، والطقس، واثنا عشر اختصارًا لتطبيقاتك، والسرعة مع بيانات المحرك. انقلها إلى الجانب الآخر أو أخفها بإصبعك فيُعاد ترتيب كل شيء. في الأسفل عداد سرعة بخطوط مع حد السرعة، وعلى الجانب شريط التطبيقات مع الساعة. على أندرويد 9 أو أحدث يمكنك أيضًا عرض Waze أو Google Maps أو تطبيق آخر مكان الخريطة.
+Home screen map	خريطة الشاشة الرئيسية
+Crux map	خريطة Crux
+Which map is shown	أي خريطة تظهر
+The Crux map or an app like Waze or Google Maps, which opens by itself at startup	خريطة Crux أو تطبيق مثل Waze أو Google Maps يُفتح تلقائيًا عند التشغيل
+Showing another app here needs Android 9 or newer	لعرض تطبيق آخر يلزم Android 9 أو أحدث
+Free-form windows are turned off	النوافذ الحرة غير مفعّلة
+Tap to see how	المس لمعرفة الطريقة
+To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the Crux map stays.	لعرض تطبيق آخر مكان الخريطة يجب أن يسمح Android بالنوافذ الحرة. تُفعَّل مرة واحدة فقط:\n\n1. في إعدادات الشاشة ← حول، المس «رقم الإصدار» 7 مرات.\n2. ارجع وادخل إلى «خيارات المطور».\n3. فعّل «تمكين النوافذ الحرة» (أو «النوافذ العائمة»).\n4. أطفئ الشاشة ثم شغّلها.\n\nبعض الشاشات لا تتضمن هذا الخيار: تبقى فيها خريطة Crux.
+Developer options	خيارات المطور
+Try anyway	جرّب على أي حال
+Button to switch maps	زر تبديل الخريطة
+Tap it to switch between our map and the app, drag it to move it, hold it to choose another app	المسه للتبديل بين خريطتنا والتطبيق، واسحبه لنقله، واضغط مطولًا لاختيار تطبيق آخر
+Reset its position	إعادة موضعه
+The app opened in full screen. Close it in Recents and try again from Crux	فُتح التطبيق بملء الشاشة. أغلقه من التطبيقات الأخيرة وحاول مجددًا من Crux
+To be able to move and hide it, close the map app in Recents and open it again from Crux	لتتمكن من نقله وإخفائه، أغلق تطبيق الخرائط من التطبيقات الأخيرة وافتحه مجددًا من Crux
+Which map to show	أي خريطة تظهر
+Crux's built-in map or an app like Waze or Google Maps, which opens automatically at startup	خريطة Crux أو تطبيق مثل Waze أو Google Maps يُفتح تلقائيًا عند التشغيل
+Another app requires Android 9 or newer	لعرض تطبيق آخر يلزم Android 9 أو أحدث
+Freeform windows need to be enabled	النوافذ الحرة غير مفعّلة
+To show another app in place of the map, Android needs freeform windows enabled. Enable it once:\n\n1. In system Settings → About, tap "Build number" 7 times.\n2. Go back and open "Developer options".\n3. Enable "Enable freeform windows" (or "Floating windows").\n4. Turn the screen off and back on.\n\nSome head units don't have this option and will keep using the Crux map.	لعرض تطبيق آخر مكان الخريطة يجب أن يسمح Android بالنوافذ الحرة. تُفعَّل مرة واحدة فقط:\n\n1. في إعدادات الشاشة ← حول، المس «رقم الإصدار» 7 مرات.\n2. ارجع وادخل إلى «خيارات المطور».\n3. فعّل «تمكين النوافذ الحرة» (أو «النوافذ العائمة»).\n4. أطفئ الشاشة ثم شغّلها.\n\nبعض الشاشات لا تتضمن هذا الخيار: تبقى فيها خريطة Crux.
+Map switch button	زر تبديل الخريطة
+Tap to switch between the Crux map and the app, drag to move it, long-press to choose another	المسه للتبديل بين خريطتنا والتطبيق، واسحبه لنقله، واضغط مطولًا لاختيار تطبيق آخر
+Reset position	إعادة موضعه
+The app opened fullscreen. Close it from Recents and try again from Crux	فُتح التطبيق بملء الشاشة. أغلقه من التطبيقات الأخيرة وحاول مجددًا من Crux
+To move and hide it, close the map app from Recents and reopen it from Crux	لتتمكن من نقله وإخفائه، أغلق تطبيق الخرائط من التطبيقات الأخيرة وافتحه مجددًا من Crux
+Trip avg	متوسط الاستهلاك
+Instant fuel	الاستهلاك اللحظي
+Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	الخريطة بملء الشاشة وفوقها زجاج سائل. لوحة كبيرة بخمس علامات تبويب: المشغّل بغلاف كبير وشريط زمني متموج، وصياناتك، والطقس، واثنا عشر اختصارًا لتطبيقاتك، والسرعة مع بيانات المحرك. انقلها إلى الجانب الآخر أو أخفها بإصبعك فيُعاد ترتيب كل شيء. في الأسفل عداد سرعة بخطوط مع حد السرعة، وعلى الجانب شريط التطبيقات مع الساعة. على أندرويد 9 أو أحدث يمكنك أيضًا عرض Waze أو Google Maps أو تطبيق آخر مكان الخريطة.

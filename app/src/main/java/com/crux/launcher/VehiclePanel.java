@@ -503,8 +503,11 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         }
         // Trip fuel
         float avg = Obd.tripAvgL100();
-        String avgStr = Float.isNaN(avg) ? "" : " · " + Obd.formatEcon(avg, Obd.econUnit) + " " + Obd.econLabel(Obd.econUnit);
-        tripValTv.setText(String.format(I18n.num, "%.1f km · %.1f L", Obd.tripDistKm, Obd.tripFuelL) + avgStr);
+        String avgStr = Float.isNaN(avg) ? "" : " · " + (Obd.AVG.has() ? Obd.AVG.full() : Obd.formatEcon(avg, Obd.econUnit) + " " + Obd.AVG.dunit());
+        String dStr = Units.miles ? String.format(I18n.num, "%.1f mi", Obd.tripDistKm / Units.MI) : String.format(I18n.num, "%.1f km", Obd.tripDistKm);
+        double gal = Units.cons == 2 ? Units.GAL_UK : Units.GAL_US;
+        String fStr = Units.cons != 0 ? String.format(I18n.num, "%.1f gal", Obd.tripFuelL / gal) : String.format(I18n.num, "%.1f L", Obd.tripFuelL);
+        tripValTv.setText(dStr + " · " + fStr + avgStr);
         // Health
         healthBatTv.setText(Obd.batteryHealth());
         healthTrimTv.setText(Obd.fuelTrimHealth());
@@ -551,7 +554,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         for (int i = 0; i < minis.getChildCount(); i++) {
             TextView val = (TextView) ((LinearLayout) minis.getChildAt(i)).getChildAt(1);
             Obd.Sensor s = (Obd.Sensor) val.getTag();
-            String t = s.has() ? s.text() + (s.unitLabel().length() > 0 ? " " + s.unitLabel() : "") : "—";
+            String t = s.full();
             if (!t.contentEquals(val.getText())) val.setText(t);
             val.setTextColor(s.level == Obd.CRIT ? ObdDialogs.DANGER : s.level == Obd.WARN ? ObdDialogs.AMBER : Main.TEXT);
         }

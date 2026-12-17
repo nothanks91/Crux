@@ -67,6 +67,22 @@ class Dlg extends AlertDialog {
         w.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
+    static int open;
+    static Runnable onChange;
+    private boolean counted;
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (!counted) { counted = true; open++; changed(); }
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        if (counted) { counted = false; open = Math.max(0, open - 1); changed(); }
+    }
+
+    private static void changed() { Runnable r = onChange; if (r != null) r.run(); }
+
     private int px(float v) { return (int) (v * S); }
 
     private TextView text(CharSequence t, float size, int color, boolean bold) {
