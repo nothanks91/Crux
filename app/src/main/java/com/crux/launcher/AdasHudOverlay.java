@@ -36,6 +36,8 @@ public class AdasHudOverlay extends View {
     private AdasTypes.FrameState state;
     private AdasTypes.Calibration cal = new AdasTypes.Calibration(0.44f, 0.86f, 0.50f, 120);
     private int topInsetPx;
+    private boolean seamlessMode, glassMode;
+    private float contentLeft, contentTop, contentW, contentH;
     private OnHorizonAcceptListener horizonListener;
     private float dismissedHorizonY = Float.NaN;
 
@@ -109,6 +111,38 @@ public class AdasHudOverlay extends View {
         }
     }
 
+    public void setVisualStyle(boolean seamless, boolean glass) {
+        if (seamlessMode == seamless && glassMode == glass) return;
+        seamlessMode = seamless;
+        glassMode = glass;
+        invalidate();
+    }
+
+    public void setContentRect(float left, float top, float width, float height) {
+        if (Math.abs(contentLeft - left) > 0.5f
+                || Math.abs(contentTop - top) > 0.5f
+                || Math.abs(contentW - width) > 0.5f
+                || Math.abs(contentH - height) > 0.5f) {
+            contentLeft = left;
+            contentTop = top;
+            contentW = width;
+            contentH = height;
+            postInvalidate();
+        }
+    }
+
+    private float mapX(float nx) {
+        float cw = contentW > 0f ? contentW : getWidth();
+        float cl = contentW > 0f ? contentLeft : 0f;
+        return cl + nx * cw;
+    }
+
+    private float mapY(float ny) {
+        float ch = contentH > 0f ? contentH : getHeight();
+        float ct = contentH > 0f ? contentTop : 0f;
+        return ct + ny * ch;
+    }
+
     public void setCalibration(AdasTypes.Calibration calibration) {
         if (calibration != null) {
             this.cal = calibration;
@@ -139,7 +173,7 @@ public class AdasHudOverlay extends View {
         }
 
         // Pre-format lead TTC & distance pill with AI/CV mode tag
-        String modeTag = fs.tier2Active ? "AI · " : "CV · ";
+        String modeTag = seamlessMode ? "" : (fs.tier2Active ? "AI · " : "CV · ");
         if (!Float.isNaN(fs.leadDistM) && fs.leadDistM > 0f && fs.leadDistM < 250f) {
             if (!Float.isNaN(fs.leadTtcS) && fs.leadTtcS > 0f && fs.leadTtcS < 30f) {
                 pillText = modeTag + String.format(Locale.US, "%.1f m · TTC %.1f s", fs.leadDistM, fs.leadTtcS);
@@ -311,17 +345,18 @@ public class AdasHudOverlay extends View {
     }
 
     private void drawLaneCorridor(Canvas c, int w, int h, AdasTypes.LaneState lane, int ldwSide, float pulse) {
-        float topY = Math.max(0.15f, Math.min(0.75f, cal.horizonY)) * h;
-        float botY = Math.max(topY + 24f * dp, Math.min(0.98f, cal.hoodY) * h);
+        float cw = contentW > 0f ? contentW : w;
+        float topY = mapY(Math.max(0.15f, Math.min(0.75f, cal.horizonY)));
+        float botY = Math.max(topY + 24f * dp, mapY(Math.max(0.40f, Math.min(0.98f, cal.hoodY))));
         float midY = (topY + botY) * 0.5f;
 
-        float ltX = clamp01(lane.leftTopX) * w;
-        float lbX = clamp01(lane.leftBotX) * w;
-        float rtX = clamp01(lane.rightTopX) * w;
-        float rbX = clamp01(lane.rightBotX) * w;
+        float ltX = mapX(clamp(lane.leftTopX, -0.35f, 1.35f));
+        float lbX = mapX(clamp(lane.leftBotX, -0.35f, 1.35f));
+        float rtX = mapX(clamp(lane.rightTopX, -0.35f, 1.35f));
+        float rbX = mapX(clamp(lane.rightBotX, -0.35f, 1.35f));
 
         // Subtle curve bend based on lane.curvature
-        float bend = Math.max(-w * 0.08f, Math.min(w * 0.08f, lane.curvature * w * 0.15f));
+        float bend = Math.max(-cw * 0.08f, Math.min(cw * 0.08f, lane.curvature * cw * 0.15f));
         float lMidX = (ltX + lbX) * 0.5f + bend;
         float rMidX = (rtX + rbX) * 0.5f + bend;
 
@@ -371,10 +406,15 @@ public class AdasHudOverlay extends View {
     }
 
     private void drawDetectionBox(Canvas c, int w, int h, AdasTypes.DetectedObject o, int color, String badge) {
-        float x1 = clamp01(o.x1) * w;
-        float y1 = clamp01(o.y1) * h;
-        float x2 = clamp01(o.x2) * w;
-        float y2 = clamp01(o.y2) * h;
+        float x1 = mapX(clamp01(o.x1));
+        float y1 = mapY(clamp01(o.y1));
+        float x2 = mapX(clamp01(o.x2));
+        float y2 = mapY(clamp01(o.y2));
+        if (x2 < -12f * dp || x1 > w + 12f * dp || y2 < -12f * dp || y1 > h + 12f * dp) return;
+        x1 = Math.max(0f, x1);
+        y1 = Math.max(0f, y1);
+        x2 = Math.min(w, x2);
+        y2 = Math.min(h, y2);
         if (x2 - x1 < 10f * dp) {
             float cx = (x1 + x2) * 0.5f;
             x1 = cx - 5f * dp;
@@ -434,18 +474,18 @@ public class AdasHudOverlay extends View {
     }
 
     private void drawTtcPill(Canvas c, int w, int h, AdasTypes.FrameState fs) {
-        pTextBold.setTextSize(12f * dp);
+        pTextBold.setTextSize((seamlessMode ? 11f : 12f) * dp);
         pTextBold.setTextAlign(Paint.Align.LEFT);
         float tw = pTextBold.measureText(pillText);
-        float dotR = 4.5f * dp;
-        float padX = 11f * dp;
+        float dotR = (seamlessMode ? 4f : 4.5f) * dp;
+        float padX = (seamlessMode ? 9f : 11f) * dp;
         float pillW = tw + padX * 2f + dotR * 2f + 7f * dp;
-        float pillH = 28f * dp;
-        float right = w - 12f * dp;
-        float top = topInsetPx + 8f * dp;
+        float pillH = (seamlessMode ? 24f : 28f) * dp;
+        float right = w - (seamlessMode ? 36f : 12f) * dp;
+        float top = seamlessMode ? 11f * dp : topInsetPx + 8f * dp;
         rect.set(right - pillW, top, right, top + pillH);
 
-        pFill.setColor(0xCC12141A);
+        pFill.setColor(seamlessMode ? (glassMode ? 0x6B0F172A : 0xB812141A) : 0xCC12141A);
         c.drawRoundRect(rect, pillH * 0.5f, pillH * 0.5f, pFill);
 
         int fcw = fs != null ? fs.fcwLevel : AdasTypes.FCW_NONE;
@@ -468,8 +508,8 @@ public class AdasHudOverlay extends View {
     private void drawSpeedWidget(Canvas c, int w, int h, AdasTypes.FrameState fs) {
         float left = 12f * dp;
         float bot = h - 12f * dp;
-        float pillH = 44f * dp;
-        pTextBold.setTextSize(20f * dp);
+        float pillH = (seamlessMode ? 36f : 44f) * dp;
+        pTextBold.setTextSize((seamlessMode ? 19f : 20f) * dp);
         pTextBold.setTextAlign(Paint.Align.LEFT);
         float numW = pTextBold.measureText(speedNumStr);
 
@@ -577,6 +617,10 @@ public class AdasHudOverlay extends View {
             c.drawText(noteStr, right, bot - 13f * dp, pText);
         }
         pText.setTextAlign(Paint.Align.LEFT);
+    }
+
+    private static float clamp(float v, float lo, float hi) {
+        return v < lo ? lo : (v > hi ? hi : v);
     }
 
     private static float clamp01(float v) {

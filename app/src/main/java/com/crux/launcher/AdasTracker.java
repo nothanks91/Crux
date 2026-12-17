@@ -1,25 +1,44 @@
 package com.crux.launcher;
 
+import java.util.Arrays;
+
 /**
- * Temporal IoU + EMA tracker, pinhole metric estimator, corridor classifier,
- * and speed-gated FCW / LDW / Pedestrian alert state evaluator.
+ * Temporal IoU + center-distance + velocity-predicted multi-object tracker,
+ * pinhole metric estimator, corridor classifier, and speed-gated FCW / LDW / Pedestrian evaluator.
+ *
+ * Uses score hysteresis (lower keep threshold than spawn threshold), class majority voting,
+ * confirmed track coasting up to 8 missed frames / 1.5s line-of-sight hold, and lane persistence
+ * so detected vehicles never vanish abruptly in 3D or AR modes.
  */
 final class AdasTracker {
 
-    private static final int MAX_TRACKS = 12;
-    private static final float MATCH_IOU_MIN = 0.22f;
+    private static final int MAX_TRACKS = 16;
+    private static final int NUM_CLASSES = 6;
+    private static final float MATCH_IOU_MIN = 0.16f;
+    private static final float MATCH_SCORE_MIN = 0.05f;
     private static final float DEDUP_IOU_MAX = 0.55f;
-    private static final int MIN_CONFIRM_HITS = 3;
-    private static final float FAST_CONFIRM_SCORE = 0.72f;
-    private static final float MIN_SCORE_NEURAL = 0.34f;
+
+    private static final int MIN_CONFIRM_CLASSIC = 3;
+    private static final int MIN_CONFIRM_NEURAL = 2;
+    private static final float FAST_CONFIRM_SCORE = 0.65f;
+
+    private static final float MIN_SCORE_NEURAL_SPAWN = 0.35f;
+    private static final float MIN_SCORE_NEURAL_KEEP = 0.20f;
     private static final float MIN_SCORE_CLASSIC = 0.52f;
+
     private static final float MAX_LATERAL_M = 14.0f;
-    private static final float MAX_RANGE_M = 75.0f;
-    private static final float POS_EMA_ALPHA = 0.42f;
+    private static final float MAX_RANGE_M = 80.0f;
+    private static final float POS_EMA_ALPHA = 0.45f;
     private static final float DIST_EMA_ALPHA = 0.35f;
     private static final float VEL_EMA_ALPHA = 0.30f;
 
-    private static final int MAX_MISSED_FRAMES = 2;
+    private static final int MAX_MISSED_UNCONFIRMED = 2;
+    private static final int MAX_MISSED_CONFIRMED = 8;
+    private static final int EMIT_MAX_MISSED = 6;
+    private static final long MAX_TRACK_STALE_MS = 1800L;
+    private static final long EMIT_MAX_STALE_MS = 1500L;
+
+    private static final int MAX_LANE_HOLD_FRAMES = 5;
     private static final float LDW_MIN_SPEED_KMH = 45.0f;
     private static final float LDW_MIN_CONF = 0.45f;
     private static final float LDW_EDGE_RATIO = 0.18f;
@@ -33,8 +52,10 @@ final class AdasTracker {
         boolean active;
         int id;
         int cls;
+        final int[] classVotes = new int[NUM_CLASSES];
         float score;
         float x1, y1, x2, y2;
+        float vx, vy;
         float xMeters;
         float zMeters;
         float relSpeedMps;
@@ -45,6 +66,10 @@ final class AdasTracker {
     }
 
     private final Track[] tracks = new Track[MAX_TRACKS];
+    private final float[] predBox = new float[4];
+    private final AdasTypes.LaneState heldLane = new AdasTypes.LaneState();
+    private int laneMissFrames;
+
     private int nextId = 1;
     private long prevUpdateMs;
     private int ldwLeftStreak;
@@ -77,27 +102,39 @@ final class AdasTracker {
                 : 0.083f;
         prevUpdateMs = nowMs;
 
-        AdasTypes.DetectedObject[] rawObjs = (raw != null && raw.objects != null) ? raw.objects : new AdasTypes.DetectedObject[0];
+        AdasTypes.DetectedObject[] rawObjs = (raw != null && raw.objects != null)
+                ? raw.objects : new AdasTypes.DetectedObject[0];
         int rawCount = rawObjs.length;
         boolean[] rawMatched = new boolean[rawCount];
         boolean[] trackMatched = new boolean[MAX_TRACKS];
 
-        // 1. Greedy IoU association between existing tracks and current detections
+        float minKeepScore = tier2Active ? MIN_SCORE_NEURAL_KEEP : MIN_SCORE_CLASSIC;
+        float minSpawnScore = tier2Active ? MIN_SCORE_NEURAL_SPAWN : MIN_SCORE_CLASSIC;
+
+        // Filter bottom hood/dashboard artifacts and sub-keep-threshold noise up front
+        for (int r = 0; r < rawCount; r++) {
+            AdasTypes.DetectedObject ro = rawObjs[r];
+            if (ro == null || ro.score < minKeepScore || isEgoArtifact(ro)) {
+                rawMatched[r] = true;
+            }
+        }
+
+        // 1. Greedy IoU + predicted-center association between active tracks and detections
         while (true) {
             int bestT = -1;
             int bestR = -1;
-            float bestIou = MATCH_IOU_MIN;
+            float bestScore = MATCH_SCORE_MIN;
 
             for (int t = 0; t < MAX_TRACKS; t++) {
                 if (!tracks[t].active || trackMatched[t]) continue;
+                predictBox(tracks[t], nowMs, predBox);
                 for (int r = 0; r < rawCount; r++) {
-                    if (rawMatched[r] || rawObjs[r] == null) continue;
-                    // Allow car/truck/bus class flexibility while separating person/bike from vehicles
-                    if (!classCompatible(tracks[t].cls, rawObjs[r].cls)) continue;
-                    float ov = iou(tracks[t].x1, tracks[t].y1, tracks[t].x2, tracks[t].y2,
-                            rawObjs[r].x1, rawObjs[r].y1, rawObjs[r].x2, rawObjs[r].y2);
-                    if (ov > bestIou) {
-                        bestIou = ov;
+                    if (rawMatched[r]) continue;
+                    AdasTypes.DetectedObject ro = rawObjs[r];
+                    if (!classCompatible(tracks[t].cls, ro.cls)) continue;
+                    float m = matchScore(predBox[0], predBox[1], predBox[2], predBox[3], ro);
+                    if (m > bestScore) {
+                        bestScore = m;
                         bestT = t;
                         bestR = r;
                     }
@@ -110,30 +147,40 @@ final class AdasTracker {
             updateMatchedTrack(tracks[bestT], rawObjs[bestR], cal, nowMs, dtSec);
         }
 
-        // 2. Coast unmatched tracks briefly to prevent flicker, drop stale ones
+        // 2. Coast confirmed unmatched tracks smoothly within line of sight; drop stale ones
         for (int t = 0; t < MAX_TRACKS; t++) {
             Track tr = tracks[t];
             if (!tr.active || trackMatched[t]) continue;
             tr.missed++;
-            if (tr.missed > MAX_MISSED_FRAMES) {
+            boolean confirmed = isConfirmedHistory(tr, tier2Active);
+            int maxMiss = confirmed ? MAX_MISSED_CONFIRMED : MAX_MISSED_UNCONFIRMED;
+            if (tr.missed > maxMiss || (confirmed && nowMs - tr.lastTsMs > MAX_TRACK_STALE_MS)) {
                 tr.active = false;
             } else {
-                tr.zMeters = clamp(tr.zMeters + tr.relSpeedMps * dtSec, 1.5f, 140.0f);
-                tr.ttcSec = (tr.relSpeedMps < -0.25f) ? (tr.zMeters / (-tr.relSpeedMps)) : Float.NaN;
+                tr.relSpeedMps *= 0.80f;
+                if (Math.abs(tr.relSpeedMps) > 0.8f) {
+                    float dz = clamp(tr.relSpeedMps * dtSec, -1.5f, 1.5f);
+                    tr.zMeters = clamp(tr.zMeters + dz, 1.5f, 140.0f);
+                }
+                tr.ttcSec = (tr.relSpeedMps < -0.25f)
+                        ? clamp(tr.zMeters / (-tr.relSpeedMps), 0.1f, 99.9f)
+                        : Float.NaN;
             }
         }
 
-        // 3. Create new tracks for unmatched detections (filtered by score, geometry & duplicate IoU)
-        float minScore = tier2Active ? MIN_SCORE_NEURAL : MIN_SCORE_CLASSIC;
+        // 3. Create new tracks for strong unmatched detections
         for (int r = 0; r < rawCount; r++) {
+            if (rawMatched[r]) continue;
             AdasTypes.DetectedObject ro = rawObjs[r];
-            if (rawMatched[r] || ro == null) continue;
-            if (ro.score < minScore) continue;
-            if (Math.abs(ro.xMeters) > MAX_LATERAL_M || ro.zMeters <= 0.8f || ro.zMeters > MAX_RANGE_M) continue;
-            // Skip duplicates overlapping an existing active track
+            if (ro == null || ro.score < minSpawnScore) continue;
+            float zEst = estimateZ(ro, cal);
+            float xEst = estimateX(ro, cal, zEst);
+            if (Math.abs(xEst) > MAX_LATERAL_M || zEst <= 0.8f || zEst > MAX_RANGE_M) continue;
+
             boolean dup = false;
             for (int t = 0; t < MAX_TRACKS; t++) {
                 if (!tracks[t].active) continue;
+                if (!classCompatible(tracks[t].cls, ro.cls)) continue;
                 if (iou(tracks[t].x1, tracks[t].y1, tracks[t].x2, tracks[t].y2,
                         ro.x1, ro.y1, ro.x2, ro.y2) > DEDUP_IOU_MAX) {
                     dup = true;
@@ -159,26 +206,31 @@ final class AdasTracker {
         out.lvdaDeparted = raw != null && raw.lvdaDeparted;
         out.autoHorizonSuggestionY = raw != null ? raw.autoHorizonSuggestionY : Float.NaN;
 
+        boolean rawLaneOk = false;
         if (raw != null && raw.lane != null && raw.lane.valid) {
             float ltx = raw.lane.leftTopX, lbx = raw.lane.leftBotX;
             float rtx = raw.lane.rightTopX, rbx = raw.lane.rightBotX;
             boolean geomOk = (rtx - ltx >= 0.05f) && (rbx - lbx >= 0.16f)
                     && (lbx < ltx + 0.02f) && (rbx > rtx - 0.02f);
-            out.lane.valid = geomOk;
             if (geomOk) {
-                out.lane.confidence = raw.lane.confidence;
-                out.lane.leftTopX = ltx;
-                out.lane.leftBotX = lbx;
-                out.lane.rightTopX = rtx;
-                out.lane.rightBotX = rbx;
-                out.lane.curvature = raw.lane.curvature;
+                rawLaneOk = true;
+                copyLane(raw.lane, heldLane);
+                laneMissFrames = 0;
+                copyLane(raw.lane, out.lane);
+            }
+        }
+        if (!rawLaneOk && heldLane.valid) {
+            if (++laneMissFrames <= MAX_LANE_HOLD_FRAMES) {
+                heldLane.confidence *= 0.88f;
+                copyLane(heldLane, out.lane);
+            } else {
+                heldLane.valid = false;
             }
         }
 
-        // Count confirmed active tracks (require >=3 hits, or >=2 hits for high-confidence neural)
         int emitCount = 0;
         for (int t = 0; t < MAX_TRACKS; t++) {
-            if (isConfirmedTrack(tracks[t], tier2Active)) {
+            if (isConfirmedTrack(tracks[t], tier2Active, nowMs)) {
                 emitCount++;
             }
         }
@@ -189,7 +241,7 @@ final class AdasTracker {
 
         for (int t = 0; t < MAX_TRACKS; t++) {
             Track tr = tracks[t];
-            if (!isConfirmedTrack(tr, tier2Active)) continue;
+            if (!isConfirmedTrack(tr, tier2Active, nowMs)) continue;
 
             AdasTypes.DetectedObject o = new AdasTypes.DetectedObject();
             o.id = tr.id;
@@ -275,11 +327,18 @@ final class AdasTracker {
         return out;
     }
 
-    private static boolean isConfirmedTrack(Track tr, boolean tier2Active) {
-        if (!tr.active || tr.missed > 1) return false;
+    private static boolean isConfirmedHistory(Track tr, boolean tier2Active) {
+        if (tier2Active) {
+            return tr.hits >= MIN_CONFIRM_NEURAL || (tr.hits >= 1 && tr.score >= FAST_CONFIRM_SCORE);
+        }
+        return tr.hits >= MIN_CONFIRM_CLASSIC;
+    }
+
+    private static boolean isConfirmedTrack(Track tr, boolean tier2Active, long nowMs) {
+        if (!tr.active || tr.missed > EMIT_MAX_MISSED) return false;
+        if (tr.missed > 0 && (nowMs - tr.lastTsMs) > EMIT_MAX_STALE_MS) return false;
         if (Math.abs(tr.xMeters) > MAX_LATERAL_M || tr.zMeters <= 0.8f || tr.zMeters > MAX_RANGE_M) return false;
-        int minHits = (tier2Active && tr.score >= FAST_CONFIRM_SCORE) ? 2 : MIN_CONFIRM_HITS;
-        return tr.hits >= minHits;
+        return isConfirmedHistory(tr, tier2Active);
     }
 
     /** Returns true if any pedestrian or cyclist is inside the active safety corridor at >= 8 km/h. */
@@ -299,6 +358,8 @@ final class AdasTracker {
         for (int i = 0; i < MAX_TRACKS; i++) {
             tracks[i].active = false;
         }
+        heldLane.valid = false;
+        laneMissFrames = 0;
         prevUpdateMs = 0L;
         ldwLeftStreak = 0;
         ldwRightStreak = 0;
@@ -307,12 +368,16 @@ final class AdasTracker {
     private void initTrack(Track tr, AdasTypes.DetectedObject raw, AdasTypes.Calibration cal, long nowMs) {
         tr.active = true;
         tr.id = nextId++;
-        tr.cls = raw.cls;
+        tr.cls = clampClass(raw.cls);
+        Arrays.fill(tr.classVotes, 0);
+        tr.classVotes[tr.cls] = 3;
         tr.score = raw.score;
         tr.x1 = raw.x1;
         tr.y1 = raw.y1;
         tr.x2 = raw.x2;
         tr.y2 = raw.y2;
+        tr.vx = 0f;
+        tr.vy = 0f;
         tr.zMeters = estimateZ(raw, cal);
         tr.xMeters = estimateX(raw, cal, tr.zMeters);
         tr.relSpeedMps = 0f;
@@ -324,8 +389,27 @@ final class AdasTracker {
 
     private void updateMatchedTrack(Track tr, AdasTypes.DetectedObject raw, AdasTypes.Calibration cal,
                                     long nowMs, float dtSec) {
-        tr.cls = raw.cls;
-        tr.score = raw.score;
+        float dtm = (nowMs - tr.lastTsMs) * 0.001f;
+        if (dtm >= 0.01f && dtm <= 0.60f) {
+            float ocx = (tr.x1 + tr.x2) * 0.5f;
+            float ocy = (tr.y1 + tr.y2) * 0.5f;
+            float ncx = (raw.x1 + raw.x2) * 0.5f;
+            float ncy = (raw.y1 + raw.y2) * 0.5f;
+            tr.vx += 0.5f * ((ncx - ocx) / dtm - tr.vx);
+            tr.vy += 0.5f * ((ncy - ocy) / dtm - tr.vy);
+            tr.vx = clamp(tr.vx, -2.0f, 2.0f);
+            tr.vy = clamp(tr.vy, -1.0f, 1.0f);
+        }
+
+        int rc = clampClass(raw.cls);
+        tr.classVotes[rc]++;
+        int bestCls = tr.cls;
+        for (int c = 0; c < NUM_CLASSES; c++) {
+            if (tr.classVotes[c] > tr.classVotes[bestCls]) bestCls = c;
+        }
+        tr.cls = bestCls;
+
+        tr.score = 0.6f * tr.score + 0.4f * raw.score;
         tr.x1 += POS_EMA_ALPHA * (raw.x1 - tr.x1);
         tr.y1 += POS_EMA_ALPHA * (raw.y1 - tr.y1);
         tr.x2 += POS_EMA_ALPHA * (raw.x2 - tr.x2);
@@ -363,6 +447,59 @@ final class AdasTracker {
             }
         }
         return worstSlot;
+    }
+
+    private static void predictBox(Track tr, long nowMs, float[] out) {
+        float dt = clamp((nowMs - tr.lastTsMs) * 0.001f, 0f, 0.5f);
+        if (dt <= 0f || tr.hits < 2) {
+            out[0] = tr.x1; out[1] = tr.y1; out[2] = tr.x2; out[3] = tr.y2;
+            return;
+        }
+        float dx = tr.vx * dt;
+        float dy = tr.vy * dt;
+        out[0] = tr.x1 + dx;
+        out[1] = tr.y1 + dy;
+        out[2] = tr.x2 + dx;
+        out[3] = tr.y2 + dy;
+    }
+
+    private static float matchScore(float ax1, float ay1, float ax2, float ay2, AdasTypes.DetectedObject d) {
+        float ov = iou(ax1, ay1, ax2, ay2, d.x1, d.y1, d.x2, d.y2);
+        if (ov >= MATCH_IOU_MIN) return 0.20f + ov;
+        float aw = Math.max(1e-3f, ax2 - ax1);
+        float ah = Math.max(1e-3f, ay2 - ay1);
+        float dw = Math.max(1e-3f, d.x2 - d.x1);
+        float dh = Math.max(1e-3f, d.y2 - d.y1);
+        float acx = (ax1 + ax2) * 0.5f;
+        float acy = (ay1 + ay2) * 0.5f;
+        float dcx = (d.x1 + d.x2) * 0.5f;
+        float dcy = (d.y1 + d.y2) * 0.5f;
+        float maxW = Math.max(aw, dw);
+        float maxH = Math.max(ah, dh);
+        float dist = (float) Math.hypot(acx - dcx, acy - dcy);
+        float ratio = dw / aw;
+        if (dist < 0.90f * maxW && ratio >= 0.55f && ratio <= 1.80f && Math.abs(acy - dcy) < 0.70f * maxH) {
+            return 0.20f * (1f - dist / (0.90f * maxW));
+        }
+        return 0f;
+    }
+
+    private static boolean isEgoArtifact(AdasTypes.DetectedObject o) {
+        return o.y2 >= 0.95f && o.y1 >= 0.78f;
+    }
+
+    private static void copyLane(AdasTypes.LaneState src, AdasTypes.LaneState dst) {
+        dst.valid = src.valid;
+        dst.confidence = src.confidence;
+        dst.leftTopX = src.leftTopX;
+        dst.leftBotX = src.leftBotX;
+        dst.rightTopX = src.rightTopX;
+        dst.rightBotX = src.rightBotX;
+        dst.curvature = src.curvature;
+    }
+
+    private static int clampClass(int cls) {
+        return (cls >= 0 && cls < NUM_CLASSES) ? cls : AdasTypes.CLS_CAR;
     }
 
     private static float estimateZ(AdasTypes.DetectedObject raw, AdasTypes.Calibration cal) {

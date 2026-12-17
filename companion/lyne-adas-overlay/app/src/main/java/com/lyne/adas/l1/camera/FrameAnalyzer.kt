@@ -2,6 +2,7 @@ package com.lyne.adas.l1.camera
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Rect
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
@@ -23,13 +24,21 @@ class FrameAnalyzer(
 ) : ImageAnalysis.Analyzer {
 
     private val converter = FrameConverter()
+    private val usbCanvas = Canvas()
+    private val usbPaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val usbSrcRect = Rect()
+    private val usbDstRect = Rect()
     private var frameId = 0L
     private val stats = FrameStats()
+    @Volatile private var usbWidth = 0
+    @Volatile private var usbHeight = 0
 
-    val displayWidth: Int get() = converter.displayWidth
-    val displayHeight: Int get() = converter.displayHeight
+    val displayWidth: Int get() = if (usbWidth > 0) usbWidth else converter.displayWidth
+    val displayHeight: Int get() = if (usbHeight > 0) usbHeight else converter.displayHeight
 
     override fun analyze(image: ImageProxy) {
+        usbWidth = 0
+        usbHeight = 0
         val id = frameId++
         val ts = image.imageInfo.timestamp.takeIf { it > 0L } ?: System.nanoTime()
         if (onStats != null) {
@@ -65,6 +74,8 @@ class FrameAnalyzer(
 
     /** Submits a decoded USB UVC Bitmap directly into the pooled inference pipeline. */
     fun submitBitmap(src: Bitmap) {
+        usbWidth = src.width
+        usbHeight = src.height
         val id = frameId++
         val ts = System.nanoTime()
         if (!scheduler.wantsFrame()) return
@@ -74,10 +85,11 @@ class FrameAnalyzer(
             return
         }
         try {
-            val canvas = Canvas(dst)
-            val srcRect = Rect(0, 0, src.width, src.height)
-            val dstRect = Rect(0, 0, dst.width, dst.height)
-            canvas.drawBitmap(src, srcRect, dstRect, null)
+            usbSrcRect.set(0, 0, src.width, src.height)
+            usbDstRect.set(0, 0, dst.width, dst.height)
+            usbCanvas.setBitmap(dst)
+            usbCanvas.drawBitmap(src, usbSrcRect, usbDstRect, usbPaint)
+            usbCanvas.setBitmap(null)
         } catch (t: Throwable) {
             Log.e("FrameAnalyzer", "usb bitmap copy failed", t)
             pool.release(dst)

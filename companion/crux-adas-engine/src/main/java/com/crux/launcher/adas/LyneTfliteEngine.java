@@ -43,7 +43,7 @@ final class LyneTfliteEngine {
     };
 
     private static final int MAX_OUT_OBJECTS = 16;
-    private static final float DET_SCORE_THR = 0.30f;
+    private static final float DET_SCORE_THR = 0.22f;
     private static final float NMS_IOU_THR = 0.45f;
 
     private Interpreter detInterp;
@@ -55,6 +55,10 @@ final class LyneTfliteEngine {
     private boolean detChannelsFirst;
     private int detChannels, detBoxes, detClasses, detElemCount;
     private float[] detScratch;
+    private byte[] detByteLut;
+    private byte[] detByteTmp;
+    private float[] detFloatLut;
+    private float[] detFloatTmp;
 
     // Candidate scratch buffers reused every frame (up to 64 pre-NMS candidates)
     private static final int MAX_CAND = 64;
@@ -76,12 +80,20 @@ final class LyneTfliteEngine {
     private boolean laneNhwc;
     private int laneOutH, laneOutW, laneElemCount;
     private float[] laneScratch;
+    private byte[] laneByteLut;
+    private byte[] laneByteTmp;
+    private float[] laneFloatLut;
+    private float[] laneFloatTmp;
 
     private static final int MASK_W = 80;
     private static final int MASK_H = 45;
+    private static final float LANE_TEMPORAL_SMOOTH = 0.5f;
     private final byte[] laneMask = new byte[MASK_W * MASK_H];
+    private final byte[] prevLaneMask = new byte[MASK_W * MASK_H];
+    private boolean hasPrevLaneMask;
 
     private int frameCounter;
+    private int laneMissStreak;
     private boolean smoothLaneValid;
     private float smoothLaneConf;
     private float smoothLeftTop = Float.NaN, smoothLeftBot = Float.NaN;
@@ -117,7 +129,8 @@ final class LyneTfliteEngine {
             if (detModel == null) return -2;
 
             Interpreter.Options opts = new Interpreter.Options();
-            opts.setNumThreads(2);
+            int threads = Math.min(4, Math.max(2, Runtime.getRuntime().availableProcessors() / 2));
+            opts.setNumThreads(threads);
             detInterp = new Interpreter(detModel, opts);
 
             Tensor inT = detInterp.getInputTensor(0);
@@ -132,8 +145,16 @@ final class LyneTfliteEngine {
             Tensor.QuantizationParams inQp = inT.quantizationParams();
             detInScale = inQp.getScale() > 0f ? inQp.getScale() : (1f / 255f);
             detInZp = inQp.getZeroPoint();
-            detInBuf = ByteBuffer.allocateDirect(inShape[0] * detInH * detInW * 3 * typeBytes(detInType))
+            int detPxCount = inShape[0] * detInH * detInW * 3;
+            detInBuf = ByteBuffer.allocateDirect(detPxCount * typeBytes(detInType))
                     .order(ByteOrder.nativeOrder());
+            if (detInType == DataType.FLOAT32) {
+                detFloatLut = buildFloatLut();
+                detFloatTmp = new float[detPxCount];
+            } else {
+                detByteLut = buildByteLut(detInType, detInScale, detInZp);
+                detByteTmp = new byte[detPxCount];
+            }
 
             Tensor outT = detInterp.getOutputTensor(0);
             int[] outShape = outT.shape();
@@ -188,8 +209,16 @@ final class LyneTfliteEngine {
             Tensor.QuantizationParams inQp = inT.quantizationParams();
             laneInScale = inQp.getScale() > 0f ? inQp.getScale() : (1f / 255f);
             laneInZp = inQp.getZeroPoint();
-            laneInBuf = ByteBuffer.allocateDirect(inShape[0] * laneInH * laneInW * 3 * typeBytes(laneInType))
+            int lanePxCount = inShape[0] * laneInH * laneInW * 3;
+            laneInBuf = ByteBuffer.allocateDirect(lanePxCount * typeBytes(laneInType))
                     .order(ByteOrder.nativeOrder());
+            if (laneInType == DataType.FLOAT32) {
+                laneFloatLut = buildFloatLut();
+                laneFloatTmp = new float[lanePxCount];
+            } else {
+                laneByteLut = buildByteLut(laneInType, laneInScale, laneInZp);
+                laneByteTmp = new byte[lanePxCount];
+            }
 
             laneNhwc = outShape[3] == 2 || outShape[3] < outShape[1];
             laneOutH = laneNhwc ? outShape[1] : outShape[2];
@@ -243,7 +272,7 @@ final class LyneTfliteEngine {
 
         long t0 = SystemClock.elapsedRealtime();
 
-        fillInputRgb(rgb, width, height, detInBuf, detInW, detInH, detInType, detInScale, detInZp);
+        fillInputRgb(rgb, width, height, detInBuf, detInW, detInH, detInType, detByteLut, detByteTmp, detFloatLut, detFloatTmp);
         detOutBuf.rewind();
         detInterp.run(detInBuf, detOutBuf);
         dequantize(detOutBuf, detOutType, detOutScale, detOutZp, detScratch, detElemCount);
@@ -276,6 +305,8 @@ final class LyneTfliteEngine {
             float x2 = clamp01(xc + bw * 0.5f);
             float y2 = clamp01(yc + bh * 0.5f);
             if (x2 <= x1 || y2 <= y1) continue;
+            // Ignore bottom dashboard / hood / windshield reflections
+            if (y2 >= 0.95f && y1 >= 0.78f) continue;
 
             if (nCand < MAX_CAND) {
                 cCls[nCand] = mapLyneClass(bestCls);
@@ -333,11 +364,17 @@ final class LyneTfliteEngine {
             }
 
             float bw = Math.max(0.015f, cX2[i] - cX1[i]);
-            float realW = cls == CLS_TRUCK || cls == CLS_BUS ? 2.5f
-                    : cls == CLS_MOTORCYCLE ? 0.8f
-                    : cls == CLS_BICYCLE ? 0.7f
-                    : cls == CLS_PERSON ? 0.55f : 1.8f;
-            float zMeters = Math.max(1.5f, Math.min(85f, (realW * fNorm) / bw));
+            float zMeters;
+            if (cls == CLS_PERSON) {
+                float bh = Math.max(0.02f, cY2[i] - cY1[i]);
+                float fNormV = fNorm * (width / (float) height);
+                zMeters = Math.max(1.5f, Math.min(85f, (1.68f * fNormV) / bh));
+            } else {
+                float realW = cls == CLS_TRUCK || cls == CLS_BUS ? 2.5f
+                        : cls == CLS_MOTORCYCLE ? 0.8f
+                        : cls == CLS_BICYCLE ? 0.7f : 1.8f;
+                zMeters = Math.max(1.5f, Math.min(85f, (realW * fNorm) / bw));
+            }
             float objCx = (cX1[i] + cX2[i]) * 0.5f;
             float xMeters = ((objCx - centerX) / fNorm) * zMeters;
 
@@ -354,7 +391,7 @@ final class LyneTfliteEngine {
             outCount++;
         }
 
-        if (laneInterp != null && (frameCounter++ % 2 == 0)) {
+        if (laneInterp != null && (frameCounter++ % 3 == 0)) {
             runLaneSegmentation(rgb, width, height, horizonY, hoodY);
         }
 
@@ -374,7 +411,7 @@ final class LyneTfliteEngine {
 
     private void runLaneSegmentation(byte[] rgb, int width, int height, float horizonY, float hoodY) {
         if (laneInterp == null || laneInBuf == null || laneOutBuf == null || laneScratch == null) return;
-        fillInputRgb(rgb, width, height, laneInBuf, laneInW, laneInH, laneInType, laneInScale, laneInZp);
+        fillInputRgb(rgb, width, height, laneInBuf, laneInW, laneInH, laneInType, laneByteLut, laneByteTmp, laneFloatLut, laneFloatTmp);
         laneOutBuf.rewind();
         laneInterp.run(laneInBuf, laneOutBuf);
         dequantize(laneOutBuf, laneOutType, laneOutScale, laneOutZp, laneScratch, laneElemCount);
@@ -388,15 +425,24 @@ final class LyneTfliteEngine {
                 float bg = laneAt(oy, ox, 0);
                 float dr = laneAt(oy, ox, 1);
                 byte v = (dr > bg) ? (byte) 1 : (byte) 0;
+                if (v == 0 && hasPrevLaneMask && prevLaneMask[rowBase + mx] == 1 && dr > bg - LANE_TEMPORAL_SMOOTH) {
+                    v = 1;
+                }
                 laneMask[rowBase + mx] = v;
                 if (v == 1) drivable++;
             }
         }
+        System.arraycopy(laneMask, 0, prevLaneMask, 0, laneMask.length);
+        hasPrevLaneMask = true;
 
         float coverage = drivable / (float) laneMask.length;
         if (coverage < 0.02f || coverage > 0.97f) {
-            smoothLaneValid = false;
-            smoothLaneConf = 0f;
+            if (++laneMissStreak >= 3) {
+                smoothLaneValid = false;
+                smoothLaneConf = 0f;
+            } else {
+                smoothLaneConf *= 0.90f;
+            }
             return;
         }
 
@@ -409,10 +455,15 @@ final class LyneTfliteEngine {
         float[] topSpan = rowSpan(topRow);
         float[] botSpan = rowSpan(botRow);
         if (topSpan == null || botSpan == null) {
-            smoothLaneValid = false;
-            smoothLaneConf = 0f;
+            if (++laneMissStreak >= 3) {
+                smoothLaneValid = false;
+                smoothLaneConf = 0f;
+            } else {
+                smoothLaneConf *= 0.90f;
+            }
             return;
         }
+        laneMissStreak = 0;
 
         float conf = Math.min(0.97f, 0.50f + coverage);
         final float alpha = 0.35f;
@@ -474,53 +525,61 @@ final class LyneTfliteEngine {
                 : laneScratch[(c * laneOutH + y) * laneOutW + x];
     }
 
-    private static void fillInputRgb(byte[] rgb, int srcW, int srcH,
-                                     ByteBuffer dst, int dstW, int dstH,
-                                     DataType type, float scale, int zp) {
-        dst.rewind();
-        if (type == DataType.FLOAT32) {
-            FloatBuffer fb = dst.asFloatBuffer();
-            final float inv = 1f / 255f;
-            for (int dy = 0; dy < dstH; dy++) {
-                int sy = (dy * srcH) / dstH;
-                int rowOff = sy * srcW;
-                for (int dx = 0; dx < dstW; dx++) {
-                    int sx = (dx * srcW) / dstW;
-                    int sIdx = (rowOff + sx) * 3;
-                    fb.put((rgb[sIdx] & 0xFF) * inv);
-                    fb.put((rgb[sIdx + 1] & 0xFF) * inv);
-                    fb.put((rgb[sIdx + 2] & 0xFF) * inv);
-                }
-            }
-        } else if (type == DataType.UINT8) {
-            final float mul = 1f / (255f * scale);
-            for (int dy = 0; dy < dstH; dy++) {
-                int sy = (dy * srcH) / dstH;
-                int rowOff = sy * srcW;
-                for (int dx = 0; dx < dstW; dx++) {
-                    int sx = (dx * srcW) / dstW;
-                    int sIdx = (rowOff + sx) * 3;
-                    for (int c = 0; c < 3; c++) {
-                        int q = Math.round((rgb[sIdx + c] & 0xFF) * mul + zp);
-                        dst.put((byte) Math.max(0, Math.min(255, q)));
-                    }
-                }
+    private static float[] buildFloatLut() {
+        float[] lut = new float[256];
+        for (int i = 0; i < 256; i++) lut[i] = i / 255f;
+        return lut;
+    }
+
+    private static byte[] buildByteLut(DataType type, float scale, int zp) {
+        byte[] lut = new byte[256];
+        float s = scale > 0f ? scale : (1f / 255f);
+        if (type == DataType.UINT8) {
+            for (int i = 0; i < 256; i++) {
+                int q = Math.round((i / 255f) / s) + zp;
+                lut[i] = (byte) Math.max(0, Math.min(255, q));
             }
         } else {
-            // INT8
-            final float mul = 1f / (255f * scale);
+            for (int i = 0; i < 256; i++) {
+                int q = Math.round((i / 255f) / s) + zp;
+                lut[i] = (byte) Math.max(-128, Math.min(127, q));
+            }
+        }
+        return lut;
+    }
+
+    private static void fillInputRgb(byte[] rgb, int srcW, int srcH,
+                                     ByteBuffer dst, int dstW, int dstH,
+                                     DataType type,
+                                     byte[] byteLut, byte[] byteTmp,
+                                     float[] floatLut, float[] floatTmp) {
+        dst.rewind();
+        if (type == DataType.FLOAT32 && floatLut != null && floatTmp != null) {
+            int out = 0;
             for (int dy = 0; dy < dstH; dy++) {
                 int sy = (dy * srcH) / dstH;
                 int rowOff = sy * srcW;
                 for (int dx = 0; dx < dstW; dx++) {
-                    int sx = (dx * srcW) / dstW;
-                    int sIdx = (rowOff + sx) * 3;
-                    for (int c = 0; c < 3; c++) {
-                        int q = Math.round((rgb[sIdx + c] & 0xFF) * mul + zp);
-                        dst.put((byte) Math.max(-128, Math.min(127, q)));
-                    }
+                    int sIdx = (rowOff + (dx * srcW) / dstW) * 3;
+                    floatTmp[out++] = floatLut[rgb[sIdx] & 0xFF];
+                    floatTmp[out++] = floatLut[rgb[sIdx + 1] & 0xFF];
+                    floatTmp[out++] = floatLut[rgb[sIdx + 2] & 0xFF];
                 }
             }
+            dst.asFloatBuffer().put(floatTmp, 0, out);
+        } else if (byteLut != null && byteTmp != null) {
+            int out = 0;
+            for (int dy = 0; dy < dstH; dy++) {
+                int sy = (dy * srcH) / dstH;
+                int rowOff = sy * srcW;
+                for (int dx = 0; dx < dstW; dx++) {
+                    int sIdx = (rowOff + (dx * srcW) / dstW) * 3;
+                    byteTmp[out++] = byteLut[rgb[sIdx] & 0xFF];
+                    byteTmp[out++] = byteLut[rgb[sIdx + 1] & 0xFF];
+                    byteTmp[out++] = byteLut[rgb[sIdx + 2] & 0xFF];
+                }
+            }
+            dst.put(byteTmp, 0, out);
         }
         dst.rewind();
     }
@@ -583,10 +642,21 @@ final class LyneTfliteEngine {
         detInBuf = null;
         detOutBuf = null;
         detScratch = null;
+        detByteLut = null;
+        detByteTmp = null;
+        detFloatLut = null;
+        detFloatTmp = null;
         laneInBuf = null;
         laneOutBuf = null;
         laneScratch = null;
+        laneByteLut = null;
+        laneByteTmp = null;
+        laneFloatLut = null;
+        laneFloatTmp = null;
+        Arrays.fill(prevLaneMask, (byte) 0);
+        hasPrevLaneMask = false;
         frameCounter = 0;
+        laneMissStreak = 0;
         smoothLaneValid = false;
         smoothLaneConf = 0f;
         smoothLeftTop = Float.NaN;

@@ -78,6 +78,7 @@ public class AdasContainerView extends FrameLayout {
 
     private boolean seamlessStyle, glassStyle;
     private int stageBgColor = 0xFF0B0D12;
+    private AdasTypes.FrameState lastFrameState;
 
     // Status banner
     private final LinearLayout statusBanner;
@@ -388,6 +389,7 @@ public class AdasContainerView extends FrameLayout {
             @Override
             public void onFrameState(AdasTypes.FrameState state) {
                 if (released) return;
+                lastFrameState = state;
                 if (mode == AdasTypes.MODE_CAMERA || calibrating) {
                     cameraView.setFrameState(state);
                 } else if (mode == AdasTypes.MODE_ROAD_3D) {
@@ -459,6 +461,8 @@ public class AdasContainerView extends FrameLayout {
         glassStyle = glass;
         stageBgColor = stageBg;
         road3dView.setVisualStyle(seamless, glass, stageBg, topSpeed);
+        realityView.setVisualStyle(seamless, glass, stageBg, topSpeed);
+        cameraView.getHudOverlay().setVisualStyle(seamless, glass);
         String[] shortLabs = {I18n.t("Cam"), I18n.t("3D"), I18n.t("AR")};
         String[] fullLabs = {I18n.t("Camera"), I18n.t("3D Road"), I18n.t("Reality")};
         for (int i = 0; i < 3; i++) {
@@ -493,9 +497,10 @@ public class AdasContainerView extends FrameLayout {
     }
 
     private void syncContainerBackground() {
-        if (glassStyle && mode == AdasTypes.MODE_ROAD_3D && !calibrating) {
+        boolean transMode = (mode == AdasTypes.MODE_ROAD_3D || mode == AdasTypes.MODE_REALITY) && !calibrating;
+        if (glassStyle && transMode) {
             setBackgroundColor(0x00000000);
-        } else if (seamlessStyle && mode == AdasTypes.MODE_ROAD_3D && !calibrating) {
+        } else if (seamlessStyle && transMode) {
             setBackgroundColor(stageBgColor);
         } else {
             setBackgroundColor(0xFF0B0D12);
@@ -516,6 +521,16 @@ public class AdasContainerView extends FrameLayout {
             prefs.edit().putInt(PREF_MODE, m).apply();
         }
         applyModeVisibility();
+        AdasTypes.FrameState cached = lastFrameState;
+        if (cached != null) {
+            if (mode == AdasTypes.MODE_CAMERA || calibrating) {
+                cameraView.setFrameState(cached);
+            } else if (mode == AdasTypes.MODE_ROAD_3D) {
+                road3dView.setFrameState(cached);
+            } else if (mode == AdasTypes.MODE_REALITY) {
+                realityView.setFrameState(cached);
+            }
+        }
         if (started && !calibrating) {
             syncActiveRendererLoops();
         }

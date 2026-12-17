@@ -19556,9 +19556,9 @@ public class Main extends Activity {
         }
         final boolean compInstalled = AdasNeuralClient.isCompanionInstalled(this);
         final boolean needLyneCompUpdate = AdasDownload.PACK_LYNE.equals(curPack)
-                && compInstalled && AdasNeuralClient.companionVersionCode(this) < 6;
+                && compInstalled && AdasNeuralClient.companionVersionCode(this) < 7;
         rowIc(t2, "android", "Companion engine",
-            needLyneCompUpdate ? "Update Companion APK to v1.3.0+ for Lyne-ADAS"
+            needLyneCompUpdate ? "Update Companion APK to v1.3.1+ for Lyne-ADAS"
                 : compInstalled ? "Crux ADAS Engine APK installed (IPC + libuvc ISOC)"
                 : "Tap to download Crux ADAS Engine APK",
             AdasNeuralClient.companionStatus(this), new Runnable() {

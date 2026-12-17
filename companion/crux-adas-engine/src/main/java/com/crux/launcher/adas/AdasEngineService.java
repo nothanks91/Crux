@@ -23,7 +23,7 @@ import java.nio.channels.FileChannel;
 public class AdasEngineService extends Service {
     private static final String DESCRIPTOR = "com.crux.launcher.adas.IAdasEngine";
     private static final int PROTOCOL_VERSION = 1;
-    private static final int ENGINE_VERSION_CODE = 3;
+    private static final int ENGINE_VERSION_CODE = 4;
     private static final String ENGINE_NAME = "Crux ADAS Engine";
 
     private static final int TX_INIT = 1;

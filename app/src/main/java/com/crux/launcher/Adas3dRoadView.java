@@ -49,6 +49,7 @@ public class Adas3dRoadView extends View {
         float alpha;          // 0..1 fade in/out
         long animStartMs;
         long lastSeenMs;
+        boolean seenThisUpdate;
         String distLabel = "";
     }
 
@@ -71,6 +72,7 @@ public class Adas3dRoadView extends View {
     // Interpolation pool
     private final TrackedSlot[] slots = new TrackedSlot[MAX_SLOTS];
     private final int[] sortOrder = new int[MAX_SLOTS];
+    private final boolean[] tmpObjMatched = new boolean[32];
     private int activeCount;
 
     // Pre-formatted HUD strings
@@ -80,6 +82,7 @@ public class Adas3dRoadView extends View {
     private String ttcStr = "Clear";
     private String lvdaStr = "Lead vehicle moving";
     private String brakeStr = "BRAKE!";
+    private String thermalStr = "Thermal pause";
     private String watermarkStr = "ADAS · Assist Only";
 
     // Reusable Paints, Paths, Rects (zero allocation in onDraw)
@@ -151,6 +154,7 @@ public class Adas3dRoadView extends View {
     public void refreshTranslations() {
         lvdaStr = I18n.t("Lead vehicle moving");
         brakeStr = I18n.t("BRAKE!");
+        thermalStr = I18n.t("Thermal pause");
         watermarkStr = I18n.t("ADAS · Assist Only");
         SharedPreferences prefs = getContext().getSharedPreferences("launcher", Context.MODE_PRIVATE);
         mph = prefs != null && prefs.getBoolean("mph", false);
@@ -220,75 +224,114 @@ public class Adas3dRoadView extends View {
             limitStr = "";
         }
 
+        String prefix = seamlessMode ? "" : (fs.tier2Active ? "AI · " : "CV · ");
         if (!Float.isNaN(fs.leadDistM) && fs.leadDistM > 0f && fs.leadDistM < 250f) {
             if (!Float.isNaN(fs.leadTtcS) && fs.leadTtcS > 0f && fs.leadTtcS < 30f) {
-                ttcStr = String.format(Locale.US, "%.1f m · TTC %.1f s", fs.leadDistM, fs.leadTtcS);
+                ttcStr = prefix + String.format(Locale.US, "%.1f m · TTC %.1f s", fs.leadDistM, fs.leadTtcS);
             } else {
-                ttcStr = String.format(Locale.US, "%.1f m", fs.leadDistM);
+                ttcStr = prefix + String.format(Locale.US, "%.1f m", fs.leadDistM);
             }
         } else {
-            ttcStr = I18n.t("Clear");
+            ttcStr = prefix + I18n.t("Clear");
         }
 
-        // Update interpolation targets from detected objects
+        for (int i = 0; i < MAX_SLOTS; i++) {
+            slots[i].seenThisUpdate = false;
+        }
+
+        // Two-pass interpolation target update (exact track ID first, then nearest compatible unseen slot)
         AdasTypes.DetectedObject[] objs = fs.objects;
-        if (objs != null) {
-            for (int i = 0; i < objs.length; i++) {
+        if (objs != null && objs.length > 0) {
+            int n = Math.min(objs.length, tmpObjMatched.length);
+            for (int i = 0; i < n; i++) tmpObjMatched[i] = false;
+
+            for (int i = 0; i < n; i++) {
+                AdasTypes.DetectedObject o = objs[i];
+                if (o == null || o.zMeters <= 0.5f || o.zMeters > Z_MAX || o.id <= 0) continue;
+                TrackedSlot exact = findExactSlot(o.id);
+                if (exact != null) {
+                    applyTargetToSlot(exact, o, now);
+                    tmpObjMatched[i] = true;
+                }
+            }
+            for (int i = 0; i < n; i++) {
+                if (tmpObjMatched[i]) continue;
                 AdasTypes.DetectedObject o = objs[i];
                 if (o == null || o.zMeters <= 0.5f || o.zMeters > Z_MAX) continue;
-                TrackedSlot slot = findOrAllocateSlot(o, now);
+                TrackedSlot slot = findOrAllocateSlot(o);
                 if (slot != null) {
-                    slot.xStart = slot.active ? slot.xCur : o.xMeters;
-                    slot.zStart = slot.active ? slot.zCur : o.zMeters;
-                    slot.xTarget = o.xMeters;
-                    slot.zTarget = o.zMeters;
-                    slot.cls = o.cls;
-                    slot.relSpeedMps = o.relSpeedMps;
-                    slot.inCorridor = o.inCorridor;
-                    slot.animStartMs = now;
-                    slot.lastSeenMs = now;
-                    slot.active = true;
-                    slot.distLabel = o.zMeters < 10f
-                            ? String.format(Locale.US, "%.1fm", o.zMeters)
-                            : Math.round(o.zMeters) + "m";
+                    applyTargetToSlot(slot, o, now);
                 }
             }
         }
     }
 
-    private TrackedSlot findOrAllocateSlot(AdasTypes.DetectedObject o, long now) {
-        if (o.id > 0) {
-            for (int i = 0; i < MAX_SLOTS; i++) {
-                if (slots[i].active && slots[i].id == o.id) return slots[i];
+    private void applyTargetToSlot(TrackedSlot slot, AdasTypes.DetectedObject o, long now) {
+        slot.xStart = slot.active ? slot.xCur : o.xMeters;
+        slot.zStart = slot.active ? slot.zCur : o.zMeters;
+        slot.xTarget = o.xMeters;
+        slot.zTarget = o.zMeters;
+        slot.cls = o.cls;
+        slot.relSpeedMps = o.relSpeedMps;
+        slot.inCorridor = o.inCorridor;
+        slot.animStartMs = now;
+        slot.lastSeenMs = now;
+        slot.seenThisUpdate = true;
+        slot.active = true;
+        slot.distLabel = o.zMeters < 10f
+                ? String.format(Locale.US, "%.1fm", o.zMeters)
+                : Math.round(o.zMeters) + "m";
+    }
+
+    private TrackedSlot findExactSlot(int id) {
+        for (int i = 0; i < MAX_SLOTS; i++) {
+            if (slots[i].active && !slots[i].seenThisUpdate && slots[i].id == id) {
+                return slots[i];
             }
         }
-        // Fallback nearest match by class & proximity when id == 0 or new
+        return null;
+    }
+
+    private static boolean sameCategory(int clsA, int clsB) {
+        boolean vruA = clsA == AdasTypes.CLS_PERSON || clsA == AdasTypes.CLS_BICYCLE;
+        boolean vruB = clsB == AdasTypes.CLS_PERSON || clsB == AdasTypes.CLS_BICYCLE;
+        return vruA == vruB;
+    }
+
+    private TrackedSlot findOrAllocateSlot(AdasTypes.DetectedObject o) {
+        // Fallback nearest unseen slot of compatible class when track ID is new or recreated
         TrackedSlot best = null;
-        float bestDist = 4.5f;
+        float bestDist = Float.MAX_VALUE;
         for (int i = 0; i < MAX_SLOTS; i++) {
             TrackedSlot s = slots[i];
-            if (!s.active) continue;
-            if (o.id > 0 && s.id > 0) continue;
-            float d = Math.abs(s.xTarget - o.xMeters) + Math.abs(s.zTarget - o.zMeters) * 0.5f;
-            if (d < bestDist) {
-                bestDist = d;
-                best = s;
+            if (!s.active || s.seenThisUpdate || !sameCategory(s.cls, o.cls)) continue;
+            float dx = Math.abs(s.xTarget - o.xMeters);
+            float dz = Math.abs(s.zTarget - o.zMeters);
+            if (dx < 2.6f && dz < 5.5f) {
+                float d = dx + dz * 0.5f;
+                if (d < bestDist) {
+                    bestDist = d;
+                    best = s;
+                }
             }
         }
         if (best != null) {
             best.id = o.id;
             return best;
         }
-        // Allocate free or oldest slot
-        TrackedSlot oldest = slots[0];
+        // Allocate free or oldest unseen slot
+        TrackedSlot oldest = null;
         for (int i = 0; i < MAX_SLOTS; i++) {
             if (!slots[i].active) {
                 slots[i].id = o.id;
                 slots[i].alpha = 0.05f;
                 return slots[i];
             }
-            if (slots[i].lastSeenMs < oldest.lastSeenMs) oldest = slots[i];
+            if (!slots[i].seenThisUpdate && (oldest == null || slots[i].lastSeenMs < oldest.lastSeenMs)) {
+                oldest = slots[i];
+            }
         }
+        if (oldest == null) oldest = slots[0];
         oldest.id = o.id;
         oldest.alpha = 0.05f;
         oldest.active = false;
@@ -584,8 +627,8 @@ public class Adas3dRoadView extends View {
             if (!s.active) continue;
 
             long age = now - s.lastSeenMs;
-            if (age > 450L) {
-                s.alpha -= dt * 5f;
+            if (age > 1400L) {
+                s.alpha -= dt * 2.2f;
                 if (s.alpha <= 0f) {
                     s.active = false;
                     continue;
@@ -594,7 +637,7 @@ public class Adas3dRoadView extends View {
                 s.alpha = Math.min(1f, s.alpha + dt * 6f);
             }
 
-            float t = Math.min(1f, Math.max(0f, (now - s.animStartMs) / 110f));
+            float t = Math.min(1f, Math.max(0f, (now - s.animStartMs) / 180f));
             // Smoothstep interpolation
             t = t * t * (3f - 2f * t);
             s.xCur = s.xStart + (s.xTarget - s.xStart) * t;
@@ -854,62 +897,60 @@ public class Adas3dRoadView extends View {
     }
 
     private void drawEgoVehicle(Canvas c, int w, int h, AdasTypes.FrameState fs) {
-        if (seamlessMode) {
-            ensureEgoCar(w, h);
-            if (egoCarBmp != null && !egoCarBmp.isRecycled()) {
-                float cx = w * 0.5f;
-                float bot = h - (topSpeedMode ? 36f : 12f) * dp;
-                float cw = egoCarW, ch = egoCarH;
-                float top = bot - ch;
-                float left = cx - cw * 0.5f, right = cx + cw * 0.5f;
-                float reach = Math.min(ch * 1.15f, Math.max(36f * dp, top - vpY));
-                if (Math.abs(headCacheBot - top) > 0.5f || Math.abs(headCacheReach - reach) > 0.5f) {
-                    headCacheBot = top;
-                    headCacheReach = reach;
-                    pHeadlight.setShader(new LinearGradient(cx, top + ch * 0.08f, cx, top - reach,
-                            new int[]{Main.LIGHT ? 0x44FFF4D6 : 0x5EFFF4D6, 0x1EFFF4D6, 0x00FFF4D6},
-                            new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
-                }
-                // Warm headlight beam cones sweeping forward into the lane
-                float lampY = top + ch * 0.08f;
-                float lLampX = cx - cw * 0.28f, rLampX = cx + cw * 0.28f;
-                float spread = cw * 0.58f;
-                pathA.rewind();
-                pathA.moveTo(lLampX - cw * 0.06f, lampY);
-                pathA.lineTo(lLampX - spread, top - reach);
-                pathA.lineTo(lLampX + cw * 0.22f, top - reach);
-                pathA.lineTo(lLampX + cw * 0.08f, lampY);
-                pathA.close();
-                c.drawPath(pathA, pHeadlight);
-
-                pathA.rewind();
-                pathA.moveTo(rLampX - cw * 0.08f, lampY);
-                pathA.lineTo(rLampX - cw * 0.22f, top - reach);
-                pathA.lineTo(rLampX + spread, top - reach);
-                pathA.lineTo(rLampX + cw * 0.06f, lampY);
-                pathA.close();
-                c.drawPath(pathA, pHeadlight);
-
-                // Soft red taillight glow at rear corners
-                pFill.setColor(egoBraking ? 0xCCFF2D20 : 0x62FF2D20);
-                float tlY = bot - ch * 0.07f;
-                float tlR = Math.max(8f * dp, cw * 0.16f);
-                c.drawCircle(left + cw * 0.24f, tlY, tlR, pFill);
-                c.drawCircle(right - cw * 0.24f, tlY, tlR, pFill);
-
-                // Carbono car assets point downward; rotate 180 deg so hood & headlights face forward
-                c.save();
-                c.rotate(180f, cx, top + ch * 0.5f);
-                if (egoShadowBmp != null && !egoShadowBmp.isRecycled()) {
-                    float px = cw * Carbono.SH_X, py = ch * Carbono.SH_Y;
-                    rect.set(left - px, top - py, right + px, bot + py);
-                    c.drawBitmap(egoShadowBmp, null, rect, pShadow);
-                }
-                rect.set(left, top, right, bot);
-                c.drawBitmap(egoCarBmp, null, rect, pCarBmp);
-                c.restore();
-                return;
+        ensureEgoCar(w, h);
+        if (egoCarBmp != null && !egoCarBmp.isRecycled()) {
+            float cx = w * 0.5f;
+            float bot = h - (topSpeedMode ? 36f : 12f) * dp;
+            float cw = egoCarW, ch = egoCarH;
+            float top = bot - ch;
+            float left = cx - cw * 0.5f, right = cx + cw * 0.5f;
+            float reach = Math.min(ch * 1.15f, Math.max(36f * dp, top - vpY));
+            if (Math.abs(headCacheBot - top) > 0.5f || Math.abs(headCacheReach - reach) > 0.5f) {
+                headCacheBot = top;
+                headCacheReach = reach;
+                pHeadlight.setShader(new LinearGradient(cx, top + ch * 0.08f, cx, top - reach,
+                        new int[]{Main.LIGHT ? 0x44FFF4D6 : 0x5EFFF4D6, 0x1EFFF4D6, 0x00FFF4D6},
+                        new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
             }
+            // Warm headlight beam cones sweeping forward into the lane
+            float lampY = top + ch * 0.08f;
+            float lLampX = cx - cw * 0.28f, rLampX = cx + cw * 0.28f;
+            float spread = cw * 0.58f;
+            pathA.rewind();
+            pathA.moveTo(lLampX - cw * 0.06f, lampY);
+            pathA.lineTo(lLampX - spread, top - reach);
+            pathA.lineTo(lLampX + cw * 0.22f, top - reach);
+            pathA.lineTo(lLampX + cw * 0.08f, lampY);
+            pathA.close();
+            c.drawPath(pathA, pHeadlight);
+
+            pathA.rewind();
+            pathA.moveTo(rLampX - cw * 0.08f, lampY);
+            pathA.lineTo(rLampX - cw * 0.22f, top - reach);
+            pathA.lineTo(rLampX + spread, top - reach);
+            pathA.lineTo(rLampX + cw * 0.06f, lampY);
+            pathA.close();
+            c.drawPath(pathA, pHeadlight);
+
+            // Soft red taillight glow at rear corners
+            pFill.setColor(egoBraking ? 0xCCFF2D20 : 0x62FF2D20);
+            float tlY = bot - ch * 0.07f;
+            float tlR = Math.max(8f * dp, cw * 0.16f);
+            c.drawCircle(left + cw * 0.24f, tlY, tlR, pFill);
+            c.drawCircle(right - cw * 0.24f, tlY, tlR, pFill);
+
+            // Carbono car assets point downward; rotate 180 deg so hood & headlights face forward
+            c.save();
+            c.rotate(180f, cx, top + ch * 0.5f);
+            if (egoShadowBmp != null && !egoShadowBmp.isRecycled()) {
+                float px = cw * Carbono.SH_X, py = ch * Carbono.SH_Y;
+                rect.set(left - px, top - py, right + px, bot + py);
+                c.drawBitmap(egoShadowBmp, null, rect, pShadow);
+            }
+            rect.set(left, top, right, bot);
+            c.drawBitmap(egoCarBmp, null, rect, pCarBmp);
+            c.restore();
+            return;
         }
         float cx = w * 0.5f;
         float bot = h - 8f * dp;
@@ -1045,11 +1086,18 @@ public class Adas3dRoadView extends View {
                 pTextBold.setTextAlign(Paint.Align.LEFT);
             }
 
-            // Watermark
+            // Watermark & thermal pause indicator
             pText.setTextSize(10f * dp);
             pText.setTextAlign(Paint.Align.RIGHT);
             pText.setColor(Main.LIGHT ? 0x99334155 : 0x88CBD5E1);
             c.drawText(watermarkStr, w - 12f * dp, h - 10f * dp, pText);
+            if (fs != null && fs.thermalPaused && !seamlessMode) {
+                pTextBold.setTextSize(10f * dp);
+                pTextBold.setTextAlign(Paint.Align.RIGHT);
+                pTextBold.setColor(0xFFFF9F0A);
+                c.drawText(thermalStr, w - 12f * dp, h - 24f * dp, pTextBold);
+                pTextBold.setTextAlign(Paint.Align.LEFT);
+            }
             pText.setTextAlign(Paint.Align.LEFT);
         }
 

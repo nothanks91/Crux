@@ -38,9 +38,9 @@ public final class AdasWorker implements AdasTypes.FrameSink {
 
     private static final long THERMAL_POLL_MS = 2000L;
     private static final long RECOVERY_HOLD_MS = 4000L;
-    private static final int TEMP_WARN_TENTHS_C = 450;   // 45.0 C
-    private static final int TEMP_HIGH_TENTHS_C = 480;   // 48.0 C
-    private static final int TEMP_PAUSE_TENTHS_C = 520;  // 52.0 C
+    private static final int TEMP_WARN_TENTHS_C = 580;   // 58.0 C automotive headunit threshold
+    private static final int TEMP_HIGH_TENTHS_C = 660;   // 66.0 C
+    private static final int TEMP_PAUSE_TENTHS_C = 760;  // 76.0 C
 
     private final Context appContext;
     private final SharedPreferences prefs;
@@ -71,6 +71,7 @@ public final class AdasWorker implements AdasTypes.FrameSink {
     // Worker-thread-only detector & governor state
     private AdasNeuralClient neuralDetector;
     private boolean tier2Desired;
+    private boolean lastUsedNeural;
     private int governorStep = 0; // 0=15fps, 1=12fps, 2=8fps, 3=5fps, 4=thermal paused
     private long lastThermalCheckMs;
     private long lastStepAdjustMs;
@@ -329,6 +330,7 @@ public final class AdasWorker implements AdasTypes.FrameSink {
 
         long dtProc = Math.max(1L, SystemClock.elapsedRealtime() - t0);
         avgProcMs = avgProcMs <= 0.1f ? dtProc : (avgProcMs * 0.80f + dtProc * 0.20f);
+        lastUsedNeural = usedNeural;
 
         String note = rawScratch.statusNote;
         if (note == null && governorStep > 0) {
@@ -358,26 +360,30 @@ public final class AdasWorker implements AdasTypes.FrameSink {
             lastThermalStatus = readPowerThermalStatus();
         }
 
-        // Severe thermal pause check with hysteresis
-        if (lastTempTenths >= TEMP_PAUSE_TENTHS_C || lastThermalStatus >= 3) {
+        // Severe thermal pause check with hysteresis (allow warm automotive headunits up to ~76 C)
+        if (lastTempTenths >= TEMP_PAUSE_TENTHS_C || lastThermalStatus >= 4) {
             governorStep = STEP_PAUSE;
             lastStepAdjustMs = nowWall;
             return;
         }
         if (governorStep >= STEP_PAUSE) {
-            if ((lastTempTenths == 0 || lastTempTenths < TEMP_HIGH_TENTHS_C) && lastThermalStatus < 3) {
+            if ((lastTempTenths == 0 || lastTempTenths < TEMP_HIGH_TENTHS_C) && lastThermalStatus < 4) {
                 governorStep = 2; // Resume gently at 8 FPS
                 lastStepAdjustMs = nowWall;
             }
             return;
         }
 
-        // Step down on high CPU proc time or elevated temperature
+        // Step down only on real thermal warnings or severe CPU stalls (neural models naturally run ~80-200 ms)
+        float warnProcMs = lastUsedNeural ? 260.0f : 65.0f;
+        float highProcMs = lastUsedNeural ? 380.0f : 95.0f;
+        float recoverProcMs = lastUsedNeural ? 200.0f : 45.0f;
+
         boolean hotOrSlow = lastTempTenths >= TEMP_WARN_TENTHS_C
-                || lastThermalStatus >= 2
-                || avgProcMs > 65.0f;
+                || lastThermalStatus >= 3
+                || avgProcMs > warnProcMs;
         boolean veryHotOrSlow = lastTempTenths >= TEMP_HIGH_TENTHS_C
-                || avgProcMs > 95.0f;
+                || avgProcMs > highProcMs;
 
         if (veryHotOrSlow && governorStep < 3 && (nowWall - lastStepAdjustMs >= THERMAL_POLL_MS)) {
             governorStep++;
@@ -385,7 +391,7 @@ public final class AdasWorker implements AdasTypes.FrameSink {
         } else if (hotOrSlow && governorStep < 2 && (nowWall - lastStepAdjustMs >= THERMAL_POLL_MS)) {
             governorStep++;
             lastStepAdjustMs = nowWall;
-        } else if (!hotOrSlow && avgProcMs < 45.0f && governorStep > 0
+        } else if (!hotOrSlow && avgProcMs < recoverProcMs && governorStep > 0
                 && (nowWall - lastStepAdjustMs >= RECOVERY_HOLD_MS)) {
             governorStep--;
             lastStepAdjustMs = nowWall;

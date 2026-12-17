@@ -106,11 +106,10 @@ public class AdasCameraView extends FrameLayout {
             addView(surfaceView, match);
         }
 
-        bitmapView = new BitmapBlitView(context);
+        hudOverlay = new AdasHudOverlay(context);
+        bitmapView = new BitmapBlitView(context, hudOverlay);
         bitmapView.setVisibility(View.GONE);
         addView(bitmapView, match);
-
-        hudOverlay = new AdasHudOverlay(context);
         addView(hudOverlay, match);
     }
 
@@ -167,6 +166,7 @@ public class AdasCameraView extends FrameLayout {
 
     public void clearPreviewBitmap() {
         bitmapView.setBitmap(null);
+        hudOverlay.setContentRect(0f, 0f, getWidth(), getHeight());
         if (bitmapView.getVisibility() != View.GONE) {
             post(new Runnable() {
                 @Override
@@ -174,6 +174,14 @@ public class AdasCameraView extends FrameLayout {
                     bitmapView.setVisibility(View.GONE);
                 }
             });
+        }
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        if (bitmapView.getVisibility() != View.VISIBLE && w > 0 && h > 0) {
+            hudOverlay.setContentRect(0f, 0f, w, h);
         }
     }
 
@@ -203,17 +211,23 @@ public class AdasCameraView extends FrameLayout {
         private final Object lock = new Object();
         private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
         private final Matrix matrix = new Matrix();
+        private final AdasHudOverlay overlay;
         private Bitmap bmp;
         private int lastBw, lastBh, lastVw, lastVh;
 
-        BitmapBlitView(Context context) {
+        BitmapBlitView(Context context, AdasHudOverlay overlay) {
             super(context);
+            this.overlay = overlay;
             setBackgroundColor(0xFF0B0D12);
         }
 
         void setBitmap(Bitmap b) {
             synchronized (lock) {
                 this.bmp = b;
+                if (b == null) {
+                    lastBw = 0;
+                    lastBh = 0;
+                }
             }
             postInvalidate();
         }
@@ -228,9 +242,11 @@ public class AdasCameraView extends FrameLayout {
                 int bw = b.getWidth(), bh = b.getHeight();
                 if (bw <= 0 || bh <= 0) return;
                 if (bw != lastBw || bh != lastBh || vw != lastVw || vh != lastVh) {
-                    float scale = Math.max((float) vw / bw, (float) vh / bh);
-                    float dx = (vw - bw * scale) * 0.5f;
-                    float dy = (vh - bh * scale) * 0.5f;
+                    final float scale = Math.max((float) vw / bw, (float) vh / bh);
+                    final float drawW = bw * scale;
+                    final float drawH = bh * scale;
+                    final float dx = (vw - drawW) * 0.5f;
+                    final float dy = (vh - drawH) * 0.5f;
                     matrix.reset();
                     matrix.postScale(scale, scale);
                     matrix.postTranslate(dx, dy);
@@ -238,6 +254,9 @@ public class AdasCameraView extends FrameLayout {
                     lastBh = bh;
                     lastVw = vw;
                     lastVh = vh;
+                    if (overlay != null) {
+                        overlay.setContentRect(dx, dy, drawW, drawH);
+                    }
                 }
                 canvas.drawBitmap(b, matrix, paint);
             }

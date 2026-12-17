@@ -41,6 +41,7 @@ public class AdasNeuralClient implements AdasTypes.Detector {
     private volatile boolean unavailable;
     private volatile String engineLabel = "";
     private volatile String lastDiag = "init";
+    private int consecutiveDetErrors;
 
     private AdasNeuralIpc.SharedFrameBuffer sharedBuf;
     private CountDownLatch connectLatch;
@@ -229,6 +230,7 @@ public class AdasNeuralClient implements AdasTypes.Detector {
             }
             engineLabel = initRes.engineInfo != null ? initRes.engineInfo : "companion";
             lastDiag = "ok:" + engineLabel;
+            consecutiveDetErrors = 0;
             return true;
         } catch (Throwable e) {
             lastDiag = "init-ex:" + e.getClass().getSimpleName();
@@ -294,10 +296,13 @@ public class AdasNeuralClient implements AdasTypes.Detector {
             );
             if (res.status != 0) {
                 lastDiag = "det=" + res.status;
-                unavailable = true;
+                if (!service.isBinderAlive() || ++consecutiveDetErrors >= 3) {
+                    unavailable = true;
+                }
                 out.tier2Active = false;
                 return;
             }
+            consecutiveDetErrors = 0;
 
             out.tier2Active = true;
             out.procMs = res.procMs;
@@ -318,7 +323,9 @@ public class AdasNeuralClient implements AdasTypes.Detector {
         } catch (Throwable e) {
             lastDiag = "det-ex:" + e.getClass().getSimpleName();
             Guard.log("AdasNeuralClient detect failed: " + e);
-            unavailable = true;
+            if (!service.isBinderAlive() || ++consecutiveDetErrors >= 3) {
+                unavailable = true;
+            }
             out.tier2Active = false;
         }
     }

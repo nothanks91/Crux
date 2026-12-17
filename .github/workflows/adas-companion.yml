@@ -129,7 +129,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES=$(printf 'Crux ADAS Tier 2 Companion Engine APK and verified model bundles.\n\n- **Companion APK:** `Crux-ADAS-Engine.apk` (v1.3.0, `com.crux.launcher.adas`, Android 5.0+)\n- **Lyne-ADAS Pack (MIT):** `manifest_lyne.json`, `lyne_det_int8.tflite` (YOLOv8n Nano INT8), `lyne_lane_int8.tflite` (TwinLiteNet)\n- **Crux NanoDet-m Pack:** `manifest.json`, `adas_det_int8.bin`, `adas_lane_int8.bin`\n- Download and switch between either pack in **Settings -> Your vehicle -> ADAS**')
+          NOTES=$(printf 'Crux ADAS Tier 2 Companion Engine APK and verified model bundles.\n\n- **Companion APK:** `Crux-ADAS-Engine.apk` (v1.3.1, `com.crux.launcher.adas`, Android 5.0+)\n- **Lyne-ADAS Pack (MIT):** `manifest_lyne.json`, `lyne_det_int8.tflite` (YOLOv8n Nano INT8), `lyne_lane_int8.tflite` (TwinLiteNet)\n- **Crux NanoDet-m Pack:** `manifest.json`, `adas_det_int8.bin`, `adas_lane_int8.bin`\n- Download and switch between either pack in **Settings -> Your vehicle -> ADAS**')
           git tag -f adas-models-v1
           git push -f origin refs/tags/adas-models-v1
           if gh release view adas-models-v1 >/dev/null 2>&1; then
