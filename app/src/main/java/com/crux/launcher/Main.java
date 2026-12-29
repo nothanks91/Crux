@@ -18738,9 +18738,27 @@ public class Main extends Activity {
             choice(calc, "Calculation method", "100% offline astronomical calculation", Prayer.METHOD_NAMES,
                 Math.max(0, Math.min(Prayer.METHOD_NAMES.length - 1, prefs.getInt("prayer_method", 0))),
                 new IntCb() { public void on(int i) {
-                    prefs.edit().putInt("prayer_method", i).apply();
+                    if (i == Prayer.METHOD_CUSTOM) {
+                        prefs.edit().putInt("prayer_method", i).putBoolean("prayer_custom_angles", true).apply();
+                        Prayer.clearCache();
+                        updatePrayerUi(); showSettings(settingsCat);
+                        showCustomPrayerAnglesDialog();
+                    } else {
+                        prefs.edit().putInt("prayer_method", i).putBoolean("prayer_custom_angles", false).apply();
+                        Prayer.clearCache();
+                        updatePrayerUi(); showSettings(settingsCat);
+                    }
+                }});
+            choice(calc, "High latitude rule", "Adjusts Fajr and Isha at northern/southern latitudes", Prayer.HIGH_LAT_NAMES,
+                Prayer.highLatRule(prefs), new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("prayer_high_lat", i).apply();
+                    Prayer.clearCache();
                     updatePrayerUi(); showSettings(settingsCat);
                 }});
+            row(calc, "Custom angles", "Override Fajr and Isha twilight angles or Isha interval",
+                Prayer.anglesSummary(prefs), new Runnable() { public void run() { showCustomPrayerAnglesDialog(); } });
+            row(calc, "Custom adjustments", "Fine-tune individual prayer times in minutes",
+                Prayer.adjustmentsSummary(prefs), new Runnable() { public void run() { showCustomPrayerAdjustmentsDialog(); } });
             segmented(calc, "Asr juristic school", null, new String[]{"Standard", "Hanafi"},
                 prefs.getBoolean("prayer_hanafi", false) ? 1 : 0, new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("prayer_hanafi", i == 1).apply();
@@ -18785,6 +18803,285 @@ public class Main extends Activity {
                 new Runnable() { public void run() { showFaithRadioDialog(); } });
             rowIc(tools, "location_on", sn != null ? sn.worshipLabel : "Nearest place of worship", "Offline (.map) or online search", null,
                 new Runnable() { public void run() { findNearestWorship(); } });
+        }
+    }
+
+    private void showCustomPrayerAnglesDialog() {
+        final double[] fajrVal = {Prayer.effectiveFajrAngle(prefs)};
+        final boolean[] ishaIsMin = {Prayer.effectiveIshaIsMin(prefs)};
+        final double[] ishaVal = {Prayer.effectiveIshaValue(prefs)};
+
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (18 * s);
+        box.setPadding(pad, (int) (12 * s), pad, (int) (8 * s));
+        sv.addView(box, new FrameLayout.LayoutParams(-1, -2));
+
+        TextView hint = tv("Set custom twilight angles for Fajr and Isha (or a fixed interval in minutes after Maghrib).", 12, MUTED, false);
+        hint.setSingleLine(false);
+        box.addView(hint);
+
+        TextView fLbl = tv("Fajr angle (°)", 13, TEXT, true);
+        LinearLayout.LayoutParams fLblLp = new LinearLayout.LayoutParams(-1, -2);
+        fLblLp.topMargin = (int) (14 * s);
+        box.addView(fLbl, fLblLp);
+
+        LinearLayout fRow = new LinearLayout(this);
+        fRow.setOrientation(LinearLayout.HORIZONTAL);
+        fRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView fMinus = tv("−", 18, TEXT, true);
+        fMinus.setGravity(Gravity.CENTER);
+        fMinus.setBackground(round(BTN, 12));
+        final android.widget.EditText fEt = field();
+        fEt.setInputType(android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        fEt.setSingleLine(true);
+        fEt.setGravity(Gravity.CENTER);
+        fEt.setText(String.format(Locale.US, "%.1f", fajrVal[0]));
+        TextView fPlus = tv("+", 18, TEXT, true);
+        fPlus.setGravity(Gravity.CENTER);
+        fPlus.setBackground(round(BTN, 12));
+        fRow.addView(fMinus, new LinearLayout.LayoutParams((int) (46 * s), (int) (44 * s)));
+        LinearLayout.LayoutParams fEtLp = new LinearLayout.LayoutParams(0, -2, 1f);
+        fEtLp.leftMargin = (int) (10 * s);
+        fEtLp.rightMargin = (int) (10 * s);
+        fRow.addView(fEt, fEtLp);
+        fRow.addView(fPlus, new LinearLayout.LayoutParams((int) (46 * s), (int) (44 * s)));
+        LinearLayout.LayoutParams fRowLp = new LinearLayout.LayoutParams(-1, -2);
+        fRowLp.topMargin = (int) (6 * s);
+        box.addView(fRow, fRowLp);
+
+        fMinus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            double cur = parseDoubleSafe(fEt.getText().toString(), fajrVal[0]);
+            cur = Math.max(5.0, Math.min(25.0, Math.round((cur - 0.5) * 2.0) / 2.0));
+            fajrVal[0] = cur;
+            fEt.setText(String.format(Locale.US, "%.1f", cur));
+        }});
+        fPlus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            double cur = parseDoubleSafe(fEt.getText().toString(), fajrVal[0]);
+            cur = Math.max(5.0, Math.min(25.0, Math.round((cur + 0.5) * 2.0) / 2.0));
+            fajrVal[0] = cur;
+            fEt.setText(String.format(Locale.US, "%.1f", cur));
+        }});
+
+        final TextView iLbl = tv(ishaIsMin[0] ? "Isha (minutes after Maghrib)" : "Isha angle (°)", 13, TEXT, true);
+        LinearLayout.LayoutParams iLblLp = new LinearLayout.LayoutParams(-1, -2);
+        iLblLp.topMargin = (int) (16 * s);
+        box.addView(iLbl, iLblLp);
+
+        LinearLayout modeRow = new LinearLayout(this);
+        modeRow.setOrientation(LinearLayout.HORIZONTAL);
+        final TextView mAngBtn = tv("Angle (°)", 12, TEXT, true);
+        mAngBtn.setGravity(Gravity.CENTER);
+        mAngBtn.setPadding((int) (12 * s), (int) (8 * s), (int) (12 * s), (int) (8 * s));
+        final TextView mMinBtn = tv("Minutes after Maghrib", 12, TEXT, true);
+        mMinBtn.setGravity(Gravity.CENTER);
+        mMinBtn.setPadding((int) (12 * s), (int) (8 * s), (int) (12 * s), (int) (8 * s));
+        LinearLayout.LayoutParams m1Lp = new LinearLayout.LayoutParams(0, -2, 1f);
+        m1Lp.rightMargin = (int) (6 * s);
+        LinearLayout.LayoutParams m2Lp = new LinearLayout.LayoutParams(0, -2, 1f);
+        m2Lp.leftMargin = (int) (6 * s);
+        modeRow.addView(mAngBtn, m1Lp);
+        modeRow.addView(mMinBtn, m2Lp);
+        LinearLayout.LayoutParams mrLp = new LinearLayout.LayoutParams(-1, -2);
+        mrLp.topMargin = (int) (6 * s);
+        box.addView(modeRow, mrLp);
+
+        LinearLayout iRow = new LinearLayout(this);
+        iRow.setOrientation(LinearLayout.HORIZONTAL);
+        iRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView iMinus = tv("−", 18, TEXT, true);
+        iMinus.setGravity(Gravity.CENTER);
+        iMinus.setBackground(round(BTN, 12));
+        final android.widget.EditText iEt = field();
+        iEt.setSingleLine(true);
+        iEt.setGravity(Gravity.CENTER);
+        TextView iPlus = tv("+", 18, TEXT, true);
+        iPlus.setGravity(Gravity.CENTER);
+        iPlus.setBackground(round(BTN, 12));
+        iRow.addView(iMinus, new LinearLayout.LayoutParams((int) (46 * s), (int) (44 * s)));
+        LinearLayout.LayoutParams iEtLp = new LinearLayout.LayoutParams(0, -2, 1f);
+        iEtLp.leftMargin = (int) (10 * s);
+        iEtLp.rightMargin = (int) (10 * s);
+        iRow.addView(iEt, iEtLp);
+        iRow.addView(iPlus, new LinearLayout.LayoutParams((int) (46 * s), (int) (44 * s)));
+        LinearLayout.LayoutParams iRowLp = new LinearLayout.LayoutParams(-1, -2);
+        iRowLp.topMargin = (int) (8 * s);
+        box.addView(iRow, iRowLp);
+
+        final Runnable syncIshaMode = new Runnable() { public void run() {
+            boolean min = ishaIsMin[0];
+            mAngBtn.setBackground(round(min ? BTN : RED, 12));
+            mAngBtn.setTextColor(min ? TEXT : 0xFFFFFFFF);
+            mMinBtn.setBackground(round(min ? RED : BTN, 12));
+            mMinBtn.setTextColor(min ? 0xFFFFFFFF : TEXT);
+            iLbl.setText(I18n.t(min ? "Isha (minutes after Maghrib)" : "Isha angle (°)"));
+            iEt.setInputType(min ? android.text.InputType.TYPE_CLASS_NUMBER
+                    : (android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL));
+            iEt.setText(min ? String.valueOf((int) Math.round(ishaVal[0])) : String.format(Locale.US, "%.1f", ishaVal[0]));
+        }};
+        syncIshaMode.run();
+
+        mAngBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if (!ishaIsMin[0]) return;
+            ishaIsMin[0] = false;
+            if (ishaVal[0] < 5.0 || ishaVal[0] > 25.0) ishaVal[0] = 15.0;
+            syncIshaMode.run();
+        }});
+        mMinBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if (ishaIsMin[0]) return;
+            ishaIsMin[0] = true;
+            if (ishaVal[0] < 30.0 || ishaVal[0] > 180.0) ishaVal[0] = 90.0;
+            syncIshaMode.run();
+        }});
+
+        iMinus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            double cur = parseDoubleSafe(iEt.getText().toString(), ishaVal[0]);
+            if (ishaIsMin[0]) {
+                cur = Math.max(30.0, Math.min(180.0, Math.round(cur) - 5.0));
+                ishaVal[0] = cur;
+                iEt.setText(String.valueOf((int) Math.round(cur)));
+            } else {
+                cur = Math.max(5.0, Math.min(25.0, Math.round((cur - 0.5) * 2.0) / 2.0));
+                ishaVal[0] = cur;
+                iEt.setText(String.format(Locale.US, "%.1f", cur));
+            }
+        }});
+        iPlus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            double cur = parseDoubleSafe(iEt.getText().toString(), ishaVal[0]);
+            if (ishaIsMin[0]) {
+                cur = Math.max(30.0, Math.min(180.0, Math.round(cur) + 5.0));
+                ishaVal[0] = cur;
+                iEt.setText(String.valueOf((int) Math.round(cur)));
+            } else {
+                cur = Math.max(5.0, Math.min(25.0, Math.round((cur + 0.5) * 2.0) / 2.0));
+                ishaVal[0] = cur;
+                iEt.setText(String.format(Locale.US, "%.1f", cur));
+            }
+        }});
+
+        new TB(this, dlg())
+            .setTitle("Custom angles")
+            .setView(sv)
+            .setPositiveButton("Save", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                double f = parseDoubleSafe(fEt.getText().toString(), fajrVal[0]);
+                double is = parseDoubleSafe(iEt.getText().toString(), ishaVal[0]);
+                f = Math.max(5.0, Math.min(25.0, f));
+                is = ishaIsMin[0] ? Math.max(30.0, Math.min(180.0, Math.round(is))) : Math.max(5.0, Math.min(25.0, is));
+                prefs.edit()
+                    .putBoolean("prayer_custom_angles", true)
+                    .putFloat("prayer_custom_fajr", (float) f)
+                    .putBoolean("prayer_custom_isha_min", ishaIsMin[0])
+                    .putFloat("prayer_custom_isha", (float) is)
+                    .apply();
+                Prayer.clearCache();
+                updatePrayerUi();
+                if (settingsView != null) showSettings(settingsCat);
+            }})
+            .setNeutralButton("Reset", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                SharedPreferences.Editor ed = prefs.edit()
+                    .putBoolean("prayer_custom_angles", false)
+                    .remove("prayer_custom_fajr")
+                    .remove("prayer_custom_isha_min")
+                    .remove("prayer_custom_isha");
+                if (prefs.getInt("prayer_method", 0) == Prayer.METHOD_CUSTOM) ed.putInt("prayer_method", 0);
+                ed.apply();
+                Prayer.clearCache();
+                updatePrayerUi();
+                if (settingsView != null) showSettings(settingsCat);
+            }})
+            .setNegativeButton("Cancel", null)
+            .show();
+    }
+
+    private void showCustomPrayerAdjustmentsDialog() {
+        final int[] vals = new int[6];
+        for (int i = 0; i < 6; i++) vals[i] = Prayer.getAdjustment(prefs, i);
+
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (18 * s);
+        box.setPadding(pad, (int) (10 * s), pad, (int) (8 * s));
+        sv.addView(box, new FrameLayout.LayoutParams(-1, -2));
+
+        TextView hint = tv("Add or subtract minutes for each prayer time (−60 to +60 min).", 12, MUTED, false);
+        hint.setSingleLine(false);
+        box.addView(hint);
+
+        for (int i = 0; i < 6; i++) {
+            final int idx = i;
+            LinearLayout r = new LinearLayout(this);
+            r.setOrientation(LinearLayout.HORIZONTAL);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+            rlp.topMargin = (int) (10 * s);
+
+            TextView lbl = tv(Prayer.PRAYER_KEYS[i], 14, TEXT, true);
+            r.addView(lbl, new LinearLayout.LayoutParams(0, -2, 1f));
+
+            TextView minus = tv("−", 18, TEXT, true);
+            minus.setGravity(Gravity.CENTER);
+            minus.setBackground(round(BTN, 10));
+            final TextView valTv = tv(fmtAdjMin(vals[i]), 14, TEXT, true);
+            valTv.setGravity(Gravity.CENTER);
+            TextView plus = tv("+", 18, TEXT, true);
+            plus.setGravity(Gravity.CENTER);
+            plus.setBackground(round(BTN, 10));
+
+            r.addView(minus, new LinearLayout.LayoutParams((int) (42 * s), (int) (38 * s)));
+            r.addView(valTv, new LinearLayout.LayoutParams((int) (74 * s), -2));
+            r.addView(plus, new LinearLayout.LayoutParams((int) (42 * s), (int) (38 * s)));
+
+            minus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                vals[idx] = Math.max(-60, vals[idx] - 1);
+                valTv.setText(fmtAdjMin(vals[idx]));
+            }});
+            plus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                vals[idx] = Math.min(60, vals[idx] + 1);
+                valTv.setText(fmtAdjMin(vals[idx]));
+            }});
+            box.addView(r, rlp);
+        }
+
+        new TB(this, dlg())
+            .setTitle("Custom adjustments")
+            .setView(sv)
+            .setPositiveButton("Save", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                SharedPreferences.Editor ed = prefs.edit();
+                for (int i = 0; i < 6; i++) ed.putInt("prayer_adj_" + i, vals[i]);
+                ed.putInt("prayer_adj_fajr", vals[0]);
+                ed.apply();
+                Prayer.clearCache();
+                updatePrayerUi();
+                if (settingsView != null) showSettings(settingsCat);
+            }})
+            .setNeutralButton("Reset all", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                SharedPreferences.Editor ed = prefs.edit();
+                for (int i = 0; i < 6; i++) ed.remove("prayer_adj_" + i);
+                ed.remove("prayer_adj_fajr");
+                ed.apply();
+                Prayer.clearCache();
+                updatePrayerUi();
+                if (settingsView != null) showSettings(settingsCat);
+            }})
+            .setNegativeButton("Cancel", null)
+            .show();
+    }
+
+    private static String fmtAdjMin(int m) {
+        return (m > 0 ? "+" : "") + m + " min";
+    }
+
+    private static double parseDoubleSafe(String s, double fallback) {
+        try {
+            if (s == null) return fallback;
+            String t = s.trim().replace(',', '.');
+            if (t.length() == 0) return fallback;
+            double v = Double.parseDouble(t);
+            return Double.isNaN(v) || Double.isInfinite(v) ? fallback : v;
+        } catch (Throwable ignored) {
+            return fallback;
         }
     }
 

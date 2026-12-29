@@ -33,6 +33,8 @@ public class Prayer {
 
     public static final String[] PRAYER_KEYS = {"Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"};
 
+    public static final int METHOD_CUSTOM = 7;
+
     public static final String[] METHOD_NAMES = {
         "Muslim World League (MWL)",
         "ISNA (North America)",
@@ -40,7 +42,8 @@ public class Prayer {
         "Umm al-Qura (Makkah)",
         "Karachi (Univ. of Islamic Sciences)",
         "Gulf / UAE / Qatar",
-        "Tehran"
+        "Tehran",
+        "Custom"
     };
 
     // Fajr angle, Isha angle (or negative = fixed minutes after Maghrib), Maghrib angle (0 = sunset)
@@ -51,7 +54,20 @@ public class Prayer {
         {18.5, -90.0, 0.0},  // 3 Umm al-Qura (90 min after Maghrib)
         {18.0, 18.0, 0.0},   // 4 Karachi
         {19.5, -90.0, 0.0},  // 5 Gulf
-        {17.7, 14.0, 4.5}    // 6 Tehran
+        {17.7, 14.0, 4.5},   // 6 Tehran
+        {18.0, 17.0, 0.0}    // 7 Custom (defaults when unset)
+    };
+
+    public static final int HIGH_LAT_MIDDLE = 0;
+    public static final int HIGH_LAT_SEVENTH = 1;
+    public static final int HIGH_LAT_ANGLE = 2;
+    public static final int HIGH_LAT_NONE = 3;
+
+    public static final String[] HIGH_LAT_NAMES = {
+        "Middle of the Night",
+        "Seventh of the Night",
+        "Twilight Angle",
+        "None"
     };
 
     public static final String[] HIJRI_MONTHS = {
@@ -190,28 +206,129 @@ public class Prayer {
     private static DayTimes cachedTimes;
     private static String cachedKey;
 
+    public static void clearCache() {
+        cachedTimes = null;
+        cachedKey = null;
+    }
+
+    public static boolean hasCustomAngles(SharedPreferences p) {
+        return p != null && (p.getInt("prayer_method", 0) == METHOD_CUSTOM || p.getBoolean("prayer_custom_angles", false));
+    }
+
+    public static double effectiveFajrAngle(SharedPreferences p) {
+        int m = p != null ? clampInt(p.getInt("prayer_method", 0), 0, METHOD_PARAMS.length - 1) : 0;
+        double def = METHOD_PARAMS[m][0];
+        if (hasCustomAngles(p)) return clampDouble(p.getFloat("prayer_custom_fajr", (float) def), 5.0, 25.0);
+        return def;
+    }
+
+    public static boolean effectiveIshaIsMin(SharedPreferences p) {
+        int m = p != null ? clampInt(p.getInt("prayer_method", 0), 0, METHOD_PARAMS.length - 1) : 0;
+        boolean def = METHOD_PARAMS[m][1] < 0;
+        if (hasCustomAngles(p)) return p.getBoolean("prayer_custom_isha_min", def);
+        return def;
+    }
+
+    public static double effectiveIshaValue(SharedPreferences p) {
+        int m = p != null ? clampInt(p.getInt("prayer_method", 0), 0, METHOD_PARAMS.length - 1) : 0;
+        boolean isMin = effectiveIshaIsMin(p);
+        double preset = Math.abs(METHOD_PARAMS[m][1]);
+        double def = isMin ? (METHOD_PARAMS[m][1] < 0 ? preset : 90.0) : (METHOD_PARAMS[m][1] >= 0 ? preset : 15.0);
+        if (hasCustomAngles(p)) {
+            double v = p.getFloat("prayer_custom_isha", (float) def);
+            return isMin ? clampDouble(v, 30.0, 180.0) : clampDouble(v, 5.0, 25.0);
+        }
+        return preset;
+    }
+
+    public static String anglesSummary(SharedPreferences p) {
+        String fajr = String.format(Locale.US, "%.1f\u00b0", effectiveFajrAngle(p));
+        String isha = effectiveIshaIsMin(p)
+                ? (Math.round(effectiveIshaValue(p)) + " min")
+                : String.format(Locale.US, "%.1f\u00b0", effectiveIshaValue(p));
+        return "(" + fajr + ", " + isha + ")";
+    }
+
+    public static int highLatRule(SharedPreferences p) {
+        return p != null ? clampInt(p.getInt("prayer_high_lat", HIGH_LAT_SEVENTH), 0, HIGH_LAT_NAMES.length - 1) : HIGH_LAT_SEVENTH;
+    }
+
+    public static int getAdjustment(SharedPreferences p, int idx) {
+        if (p == null || idx < 0 || idx >= 6) return 0;
+        if (idx == 0 && !p.contains("prayer_adj_0")) {
+            return clampInt(p.getInt("prayer_adj_fajr", 0), -60, 60);
+        }
+        return clampInt(p.getInt("prayer_adj_" + idx, 0), -60, 60);
+    }
+
+    public static String adjustmentsSummary(SharedPreferences p) {
+        StringBuilder sb = new StringBuilder("(");
+        for (int i = 0; i < 6; i++) {
+            if (i > 0) sb.append(", ");
+            int v = getAdjustment(p, i);
+            if (v > 0) sb.append('+');
+            sb.append(v);
+        }
+        return sb.append(')').toString();
+    }
+
+    private static int clampInt(int v, int lo, int hi) {
+        return Math.max(lo, Math.min(hi, v));
+    }
+
+    private static double clampDouble(double v, double lo, double hi) {
+        return Math.max(lo, Math.min(hi, v));
+    }
+
     public static DayTimes today(SharedPreferences p, double lat, double lon) {
         Calendar cal = Calendar.getInstance();
         int tzMin = (cal.get(Calendar.ZONE_OFFSET) + cal.get(Calendar.DST_OFFSET)) / 60000;
-        int method = p != null ? p.getInt("prayer_method", 0) : 0;
+        int method = p != null ? clampInt(p.getInt("prayer_method", 0), 0, METHOD_PARAMS.length - 1) : 0;
         boolean hanafi = p != null && p.getBoolean("prayer_hanafi", false);
-        int fajrAdj = p != null ? p.getInt("prayer_adj_fajr", 0) : 0;
+        int highLat = highLatRule(p);
+        boolean customAngles = hasCustomAngles(p);
+        double fajrAngle = effectiveFajrAngle(p);
+        boolean ishaIsMin = effectiveIshaIsMin(p);
+        double ishaVal = effectiveIshaValue(p);
+        double maghribAngle = customAngles ? 0.0 : METHOD_PARAMS[method][2];
+        int[] adj = new int[6];
+        StringBuilder adjKey = new StringBuilder();
+        for (int i = 0; i < 6; i++) {
+            adj[i] = getAdjustment(p, i);
+            adjKey.append(':').append(adj[i]);
+        }
         String key = cal.get(Calendar.YEAR) + ":" + cal.get(Calendar.DAY_OF_YEAR)
                 + ":" + Math.round(lat * 100.0) + ":" + Math.round(lon * 100.0)
-                + ":" + tzMin + ":" + method + ":" + (hanafi ? 1 : 0) + ":" + fajrAdj;
+                + ":" + tzMin + ":" + method + ":" + (hanafi ? 1 : 0)
+                + ":" + highLat + ":" + (customAngles ? 1 : 0)
+                + ":" + Math.round(fajrAngle * 10.0) + ":" + (ishaIsMin ? "m" : "a")
+                + ":" + Math.round(ishaVal * 10.0) + ":" + Math.round(maghribAngle * 10.0)
+                + adjKey.toString();
         if (cachedTimes != null && key.equals(cachedKey)) return cachedTimes;
-        DayTimes dt = compute(lat, lon, tzMin / 60.0, cal, method, hanafi);
-        if (dt.valid && fajrAdj != 0) dt.mins[0] = clampMin(dt.mins[0] + fajrAdj);
+        DayTimes dt = compute(lat, lon, tzMin / 60.0, cal, fajrAngle, ishaVal, ishaIsMin, maghribAngle, hanafi, highLat);
+        if (dt.valid) {
+            for (int i = 0; i < 6; i++) {
+                if (adj[i] != 0) dt.mins[i] = clampMin(dt.mins[i] + adj[i]);
+            }
+        }
         cachedTimes = dt;
         cachedKey = key;
         return dt;
     }
 
     public static DayTimes compute(double lat, double lon, double tzHours, Calendar cal, int method, boolean hanafi) {
+        int mIdx = clampInt(method, 0, METHOD_PARAMS.length - 1);
+        double[] prm = METHOD_PARAMS[mIdx];
+        boolean ishaIsMin = prm[1] < 0;
+        double ishaVal = Math.abs(prm[1]);
+        return compute(lat, lon, tzHours, cal, prm[0], ishaVal, ishaIsMin, prm[2], hanafi, HIGH_LAT_SEVENTH);
+    }
+
+    public static DayTimes compute(double lat, double lon, double tzHours, Calendar cal,
+                                   double fajrAngle, double ishaVal, boolean ishaIsMin,
+                                   double maghribAngle, boolean hanafi, int highLatRule) {
         DayTimes out = new DayTimes();
         if (Double.isNaN(lat) || Double.isNaN(lon) || Math.abs(lat) > 89.0) return out;
-        int mIdx = Math.max(0, Math.min(METHOD_PARAMS.length - 1, method));
-        double[] prm = METHOD_PARAMS[mIdx];
 
         int y = cal.get(Calendar.YEAR);
         int m = cal.get(Calendar.MONTH) + 1;
@@ -219,7 +336,6 @@ public class Prayer {
         double jd = julianDate(y, m, d) - lon / (15.0 * 24.0);
 
         double[] sun = sunPos(jd + 0.5);
-        double decl = sun[0];
         double eqt = sun[1];
 
         double dhuhrH = 12.0 + tzHours - lon / 15.0 - eqt;
@@ -227,28 +343,54 @@ public class Prayer {
         double setH = sunAngleTime(jd + 0.5, lat, lon, tzHours, 0.833, false);
 
         if (Double.isNaN(riseH) || Double.isNaN(setH)) {
-            // Polar fallback
             riseH = dhuhrH - 6.0;
             setH = dhuhrH + 6.0;
             out.highLat = true;
         }
 
-        double fajrH = sunAngleTime(jd + 0.2, lat, lon, tzHours, prm[0], true);
+        double fajrH = sunAngleTime(jd + 0.2, lat, lon, tzHours, fajrAngle, true);
         double asrH = asrTime(jd + 0.625, lat, lon, tzHours, hanafi ? 2.0 : 1.0);
-        double maghribH = prm[2] > 0 ? sunAngleTime(jd + 0.75, lat, lon, tzHours, prm[2], false) : setH;
-        double ishaH = prm[1] < 0 ? maghribH + (-prm[1] / 60.0) : sunAngleTime(jd + 0.85, lat, lon, tzHours, prm[1], false);
+        double maghribH = maghribAngle > 0 ? sunAngleTime(jd + 0.75, lat, lon, tzHours, maghribAngle, false) : setH;
+        double ishaH = ishaIsMin ? maghribH + (ishaVal / 60.0) : sunAngleTime(jd + 0.85, lat, lon, tzHours, ishaVal, false);
 
-        // High-latitude safe fallback (1/7th night rule)
-        double night = (riseH + 24.0 - setH);
-        if (night < 0) night += 24.0;
-        if (Double.isNaN(fajrH) || fajrH > riseH) {
-            fajrH = riseH - Math.min(2.5, night / 7.0);
-            out.highLat = true;
-        }
+        double night = riseH + 24.0 - setH;
+        while (night < 0) night += 24.0;
+        while (night >= 24.0) night -= 24.0;
         if (Double.isNaN(maghribH)) maghribH = setH;
-        if (Double.isNaN(ishaH) || ishaH < maghribH) {
-            ishaH = maghribH + Math.min(2.5, night / 7.0);
-            out.highLat = true;
+
+        if (highLatRule == HIGH_LAT_NONE) {
+            if (Double.isNaN(fajrH) || fajrH > riseH) {
+                fajrH = riseH - Math.min(2.5, night / 7.0);
+                out.highLat = true;
+            }
+            if (Double.isNaN(ishaH) || ishaH < maghribH) {
+                ishaH = maghribH + Math.min(2.5, night / 7.0);
+                out.highLat = true;
+            }
+        } else {
+            double fajrPortion;
+            double ishaPortion;
+            if (highLatRule == HIGH_LAT_MIDDLE) {
+                fajrPortion = night / 2.0;
+                ishaPortion = night / 2.0;
+            } else if (highLatRule == HIGH_LAT_ANGLE) {
+                fajrPortion = (fajrAngle / 60.0) * night;
+                ishaPortion = ((ishaIsMin ? 15.0 : ishaVal) / 60.0) * night;
+            } else {
+                fajrPortion = night / 7.0;
+                ishaPortion = night / 7.0;
+            }
+            if (Double.isNaN(fajrH) || fajrH < riseH - fajrPortion || fajrH > riseH) {
+                fajrH = riseH - fajrPortion;
+                out.highLat = true;
+            }
+            if (!ishaIsMin && (Double.isNaN(ishaH) || ishaH > setH + ishaPortion || ishaH < maghribH)) {
+                ishaH = setH + ishaPortion;
+                out.highLat = true;
+            } else if (Double.isNaN(ishaH) || ishaH < maghribH) {
+                ishaH = maghribH + ishaPortion;
+                out.highLat = true;
+            }
         }
         if (Double.isNaN(asrH)) asrH = (dhuhrH + setH) * 0.5;
 
