@@ -1,6 +1,6 @@
 {
-  "version": "3.9.0",
-  "notes": "",
-  "url": "https://github.com/nothanks91/Crux/releases/tag/v3.9.0",
-  "apk": "https://github.com/nothanks91/Crux/releases/download/v3.9.0/Crux-3.9.0.apk"
+  "version": "3.9.1",
+  "notes": "- Added **Custom** prayer time calculation method with configurable Fajr twilight angle and Isha angle (or fixed minutes after Maghrib).\n- Added **High latitude rule** selector (`Middle of the Night`, `Seventh of the Night`, `Twilight Angle`, `None`).\n- Added **Custom adjustments** dialog for per-prayer minute offsets (`Fajr`, `Sunrise`, `Dhuhr`, `Asr`, `Maghrib`, `Isha`) with compact summary display, e.g. `(0, 0, +1, 0, 0, 0)`.\n",
+  "url": "https://github.com/nothanks91/Crux/releases/tag/v3.9.1",
+  "apk": "https://github.com/nothanks91/Crux/releases/download/v3.9.1/Crux-3.9.1.apk"
 }
