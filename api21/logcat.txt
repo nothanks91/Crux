@@ -1,0 +1,2620 @@
+--------- beginning of main
+D/AndroidRuntime( 2534): Shutting down VM
+D/AndroidRuntime( 2548): 
+D/AndroidRuntime( 2548): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2548): CheckJNI is ON
+E/memtrack( 2548): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2548): failed to load memtrack module: -2
+D/AndroidRuntime( 2548): Calling main entry com.android.commands.am.Am
+--------- beginning of system
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main} from uid 0 on display 0
+D/AndroidRuntime( 2548): Shutting down VM
+E/libprocessgroup( 2560): failed to make and chown /acct/uid_10053: Read-only file system
+W/Zygote  ( 2560): createProcessGroup failed, kernel missing CONFIG_CGROUP_CPUACCT?
+I/art     ( 2560): Not late-enabling -Xcheck:jni (already on)
+I/ActivityManager( 1483): Start proc com.crux.launcher.debug for activity com.crux.launcher.debug/com.crux.launcher.Main: pid=2560 uid=10053 gids={50053, 9997, 3003, 1028, 1015, 3002, 3001} abi=x86
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+I/art     ( 1154): Explicit concurrent mark sweep GC freed 705(30KB) AllocSpace objects, 0(0B) LOS objects, 90% free, 110KB/1134KB, paused 307us total 4.646ms
+D/EGL_emulation( 2084): eglMakeCurrent: 0xae60c100: ver 3 0
+I/art     ( 1154): Explicit concurrent mark sweep GC freed 5(160B) AllocSpace objects, 0(0B) LOS objects, 90% free, 110KB/1134KB, paused 196us total 4.776ms
+I/art     ( 1154): Explicit concurrent mark sweep GC freed 5(160B) AllocSpace objects, 0(0B) LOS objects, 90% free, 110KB/1134KB, paused 214us total 2.644ms
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+I/art     ( 2560): Rejecting re-init on previously-failed class java.lang.Class<com.crux.launcher.MapSeen>
+D/OpenGLRenderer( 2560): Render dirty regions requested: true
+D/        ( 2560): HostConnection::get() New Host Connection established 0xabf5d6f0, tid 2560
+D/Atlas   ( 2560): Validating map...
+D/        ( 2560): HostConnection::get() New Host Connection established 0xae6370b0, tid 2580
+I/OpenGLRenderer( 2560): Initialized EGL, version 1.4
+D/EGL_emulation( 2560): eglCreateContext: 0xae610100: maj 3 min 0 rcv 3
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+E/eglCodecCommon( 2560): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 2560): glUtilsParamSize: unknow param 0x00008824
+D/OpenGLRenderer( 2560): Enabling debug mode 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/Choreographer( 2560): Skipped 48 frames!  The application may be doing too much work on its main thread.
+D/AlarmManagerService( 1483): Kernel timezone updated to 0 minutes west of GMT
+D/AlarmManagerService( 1483): Setting time of day to sec=1798714197
+V/AlarmClock( 2140): AlarmInitReceiver android.intent.action.TIME_SET
+V/AlarmClock( 2140): AlarmInitReceiver finished
+I/ActivityManager( 1483): Displayed com.crux.launcher.debug/com.crux.launcher.Main: +1s128ms
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/InitAlarmsService( 2269): Clearing and rescheduling alarms.
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2597): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2597
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2603): 
+D/AndroidRuntime( 2603): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2603): CheckJNI is ON
+E/memtrack( 2603): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2603): failed to load memtrack module: -2
+D/AndroidRuntime( 2603): Calling main entry com.android.commands.input.Input
+I/Input   ( 2603): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=36834, downTime=36834, deviceId=-1, source=0x101 }
+I/Input   ( 2603): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=36834, downTime=36834, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2603): Shutting down VM
+D/AndroidRuntime( 2615): 
+D/AndroidRuntime( 2615): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2615): CheckJNI is ON
+E/memtrack( 2615): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2615): failed to load memtrack module: -2
+D/AndroidRuntime( 2615): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2615): Shutting down VM
+E/art     ( 2615): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 2615): NOTE: attach of thread 'Binder_2' failed
+D/        ( 1142): HostConnection::get() New Host Connection established 0xb6c53060, tid 2601
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2631): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2631
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2636): 
+D/AndroidRuntime( 2636): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2636): CheckJNI is ON
+E/memtrack( 2636): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2636): failed to load memtrack module: -2
+D/AndroidRuntime( 2636): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2636): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2648): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2648
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2653): 
+D/AndroidRuntime( 2653): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2653): CheckJNI is ON
+E/memtrack( 2653): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2653): failed to load memtrack module: -2
+D/AndroidRuntime( 2653): Calling main entry com.android.commands.input.Input
+I/Input   ( 2653): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=56049, downTime=56049, deviceId=-1, source=0x101 }
+I/Input   ( 2653): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=56049, downTime=56049, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2653): Shutting down VM
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 2665): 
+D/AndroidRuntime( 2665): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2665): CheckJNI is ON
+E/memtrack( 2665): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2665): failed to load memtrack module: -2
+D/AndroidRuntime( 2665): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2665): Shutting down VM
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/StradaMapa( 2560): calle (Photon): null
+I/MediaFocusControl( 1483):  AudioFocus  abandonAudioFocus() from android.media.AudioManager@7e27bbfcom.android.music.MediaPlaybackService$3@11dd128c
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2679): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2679
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2684): 
+D/AndroidRuntime( 2684): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2684): CheckJNI is ON
+E/memtrack( 2684): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2684): failed to load memtrack module: -2
+D/AndroidRuntime( 2684): Calling main entry com.android.commands.input.Input
+I/Input   ( 2684): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=64770, downTime=64770, deviceId=-1, source=0x101 }
+I/Input   ( 2684): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=64770, downTime=64770, deviceId=-1, source=0x101 }
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 2684): Shutting down VM
+D/AndroidRuntime( 2696): 
+D/AndroidRuntime( 2696): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2696): CheckJNI is ON
+E/memtrack( 2696): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2696): failed to load memtrack module: -2
+D/AndroidRuntime( 2696): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2696): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2708): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2708
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2713): 
+D/AndroidRuntime( 2713): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2713): CheckJNI is ON
+E/memtrack( 2713): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2713): failed to load memtrack module: -2
+D/AndroidRuntime( 2713): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2713): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2725): HostConnection::get() New Host Connection established 0xb674e3d0, tid 2725
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2730): 
+D/AndroidRuntime( 2730): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2730): CheckJNI is ON
+E/memtrack( 2730): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2730): failed to load memtrack module: -2
+D/AndroidRuntime( 2730): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2730): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2742): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2742
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2747): 
+D/AndroidRuntime( 2747): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2747): CheckJNI is ON
+E/memtrack( 2747): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2747): failed to load memtrack module: -2
+D/AndroidRuntime( 2747): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2747): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2759): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2759
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2764): 
+D/AndroidRuntime( 2764): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2764): CheckJNI is ON
+E/memtrack( 2764): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2764): failed to load memtrack module: -2
+D/AndroidRuntime( 2764): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2764): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2776): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2776
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2781): 
+D/AndroidRuntime( 2781): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2781): CheckJNI is ON
+E/memtrack( 2781): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2781): failed to load memtrack module: -2
+D/AndroidRuntime( 2781): Calling main entry com.android.commands.input.Input
+I/Input   ( 2781): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=98658, downTime=98658, deviceId=-1, source=0x101 }
+I/Input   ( 2781): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=98658, downTime=98658, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2781): Shutting down VM
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 2793): 
+D/AndroidRuntime( 2793): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2793): CheckJNI is ON
+E/memtrack( 2793): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2793): failed to load memtrack module: -2
+D/AndroidRuntime( 2793): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2793): Shutting down VM
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2807): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2807
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2812): 
+D/AndroidRuntime( 2812): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2812): CheckJNI is ON
+E/memtrack( 2812): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2812): failed to load memtrack module: -2
+D/AndroidRuntime( 2812): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2812): Shutting down VM
+E/art     ( 2812): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 2812): NOTE: attach of thread 'Binder_1' failed
+D/AndroidRuntime( 2823): 
+D/AndroidRuntime( 2823): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2823): CheckJNI is ON
+E/memtrack( 2823): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2823): failed to load memtrack module: -2
+D/AndroidRuntime( 2823): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2823): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2835): HostConnection::get() New Host Connection established 0xb674e3d0, tid 2835
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2840): 
+D/AndroidRuntime( 2840): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2840): CheckJNI is ON
+E/memtrack( 2840): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2840): failed to load memtrack module: -2
+D/AndroidRuntime( 2840): Calling main entry com.android.commands.input.Input
+I/Input   ( 2840): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=118081, downTime=118081, deviceId=-1, source=0x101 }
+I/Input   ( 2840): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=118081, downTime=118081, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2840): Shutting down VM
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 2852): 
+D/AndroidRuntime( 2852): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2852): CheckJNI is ON
+E/memtrack( 2852): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2852): failed to load memtrack module: -2
+D/AndroidRuntime( 2852): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2852): Shutting down VM
+I/ActivityManager( 1483): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=android/com.android.internal.app.ResolverActivity} from uid 10053 on display 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 520192
+D/        ( 1483): HostConnection::get() New Host Connection established 0x9f28c4c0, tid 1500
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+E/libprocessgroup( 2864): failed to make and chown /acct/uid_1000: Read-only file system
+W/Zygote  ( 2864): createProcessGroup failed, kernel missing CONFIG_CGROUP_CPUACCT?
+I/ActivityManager( 1483): Start proc system:ui for activity android/com.android.internal.app.ResolverActivity: pid=2864 uid=1000 gids={41000, 9997, 1028, 1015, 3002, 3001, 3003} abi=x86
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/ResolverActivity( 2864): sinceTime=1797504693555
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2864): HostConnection::get() New Host Connection established 0xae581650, tid 2864
+I/ActivityManager( 1483): Displayed android/com.android.internal.app.ResolverActivity: +106ms
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 1142): HostConnection::get() New Host Connection established 0xb6a0f060, tid 2883
+D/TaskPersister( 1483): removeObsoleteFile: deleting file=4_task_thumbnail.png
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2884): HostConnection::get() New Host Connection established 0xb674e3d0, tid 2884
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2889): 
+D/AndroidRuntime( 2889): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2889): CheckJNI is ON
+E/memtrack( 2889): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2889): failed to load memtrack module: -2
+D/AndroidRuntime( 2889): Calling main entry com.android.commands.input.Input
+I/Input   ( 2889): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=125833, downTime=125833, deviceId=-1, source=0x101 }
+I/Input   ( 2889): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=125833, downTime=125833, deviceId=-1, source=0x101 }
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 520192
+D/        ( 1483): HostConnection::get() New Host Connection established 0x9ed1f510, tid 1879
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2889): Shutting down VM
+I/ActivityManager( 1483): Killing 2062:com.android.music/u0a33 (adj 15): empty #17
+W/libprocessgroup( 1483): failed to open /acct/uid_10033/pid_2062/cgroup.procs: No such file or directory
+W/ActivityManager( 1483): Duplicate finish request for ActivityRecord{1bb0a4ec u0 android/com.android.internal.app.ResolverActivity t5 f}
+W/libprocessgroup( 1483): failed to open /acct/uid_10033/pid_2062/cgroup.procs: No such file or directory
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 2901): 
+D/AndroidRuntime( 2901): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2901): CheckJNI is ON
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+E/memtrack( 2901): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2901): failed to load memtrack module: -2
+D/AndroidRuntime( 2901): Calling main entry com.android.commands.input.Input
+I/Input   ( 2901): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=128188, downTime=128188, deviceId=-1, source=0x101 }
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/Input   ( 2901): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=128188, downTime=128188, deviceId=-1, source=0x101 }
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 2901): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/TaskPersister( 1483): removeObsoleteFile: deleting file=4_task.xml
+D/TaskPersister( 1483): removeObsoleteFile: deleting file=5_task_thumbnail.png
+D/AndroidRuntime( 2913): 
+D/AndroidRuntime( 2913): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2913): CheckJNI is ON
+E/memtrack( 2913): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2913): failed to load memtrack module: -2
+D/AndroidRuntime( 2913): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2913): Shutting down VM
+I/InputReader( 1483): Reconfiguring input devices.  changes=0x00000010
+D/BackupManagerService( 1483): Received broadcast Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.crux.launcher.debug flg=0x4000010 (has extras) }
+I/Launcher( 2084): Deferring update until onResume
+I/Launcher( 2084): Deferring update until onResume
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2925): HostConnection::get() New Host Connection established 0xb674e3d0, tid 2925
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2930): 
+D/AndroidRuntime( 2930): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2930): CheckJNI is ON
+E/memtrack( 2930): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2930): failed to load memtrack module: -2
+D/AndroidRuntime( 2930): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2930): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2942): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2942
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2947): 
+D/AndroidRuntime( 2947): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2947): CheckJNI is ON
+E/memtrack( 2947): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2947): failed to load memtrack module: -2
+D/AndroidRuntime( 2947): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2947): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2959): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2959
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2964): 
+D/AndroidRuntime( 2964): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2964): CheckJNI is ON
+E/memtrack( 2964): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2964): failed to load memtrack module: -2
+D/AndroidRuntime( 2964): Calling main entry com.android.commands.input.Input
+I/Input   ( 2964): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=149578, downTime=149578, deviceId=-1, source=0x101 }
+I/Input   ( 2964): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=149578, downTime=149578, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2964): Shutting down VM
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 2976): 
+D/AndroidRuntime( 2976): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2976): CheckJNI is ON
+E/memtrack( 2976): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2976): failed to load memtrack module: -2
+D/AndroidRuntime( 2976): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2976): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2995): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2995
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3000): 
+D/AndroidRuntime( 3000): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3000): CheckJNI is ON
+E/memtrack( 3000): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3000): failed to load memtrack module: -2
+D/AndroidRuntime( 3000): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3000): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3014): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3014
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3019): 
+D/AndroidRuntime( 3019): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3019): CheckJNI is ON
+E/memtrack( 3019): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3019): failed to load memtrack module: -2
+D/AndroidRuntime( 3019): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3019): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3033): 
+D/AndroidRuntime( 3033): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3033): CheckJNI is ON
+E/memtrack( 3033): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3033): failed to load memtrack module: -2
+D/AndroidRuntime( 3033): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3033): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3047): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3047
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3052): 
+D/AndroidRuntime( 3052): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3052): CheckJNI is ON
+E/memtrack( 3052): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3052): failed to load memtrack module: -2
+D/AndroidRuntime( 3052): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3052): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3066): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3066
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3071): 
+D/AndroidRuntime( 3071): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3071): CheckJNI is ON
+E/memtrack( 3071): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3071): failed to load memtrack module: -2
+D/AndroidRuntime( 3071): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3071): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3085): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3085
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3090): 
+D/AndroidRuntime( 3090): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3090): CheckJNI is ON
+E/memtrack( 3090): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3090): failed to load memtrack module: -2
+D/AndroidRuntime( 3090): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3090): Shutting down VM
+E/art     ( 3090): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 3090): NOTE: attach of thread 'Binder_2' failed
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3104): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3104
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3109): 
+D/AndroidRuntime( 3109): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3109): CheckJNI is ON
+E/memtrack( 3109): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3109): failed to load memtrack module: -2
+D/AndroidRuntime( 3109): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3109): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3123): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3123
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3128): 
+D/AndroidRuntime( 3128): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3128): CheckJNI is ON
+E/memtrack( 3128): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3128): failed to load memtrack module: -2
+D/AndroidRuntime( 3128): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3128): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3139): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3139
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3144): 
+D/AndroidRuntime( 3144): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3144): CheckJNI is ON
+E/memtrack( 3144): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3144): failed to load memtrack module: -2
+D/AndroidRuntime( 3144): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3144): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3156): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3156
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3161): 
+D/AndroidRuntime( 3161): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3161): CheckJNI is ON
+E/memtrack( 3161): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3161): failed to load memtrack module: -2
+D/AndroidRuntime( 3161): Calling main entry com.android.commands.input.Input
+I/Input   ( 3161): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=209716, downTime=209716, deviceId=-1, source=0x101 }
+I/Input   ( 3161): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=209716, downTime=209716, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3161): Shutting down VM
+D/AndroidRuntime( 3173): 
+D/AndroidRuntime( 3173): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3173): CheckJNI is ON
+E/memtrack( 3173): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3173): failed to load memtrack module: -2
+D/AndroidRuntime( 3173): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3173): Shutting down VM
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3186): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3186
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3191): 
+D/AndroidRuntime( 3191): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3191): CheckJNI is ON
+E/memtrack( 3191): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3191): failed to load memtrack module: -2
+D/AndroidRuntime( 3191): Calling main entry com.android.commands.input.Input
+I/Input   ( 3191): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=218362, downTime=218362, deviceId=-1, source=0x101 }
+I/Input   ( 3191): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=218362, downTime=218362, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3191): Shutting down VM
+D/AndroidRuntime( 3203): 
+D/AndroidRuntime( 3203): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3203): CheckJNI is ON
+E/memtrack( 3203): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3203): failed to load memtrack module: -2
+D/AndroidRuntime( 3203): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3203): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3217): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3217
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3222): 
+D/AndroidRuntime( 3222): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3222): CheckJNI is ON
+E/memtrack( 3222): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3222): failed to load memtrack module: -2
+D/AndroidRuntime( 3222): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3222): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3236): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3236
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3241): 
+D/AndroidRuntime( 3241): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3241): CheckJNI is ON
+E/memtrack( 3241): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3241): failed to load memtrack module: -2
+D/AndroidRuntime( 3241): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3241): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3255): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3255
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3260): 
+D/AndroidRuntime( 3260): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3260): CheckJNI is ON
+E/memtrack( 3260): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3260): failed to load memtrack module: -2
+D/AndroidRuntime( 3260): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3260): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3274): 
+D/AndroidRuntime( 3274): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3274): CheckJNI is ON
+E/memtrack( 3274): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3274): failed to load memtrack module: -2
+D/AndroidRuntime( 3274): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3274): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3287): 
+D/AndroidRuntime( 3287): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3287): CheckJNI is ON
+E/memtrack( 3287): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3287): failed to load memtrack module: -2
+D/AndroidRuntime( 3287): Calling main entry com.android.commands.wm.Wm
+I/WindowManager( 1483): Using new display size: 1920x720
+V/ActivityManager( 1483): Display changed displayId=0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+I/ActivityManager( 1483): Config changes=d00 {1.0 310mcc260mnc en_US ldltr sw720dp w1920dp h695dp 160dpi xlrg long land finger -keyb/v/h tball/v s.8}
+D/AndroidRuntime( 3287): Shutting down VM
+I/InputReader( 1483): Reconfiguring input devices.  changes=0x00000004
+I/InputReader( 1483): Device reconfigured: id=0, name='qwerty2', size 1920x1125, orientation 0, mode 1, display id 0
+D/EGL_emulation( 1752): eglMakeCurrent: 0xaec401c0: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/CruxCristal( 2560): build 1920x720
+I/WindowManager( 1483): Screen frozen for +225ms due to Window{29edb137 u0 com.crux.launcher.debug/com.crux.launcher.Main}
+W/View    ( 2560): View too large to fit into drawing cache, needs 5529600 bytes, only 2457600 available
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3302): 
+D/AndroidRuntime( 3302): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3302): CheckJNI is ON
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+E/memtrack( 3302): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3302): failed to load memtrack module: -2
+D/AndroidRuntime( 3302): Calling main entry com.android.commands.wm.Wm
+I/WindowManager( 1483): Using new display density: 240
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3302): Shutting down VM
+V/ActivityManager( 1483): Display changed displayId=0
+I/ActivityManager( 1483): Config changes=1d00 {1.0 310mcc260mnc en_US ldltr sw480dp w1280dp h463dp 240dpi lrg long land finger -keyb/v/h tball/v s.9}
+I/ActivityThread( 2864): Switching default density from 160 to 240
+I/ActivityThread( 2288): Switching default density from 160 to 240
+I/ActivityThread( 2495): Switching default density from 160 to 240
+I/ActivityThread( 2140): Switching default density from 160 to 240
+I/ActivityThread( 2269): Switching default density from 160 to 240
+I/ActivityThread( 2515): Switching default density from 160 to 240
+I/ActivityThread( 1988): Switching default density from 160 to 240
+I/ActivityThread( 1854): Switching default density from 160 to 240
+I/ActivityThread( 2334): Switching default density from 160 to 240
+I/ActivityThread( 2175): Switching default density from 160 to 240
+I/ActivityThread( 1908): Switching default density from 160 to 240
+I/ActivityThread( 2312): Switching default density from 160 to 240
+I/ActivityThread( 2232): Switching default density from 160 to 240
+I/ActivityThread( 2084): Switching default density from 160 to 240
+I/ActivityThread( 2101): Switching default density from 160 to 240
+I/ActivityThread( 1967): Switching default density from 160 to 240
+I/ActivityThread( 2156): Switching default density from 160 to 240
+I/ActivityThread( 2216): Switching default density from 160 to 240
+I/ActivityThread( 2006): Switching default density from 160 to 240
+I/ActivityThread( 1948): Switching default density from 160 to 240
+I/ActivityThread( 1752): Switching default density from 160 to 240
+I/ActivityThread( 1483): Switching default density from 160 to 240
+I/ActivityThread( 2560): Switching default density from 160 to 240
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{43d90a6 V.E..... R....... 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$500(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$2$1.run(Main.java:258)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{16ad5ae7 V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1368)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{2f2c4694 V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1368)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{3dd3553d V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1368)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{21221132 V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1361)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{3b6abe83 V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1361)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{2ed13800 V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1361)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{3e250839 V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1361)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{135c0e7e V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1361)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{3e10bfdf V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1368)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{d11d42c V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1361)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{544eef5 V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1361)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{5a6948a V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1361)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{15eb7afb V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.rebuild(Main.java:16934)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$5600(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$33.run(Main.java:1368)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{2dde0718 V.E..... R.....I. 0,0-648,284} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$500(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$2$1.run(Main.java:258)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/CruxCristal( 2560): build 1920x720
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/WindowManager( 1483): Screen frozen for +215ms due to Window{39494b6e u0 com.crux.launcher.debug/com.crux.launcher.Main}
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/art     ( 1483): Explicit concurrent mark sweep GC freed 32163(1507KB) AllocSpace objects, 2(29KB) LOS objects, 31% free, 8MB/12MB, paused 268us total 10.246ms
+D/AndroidRuntime( 3322): 
+D/AndroidRuntime( 3322): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3322): CheckJNI is ON
+E/memtrack( 3322): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3322): failed to load memtrack module: -2
+D/AndroidRuntime( 3322): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3322): Shutting down VM
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3336): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3336
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3341): 
+D/AndroidRuntime( 3341): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3341): CheckJNI is ON
+E/memtrack( 3341): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3341): failed to load memtrack module: -2
+D/AndroidRuntime( 3341): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3341): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3353): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3353
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3358): 
+D/AndroidRuntime( 3358): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3358): CheckJNI is ON
+E/memtrack( 3358): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3358): failed to load memtrack module: -2
+D/AndroidRuntime( 3358): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3358): Shutting down VM
+D/AndroidRuntime( 3370): 
+D/AndroidRuntime( 3370): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3370): CheckJNI is ON
+E/memtrack( 3370): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3370): failed to load memtrack module: -2
+D/AndroidRuntime( 3370): Calling main entry com.android.commands.wm.Wm
+I/WindowManager( 1483): Using new display size: 1024x600
+V/ActivityManager( 1483): Display changed displayId=0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3370): Shutting down VM
+I/ActivityManager( 1483): Config changes=d00 {1.0 310mcc260mnc en_US ldltr sw400dp w682dp h374dp 240dpi nrml long land finger -keyb/v/h tball/v s.10}
+I/InputReader( 1483): Reconfiguring input devices.  changes=0x00000004
+I/InputReader( 1483): Device reconfigured: id=0, name='qwerty2', size 1024x600, orientation 0, mode 1, display id 0
+D/EGL_emulation( 1752): eglMakeCurrent: 0xaec401c0: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/CruxCristal( 2560): build 1024x600
+I/WindowManager( 1483): Screen frozen for +136ms due to Window{1ea18f70 u0 com.crux.launcher.debug/com.crux.launcher.Main}
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3385): 
+D/AndroidRuntime( 3385): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3385): CheckJNI is ON
+E/memtrack( 3385): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3385): failed to load memtrack module: -2
+D/AndroidRuntime( 3385): Calling main entry com.android.commands.wm.Wm
+I/WindowManager( 1483): Using new display density: 160
+V/ActivityManager( 1483): Display changed displayId=0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3385): Shutting down VM
+I/ActivityManager( 1483): Config changes=1d00 {1.0 310mcc260mnc en_US ldltr sw600dp w1024dp h562dp 160dpi lrg long land finger -keyb/v/h tball/v s.11}
+I/ActivityThread( 2560): Switching default density from 240 to 160
+I/ActivityThread( 2006): Switching default density from 240 to 160
+I/ActivityThread( 2864): Switching default density from 240 to 160
+I/ActivityThread( 2140): Switching default density from 240 to 160
+I/ActivityThread( 1988): Switching default density from 240 to 160
+I/ActivityThread( 2334): Switching default density from 240 to 160
+I/ActivityThread( 1854): Switching default density from 240 to 160
+I/ActivityThread( 2288): Switching default density from 240 to 160
+I/ActivityThread( 2312): Switching default density from 240 to 160
+I/ActivityThread( 2495): Switching default density from 240 to 160
+I/ActivityThread( 2084): Switching default density from 240 to 160
+I/ActivityThread( 2269): Switching default density from 240 to 160
+I/ActivityThread( 1908): Switching default density from 240 to 160
+I/ActivityThread( 2515): Switching default density from 240 to 160
+I/ActivityThread( 2175): Switching default density from 240 to 160
+I/ActivityThread( 2101): Switching default density from 240 to 160
+I/ActivityThread( 1752): Switching default density from 240 to 160
+I/ActivityThread( 2156): Switching default density from 240 to 160
+I/ActivityThread( 2232): Switching default density from 240 to 160
+I/ActivityThread( 2216): Switching default density from 240 to 160
+I/ActivityThread( 1967): Switching default density from 240 to 160
+I/ActivityThread( 1948): Switching default density from 240 to 160
+I/ActivityThread( 1483): Switching default density from 240 to 160
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{4c4d649 V.E..... R.....I. 0,0-648,284} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$500(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$2$1.run(Main.java:258)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+E/WindowManager( 2560): 
+E/WindowManager( 2560): android.view.WindowLeaked: Activity com.crux.launcher.Main has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{68fab4e V.E..... R.....I. 0,0-540,239} that was originally added here
+E/WindowManager( 2560): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:363)
+E/WindowManager( 2560): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:261)
+E/WindowManager( 2560): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:69)
+E/WindowManager( 2560): 	at android.app.Dialog.show(Dialog.java:298)
+E/WindowManager( 2560): 	at com.crux.launcher.Dlg.show(Dlg.java:73)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.showDisclaimerModal(AdasContainerView.java:833)
+E/WindowManager( 2560): 	at com.crux.launcher.AdasContainerView.start(AdasContainerView.java:634)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$137.createAdasView(Main.java:5479)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildModuleView(CruxThemes.java:615)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.makeSlotShell(CruxThemes.java:585)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.buildHorizon(CruxThemes.java:393)
+E/WindowManager( 2560): 	at com.crux.launcher.CruxThemes$Dashboard.build(CruxThemes.java:166)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildCruxTheme(Main.java:5647)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.buildPremium(Main.java:5398)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build0(Main.java:1969)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.build(Main.java:1813)
+E/WindowManager( 2560): 	at com.crux.launcher.Main.access$500(Main.java:66)
+E/WindowManager( 2560): 	at com.crux.launcher.Main$2$1.run(Main.java:258)
+E/WindowManager( 2560): 	at android.os.Handler.handleCallback(Handler.java:739)
+E/WindowManager( 2560): 	at android.os.Handler.dispatchMessage(Handler.java:95)
+E/WindowManager( 2560): 	at android.os.Looper.loop(Looper.java:135)
+E/WindowManager( 2560): 	at android.app.ActivityThread.main(ActivityThread.java:5221)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Native Method)
+E/WindowManager( 2560): 	at java.lang.reflect.Method.invoke(Method.java:372)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:899)
+E/WindowManager( 2560): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:694)
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/WindowManager( 1483): Screen frozen for +124ms due to Window{39d3d583 u0 com.crux.launcher.debug/com.crux.launcher.Main}
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/art     ( 1483): Explicit concurrent mark sweep GC freed 10281(446KB) AllocSpace objects, 0(0B) LOS objects, 32% free, 8MB/12MB, paused 236us total 9.063ms
+D/AndroidRuntime( 3403): 
+D/AndroidRuntime( 3403): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3403): CheckJNI is ON
+E/memtrack( 3403): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3403): failed to load memtrack module: -2
+D/AndroidRuntime( 3403): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3403): Shutting down VM
+D/AndroidRuntime( 3415): 
+D/AndroidRuntime( 3415): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3415): CheckJNI is ON
+E/memtrack( 3415): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3415): failed to load memtrack module: -2
+D/AndroidRuntime( 3415): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3415): Shutting down VM
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/PackageParser( 2560): Unknown element under <manifest>: queries at /data/app/com.crux.launcher.debug-1/base.apk Binary XML file line #68
+D/AndroidRuntime( 3429): 
+D/AndroidRuntime( 3429): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3429): CheckJNI is ON
+E/memtrack( 3429): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3429): failed to load memtrack module: -2
+D/AndroidRuntime( 3429): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3429): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3443): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3443
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3448): 
+D/AndroidRuntime( 3448): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3448): CheckJNI is ON
+E/memtrack( 3448): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3448): failed to load memtrack module: -2
+D/AndroidRuntime( 3448): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3448): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3460): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3460
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3465): 
+D/AndroidRuntime( 3465): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3465): CheckJNI is ON
+E/memtrack( 3465): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3465): failed to load memtrack module: -2
+D/AndroidRuntime( 3465): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3465): Shutting down VM
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.browser: Resource ID #0x0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3477): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3477
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3482): 
+D/AndroidRuntime( 3482): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3482): CheckJNI is ON
+E/memtrack( 3482): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3482): failed to load memtrack module: -2
+D/AndroidRuntime( 3482): Calling main entry com.android.commands.input.Input
+I/Input   ( 3482): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=310829, downTime=310829, deviceId=-1, source=0x101 }
+I/Input   ( 3482): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=310829, downTime=310829, deviceId=-1, source=0x101 }
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 3482): Shutting down VM
+D/AndroidRuntime( 3494): 
+D/AndroidRuntime( 3494): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3494): CheckJNI is ON
+E/memtrack( 3494): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3494): failed to load memtrack module: -2
+D/AndroidRuntime( 3494): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3494): Shutting down VM
+E/art     ( 3494): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 3494): NOTE: attach of thread 'Binder_2' failed
+I/CruxCristal( 2560): build 1024x600
+W/StradaI18n( 2560): pt	Horizon drift · Tap to calibrate
+W/StradaI18n( 2560): pt	ADAS · Assist Only
+W/StradaI18n( 2560): pt	Thermal pause
+W/StradaI18n( 2560): pt	GPS + map for 3D
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+W/StradaI18n( 2560): pt	Fajr
+W/StradaI18n( 2560): pt	Dhuhr
+W/StradaI18n( 2560): pt	Maghrib
+W/StradaI18n( 2560): pt	Isha
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3508): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3508
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3513): 
+D/AndroidRuntime( 3513): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3513): CheckJNI is ON
+E/memtrack( 3513): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3513): failed to load memtrack module: -2
+D/AndroidRuntime( 3513): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3513): Shutting down VM
+W/StradaI18n( 2560): pt	Crux
+W/StradaI18n( 2560): pt	Map & Alerts
+W/StradaI18n( 2560): pt	Media & Phone
+W/StradaI18n( 2560): pt	Faith
+W/StradaI18n( 2560): pt	Configurar
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3525): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3525
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3530): 
+D/AndroidRuntime( 3530): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3530): CheckJNI is ON
+E/memtrack( 3530): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3530): failed to load memtrack module: -2
+D/AndroidRuntime( 3530): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3530): Shutting down VM
+W/StradaI18n( 2560): pt	Phone & projection
+W/StradaI18n( 2560): pt	Android Auto, CarPlay & Crux Link
+W/StradaI18n( 2560): pt	USB connection apps and wireless phone mirroring
+W/StradaI18n( 2560): pt	Automatic: whatever plays. Or lock the card and media buttons to one app
+W/StradaI18n( 2560): pt	Search album art online
+W/StradaI18n( 2560): pt	If a track has no cover (e.g. over Bluetooth), looks it up on MusicBrainz and Cover Art Archive, or iTunes/Deezer. Only title and artist are sent
+W/StradaI18n( 2560): pt	Test album art search
+W/StradaI18n( 2560): pt	Tests each server with the currently playing track and shows any exact error
+W/StradaI18n( 2560): pt	Clear saved album art
+W/StradaI18n( 2560): pt	Covers downloaded from the internet and cached on this device
+W/StradaI18n( 2560): pt	Export factory Bluetooth app
+W/StradaI18n( 2560): pt	If Bluetooth music doesn't appear on home: saves that app to a .zip file (on screen or USB) so it can be analyzed. No ADB needed
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3542): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3542
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3547): 
+D/AndroidRuntime( 3547): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3547): CheckJNI is ON
+E/memtrack( 3547): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3547): failed to load memtrack module: -2
+D/AndroidRuntime( 3547): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3547): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3561): 
+D/AndroidRuntime( 3561): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3561): CheckJNI is ON
+E/memtrack( 3561): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3561): failed to load memtrack module: -2
+D/AndroidRuntime( 3561): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3561): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+W/StradaI18n( 2560): it	Horizon drift · Tap to calibrate
+W/StradaI18n( 2560): it	ADAS · Assist Only
+W/StradaI18n( 2560): it	Thermal pause
+W/StradaI18n( 2560): it	GPS + map for 3D
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+W/StradaI18n( 2560): it	Fajr
+W/StradaI18n( 2560): it	Dhuhr
+W/StradaI18n( 2560): it	Maghrib
+W/StradaI18n( 2560): it	Isha
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3575): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3575
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3580): 
+D/AndroidRuntime( 3580): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3580): CheckJNI is ON
+E/memtrack( 3580): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3580): failed to load memtrack module: -2
+D/AndroidRuntime( 3580): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3580): Shutting down VM
+E/art     ( 3580): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 3580): NOTE: attach of thread 'Binder_1' failed
+W/StradaI18n( 2560): it	Crux
+W/StradaI18n( 2560): it	Map & Alerts
+W/StradaI18n( 2560): it	Media & Phone
+W/StradaI18n( 2560): it	Faith
+W/StradaI18n( 2560): it	Configura
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3591): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3591
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3596): 
+D/AndroidRuntime( 3596): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3596): CheckJNI is ON
+E/memtrack( 3596): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3596): failed to load memtrack module: -2
+D/AndroidRuntime( 3596): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3596): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+W/StradaI18n( 2560): de	Horizon drift · Tap to calibrate
+W/StradaI18n( 2560): de	ADAS · Assist Only
+W/StradaI18n( 2560): de	Thermal pause
+W/StradaI18n( 2560): de	GPS + map for 3D
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+W/StradaI18n( 2560): de	Fajr
+W/StradaI18n( 2560): de	Dhuhr
+W/StradaI18n( 2560): de	Maghrib
+W/StradaI18n( 2560): de	Isha
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3610): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3610
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3615): 
+D/AndroidRuntime( 3615): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3615): CheckJNI is ON
+E/memtrack( 3615): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3615): failed to load memtrack module: -2
+D/AndroidRuntime( 3615): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3615): Shutting down VM
+W/StradaI18n( 2560): de	Crux
+W/StradaI18n( 2560): de	Map & Alerts
+W/StradaI18n( 2560): de	Media & Phone
+W/StradaI18n( 2560): de	Faith
+W/StradaI18n( 2560): de	Auto: schedule, sunrise/sunset, or brightness. System: follows screen dark mode. Afnon: emerald night
+W/StradaI18n( 2560): de	Dunkel
+W/StradaI18n( 2560): de	Dynamic color from album art
+W/StradaI18n( 2560): de	Tints Now Playing controls and progress wave using track artwork
+W/StradaI18n( 2560): de	Customize
+W/StradaI18n( 2560): de	Themes
+W/StradaI18n( 2560): de	Choose from all 13 dashboard themes
+W/StradaI18n( 2560): de	Horizon Glass
+W/StradaI18n( 2560): de	Home screen & cards
+W/StradaI18n( 2560): de	Layout, visible cards, top bar, and idle screen
+W/StradaI18n( 2560): de	Button bar & app drawer
+W/StradaI18n( 2560): de	Dock layout, shortcuts, and hidden apps
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3627): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3627
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3632): 
+D/AndroidRuntime( 3632): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3632): CheckJNI is ON
+E/memtrack( 3632): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3632): failed to load memtrack module: -2
+D/AndroidRuntime( 3632): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3632): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3646): 
+D/AndroidRuntime( 3646): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3646): CheckJNI is ON
+E/memtrack( 3646): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3646): failed to load memtrack module: -2
+D/AndroidRuntime( 3646): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3646): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3660): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3660
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3665): 
+D/AndroidRuntime( 3665): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3665): CheckJNI is ON
+E/memtrack( 3665): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3665): failed to load memtrack module: -2
+D/AndroidRuntime( 3665): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3665): Shutting down VM
+D/AndroidRuntime( 3677): 
+D/AndroidRuntime( 3677): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3677): CheckJNI is ON
+E/memtrack( 3677): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3677): failed to load memtrack module: -2
+D/AndroidRuntime( 3677): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3677): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3689): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3689
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3694): 
+D/AndroidRuntime( 3694): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3694): CheckJNI is ON
+E/memtrack( 3694): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3694): failed to load memtrack module: -2
+D/AndroidRuntime( 3694): Calling main entry com.android.commands.input.Input
+I/Input   ( 3694): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=387590, downTime=387590, deviceId=-1, source=0x101 }
+I/Input   ( 3694): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=387590, downTime=387590, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3694): Shutting down VM
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 3706): 
+D/AndroidRuntime( 3706): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3706): CheckJNI is ON
+E/memtrack( 3706): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3706): failed to load memtrack module: -2
+D/AndroidRuntime( 3706): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3706): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3718): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3718
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3723): 
+D/AndroidRuntime( 3723): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3723): CheckJNI is ON
+E/memtrack( 3723): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3723): failed to load memtrack module: -2
+D/AndroidRuntime( 3723): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3723): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3737): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3737
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3742): 
+D/AndroidRuntime( 3742): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3742): CheckJNI is ON
+E/memtrack( 3742): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3742): failed to load memtrack module: -2
+D/AndroidRuntime( 3742): Calling main entry com.android.commands.input.Input
+I/Input   ( 3742): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=404743, downTime=404743, deviceId=-1, source=0x101 }
+I/Input   ( 3742): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=404743, downTime=404743, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3742): Shutting down VM
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 3754): 
+D/AndroidRuntime( 3754): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3754): CheckJNI is ON
+E/memtrack( 3754): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3754): failed to load memtrack module: -2
+D/AndroidRuntime( 3754): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3754): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3768): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3768
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3773): 
+D/AndroidRuntime( 3773): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3773): CheckJNI is ON
+E/memtrack( 3773): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3773): failed to load memtrack module: -2
+D/AndroidRuntime( 3773): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3773): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3788): 
+D/AndroidRuntime( 3788): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3788): CheckJNI is ON
+E/memtrack( 3788): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3788): failed to load memtrack module: -2
+D/AndroidRuntime( 3788): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3788): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+W/SubtypeSwitcher( 1854): Can't find emoji subtype
+W/SubtypeSwitcher( 1854): No input method subtype found; returning dummy subtype: android.view.inputmethod.InputMethodSubtype@d78b2ed0
+W/ViewPager( 1854): Requested offscreen page limit 0 too small; defaulting to 1
+I/LatinIME( 1854): Starting input. Cursor position = 5,5
+W/AudioTrack( 1483): AUDIO_OUTPUT_FLAG_FAST denied by client
+D/OpenGLRenderer( 1854): Render dirty regions requested: true
+D/        ( 1854): HostConnection::get() New Host Connection established 0xac4b4d30, tid 1854
+D/Atlas   ( 1854): Validating map...
+D/        ( 1854): HostConnection::get() New Host Connection established 0xb2f6e0b0, tid 3806
+I/OpenGLRenderer( 1854): Initialized EGL, version 1.4
+D/EGL_emulation( 1854): eglCreateContext: 0xb2f6c0a0: maj 3 min 0 rcv 3
+D/EGL_emulation( 1854): eglMakeCurrent: 0xb2f6c0a0: ver 3 0
+E/eglCodecCommon( 1854): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1854): glUtilsParamSize: unknow param 0x00008824
+D/OpenGLRenderer( 1854): Enabling debug mode 0
+D/EGL_emulation( 1854): eglMakeCurrent: 0xb2f6c0a0: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3808): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3808
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3813): 
+D/AndroidRuntime( 3813): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3813): CheckJNI is ON
+E/memtrack( 3813): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3813): failed to load memtrack module: -2
+D/AndroidRuntime( 3813): Calling main entry com.android.commands.input.Input
+I/Input   ( 3813): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=426202, downTime=426202, deviceId=-1, source=0x101 }
+I/Input   ( 3813): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=426202, downTime=426202, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3813): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3825): 
+D/AndroidRuntime( 3825): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3825): CheckJNI is ON
+E/memtrack( 3825): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3825): failed to load memtrack module: -2
+D/AndroidRuntime( 3825): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3825): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3837): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3837
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3842): 
+D/AndroidRuntime( 3842): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3842): CheckJNI is ON
+E/memtrack( 3842): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3842): failed to load memtrack module: -2
+D/AndroidRuntime( 3842): Calling main entry com.android.commands.input.Input
+I/Input   ( 3842): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=432965, downTime=432965, deviceId=-1, source=0x101 }
+I/Input   ( 3842): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=432965, downTime=432965, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3842): Shutting down VM
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3854): 
+D/AndroidRuntime( 3854): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3854): CheckJNI is ON
+E/memtrack( 3854): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3854): failed to load memtrack module: -2
+D/AndroidRuntime( 3854): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3854): Shutting down VM
+E/art     ( 3854): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 3854): NOTE: attach of thread 'Binder_1' failed
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3865): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3865
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3870): 
+D/AndroidRuntime( 3870): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3870): CheckJNI is ON
+E/memtrack( 3870): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3870): failed to load memtrack module: -2
+D/AndroidRuntime( 3870): Calling main entry com.android.commands.input.Input
+I/Input   ( 3870): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=439668, downTime=439668, deviceId=-1, source=0x101 }
+I/Input   ( 3870): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=439668, downTime=439668, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3870): Shutting down VM
+W/InputEventReceiver( 2560): Attempted to finish an input event but the input event receiver has already been disposed.
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3882): 
+D/AndroidRuntime( 3882): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3882): CheckJNI is ON
+E/memtrack( 3882): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3882): failed to load memtrack module: -2
+D/AndroidRuntime( 3882): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3882): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3896): 
+D/AndroidRuntime( 3896): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3896): CheckJNI is ON
+E/memtrack( 3896): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3896): failed to load memtrack module: -2
+D/AndroidRuntime( 3896): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3896): Shutting down VM
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3908): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3908
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3913): 
+D/AndroidRuntime( 3913): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3913): CheckJNI is ON
+E/memtrack( 3913): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3913): failed to load memtrack module: -2
+D/AndroidRuntime( 3913): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3913): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2560): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2560): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+I/LatinIME( 1854): Starting input. Cursor position = 0,0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 1854): eglMakeCurrent: 0xb2f6c0a0: ver 3 0
+I/LatinIME:LogUtils( 1854): Dictionary info: dictionary = contacts.en_US ; version = 1798714628 ; date = ?
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3926): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3926
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3931): 
+D/AndroidRuntime( 3931): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3931): CheckJNI is ON
+E/memtrack( 3931): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3931): failed to load memtrack module: -2
+D/AndroidRuntime( 3931): Calling main entry com.android.commands.input.Input
+I/Input   ( 3931): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=460208, downTime=460208, deviceId=-1, source=0x101 }
+I/Input   ( 3931): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=460208, downTime=460208, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3931): Shutting down VM
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3943): 
+D/AndroidRuntime( 3943): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3943): CheckJNI is ON
+E/memtrack( 3943): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3943): failed to load memtrack module: -2
+D/AndroidRuntime( 3943): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3943): Shutting down VM
+E/art     ( 3943): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 3943): NOTE: attach of thread 'Binder_1' failed
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 3954): 
+D/AndroidRuntime( 3954): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3954): CheckJNI is ON
+E/memtrack( 3954): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3954): failed to load memtrack module: -2
+D/AndroidRuntime( 3954): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3954): Shutting down VM
+E/art     ( 3954): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 3954): NOTE: attach of thread 'Binder_2' failed
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+I/StradaMapa( 2560): calle (Photon): null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3980): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3980
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3985): 
+D/AndroidRuntime( 3985): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3985): CheckJNI is ON
+E/memtrack( 3985): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3985): failed to load memtrack module: -2
+D/AndroidRuntime( 3985): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3985): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3997): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3997
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 4002): 
+D/AndroidRuntime( 4002): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 4002): CheckJNI is ON
+E/memtrack( 4002): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4002): failed to load memtrack module: -2
+D/AndroidRuntime( 4002): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 4002): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/AndroidRuntime( 4021): 
+D/AndroidRuntime( 4021): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 4021): CheckJNI is ON
+E/memtrack( 4021): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4021): failed to load memtrack module: -2
+D/AndroidRuntime( 4021): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 4021): Shutting down VM
+I/CruxCristal( 2560): build 1024x600
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/EGL_emulation( 2560): eglMakeCurrent: 0xae610100: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 4035): HostConnection::get() New Host Connection established 0xb664e3d0, tid 4035
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 4040): 
+D/AndroidRuntime( 4040): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 4040): CheckJNI is ON
+E/memtrack( 4040): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4040): failed to load memtrack module: -2
+D/AndroidRuntime( 4040): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1483): START u0 {flg=0x10000000 cmp=com.crux.launcher.debug/com.crux.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 4040): Shutting down VM
+E/art     ( 4040): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 4040): NOTE: attach of thread 'Binder_2' failed

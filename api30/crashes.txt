@@ -1,0 +1,6 @@
+2026-12-31 10:54:48 · v4.0.0-beta · Android 11 (API 30) · unknown Android SDK built for x86_64
+TEST verify-apk: own=true other=false
+
+2026-12-31 10:56:22 · v4.0.0-beta · Android 11 (API 30) · unknown Android SDK built for x86_64
+TEST odo-sim: ok=true sumo=7.4257812 esperado=7.450246
+

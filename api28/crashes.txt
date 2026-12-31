@@ -1,0 +1,6 @@
+2026-12-31 10:54:15 · v4.0.0-beta · Android 9 (API 28) · unknown Android SDK built for x86
+TEST verify-apk: own=true other=false
+
+2026-12-31 10:55:47 · v4.0.0-beta · Android 9 (API 28) · unknown Android SDK built for x86
+TEST odo-sim: ok=true sumo=7.4257812 esperado=7.450246
+

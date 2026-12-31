@@ -1,0 +1,6 @@
+2026-12-31 10:54:36 · v4.0.0-beta · Android 6.0 (API 23) · unknown Android SDK built for x86
+TEST verify-apk: own=true other=false
+
+2026-12-31 10:56:18 · v4.0.0-beta · Android 6.0 (API 23) · unknown Android SDK built for x86
+TEST odo-sim: ok=true sumo=7.4257813 esperado=7.450246
+
