@@ -41,6 +41,9 @@ public class Obd {
         boolean enabled = true;
         /** Muestra un decimal aunque la unidad no sea «V» (avance, lambda, correcciones de mezcla). */
         boolean oneDecimal;
+        /** Custom user-defined sensor ({@link Own}): name is not translated and alerts are user-configured. */
+        boolean own;
+        String name() { return own ? label : I18n.t(label); }
         float[] def;
         float value = Float.NaN;
         int level = OK;
@@ -76,7 +79,7 @@ public class Obd {
         boolean has() { return !Float.isNaN(value); }
 
         /** true si este dato puede dar alertas. */
-        boolean alerts() { return !Float.isNaN(hi1) || !Float.isNaN(lo1) || !Float.isNaN(abs1); }
+        boolean alerts() { return !Float.isNaN(hi1) || !Float.isNaN(lo1) || !Float.isNaN(abs1) || own && (!Float.isNaN(hi2) || !Float.isNaN(lo2)); }
 
         /** Umbrales guardados por el usuario (o los de fábrica). */
         void load(SharedPreferences p) {
@@ -260,7 +263,11 @@ public class Obd {
     static Sensor byKey(String key) {
         if (key == null) return null;
         for (Sensor s : ALL) if (s.key.equals(key)) return s;
-        return null;
+        if (app != null) {
+            Sensor o = Own.sensor(prefs(app), key);
+            if (o != null) return o;
+        }
+        return Own.cached(key);
     }
 
     // ── Fuel economy unit (0 = L/100 km, 1 = km/L, 2 = MPG) ──
@@ -335,6 +342,9 @@ public class Obd {
         tripLast = now;
     }
 
+    /** Motor stopped: time until next reading does not count as fuel burned. */
+    private static void tripPause() { synchronized (TRIP) { tripFuelAt = 0; } }
+
     private static void tripFuel(float lph) {
         if (lph < 0 || lph > 100) return;
         long now = android.os.SystemClock.elapsedRealtime();
@@ -342,7 +352,7 @@ public class Obd {
             tripTouch();
             if (tripFuelAt > 0) {
                 float dt = (now - tripFuelAt) / 1000f;
-                if (dt > 0 && dt <= 5) {
+                if (dt > 0 && dt <= DIST_GAP_MS / 1000f) {
                     tripL += lph * dt / 3600f;
                     tripFuelL = (float) tripL;
                 }
@@ -362,6 +372,8 @@ public class Obd {
             }
         }
     }
+
+    static double tripLitres() { synchronized (TRIP) { return tripL; } }
 
     static double tripKm() { synchronized (TRIP) { return tripKm; } }
 
@@ -523,12 +535,26 @@ public class Obd {
     static volatile boolean freezeDone;
     private static volatile boolean freezeRequested;
 
+    /** Pseudo-PID for custom user sensors ({@link Own}). */
+    static final int OWN = -10;
+
+    /** All sensors: built-in Crux sensors followed by enabled custom sensors. */
+    static Sensor[] all() {
+        Sensor[] o = app == null ? null : Own.on(prefs(app));
+        if (o == null || o.length == 0) return ALL;
+        Sensor[] r = new Sensor[ALL.length + o.length];
+        System.arraycopy(ALL, 0, r, 0, ALL.length);
+        System.arraycopy(o, 0, r, ALL.length, o.length);
+        return r;
+    }
+
     /** Lee los umbrales y alertas que eligió el usuario. */
     static void reloadPrefs(Context c) {
         SharedPreferences p = prefs(c);
         loadEconUnit(c);
         Units.load(p);
         for (Sensor s : ALL) s.load(p);
+        for (Sensor s : Own.on(p)) s.load(p);
     }
 
     /** Alerta activa o reciente, para la lista de la pantalla. */
@@ -539,6 +565,7 @@ public class Obd {
     static class Alert {
         String key, titleEs, adviceEs;
         String label;                 // nombre del sensor cuando el título es «nombre: valor» (límites a medida)
+        boolean own;                  // custom sensor: label is not translated
         String code;                  // códigos de falla: el texto sale de la tabla, en el idioma de ahora
         boolean pending;
         int level;
@@ -546,6 +573,7 @@ public class Obd {
 
         String title() {
             if (code != null) return I18n.t((pending ? "Código pendiente " : "Código de falla ") + code);
+            if (own) return titleEs;
             if (label != null && titleEs.startsWith(label + ": ")) return I18n.t(label) + titleEs.substring(label.length());
             return I18n.t(titleEs);
         }
@@ -571,7 +599,7 @@ public class Obd {
 
     private static final List<Listener> listeners = new ArrayList<Listener>();
     private static final Handler ui = new Handler(Looper.getMainLooper());
-    private static Thread thread;
+    private static volatile Thread thread;
     private static volatile boolean running, clearRequested, scanRequested;
     /** Último informe de «Escanear todo» y dónde se guardó. */
     static volatile String report, reportPath;
@@ -614,6 +642,109 @@ public class Obd {
 
     static boolean running() { return running; }
 
+    // ── Auto-reconnect watchdog (v2.54) ──
+    private static volatile int gen;
+    private static volatile long beat;
+    private static volatile long beatUp;
+    static final long STUCK_MS = 45000;
+    static final long BT_LIMIT_MS = 20000;
+    private static final Object WAIT = new Object();
+    private static boolean waiting, woken;
+    private static long waitFrom, wokenAt;
+    private static final java.util.concurrent.atomic.AtomicInteger loops = new java.util.concurrent.atomic.AtomicInteger();
+    private static final int MAX_LOOPS = 4;
+    private static Handler aux;
+    private static volatile java.util.concurrent.CountDownLatch closing;
+    private static volatile boolean wasLive;
+    static volatile boolean testHang;
+
+    private static boolean alive(int g) { return running && g == gen; }
+
+    static void beat() { if (Thread.currentThread() == thread) beatNow(); }
+
+    private static void beatNow() {
+        beat = android.os.SystemClock.elapsedRealtime();
+        beatUp = android.os.SystemClock.uptimeMillis();
+    }
+
+    static synchronized Handler aux() {
+        if (aux == null) {
+            android.os.HandlerThread t = new android.os.HandlerThread("CruxOBDAux");
+            t.setDaemon(true);
+            t.start();
+            aux = new Handler(t.getLooper());
+        }
+        return aux;
+    }
+
+    static void aside(Runnable r) {
+        Thread t = new Thread(null, r, "CruxOBDClose", 256 * 1024);
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private static void closeLater(final Elm e) {
+        if (e == null) return;
+        final java.util.concurrent.CountDownLatch l = new java.util.concurrent.CountDownLatch(1);
+        closing = l;
+        aside(new Runnable() { public void run() { try { e.close(); } finally { l.countDown(); } } });
+    }
+
+    static synchronized void nudge(String why, boolean wake) {
+        if (!running) return;
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (android.os.SystemClock.uptimeMillis() - beatUp > STUCK_MS || (wake && now - beat > STUCK_MS)) {
+            if (loops.get() >= MAX_LOOPS) { log("connection stuck (" + why + "): " + loops.get() + " unclosed attempts"); beatNow(); return; }
+            log("no scanner heartbeat for " + (now - beat) / 1000 + " s: restarting (" + why + ")");
+            Thread old = thread;
+            gen++;
+            closeLater(elm);
+            launch();
+            if (old != null) old.interrupt();
+            return;
+        }
+        if (!wake) return;
+        synchronized (WAIT) {
+            if (!waiting || now - waitFrom < 1500 || (wokenAt > 0 && now - wokenAt < 10000)) return;
+            wokenAt = now;
+            woken = true;
+            WAIT.notifyAll();
+        }
+        log("retrying now (" + why + ")");
+    }
+
+    private static final Runnable watch = new Runnable() { public void run() {
+        if (!running) return;
+        nudge("watchdog", false);
+        ui.postDelayed(this, 15000);
+    } };
+
+    private static boolean pause(long ms) {
+        synchronized (WAIT) {
+            waiting = true;
+            woken = false;
+            waitFrom = android.os.SystemClock.elapsedRealtime();
+            try {
+                long left;
+                while (!woken && (left = ms - (android.os.SystemClock.elapsedRealtime() - waitFrom)) > 0) WAIT.wait(left);
+            } catch (InterruptedException ignored) { }
+            waiting = false;
+            return woken;
+        }
+    }
+
+    private static void launch() {
+        final int g = ++gen;
+        beatNow();
+        thread = new Thread(null, new Runnable() { public void run() {
+            loops.incrementAndGet();
+            try { loop(g); } finally { loops.decrementAndGet(); }
+        } }, "CruxOBD", 512 * 1024);
+        thread.start();
+    }
+
+    static void testBeat(long ms) { beatNow(); beat -= ms; beatUp -= ms; }
+
     static synchronized void start(Context c) {
         if (running) return;
         app = c.getApplicationContext();
@@ -624,21 +755,22 @@ public class Obd {
         synchronized (extra) { extra.clear(); }
         status01 = null; freeze = null; freezeCode = null; freezeDone = false;
         reloadPrefs(app);
+        Own.reset(prefs(app));
         tripLoad();
         initVoice();
-        // 2.41: pila propia de 512 KB. En Android 4.x los hilos nacen con una pila muy chica y la regresión en 4.2 vio
-        // una vez «double-overflow of stack» en este hilo al volver a la demo (cierre de la app); no cambia nada más.
-        thread = new Thread(null, new Runnable() { public void run() { loop(); } }, "StradaOBD", 512 * 1024);
-        thread.start();
+        wasLive = false;
+        launch();
+        ui.removeCallbacks(watch);
+        ui.postDelayed(watch, 15000);
     }
 
     static synchronized void stop() {
         running = false;
+        ui.removeCallbacks(watch);
         if (android.os.Build.VERSION.SDK_INT >= 21 && app != null) try { WifiNet.release(app); } catch (Throwable ignored) { }
         if (thread != null) thread.interrupt();
         thread = null;
-        Elm e = elm;
-        if (e != null) e.close();
+        closeLater(elm);
         status = OFF;
         statusMsg = "";
         changed();
@@ -707,27 +839,46 @@ public class Obd {
     /** Borrar los códigos guardados: lo hace el hilo en la siguiente vuelta. */
     static void requestClear() { clearRequested = true; }
 
-    private static void loop() {
+    static String friendly(Throwable t, String addr) {
+        String m = t.getMessage();
+        boolean io = t instanceof java.io.IOException;
+        if (io && m != null && ours(m)) return m;
+        if (addr != null && addr.startsWith("usb:")) return "Lost connection to the USB cable";
+        if (addr != null && addr.startsWith("bt:")) return "The scanner is not responding: check that it is on and nearby";
+        if (addr != null && addr.startsWith("tcp:")) return "Could not connect to the scanner: check that the unit is on its Wi-Fi network";
+        return "Lost connection to the scanner";
+    }
+
+    private static boolean ours(String m) {
+        for (String k : new String[]{"scanner", "USB cable", "Bluetooth is", "This device", "No connection", "Could not", "Invalid address", "Interrupted", "escáner", "cable USB"})
+            if (m.contains(k)) return true;
+        return false;
+    }
+
+    private static void loop(int g) {
         String addr = prefs(app).getString("obd_addr", "demo");
         int fails = 0, resetFails = 0, quickDrops = 0;
-        boolean wasLive = false;
+        java.util.concurrent.CountDownLatch before = closing;
+        if (before != null) try { before.await(3, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
         long liveAt = 0;
         if (addr.startsWith("tcp:") && android.os.Build.VERSION.SDK_INT >= 21) try { WifiNet.hold(app); } catch (Throwable ignored) { }
-        while (running) {
+        while (alive(g)) {
+            beat();
             status = CONNECTING;
             statusMsg = "Connecting to the scanner…";
             changed();
-            elm = new Elm();
+            final Elm elm = new Elm();
+            Obd.elm = elm;
             elm.protocol(prefs(app).getString("obd_protocol", "auto"));
             elm.noReset = addr.equals(prefs(app).getString("obd_noreset", ""));
             try {
                 elm.open(addr);
+                if (!alive(g)) break;
                 adapterInfo = elm.version + " · " + elm.protocol;
                 log("conectado: " + adapterInfo);
                 addrNow = addr;
                 groupFails = 0;
                 groupTimeouts = 0;
-                // lectura agrupada: apagada a mano (Avanzado) o recordada como no entendida por este escáner (#77)
                 if (elm.multi && !prefs(app).getBoolean("obd_multi", true)) {
                     elm.multi = false;
                     log("lectura de a un dato (elegida en Avanzado)");
@@ -744,13 +895,14 @@ public class Obd {
                 liveAt = android.os.SystemClock.elapsedRealtime();
                 changed();
                 try { vin = elm.vin(); } catch (Throwable ignored) { }
-                poll();
+                poll(g);
             } catch (Throwable t) {
-                if (!running) break;
+                if (!alive(g)) break;
                 log("error: " + t.getMessage() + (elm.step.length() > 0 ? " (step: " + elm.step + ")" : ""));
                 fails++;
                 boolean quick = liveAt > 0 && android.os.SystemClock.elapsedRealtime() - liveAt < 90000;
-                if (elm.multi && quick && !"demo".equals(addr) && (elm.groupDied || ++quickDrops >= 2)) {
+                if (elm.ownDied) { if (!elm.ownStuck) Own.died(quick); }
+                else if (elm.multi && quick && !"demo".equals(addr) && (elm.groupDied || ++quickDrops >= 2)) {
                     prefs(app).edit().putString("obd_multi_bad", addr).apply();
                     log("scanner drops on grouped queries: switching to single-PID polling");
                     quickDrops = 0;
@@ -761,7 +913,7 @@ public class Obd {
                 }
                 liveAt = 0;
                 status = wasLive ? ERROR : fails > 1 ? ERROR : CONNECTING;
-                statusMsg = t.getMessage() != null ? t.getMessage() : t.toString();
+                statusMsg = friendly(t, addr);
                 if (wasLive) {
                     say("lost", WARN, I18n.t("Lost connection to the scanner."));
                     wasLive = false;
@@ -770,17 +922,21 @@ public class Obd {
             } finally {
                 elm.close();
             }
-            sleep(fails > 6 ? 15000 : 5000);
+            if (!alive(g)) break;
+            beat();
+            if (pause(fails > 6 ? 15000 : 5000)) fails = Math.min(fails, 1);
         }
     }
 
-    private static void poll() throws java.io.IOException {
+    private static void poll(int g) throws java.io.IOException {
         int round = 0, empty = 0;
         lastDtcCheck = 0;
-        while (running) {
+        while (alive(g)) {
+            beat();
             long t0 = System.currentTimeMillis();
             if (scanRequested) { scanRequested = false; doScan(); }
             if (freezeRequested) { freezeRequested = false; readFreeze(); }
+            Own.runTest(elm, prefs(app), addrNow);
             int got = 0;
             boolean grouped = elm.multi;
             if (grouped) got = readGrouped(round);
@@ -790,8 +946,13 @@ public class Obd {
                 Float v = read(s);
                 if (v != null) { s.push(v); got++; }
             }
-            // consumo: el dato del auto (PID 5E), el MAF o, en los Kia/Hyundai sin MAF, la presión del múltiple
-            float lph = fuelRateLph();
+            // Stop adding trip fuel when engine is off (RPM <= 200).
+            boolean engine = got > 1 && (!RPM.has() || RPM.value > 200);
+            float lph = engine ? fuelRateLph() : Float.NaN;
+            if (RPM.has() && RPM.value <= 200) {
+                tripPause();
+                if (got > 1 && FUEL_H.has()) FUEL_H.push(0);
+            }
             if (!Float.isNaN(lph)) {
                 FUEL_H.push(lph);
                 if (SPEED.has() && SPEED.value > 3)
@@ -825,6 +986,7 @@ public class Obd {
             }
             if (empty >= 3) { status = LIVE; statusMsg = "Connected"; }
             empty = 0;
+            Own.step(elm, prefs(app), addrNow);
             evaluate();
             if (clearRequested) {
                 clearRequested = false;
@@ -1052,23 +1214,41 @@ public class Obd {
     /** Valor de un PID del modo 01 a partir de sus bytes de datos (ver {@link Elm#value}). */
     static Float decode(int pid, byte[] b) { return Elm.value(pid, b); }
 
+    /** Hot-weather intake air alert adjustment based on ambient temperature (PR #166). */
+    static float[] intakeLimits(float hi1, float hi2, float def1, float def2, float ambient) {
+        if (Float.isNaN(ambient) || ambient < -40 || ambient > 60 || hi1 != def1 || hi2 != def2) return new float[]{hi1, hi2};
+        float warn = Math.max(def1, Math.min(80f, ambient + 25f));
+        float crit = Math.max(def2, Math.min(95f, Math.max(warn + 10f, ambient + 40f)));
+        return new float[]{warn, crit};
+    }
+
+    private static int intakeLevel() {
+        if (!INTAKE.has()) return OK;
+        boolean fresh = AMBIENT.has() && AMBIENT.at > 0 && android.os.SystemClock.elapsedRealtime() - AMBIENT.at < 5 * 60 * 1000L;
+        float[] d = INTAKE.def != null ? INTAKE.def : new float[]{INTAKE.hi1, INTAKE.hi2};
+        float[] l = intakeLimits(INTAKE.hi1, INTAKE.hi2, d[0], d[1], fresh ? AMBIENT.value : Float.NaN);
+        return INTAKE.value >= l[1] ? CRIT : INTAKE.value >= l[0] ? WARN : OK;
+    }
+
     /** Decide las alertas con los valores actuales. */
     private static void evaluate() {
         long now = System.currentTimeMillis();
         boolean engineOn = RPM.has() && RPM.value > 400;
         boolean warm = COOLANT.has() && COOLANT.value > 70;
-        for (Sensor s : ALL) {
-            int raw = s.rawLevel();
-            // el voltaje bajo con el motor apagado es normal; la mezcla solo cuenta con el motor caliente
+        for (Sensor s : all()) {
+            int raw = s == INTAKE ? intakeLevel() : s.rawLevel();
+            // Ignore impossible < 6 V readings (e.g. 0.0 V on ignition on).
+            if (s == VOLT && s.value < 6f) raw = OK;
             if (s == VOLT && !engineOn && s.value > 11.8f) raw = OK;
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
             if (s == LOAD && !engineOn) raw = OK;
             if (!s.enabled) raw = OK;
             if (raw == OK) { s.badSince = 0; s.level = OK; continue; }
             if (s.badSince == 0) s.badSince = now;
-            if (now - s.badSince < s.holdS * 1000L) continue;
+            int hold = s == INTAKE && SPEED.has() && SPEED.value < 10 ? Math.max(s.holdS, 45) : s.holdS;
+            if (now - s.badSince < hold * 1000L) continue;
             s.level = raw;
-            Alert a = raise(s.key, raw, title(s, raw), advice(s, raw));
+            Alert a = raise(s.key, raw, title(s, raw), advice(s, raw), s.own);
             if (a != null) synchronized (alerts) { a.label = s.label; }
         }
         // subida rápida del refrigerante: avisa antes de llegar al límite (cuestas largas, ventilador que no prende)
@@ -1117,14 +1297,17 @@ public class Obd {
     }
 
     /** Anota o actualiza una alerta (textos en español) y la dice en voz alta en el idioma de ahora. */
-    private static Alert raise(String key, int level, String titleEs, String adviceEs) {
+    private static Alert raise(String key, int level, String titleEs, String adviceEs) { return raise(key, level, titleEs, adviceEs, false); }
+
+    private static Alert raise(String key, int level, String titleEs, String adviceEs, boolean own) {
         Alert a = null;
         synchronized (alerts) {
             for (Alert x : alerts) if (x.key.equals(key)) a = x;
             if (a == null) { a = new Alert(); a.key = key; alerts.add(0, a); while (alerts.size() > 30) alerts.remove(alerts.size() - 1); }
-            a.level = level;                       // la gravedad de ahora (el título también es el de ahora)
+            a.level = level;
             a.titleEs = titleEs;
             a.adviceEs = adviceEs;
+            a.own = own;
             a.at = System.currentTimeMillis();
         }
         say(key, level, a.title() + ". " + firstSentence(a.advice()));
@@ -1178,7 +1361,8 @@ public class Obd {
 
     private static void initVoice() {
         if (tts != null) return;
-        try {
+        // On FYT units, STREAM_NOTIFICATION mutes factory radio/BT; use Beep there instead.
+        if (!Fyt.detect(app)) try {
             tone = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 90);
         } catch (Throwable ignored) { }
         try {
@@ -1200,14 +1384,17 @@ public class Obd {
         try {
             if (tone != null && level > OK) tone.startTone(level == CRIT ? ToneGenerator.TONE_CDMA_EMERGENCY_RINGBACK : ToneGenerator.TONE_PROP_BEEP2, level == CRIT ? 900 : 300);
         } catch (Throwable ignored) { }
+        if (level > OK && app != null && Fyt.detect(app)) {
+            final int kind = level == CRIT ? Beep.TWO : Beep.ONE, ms = level == CRIT ? 600 : 300;
+            new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { Beep.play(app, kind, ms); } });
+        }
         if (app == null || !prefs(app).getBoolean("obd_voice", true) || tts == null || !ttsReady) return;
         try {
-            // la voz toma el idioma de StradaOS de ahora: si el usuario cambió de idioma, leía los números en el anterior
             if (!I18n.loc.equals(ttsLoc)) { ttsLoc = I18n.loc; tts.setLanguage(I18n.loc); }
             HashMap<String, String> p = new HashMap<String, String>();
             p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
             sleepQuiet(level > OK ? 700 : 0);
-            //noinspection deprecation (la versión con Bundle es API 21; StradaOS corre desde 4.1)
+            FytSound.hold(2500 + text.length() * 70L, tts);
             tts.speak(text, level == CRIT ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, p);
         } catch (Throwable ignored) { }
     }

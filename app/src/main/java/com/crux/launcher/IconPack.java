@@ -62,7 +62,7 @@ public class IconPack {
     }
 
     /** El pack elegido (se carga una vez y queda en memoria); null si no hay o no se pudo leer. */
-    public static IconPack get(Context c, String pkg) {
+    public static synchronized IconPack get(Context c, String pkg) {
         if (pkg == null || pkg.length() == 0) return null;
         if (cached != null && cached.pkg.equals(pkg)) return cached;
         try {
@@ -115,7 +115,7 @@ public class IconPack {
     }
 
     /** Dibujo del pack para esa actividad (o, si no está exacta, para su app); null si el pack no la tiene. */
-    public Drawable icon(ComponentName cn) {
+    public synchronized Drawable icon(ComponentName cn) {
         if (cn == null) return null;
         String cls = cn.getClassName();
         if (cls.startsWith(".")) cls = cn.getPackageName() + cls;

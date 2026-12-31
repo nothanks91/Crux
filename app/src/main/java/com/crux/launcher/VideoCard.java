@@ -124,6 +124,10 @@ public class VideoCard extends FrameLayout {
     private final Feather videoBox;
     /** La línea iluminada alrededor del video, como las tarjetas del tema Cobalto. */
     private final GlowEdge edge;
+    /** La tapa del aviso, con el mismo recorte que el video. */
+    private final Feather coverBox;
+    /** Halo: la tarjeta ya es el marco, así que el video va liso (esquinas redondas, sin difuminado ni borde de luz). */
+    private boolean plain;
     private MediaPlayer mp;
     private Surface surface;
     private File current;
@@ -285,11 +289,20 @@ public class VideoCard extends FrameLayout {
         cv.addView(coverBtns, ol);
         cover.addView(cv, new LayoutParams(-1, -1, Gravity.CENTER));
         cover.setVisibility(GONE);
-        Feather coverBox = new Feather(c);
+        coverBox = new Feather(c);
         coverBox.addView(cover, new LayoutParams(-1, -1));
         addView(coverBox, new LayoutParams(-1, -1));
 
         empty.setVisibility(GONE);
+    }
+
+    /** Video liso con esquinas de este radio, para una tarjeta que ya trae su propio marco. */
+    VideoCard plain(float radius) {
+        plain = true;
+        videoBox.round(radius);
+        coverBox.round(radius);
+        edge.setVisibility(GONE);
+        return this;
     }
 
     /** Un TextureView con su escucha: solo el que está puesto ({@link #tex}) abre y cierra el reproductor. */
@@ -453,6 +466,7 @@ public class VideoCard extends FrameLayout {
     /** Busca los videos en otro hilo (en una USB grande tarda unos segundos) y arranca donde había quedado. */
     void load() {
         if (scanning) return;
+        if (keep && fromKept()) return;
         scanning = true;
         empty.setText(I18n.t("Searching for videos in the memory and USB drives…"));
         empty.setVisibility(VISIBLE);
@@ -469,6 +483,7 @@ public class VideoCard extends FrameLayout {
             h.post(new Runnable() { public void run() {
                 scanning = false;
                 list = found;
+                if (keep) { kept = found; keptKey = dir + flat; keptAt = android.os.SystemClock.elapsedRealtime(); }
                 if (list.isEmpty()) {
                     // versión Play en Android 11+: sin una carpeta elegida con el selector de Android no se ve ningún video
                     if (Canal.PLAY && Store.saf() && !Store.hasTrees())
@@ -490,6 +505,36 @@ public class VideoCard extends FrameLayout {
                 play(i);
             }});
         }}, "StradaVideos").start();
+    }
+
+    // ── Halo: el inicio se arma de nuevo al cambiar el tamaño del mapa; el video sigue sin volver a buscar en la memoria ──
+    private boolean keep;
+    private static List<File> kept;
+    private static String keptKey = "";
+    private static long keptAt, keptOff;
+    private static boolean keptPaused, keptAccepted, keptDeclined;
+
+    void keep() { keep = true; }
+
+    /** Lo encontrado hace menos de 10 minutos en la misma carpeta, si el video en que iba sigue ahí. */
+    private boolean fromKept() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        String last = prefs.getString("video_last", "");
+        if (kept == null || kept.isEmpty() || now - keptAt > 600000L || !keptKey.equals(prefs.getString("video_dir", "") + prefs.getBoolean("video_flat", false))) return false;
+        int i = -1;
+        for (int k = 0; k < kept.size(); k++) if (kept.get(k).getAbsolutePath().equals(last)) i = k;
+        if (i < 0 || !kept.get(i).exists()) return false;
+        list = kept;
+        empty.setVisibility(GONE);
+        if (now - keptOff < 4000) {   // recién soltado: tal como estaba (en pausa, o ya respondida la pregunta del movimiento)
+            paused = keptPaused; warnAccepted = keptAccepted; declined = keptDeclined;
+            if (paused) playIco.set(CtlIcon.PLAY);
+        }
+        int pos = prefs.getInt("video_pos", 0);
+        resumeMs = pos;
+        play(i);
+        prefs.edit().putInt("video_pos", pos).apply();
+        return true;
     }
 
     /** Videos de una carpeta (o de toda la memoria y las USB si «dir» está vacía), ordenados por carpeta y nombre. */
@@ -595,7 +640,7 @@ public class VideoCard extends FrameLayout {
         prepared = false;
         frames = 0;
         openAt = now;
-        VideoLog.log(I18n.t("Open") + " " + f.getName() + " · " + (f.length() / 1024) + " KB" + (tries > 0 ? " · " + I18n.t("reintento") + " " + tries : "") + (tries == 1 ? " · fd" : ""));
+        VideoLog.log(I18n.t("Open") + " " + f.getName() + " · " + (f.length() / 1024) + " KB" + (tries > 0 ? " · " + I18n.t("retry") + " " + tries : "") + (tries == 1 ? " · fd" : ""));
         // 2.35 r6: el primer reintento abre el archivo y le pasa el descriptor (FileDescriptor) en vez de la ruta: algunas
         // radios MediaTek leen distinto por la ruta (nombres con espacios, extensión) y por el archivo abierto
         // versión Play (carpeta elegida con el selector de Android): siempre por el descriptor, no tiene ruta de verdad
@@ -1018,6 +1063,7 @@ public class VideoCard extends FrameLayout {
         h.removeCallbacks(timeTick);
         h.removeCallbacks(pendingOpen);
         onPause();
+        if (keep) { keptOff = android.os.SystemClock.elapsedRealtime(); keptPaused = paused; keptAccepted = warnAccepted; keptDeclined = declined; }
         closePlayer();
         active = false;
     }
@@ -1028,6 +1074,7 @@ public class VideoCard extends FrameLayout {
      */
     static class Feather extends FrameLayout {
         private Bitmap mask;
+        private float round = -1;      // -1: bordes desvanecidos; si no, esquinas redondas de este radio
         private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
 
         Feather(Context c) {
@@ -1037,7 +1084,19 @@ public class VideoCard extends FrameLayout {
 
         @Override protected void onSizeChanged(int w, int hh, int ow, int oh) {
             super.onSizeChanged(w, hh, ow, oh);
-            mask = build(w, hh);
+            mask = round >= 0 ? corners(w, hh, round) : build(w, hh);
+        }
+
+        void round(float r) {
+            round = r;
+            if (getWidth() > 0) { mask = corners(getWidth(), getHeight(), r); invalidate(); }
+        }
+
+        private static Bitmap corners(int w, int hh, float r) {
+            if (w <= 0 || hh <= 0) return null;
+            Bitmap b = Bitmap.createBitmap(w, hh, Bitmap.Config.ALPHA_8);
+            new Canvas(b).drawRoundRect(new android.graphics.RectF(0, 0, w, hh), r, r, new Paint(Paint.ANTI_ALIAS_FLAG));
+            return b;
         }
 
         @Override protected void dispatchDraw(Canvas c) {
@@ -1245,7 +1304,7 @@ public class VideoCard extends FrameLayout {
     private void setCovered(boolean on) {
         boolean was = cover.getVisibility() == VISIBLE;
         cover.setVisibility(on ? VISIBLE : GONE);
-        edge.setVisibility(on ? INVISIBLE : VISIBLE);
+        edge.setVisibility(plain ? GONE : on ? INVISIBLE : VISIBLE);
         h.removeCallbacks(blurTick);
         if (LIVE_BLUR && !liveBlurFailed) {
             if (on && !liveBlurOn) { try { VideoBlur31.on(videoBox, 34 * s); liveBlurOn = true; } catch (Throwable t) { liveBlurFailed = true; } }

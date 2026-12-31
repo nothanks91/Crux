@@ -559,6 +559,11 @@ public class LiveMapView extends View {
     }
 
     private final float ROAD_BELOW, ROAD_PH;   // separación carro → píldora y alto de la píldora (px)
+    // Anti-flicker cache for road name pill text & width.
+    private String roadCacheN;
+    private float roadCacheFs, roadCacheMaxW;
+    private String roadCacheT;
+    private float roadCacheW;
 
     private void drawRoadName(Canvas c, float x, float y, float w, float h) {
         roadR.setEmpty();
@@ -580,10 +585,16 @@ public class LiveMapView extends View {
         }
         float maxW = Math.min(r - l, Math.min(380 * s, (w - leftInset - rightInset - padL - padR) * 0.7f));
         if (maxW < 90 * s) return;
-        roadTxt.setTextSize(14 * s);
-        String t = android.text.TextUtils.ellipsize(n, new android.text.TextPaint(roadTxt), maxW - 2 * padX, android.text.TextUtils.TruncateAt.END).toString();
+        float fs = 14 * s;
+        roadTxt.setTextSize(fs);
+        if (!n.equals(roadCacheN) || fs != roadCacheFs || Math.abs(maxW - roadCacheMaxW) >= 1f) {
+            roadCacheT = android.text.TextUtils.ellipsize(n, new android.text.TextPaint(roadTxt), maxW - 2 * padX, android.text.TextUtils.TruncateAt.END).toString();
+            roadCacheW = roadTxt.measureText(roadCacheT);
+            roadCacheN = n; roadCacheFs = fs; roadCacheMaxW = maxW;
+        }
+        String t = roadCacheT;
         if (t.length() == 0) return;
-        float tw = roadTxt.measureText(t), pw = tw + 2 * padX;
+        float tw = roadCacheW, pw = tw + 2 * padX;
         float px = Math.max(l, Math.min(r - pw, x - pw / 2f));
         roadR.set(px, py, px + pw, py + ph);
         boolean light = Main.MAP_LIGHT;
@@ -1829,19 +1840,49 @@ public class LiveMapView extends View {
             area += x * quad[j * 2 + 1] - quad[j * 2] * y;
         }
         qSign = area >= 0 ? 1 : -1;
-    }
-
-    /** ¿El punto (x, y) cae dentro del trapecio, con margen m (px)? Sirve para no pedir ni dibujar teselas que no se ven. */
-    private boolean inQuad(float x, float y, float m) {
         for (int i = 0; i < 4; i++) {
             int j = (i + 1) % 4;
             float ax = quad[i * 2], ay = quad[i * 2 + 1], ex = quad[j * 2] - ax, ey = quad[j * 2 + 1] - ay;
             float len = (float) Math.sqrt(ex * ex + ey * ey);
-            if (len < 1e-3f) continue;
-            float side = qSign * (ex * (y - ay) - ey * (x - ax)) / len;   // > 0 adentro
-            if (side < -m) return false;
+            float f = len < 1e-3f ? 0 : qSign / len;
+            qEdge[i * 3] = -ey * f; qEdge[i * 3 + 1] = ex * f; qEdge[i * 3 + 2] = (ey * ax - ex * ay) * f;
         }
+    }
+
+    private final float[] qEdge = new float[12], qClip = new float[4];
+
+    /** ¿El punto (x, y) cae dentro del trapecio, con margen m (px)? Sirve para no pedir ni dibujar teselas que no se ven. */
+    private boolean inQuad(float x, float y, float m) {
+        for (int e = 0; e < 12; e += 3) if (qEdge[e] * x + qEdge[e + 1] * y + qEdge[e + 2] < -m) return false;
         return true;
+    }
+
+    /** Clips segment a->b to the 3D frustum quad with margin m. Returns false if completely outside. */
+    private boolean clipQuad(float ax, float ay, float bx, float by, float m) {
+        float t0 = 0, t1 = 1;
+        for (int e = 0; e < 12; e += 3) {
+            float da = qEdge[e] * ax + qEdge[e + 1] * ay + qEdge[e + 2] + m;
+            float db = qEdge[e] * bx + qEdge[e + 1] * by + qEdge[e + 2] + m;
+            if (da < 0 && db < 0) return false;
+            if (da < 0) t0 = Math.max(t0, da / (da - db));
+            else if (db < 0) t1 = Math.min(t1, da / (da - db));
+        }
+        if (t0 > t1) return false;
+        float dx = bx - ax, dy = by - ay;
+        qClip[0] = ax + dx * t0; qClip[1] = ay + dy * t0; qClip[2] = ax + dx * t1; qClip[3] = ay + dy * t1;
+        return true;
+    }
+
+    private float penX, penY;
+    private boolean penOn;
+
+    /** 3D view: appends segment a->b clipped to visible frustum to routePath. */
+    private void tiltSeg(float ax, float ay, float bx, float by, float m) {
+        if (!clipQuad(ax, ay, bx, by, m)) { penOn = false; return; }
+        if (!penOn || Math.abs(qClip[0] - penX) > 0.5f || Math.abs(qClip[1] - penY) > 0.5f) routePath.moveTo(qClip[0], qClip[1]);
+        penX = qClip[2]; penY = qClip[3];
+        routePath.lineTo(penX, penY);
+        penOn = true;
     }
 
     // ── 2.50: PR #107 de small2cats (a prueba, «Nombres siempre al derecho», apagado de fábrica) ──
@@ -1866,14 +1907,20 @@ public class LiveMapView extends View {
     private static final class RoadDrawRef { OfflineMap.RoadLabel rl; float left, top; }
     private static final class PlaceDrawRef { OfflineMap.PlaceLabel pl; float sx, sy; }
 
-    private static final java.util.Comparator<PlaceDrawRef> PLACE_CMP = new java.util.Comparator<PlaceDrawRef>() {
+    private final java.util.Comparator<PlaceDrawRef> PLACE_CMP = new java.util.Comparator<PlaceDrawRef>() {
         public int compare(PlaceDrawRef a, PlaceDrawRef b) {
             if (a.pl.isPoi != b.pl.isPoi) return a.pl.isPoi ? 1 : -1;
-            return b.pl.rank - a.pl.rank;
+            if (a.pl.rank != b.pl.rank) return b.pl.rank - a.pl.rank;
+            boolean aVis = lblVisPrev.contains(a.pl.name), bVis = lblVisPrev.contains(b.pl.name);
+            return aVis == bVis ? 0 : aVis ? -1 : 1;
         }
     };
-    private static final java.util.Comparator<RoadDrawRef> ROAD_CMP = new java.util.Comparator<RoadDrawRef>() {
-        public int compare(RoadDrawRef a, RoadDrawRef b) { return b.rl.roadClass - a.rl.roadClass; }
+    private final java.util.Comparator<RoadDrawRef> ROAD_CMP = new java.util.Comparator<RoadDrawRef>() {
+        public int compare(RoadDrawRef a, RoadDrawRef b) {
+            if (a.rl.roadClass != b.rl.roadClass) return b.rl.roadClass - a.rl.roadClass;
+            boolean aVis = lblVisPrev.contains(a.rl.name), bVis = lblVisPrev.contains(b.rl.name);
+            return aVis == bVis ? 0 : aVis ? -1 : 1;
+        }
     };
 
     private final Paint lblTxt = new Paint(Paint.ANTI_ALIAS_FLAG), lblHalo = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -1888,6 +1935,9 @@ public class LiveMapView extends View {
     private int lblRoadPoolIdx;
     private final java.util.ArrayList<PlaceDrawRef> lblPlaces = new java.util.ArrayList<PlaceDrawRef>(64), lblPlacePool = new java.util.ArrayList<PlaceDrawRef>(64);
     private int lblPlacePoolIdx;
+    // Anti-flicker hysteresis: labels visible in previous frame win collisions; new labels require 4*s margin.
+    private java.util.HashSet<String> lblVisPrev = new java.util.HashSet<String>(32);
+    private java.util.HashSet<String> lblVisNow = new java.util.HashSet<String>(32);
     private float[] lblPts = new float[256];
     private final float[] lblP2 = new float[2];
     private final float[] lblPosA = new float[2], lblPosM = new float[2], lblPosB = new float[2];
@@ -1918,6 +1968,10 @@ public class LiveMapView extends View {
         lblUsed.clear(); lblRoadDone.clear(); lblPlaceDone.clear(); lblRoads.clear(); lblPlaces.clear();
         lblNames.clear(); lblNameX.clear(); lblNameY.clear();
         lblPlacePoolIdx = 0; lblRoadPoolIdx = 0; lblUsedPoolIdx = 0;
+        java.util.HashSet<String> tmp = lblVisPrev;
+        lblVisPrev = lblVisNow;
+        lblVisNow = tmp;
+        lblVisNow.clear();
         // lo que ya ocupa la pantalla: la flecha del carro
         if (!exploring) lblUsed.add(obtainUsedRect(cx - 24 * s, cy - 28 * s, cx + 24 * s, cy + 24 * s));
 
@@ -1966,10 +2020,11 @@ public class LiveMapView extends View {
             float tw = lblTxt.measureText(pl.name);
             lblTempBox.set(ref.sx - tw * 0.5f - 3 * s, ref.sy - textSize, ref.sx + tw * 0.5f + 3 * s, ref.sy + textSize * 0.35f);
             if (lblTempBox.left < minX || lblTempBox.top < minY || lblTempBox.right > maxX || lblTempBox.bottom > maxY) continue;
-            if (intersectsUsed(lblTempBox)) continue;
+            if (intersectsUsed(lblTempBox, lblVisPrev.contains(pl.name) ? 0f : 4 * s)) continue;
             c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblHalo);
             c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblTxt);
             lblUsed.add(obtainUsedRect(lblTempBox.left, lblTempBox.top, lblTempBox.right, lblTempBox.bottom));
+            lblVisNow.add(pl.name);
         }
 
         // 2. calles siguiendo el trazo en pantalla, siempre al derecho.
@@ -2039,11 +2094,12 @@ public class LiveMapView extends View {
                 float bMinY = Math.min(lblPosA[1], Math.min(lblPosM[1], lblPosB[1])) - 7 * s;
                 float bMaxY = Math.max(lblPosA[1], Math.max(lblPosM[1], lblPosB[1])) + 7 * s;
                 lblTempBox.set(bMinX, bMinY, bMaxX, bMaxY);
-                if (intersectsUsed(lblTempBox)) continue;
+                if (intersectsUsed(lblTempBox, lblVisPrev.contains(rl.name) ? 0f : 4 * s)) continue;
                 c.drawTextOnPath(rl.name, lblPath, off, vo, lblHalo);
                 c.drawTextOnPath(rl.name, lblPath, off, vo, lblTxt);
                 lblUsed.add(obtainUsedRect(bMinX, bMinY, bMaxX, bMaxY));
                 lblNames.add(rl.name); lblNameX.add(lblPosM[0]); lblNameY.add(lblPosM[1]);
+                lblVisNow.add(rl.name);
             }
         }
 
@@ -2062,10 +2118,11 @@ public class LiveMapView extends View {
             float tw = lblTxt.measureText(pl.name);
             lblTempBox.set(ref.sx - tw * 0.5f - 4 * s, ref.sy - poiTs - 2 * s, ref.sx + tw * 0.5f + 4 * s, ref.sy + poiTs * 0.35f + 2 * s);
             if (lblTempBox.left < minX || lblTempBox.top < minY || lblTempBox.right > maxX || lblTempBox.bottom > maxY) continue;
-            if (intersectsUsed(lblTempBox)) continue;
+            if (intersectsUsed(lblTempBox, lblVisPrev.contains(pl.name) ? 0f : 4 * s)) continue;
             c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblHalo);
             c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblTxt);
             lblUsed.add(obtainUsedRect(lblTempBox.left, lblTempBox.top, lblTempBox.right, lblTempBox.bottom));
+            lblVisNow.add(pl.name);
         }
     }
 
@@ -2121,8 +2178,12 @@ public class LiveMapView extends View {
         return false;
     }
 
-    private boolean intersectsUsed(RectF box) {
-        for (int i = 0; i < lblUsed.size(); i++) if (RectF.intersects(lblUsed.get(i), box)) return true;
+    private boolean intersectsUsed(RectF box, float margin) {
+        for (int i = 0; i < lblUsed.size(); i++) {
+            RectF u = lblUsed.get(i);
+            if (u.left - margin < box.right && u.right + margin > box.left
+                    && u.top - margin < box.bottom && u.bottom + margin > box.top) return true;
+        }
         return false;
     }
 
@@ -2249,13 +2310,15 @@ public class LiveMapView extends View {
                 if (ar == null || ar == Nav.active || ar.pts == null || ar.pts.length < 4) continue;
                 int an = ar.pts.length / 2;
                 routePath.reset();
+                penOn = false;
                 float lx = mapX(ar.pts[1], fx, cx, ts, n), ly = mapY(ar.pts[0], fy, cy, ts, n);
-                routePath.moveTo(lx, ly);
+                if (!viewTilt) routePath.moveTo(lx, ly);
                 for (int i = 1; i < an; i++) {
                     float sx = mapX(ar.pts[i * 2 + 1], fx, cx, ts, n);
                     float sy = mapY(ar.pts[i * 2], fy, cy, ts, n);
                     if (i == an - 1 || Math.abs(sx - lx) >= 2f || Math.abs(sy - ly) >= 2f) {
-                        routePath.lineTo(sx, sy);
+                        if (viewTilt) tiltSeg(lx, ly, sx, sy, routeBack.getStrokeWidth());
+                        else routePath.lineTo(sx, sy);
                         lx = sx;
                         ly = sy;
                     }
@@ -2286,10 +2349,18 @@ public class LiveMapView extends View {
         }
         float mg = Math.max(getWidth(), getHeight()) * 0.75f;
         float minX = -mg, minY = -mg, maxX = getWidth() + mg, maxY = getHeight() + mg;
+        float rm = routeOut.getStrokeWidth();
         float distPx = (float) Math.hypot(carX - startX, carY - startY);
         if (offRoute || distPx > 24f * s) {
-            if (clipSegment(carX, carY, startX, startY, minX, minY, maxX, maxY, clipBuf)) {
-                routePath.reset();
+            routePath.reset();
+            if (viewTilt) {
+                penOn = false;
+                tiltSeg(carX, carY, startX, startY, rm);
+                if (!routePath.isEmpty()) {
+                    routeBack.setColor(Main.MAP_LIGHT ? 0xAA000000 : 0xCCFFFFFF);
+                    c.drawPath(routePath, routeBack);
+                }
+            } else if (clipSegment(carX, carY, startX, startY, minX, minY, maxX, maxY, clipBuf)) {
                 routePath.moveTo(clipBuf[0], clipBuf[1]);
                 routePath.lineTo(clipBuf[2], clipBuf[3]);
                 routeBack.setColor(Main.MAP_LIGHT ? 0xAA000000 : 0xCCFFFFFF);
@@ -2297,23 +2368,31 @@ public class LiveMapView extends View {
             }
         }
         routePath.reset();
+        penOn = false;
         boolean hasPen = false;
-        float penX = 0f, penY = 0f;
+        float penX2 = 0f, penY2 = 0f;
         float prevX = startX, prevY = startY;
         for (int i = start + 1; i < nPts; i++) {
             float sx = mapX(r.pts[i * 2 + 1], fx, cx, ts, n);
             float sy = mapY(r.pts[i * 2], fy, cy, ts, n);
+            if (viewTilt) {
+                if (i < nPts - 1 && Math.abs(sx - prevX) < 3f && Math.abs(sy - prevY) < 3f) continue;
+                tiltSeg(prevX, prevY, sx, sy, rm);
+                prevX = sx;
+                prevY = sy;
+                continue;
+            }
             boolean last = (i == nPts - 1);
             if (!last && Math.abs(sx - prevX) < 2.5f && Math.abs(sy - prevY) < 2.5f) continue;
             if (clipSegment(prevX, prevY, sx, sy, minX, minY, maxX, maxY, clipBuf)) {
                 float cx0 = clipBuf[0], cy0 = clipBuf[1];
                 float cx1 = clipBuf[2], cy1 = clipBuf[3];
-                if (!hasPen || Math.abs(cx0 - penX) > 1f || Math.abs(cy0 - penY) > 1f) {
+                if (!hasPen || Math.abs(cx0 - penX2) > 1f || Math.abs(cy0 - penY2) > 1f) {
                     routePath.moveTo(cx0, cy0);
                 }
                 routePath.lineTo(cx1, cy1);
-                penX = cx1;
-                penY = cy1;
+                penX2 = cx1;
+                penY2 = cy1;
                 hasPen = true;
             } else {
                 hasPen = false;
@@ -2335,6 +2414,7 @@ public class LiveMapView extends View {
                 Nav.Place wp = r.waypoints.get(wi);
                 float wx = mapX(wp.lon, fx, cx, ts, n);
                 float wy = mapY(wp.lat, fy, cy, ts, n);
+                if (viewTilt && !inQuad(wx, wy, 8 * s)) continue;
                 destPin.setColor(0xFFFFFFFF);
                 c.drawCircle(wx, wy, 7.5f * s, destPin);
                 destPin.setColor(0xFFF5A623);
@@ -2349,6 +2429,7 @@ public class LiveMapView extends View {
                 Nav.Camera cam = r.cameras.get(ci);
                 float kx = mapX(cam.lon, fx, cx, ts, n);
                 float ky = mapY(cam.lat, fy, cy, ts, n);
+                if (viewTilt && !inQuad(kx, ky, 7 * s)) continue;
                 destPin.setColor(0xFFFFFFFF);
                 c.drawCircle(kx, ky, 6f * s, destPin);
                 destPin.setColor(0xFFE63946);
@@ -2363,6 +2444,7 @@ public class LiveMapView extends View {
                 Nav.Incident inc = r.incidents.get(ii);
                 float ix = mapX(inc.lon, fx, cx, ts, n);
                 float iy = mapY(inc.lat, fy, cy, ts, n);
+                if (viewTilt && !inQuad(ix, iy, 8 * s)) continue;
                 destPin.setColor(0xFF1A1D24);
                 c.drawCircle(ix, iy, 7f * s, destPin);
                 destPin.setColor(inc.category == 8 || inc.category == 1 ? 0xFFE63946 : 0xFFF5A623);
@@ -2373,6 +2455,7 @@ public class LiveMapView extends View {
         // destino
         float dxS = mapX(r.destLon, fx, cx, ts, n);
         float dyS = mapY(r.destLat, fy, cy, ts, n);
+        if (viewTilt && !inQuad(dxS, dyS, 11 * s)) return;
         destPin.setStyle(Paint.Style.FILL);
         destPin.setColor(0xFFFFFFFF);
         c.drawCircle(dxS, dyS, 10 * s, destPin);

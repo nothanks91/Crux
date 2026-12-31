@@ -2427,3 +2427,244 @@ To move and hide it, close the map app from Recents and reopen it from Crux	要�
 Trip avg	平均油耗
 Instant fuel	瞬时油耗
 Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。在 Android 9 或更高版本上，还可以在地图位置显示 Waze、Google 地图或其他应用。
+NWD: {} button through the unit's service	NWD：通过主机服务按下 {}
+TW: when tapped, the card showed {} / {}	TW：按下时卡片显示 {} / {}
+TW: {} button to {} via {}	TW：{} 按键发送到 {}，通过 {}
+its controls	它的控制
+the key to its session	发送到其会话的按键
+the system key	系统按键
+TW: {}, error on path {}: {}	TW：{}，路径 {} 出错：{}
+TW: {} responded (path {})	TW：{} 已响应（路径 {}）
+TW: {} didn't respond within 2 s (path {})	TW：{} 2 秒内未响应（路径 {}）
+TW: {} didn't respond on any path	TW：{} 所有路径均未响应
+TW: {} button: no app playing on the screen (source {} / {})	TW：{} 按键：屏幕上没有正在播放的应用（来源 {} / {}）
+TW: error {}	TW：错误 {}
+TW: {} button: the TW Bluetooth is playing (source {} / {})	TW：{} 按键：TW 蓝牙正在播放（来源 {} / {}）
+TW: {} button: previous path (source {} / {})	TW：{} 按键：之前的路径（来源 {} / {}）
+buttons to an app on the screen: {} · {}	按键发送到屏幕上的应用：{} · {}
+Columns	列数
+App drawer size	应用抽屉大小
+Text in their notifications: {}	这些应用的通知文字：{}
+Z-Link / NowaLink events: {}	Z-Link / NowaLink 消息：{}
+NWD Bluetooth (com.bt): {}	NWD Bluetooth (com.bt): {}
+Music from the phone	来自手机的音乐
+Note: Waze, Google Maps or another app opens in a window in the free space next to the panel, not full screen under the glass like the Crux map. Requires Android 9 or newer with free-form windows.	注意：Waze、Google 地图或其他应用会在面板旁的空白区域以窗口打开，而不是像 Crux 地图那样在玻璃下全屏显示。需要支持自由窗口的 Android 9 或更高版本。
+Maintenance · soonest first	保养 · 最近的优先
+Overdue	已逾期
+Your photo	你的照片
+A big arc speedometer in your accent color: it leaves a trail of light as you speed up and sends out a ring every 20 km/h. Swipe it aside and the map opens in a circle; the speedometer stays small on top, in any corner and at any size you like. Below, your maintenance (soonest first, with arrows) and the player with the cover art and a wavy timeline. On the right, Android Auto and CarPlay, the volume and the photo of your vehicle. A single app bar on one side.	一个采用你强调色的大号弧形速度表：加速时会拖出一道光迹，每到 20 公里/小时就会放出一个光环。把它滑到一边，地图便以圆形展开；速度表缩小后留在上面，放在你想要的角落、调成你想要的大小。下方是你的保养项目（最近的优先，可用箭头切换）以及带封面和波浪时间线的播放器。右侧是 Android Auto 和 CarPlay、音量以及你的车辆照片。只有一条应用栏，位于一侧。
+With {} the player goes below the speedometer	使用 {} 时，播放器位于速度表下方
+The car shown until you add your vehicle's photo (the «Your photo» button on the card).	在你放上车辆照片之前显示的汽车（卡片上的「你的照片」按钮）。
+Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle	恢复它的大小并放回左下角。在地图上可以拖动它，并用把手放大或缩小
++ Shortcut	+ 快捷方式
++  New shortcut	+  新建快捷方式
++  New shortcut (Radio, Equalizer, MacroDroid…)	+  新建快捷方式（收音机、均衡器、MacroDroid…）
+New shortcut	新建快捷方式
+Your own shortcuts	自定义快捷方式
+A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid	应用的单个界面（车机的收音机或均衡器），或其他应用（如 MacroDroid）创建的快捷方式
+That shortcut no longer exists	该快捷方式已不存在
+A screen of an app	应用的某个界面
+Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu	收音机、均衡器、蓝牙、车辆设置…直接打开，无需经过原厂菜单
+A shortcut from another app	其他应用的快捷方式
+The app itself creates it: a MacroDroid macro, a contact, a route…	由应用自己创建：MacroDroid 宏、联系人、路线…
+Which app creates the shortcut?	由哪个应用创建快捷方式？
+That app only creates shortcuts if Crux is your home screen (Settings → System)	只有当 Crux 是你的主屏幕时，该应用才能创建快捷方式（设置 → 系统）
+The app didn't provide any shortcut	该应用没有提供快捷方式
+Add this shortcut?	添加此快捷方式？
+Add	添加
+Couldn't add the shortcut	无法添加快捷方式
+Done: it's in the app drawer	完成：已放入应用抽屉
+Saved	已保存
+Shortcut created	快捷方式已创建
+“{}” is now in the app drawer. Do you want to put it on the bar too?	“{}”已在应用抽屉中。要同时放到应用栏吗？
+Choose a button	选择按钮
+No, thanks	不用了
+On which button?	放在哪个按钮？
+Looking for screens…	正在查找界面…
+No apps with screens to open were found	未找到可打开界面的应用
+All blocked by the manufacturer	全部被厂商限制
+1 screen	1 个界面
+{} screens	{} 个界面
+From which app?	来自哪个应用？
+Blocked by the manufacturer	被厂商限制
+Blocked screen	受限界面
+The manufacturer doesn't let other apps open this screen, so Crux can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.	厂商不允许其他应用打开此界面，因此 Crux 也无法打开。请试试列表中的其他界面：有时同样的功能在未受限的界面中。
+Name	名称
+Tap the icon to change it. “Test” opens it: come back with Back or Home	点按图标可更换。“测试”会打开它：按返回或主页键回来
+Crux icons	Crux 图标
+An image	图片
+Keep the previous one	保留之前的
+Edit shortcut	编辑快捷方式
+Edit name and icon	编辑名称和图标
+Put on the bar	放到应用栏
+Shortcut removed	快捷方式已移除
+This shortcut needs Android 8 or newer	此快捷方式需要 Android 8 或更高版本
+For security, Crux doesn't open this shortcut	出于安全考虑，Crux 不会打开此快捷方式
+The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app	厂商不允许从其他应用打开此界面。请试试该应用的其他界面
+That shortcut no longer exists: the app changed or was uninstalled	该快捷方式已不存在：应用已更改或已卸载
+Couldn't open the shortcut	无法打开快捷方式
+Android only lets this shortcut open if Crux is your home screen (Settings → System)	只有当 Crux 是你的主屏幕时，Android 才允许打开此快捷方式（设置 → 系统）
+That shortcut no longer exists: create it again from its app	该快捷方式已不存在：请在其应用中重新创建
+The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub	USB 线无响应。如果使用集线器，请直接连接诊断仪，或换用独立供电的集线器
+The connection with the USB cable was lost	与 USB 线的连接已中断
+The scanner isn't answering: check that it's on and nearby	诊断仪没有应答：请检查它是否已开机并在附近
+Couldn't connect to the scanner: check that the unit is on its Wi-Fi network	无法连接诊断仪：请检查车机是否已连接到它的 Wi-Fi
+The connection with the scanner was lost	与诊断仪的连接已中断
+NWD factory music: {}	NWD 原厂音乐：{}
+time events: {} · buttons sent: {} · file: {}	时间通知：{} · 已发送按键：{} · 文件：{}
+events that couldn't be read: {}	无法读取的通知：{}
+NWD: {} button to the factory music app	NWD：向原厂音乐发送 {}
+NWD: error {}	NWD：错误 {}
+with cover art	有封面
+no cover art	无封面
+couldn't be read ({})	无法读取（{}）
+Distance	行程
+Average	平均
+Altitude	海拔
+Your trip	您的行程
+Your trip (GPS)	您的行程（GPS）
+Engine (OBD scanner)	发动机（OBD 扫描仪）
+Reset the trip	行程清零
+Home screen data	主屏幕数据
+Crux settings	Crux 设置
+Head unit settings (Android)	车机设置（Android）
+Adjust	调整
+By time of day	按时间
+Day	白天
+Evening	傍晚
+Night	夜晚
+By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day	按时间：白天、傍晚（以及清晨）和夜晚。如果同时将“外观 → 模式”设为自动，白天会切换为浅色
+Hide the cards	隐藏卡片
+Which way they go	隐藏方向
+Downwards	向下
+Upwards	向上
+What should we open here?	在这里打开什么？
+Show or hide	显示或隐藏
+Show or hide both	显示或隐藏两张卡片
+Switch sides	左右互换
+One above the other	上下排列
+Two apps one above the other don’t fit on this screen	此屏幕放不下上下排列的两个应用
+With {} you choose from the bar what goes in each card	使用 {} 时，可在应用栏中选择每张卡片显示的内容
+Opening another app in a card requires Android 9 or newer. You can put the Crux map or videos here	在卡片中打开其他应用需要 Android 9 或更高版本。您可以在这里放置 Crux 地图或视频
+To be able to move and hide it, close the app in Recents and open it again from Crux	若要移动和隐藏它，请在最近任务中关闭该应用，然后从 Crux 重新打开
+Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the Crux map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the Crux map and videos.	同时显示两个应用，各占一张卡片：在应用栏中选择每一侧的应用，可显示、隐藏、左右互换或上下排列。卡片中还可以放置 Crux 地图或存储中的视频。不显示卡片时是简洁的仪表盘：以您的颜色点亮的环形车速表、点阵时钟、行程或发动机数据、保养和音乐，背景渐变会随白天、傍晚和夜晚变化。在卡片中显示应用需要支持自由窗口的 Android 9 或更高版本；在其他车机上，卡片显示 Crux 的地图和视频。
+Video	视频
+Navigation button in the bar	应用栏中的导航按钮
+The first one in the bar. Without it, you navigate with “Go to…” on the map	应用栏的第一个按钮。关闭后，可通过地图上的“前往…”导航
+Head unit Bluetooth ({}): {}	车机蓝牙（{}）：{}
+events: {} · buttons sent: {}	通知：{} · 已发送按键：{}
+last event: {} s ago	上次通知：{} 秒前
+song: {} — {}	歌曲：{} — {}
+phone: {} · {}	手机：{} · {}
+listening	监听中
+different version of the factory app	原厂应用版本不同
+the factory app did not respond	原厂应用没有响应
+FYT sound source: {} · given back after an alert: {} · {}	FYT 音源：{} · 提示后已恢复：{} · {}
+Microntek: {} button	Microntek: 按键 {}
+nFore: {} button	nFore: 按键 {}
+Goodocom: {} button	Goodocom: 按键 {}
+FYT: {} button	FYT: 按键 {}
+Hide	隐藏
+To see it again: Settings → Personalization → Halo settings	要重新显示：设置 → 个性化 → Halo 设置
+Automatic: engine data when the OBD scanner is connected; otherwise, your trip	自动：OBD 扫描仪已连接时显示发动机数据，否则显示您的行程
+The app didn't open in a window	应用没有在窗口中打开
+It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and Crux can't change it.\n\nYou can keep using the Crux map on the home screen and open the other app in full screen.	应用以全屏方式打开了。可能有三个原因：\n\n• 应用之前已经打开。请在最近任务中关闭它，然后重试。\n• 自由窗口尚未开启。请在开发者选项中开启，然后重启车机。\n• 即使开启，您的车机也不允许使用自由窗口。这取决于制造商，Crux 无法更改。\n\n您可以继续在主屏幕使用 Crux 地图，并以全屏方式打开另一个应用。
+See how to turn them on	查看开启方法
+Keep the Crux map	保留 Crux 地图
+Open Play Store	打开 Play 商店
+Android volume: {} · fixed: {} · last tap: {}	Android 音量：{} · 固定：{} · 上次点按：{}
+It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from Crux.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and Crux cannot change it.	自由窗口已开启，但应用仍以全屏打开。请按以下顺序尝试：\n\n1. 关闭并重新开启屏幕。开启自由窗口后需要重启一次。\n2. 在“最近”中关闭该应用，再从 Crux 重新打开。\n3. 换一个应用试试：有些应用不支持窗口。\n\n如果都无法以窗口打开，说明您的屏幕不允许。这取决于制造商，Crux 无法更改。
+Are Android's bars showing?	看到 Android 的系统栏了吗？
+When another app is in a window	当另一个应用在窗口中时
+While another app is in a window, Android shows its own bars and Crux can't always hide them. When you remove the window, the top one (time and notifications) hides by itself.\n\nThe bar with Back, Home and Recents is hidden in Settings → System → “Hide the system bar”. Some screens keep it fixed.	只要有另一个应用在窗口中，Android 就会显示自己的系统栏，Crux 不一定能隐藏。移除窗口后，顶部的栏（时间和通知）会自动隐藏。\n\n带有返回、主页和最近的栏可在 设置 → 系统 →“隐藏系统栏”中隐藏。有些屏幕会一直显示。
+Note: to see other apps in the cards you need Android 9 or newer with free-form windows, and some screens do not allow them. The Crux map and videos work on every screen.	注意：要在卡片中显示其他应用，需要 Android 9 或更高版本并支持自由窗口，有些屏幕不允许。Crux 的地图和视频在所有屏幕上都能显示。
+Fill the circle with the icon	用图标填满圆圈
+The icon's background reaches the edge of the circle. Icons without a background stay the same	图标背景延伸到圆圈边缘。没有背景的图标保持不变
+Player source	播放器来源
+Automatic: whatever is playing. If you choose an app, the card keeps that app's song even if the phone sends another one over Bluetooth. While that app has no song, it stays automatic	自动：正在播放的内容。如果选择某个应用，即使手机通过蓝牙发送另一首歌，卡片也会保持该应用的歌曲。该应用没有歌曲时仍为自动
+Note: Android deletes this backup if you uninstall Crux. Before uninstalling, use “Save a backup” → “Choose another folder…”	注意：卸载 Crux 时 Android 会删除此备份。卸载前请使用“保存备份”→“选择其他文件夹…”
+Note: Android deletes that folder if you uninstall Crux. If you are going to uninstall it, save another backup with “Choose another folder…” or copy this file somewhere else.	注意：卸载 Crux 时 Android 会删除该文件夹。如果要卸载，请用“选择其他文件夹…”再保存一份备份，或把此文件复制到别处。
+If you saved it before reinstalling Crux, Android doesn't show it here: look in the Crux folder of the storage or on your USB drive	如果是在重新安装 Crux 之前保存的，Android 不会在此显示：请在存储中的 Crux 文件夹或您的 USB 中查找
+This screen's ID	此屏幕的 ID
+We ask for it if you write about a theme you already had	如果您就已拥有的主题联系我们，我们会需要它
+Custom data	自定义数据
+Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list	高级：添加你的品牌专有数据（变速箱、油箱…）或导入 Torque Pro 列表
+The scanner disconnected twice while reading your data, so Crux paused it. Everything else keeps working	读取你的数据时诊断仪断开了两次，因此 Crux 已将其暂停。其他功能照常工作
+Your data	你的数据
+They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”	它们也会显示在车辆面板和“实时数据”中；如果选中，还会显示在顶栏。要让某项数据发出提醒，请点按它并选择“提醒”
+Add a value	添加数据
+With its header, its PID and its formula	包括报头、PID 和公式
+Import a Torque Pro list	导入 Torque Pro 列表
+A .csv file from storage or a USB drive	来自存储或 U 盘的 .csv 文件
+Add examples	添加示例
+Four values the simulated car answers, to get to know the feature	模拟车辆会应答的四项数据，用来了解此功能
+Delete all	全部删除
+What they are and where they come from	它们是什么，从哪里来
+Crux only reads: it never changes anything in the car	Crux 只读取：绝不更改车辆中的任何内容
+Looking for lists…	正在查找列表…
+No list was found	未找到列表
+Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.	请将 Torque Pro 的 .csv 文件复制到屏幕存储或 U 盘，然后重试。
+Choose the list	选择列表
+No alert	无提醒
+Remove the alerts	移除提醒
+Check the value	检查数据
+Header (computer)	报头（控制单元）
+General	通用
+Formula	公式
+Minimum	最小值
+Maximum	最大值
+Read it	读取
+Delete	删除
+{} are already on: turn one off first	已开启 {} 项：请先关闭一项
+PID (in hexadecimal)	PID（十六进制）
+Gearbox oil	变速箱油
+7E0 = engine · 7E1 = gearbox · empty = general	7E0 = 发动机 · 7E1 = 变速箱 · 留空 = 通用
+21D9 or 221E1C	21D9 或 221E1C
+The maximum must be higher than the minimum	最大值必须大于最小值
+There are already {} saved values: delete some	已保存 {} 项数据：请删除一些
+Saved, but turned off: {} are already on	已保存但处于关闭状态：已开启 {} 项
+Delete this value?	删除此数据？
+Delete all your data?	删除你的所有数据？
+They are removed from this screen. Nothing changes in the car.	它们会从此屏幕中删除。车辆不会有任何变化。
+Asking the car…	正在询问车辆…
+It is outside the minimum and maximum you set: check the formula	超出你设置的最小值和最大值：请检查公式
+The car answered. The formula is missing	车辆已应答。缺少公式
+Answer	应答
+The car answered	车辆已应答
+No value came out	未获得数据
+The scanner didn't answer in time. Try again	诊断仪未及时应答。请重试
+This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.	此文件不是 Torque Pro 列表。它必须是包含 Name、ModeAndPID 和 Equation 列的 .csv 文件。
+Values added: {}	已添加数据：{}
+They were left off: turn on the ones you want to see, up to {} at a time.	它们处于关闭状态：请开启你想查看的数据，最多同时 {} 项。
+Not added because they can change something in the car: {}	因可能更改车辆内容而未添加：{}
+Not added because Crux doesn't understand their code or formula: {}	因 Crux 无法识别其代码或公式而未添加：{}
+You already had them: {}	已存在：{}
+Torque Pro list	Torque Pro 列表
+Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.	除标准数据外，许多车辆还提供因品牌和车型而异的其他数据：自动变速箱温度、油箱升数、涡轮压力…\n\n读取这些数据需要报头（控制单元）、PID 和公式。其他车主会在你的车型论坛上发布它们，通常是 Torque Pro 列表（.csv）：你可以在这里导入。\n\n1. 添加数据或导入列表。\n2. 在发动机运转时点按该数据并选择“测试”。\n3. 与其他诊断仪或预期值比较：其他车型的公式可能给出错误的数字。\n\nCrux 只读取。可能更改车辆内容的代码不会被发送。
+This scanner doesn't allow that header (it happens with some very basic ELM327 units)	此诊断仪不允许使用该报头（一些非常基础的 ELM327 会这样）
+This car doesn't use CAN: only custom data without a header can be read here	此车不使用 CAN：这里只能读取不带报头的自定义数据
+This car uses 29-bit headers, such as 18DA10F1	此车使用 29 位报头，例如 18DA10F1
+This car uses 3-digit headers, such as 7E0	此车使用 3 位数的报头，例如 7E0
+This scanner doesn't return properly to normal reading after using that header, so Crux doesn't use it	使用该报头后，此诊断仪无法正常恢复常规读取，因此 Crux 不使用它
+The scanner didn't return to normal reading	诊断仪未恢复常规读取
+The connection with the scanner was lost while asking for this value	请求此数据时与诊断仪的连接中断
+The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)	PID 使用十六进制：4 位（21D9）或 6 位（221E1C）
+That code can change something in the car. Crux only reads, so it doesn't send it	该代码可能更改车辆内容。Crux 只读取，因此不会发送它
+The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1	报头必须是诊断报头：3 位（7E1），29 位车辆则为 18DAxxF1
+The car doesn't have that value (it rejected it)	车辆没有此数据（已拒绝）
+The car didn't answer. Check the header and the PID, and that the engine is running	车辆未应答。请检查报头和 PID，并确认发动机正在运转
+I don't understand the formula. Example: A*256+B or (A-40)/2	无法识别公式。示例：A*256+B 或 (A-40)/2
+Crux doesn't understand this Torque function yet: {}	Crux 尚不支持此 Torque 函数：{}
+The formula uses {}, but the car's answer doesn't have that many bytes	公式使用了 {}，但车辆的应答没有那么多字节
+The formula doesn't give a number with this answer	公式无法用此应答得出数字
+Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.	免费使用 {} {1} 分钟。不收取任何费用，也不需要绑定银行卡。
+Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.	每个主题只能试用一次，只有屏幕亮着时才计时。结束后会恢复你现在的主题；如果正在行驶，会等停车后再切换。
+If you start, the {} trial ends.	如果现在开始，{} 的试用将结束。
+Start the trial	开始试用
+Want to try it first?	想先试用一下吗？
+Will you use Crux in your car?	你要在车上使用 Crux 吗？
+Crux is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.	Crux 是为车载安卓屏幕设计的。也可以用闲置的平板或手机，横着固定在仪表台上。\n\n如果你的车有安卓屏幕，安装在那里效果更好。
+Use it on this device	在这台设备上使用
+How to install it on my car screen	如何安装到我的车机
+Install Crux on the car screen	在车载屏幕上安装 Crux
+1. On the car screen, open github.com/nothanks91/Crux and download Crux. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose Crux as the home screen.	1. 在车载屏幕上打开 github.com/nothanks91/Crux 下载 Crux。也可以在这里下载，再用 U 盘拷过去。\n2. 打开文件进行安装。支持 Android 4.1 及以上版本。\n3. 将 Crux 设为主屏幕。

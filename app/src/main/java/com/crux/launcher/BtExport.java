@@ -31,12 +31,21 @@ final class BtExport {
     static final class App {
         String pkg, label, src;
         long size;
-        boolean guessed;
+        boolean guessed, proj;
     }
+
+    /**
+     * 2.54: apps de fábrica que nada tienen que ver con la música (pruebas, fábrica, tienda, archivos, video…). En una NWD
+     * «nwd» traía 45 apps y 180 MB, y el archivo de Javier se cortó antes de llegar a Z-Link, que iba de última.
+     */
+    private static final String[] SKIP = {"test", "factory", "appmall", "appstore", "fixer", "install", "guidebook", "filemanager",
+            "traversal", "video", "backcar", "mycar", "can.help", "can.setting", "check.appver", "toolallinone", "production", "whole.machine"};
 
     private static final String[] KEYS = {"bt", "blue", "a2dp", "avrcp", "music", "musica", "audio", "media", "nwd", "nowada",
             "phone", "dialer", "goc", "mcu", "canbus", "carservice", "sound", "radio", "tuner"};
     private static final long MAX_APP = 80L * 1024 * 1024;
+    /** Una app que instaló el usuario (Spotify elegida como música Bluetooth) no ayuda y pesa: hasta aquí. */
+    private static final long MAX_USER_APP = 20L * 1024 * 1024;
 
     /** Apps de fábrica que pueden tener el Bluetooth; la que StradaOS cree que es la de música Bluetooth va primero. */
     static List<App> candidates(Context c, String guessedPkg) {
@@ -51,8 +60,12 @@ final class BtExport {
                 String label = String.valueOf(pm.getApplicationLabel(ai));
                 String key = (ai.packageName + " " + label).toLowerCase(Locale.US);
                 boolean guessed = ai.packageName.equals(guessedPkg);
-                boolean want = guessed || "com.android.bluetooth".equals(ai.packageName);
+                // 2.54: las de Android Auto / CarPlay de la pantalla (Z-Link, NowaLink…) también, sean o no de fábrica
+                boolean proj = !ai.packageName.equals(Main.PKG_HUR) && (Projection.isProjection(ai.packageName) || key.contains("nowalink"));
+                boolean want = guessed || proj || "com.android.bluetooth".equals(ai.packageName);
+                if (guessed && !sys && !proj && ai.sourceDir != null && new File(ai.sourceDir).length() > MAX_USER_APP) continue;
                 if (!want && sys) for (String k : KEYS) if (key.contains(k)) { want = true; break; }
+                if (want && !guessed && !proj) for (String k : SKIP) if (ai.packageName.toLowerCase(Locale.US).contains(k)) { want = false; break; }
                 if (!want || ai.sourceDir == null) continue;
                 App a = new App();
                 a.pkg = ai.packageName;
@@ -60,6 +73,7 @@ final class BtExport {
                 a.src = ai.sourceDir;
                 a.size = new File(ai.sourceDir).length();
                 a.guessed = guessed;
+                a.proj = proj;
                 out.add(a);
             } catch (Throwable ignored) { }
         }
@@ -73,6 +87,7 @@ final class BtExport {
     }
 
     private static int rank(App a) {
+        if (a.proj) return -1;      // primero las de CarPlay / Android Auto: lo que más se busca y lo que se cortaba
         if (a.guessed) return 0;
         String k = (a.pkg + " " + a.label).toLowerCase(Locale.US);
         if (k.contains("bt") || k.contains("blue") || k.contains("a2dp") || k.contains("avrcp")) return 1;
@@ -114,7 +129,7 @@ final class BtExport {
     /** Informe: equipo, cada app con sus servicios/receptores/proveedores y los servicios que están corriendo. */
     static String report(Context c, List<App> apps) {
         StringBuilder b = new StringBuilder();
-        b.append("StradaOS · exportación de apps de Bluetooth (#79)\n");
+        b.append("Crux · exportación de apps de Bluetooth (#79)\n");
         b.append("Equipo: ").append(Build.MANUFACTURER).append(" / ").append(Build.MODEL).append(" / ").append(Build.DEVICE)
          .append(" / ").append(Build.PRODUCT).append(" / placa ").append(Build.BOARD).append(" / hw ").append(Build.HARDWARE).append('\n');
         b.append("Android: ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(") ").append(Build.DISPLAY).append('\n');
@@ -146,15 +161,16 @@ final class BtExport {
             String[] fw = new File("/system/framework").list();
             if (fw != null) { java.util.Arrays.sort(fw); for (String f : fw) b.append("  ").append(f).append('\n'); }
         } catch (Throwable ignored) { }
-        b.append("\nEventos Bluetooth de StradaOS:\n").append(BtBridge.logText()).append('\n');
+        b.append("\nEventos Bluetooth de Crux:\n").append(BtBridge.logText()).append('\n');
         return b.toString();
     }
 
     /** Resultado de la exportación. */
     static final class Result {
         File zip;
-        int apps;
-        long bytes;
+        int apps, entries;
+        /** bytes de las apps; written = tamaño del .zip. */
+        long bytes, written;
         String error;
     }
 
@@ -166,9 +182,9 @@ final class BtExport {
         Result r = new Result();
         String name = zipName();
         List<File> dirs = new ArrayList<File>();
-        dirs.add(new File(root, "StradaDiag"));
+        dirs.add(new File(root, "CruxDiag"));
         String rp = canon(root);
-        for (File d : Backup.appDirs(c)) if (d != null && canon(d).startsWith(rp)) dirs.add(new File(d, "StradaDiag"));
+        for (File d : Backup.appDirs(c)) if (d != null && canon(d).startsWith(rp)) dirs.add(new File(d, "CruxDiag"));
         for (File dir : dirs) {
             Result t = write(c, apps, dir, name);
             if (t.error == null) return t;
@@ -185,36 +201,84 @@ final class BtExport {
         return "apps-bluetooth-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(new java.util.Date()) + ".zip";
     }
 
+    /**
+     * 2.54: se escribe como «.part» y solo al final, ya guardado de verdad en la memoria y comprobado, pasa a llamarse
+     * .zip. Un usuario mandó uno cortado (sin el índice del final) que WinRAR daba por dañado: si se saca la USB o se
+     * apaga la pantalla antes de tiempo, ahora queda un .part y no un .zip que parece bueno.
+     */
     private static Result write(Context c, List<App> apps, File dir, String name) {
         Result r = new Result();
-        File zip = new File(dir, name);
+        File zip = new File(dir, name), part = new File(dir, name + ".part");
         try {
             if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new java.io.IOException("no se pudo crear " + dir);
-            r = writeZip(c, apps, new FileOutputStream(zip));
+            File[] old = dir.listFiles();
+            if (old != null) for (File f : old) if (f.getName().startsWith("apps-bluetooth-") && f.getName().endsWith(".part")) f.delete();
+            r = writeZip(c, apps, new FileOutputStream(part));
             if (r.error != null) throw new java.io.IOException(r.error);
+            java.util.zip.ZipFile z = new java.util.zip.ZipFile(part);     // lee el índice del final
+            int n = z.size();
+            z.close();
+            if (n != r.entries || part.length() != r.written) throw new java.io.IOException("the file is incomplete");
+            if (zip.exists()) zip.delete();
+            if (!part.renameTo(zip)) throw new java.io.IOException("no se pudo renombrar " + part.getName());
             r.zip = zip;
         } catch (Throwable e) {
             r.error = String.valueOf(e.getMessage() != null ? e.getMessage() : e);
-            zip.delete();
+            part.delete();
         }
         return r;
     }
 
-    /** Escribe el .zip (informe + archivos de cada app) en el destino y lo cierra. */
-    static Result writeZip(Context c, List<App> apps, java.io.OutputStream os) {
-        Result r = new Result();
-        ZipOutputStream z = null;
+    /** En el archivo que el usuario eligió en el selector de Android: se escribe, se vuelve a leer y se comprueba el final. */
+    static Result writeUri(Context c, List<App> apps, android.net.Uri uri) {
+        Result r;
+        android.os.ParcelFileDescriptor fd = null;
         try {
-            z = new ZipOutputStream(new java.io.BufferedOutputStream(os, 65536));
+            fd = c.getContentResolver().openFileDescriptor(uri, "w");
+            r = writeZip(c, apps, new FileOutputStream(fd.getFileDescriptor()));
+        } catch (Throwable e) { r = new Result(); r.error = String.valueOf(e); }
+        finally { try { if (fd != null) fd.close(); } catch (Throwable ignored) { } }
+        if (r.error != null) return r;
+        InputStream in = null;
+        try {
+            in = c.getContentResolver().openInputStream(uri);
+            byte[] buf = new byte[65536], tail = new byte[22];        // el índice termina con 22 bytes que empiezan por PK 05 06
+            long total = 0;
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                total += n;
+                if (n >= 22) System.arraycopy(buf, n - 22, tail, 0, 22);
+                else { System.arraycopy(tail, n, tail, 0, 22 - n); System.arraycopy(buf, 0, tail, 22 - n, n); }
+            }
+            if (total != r.written || tail[0] != 'P' || tail[1] != 'K' || tail[2] != 5 || tail[3] != 6) r.error = "the file is incomplete";
+        } catch (Throwable e) { r.error = String.valueOf(e); }
+        finally { try { if (in != null) in.close(); } catch (Throwable ignored) { } }
+        return r;
+    }
+
+    /** Escribe el .zip (informe + archivos de cada app) en el destino y lo cierra. */
+    private static Result writeZip(Context c, List<App> apps, final FileOutputStream os) {
+        final Result r = new Result();
+        ZipOutputStream z = null;
+        StringBuilder done = new StringBuilder("Archivos guardados (si este texto no está, el .zip llegó cortado):\n");
+        try {
+            z = new ZipOutputStream(new java.io.BufferedOutputStream(new java.io.FilterOutputStream(os) {
+                @Override public void write(byte[] b, int o, int l) throws java.io.IOException { os.write(b, o, l); r.written += l; }
+                @Override public void write(int b) throws java.io.IOException { os.write(b); r.written++; }
+            }, 65536));
             z.setLevel(Deflater.BEST_SPEED);   // los .apk ya vienen comprimidos: no vale la pena gastar la radio en eso
             z.putNextEntry(new ZipEntry("info.txt"));
             z.write(report(c, apps).getBytes("UTF-8"));
             z.closeEntry();
+            r.entries++;
             byte[] buf = new byte[65536];
             for (App a : apps) {
                 long appBytes = 0;
                 for (File f : files(c, a.pkg)) {
-                    if (appBytes + f.length() > MAX_APP) continue;
+                    if (appBytes + f.length() > MAX_APP) {
+                        done.append("  OMITIDO por tamaño: ").append(a.pkg).append(' ').append(f.getName()).append(' ').append(f.length()).append('\n');
+                        continue;
+                    }
                     InputStream in = null;
                     try {
                         in = new FileInputStream(f);
@@ -224,6 +288,8 @@ final class BtExport {
                         int n;
                         while ((n = in.read(buf)) > 0) { z.write(buf, 0, n); appBytes += n; }
                         z.closeEntry();
+                        r.entries++;
+                        done.append("  ").append(a.pkg).append('/').append(rel).append(' ').append(f.length()).append('\n');
                     } catch (java.io.FileNotFoundException ignored) {   // sin permiso para leer ese archivo: se sigue con el resto
                     } finally {
                         try { if (in != null) in.close(); } catch (Throwable ignored) { }
@@ -232,7 +298,14 @@ final class BtExport {
                 if (appBytes > 0) r.apps++;
                 r.bytes += appBytes;
             }
+            z.putNextEntry(new ZipEntry("final.txt"));
+            z.write(done.toString().getBytes("UTF-8"));
+            z.closeEntry();
+            r.entries++;
             z.finish();
+            z.flush();
+            // en la memoria de verdad, no solo en la de paso: ahí se perdía si sacaban la USB (en la nube no aplica)
+            try { os.getFD().sync(); } catch (java.io.IOException ignored) { }
             z.close();
             z = null;
             if (r.apps == 0 && !apps.isEmpty()) r.error = "no se pudo leer ninguna app";

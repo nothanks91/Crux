@@ -24,6 +24,8 @@ import android.os.SystemClock;
  */
 final class Tw {
     static final String PKG = "com.tw.bt";
+    /** Revisión del soporte TW (se ve en el diagnóstico): para saber qué Prueba tiene instalada el usuario. */
+    static final String REV = "TW 2.55.2 r4";
     static final String GET_ID3 = "com.unisound.intent.action.GET_ID3_INFO";
     static final String SEND_ID3 = "com.unisound.intent.action.SEND_ID3_INFO";
     static final String BT_CONNECTED = "com.android.bt.connected";
@@ -34,7 +36,10 @@ final class Tw {
     static boolean present;
     static int asked, got;
     static long lastAt;
-    static String last = "ninguno", xt = "sin conectar";
+    static String last = "none", xt = "not connected";
+    /** 2.55.2 (Phil): botones que fueron a una app de la pantalla (Apple Music…) en vez del Bluetooth de la TW. */
+    static int appSent;
+    static String appLast = "none";
 
     private static IBinder xtBinder;
     private static boolean binding;
@@ -71,18 +76,18 @@ final class Tw {
             Intent i = new Intent("com.tw.service.xt.CommandService.Bind");
             i.setClassName(XT_PKG, XT_CLS);
             if (!c.getApplicationContext().bindService(i, conn, Context.BIND_AUTO_CREATE)) {
-                xt = "no disponible";
+                xt = "not available";
                 binding = false;
             }
         } catch (Throwable e) {
-            xt = "sin permiso";
+            xt = "no permission";
             binding = false;
         }
     }
 
     private static final ServiceConnection conn = new ServiceConnection() {
-        public void onServiceConnected(ComponentName n, IBinder s) { xtBinder = s; binding = false; xt = "conectado"; }
-        public void onServiceDisconnected(ComponentName n) { xtBinder = null; binding = false; xt = "desconectado"; }
+        public void onServiceConnected(ComponentName n, IBinder s) { xtBinder = s; binding = false; xt = "connected"; }
+        public void onServiceDisconnected(ComponentName n) { xtBinder = null; binding = false; xt = "disconnected"; }
     };
 
     /** which: 1 siguiente, -1 anterior, 0 play/pausa. false = no se pudo (se usan las teclas multimedia). */
@@ -95,7 +100,7 @@ final class Tw {
             d.writeInterfaceToken(XT_IFACE);
             b.transact(which > 0 ? 25 : which < 0 ? 24 : 23, d, r, 0);
             r.readException();
-            BtBridge.log("TW: botón " + (which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa") + " por el servicio del equipo");
+            BtBridge.log("TW: botón " + (which > 0 ? "next" : which < 0 ? "previous" : "play/pause") + " por el servicio del equipo");
             return true;
         } catch (Throwable e) {
             xt = "error " + e.getClass().getSimpleName();
@@ -107,9 +112,10 @@ final class Tw {
     }
 
     static String report() {
-        if (!present) return "Pantalla TW (com.tw.bt): no aplica";
+        if (!present) return "TW screen (com.tw.bt): not applicable";
         return "Pantalla TW (com.tw.bt): pedidos " + asked + " · avisos " + got
             + (lastAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - lastAt) / 1000) + " s: " + last : "")
-            + "\n  botones por el servicio del equipo: " + xt;
+            + "\n  botones por el servicio del equipo: " + xt
+            + (appSent > 0 ? "\n  botones a una app de la pantalla: " + appSent + " · " + appLast : "");
     }
 }

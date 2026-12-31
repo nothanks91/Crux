@@ -2427,3 +2427,244 @@ To move and hide it, close the map app from Recents and reopen it from Crux	Чт
 Trip avg	Средний расход
 Instant fuel	Мгновенный расход
 Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Карта на весь экран, а поверх неё жидкое стекло. Большая панель с пятью вкладками: плеер с крупной обложкой и волнистой шкалой времени, обслуживание, погода, двенадцать ярлыков приложений и скорость с данными двигателя. Смахните её на другую сторону или спрячьте, и всё перестроится. Внизу штриховой спидометр с ограничением скорости, а сбоку панель приложений с часами. На Android 9 и новее вместо карты можно показать Waze, Google Maps или другое приложение.
+NWD: {} button through the unit's service	NWD: кнопка «{}» через службу устройства
+TW: when tapped, the card showed {} / {}	TW: при нажатии карточка показывала {} / {}
+TW: {} button to {} via {}	TW: кнопка «{}» в {} через {}
+its controls	его элементы управления
+the key to its session	клавишу в его сеанс
+the system key	системную клавишу
+TW: {}, error on path {}: {}	TW: {}, ошибка на пути {}: {}
+TW: {} responded (path {})	TW: {} ответило (путь {})
+TW: {} didn't respond within 2 s (path {})	TW: {} не ответило за 2 с (путь {})
+TW: {} didn't respond on any path	TW: {} не ответило ни по одному пути
+TW: {} button: no app playing on the screen (source {} / {})	TW: кнопка «{}»: на экране ничего не играет (источник {} / {})
+TW: error {}	TW: ошибка {}
+TW: {} button: the TW Bluetooth is playing (source {} / {})	TW: кнопка «{}»: играет Bluetooth TW (источник {} / {})
+TW: {} button: previous path (source {} / {})	TW: кнопка «{}»: прежний путь (источник {} / {})
+buttons to an app on the screen: {} · {}	кнопки в приложение на экране: {} · {}
+Columns	Столбцы
+App drawer size	Размер списка приложений
+Text in their notifications: {}	Тексты их уведомлений: {}
+Z-Link / NowaLink events: {}	События Z-Link / NowaLink: {}
+NWD Bluetooth (com.bt): {}	NWD Bluetooth (com.bt): {}
+Music from the phone	Музыка с телефона
+Note: Waze, Google Maps or another app opens in a window in the free space next to the panel, not full screen under the glass like the Crux map. Requires Android 9 or newer with free-form windows.	Важно: Waze, Google Карты или другое приложение открываются в окне на свободном месте рядом с панелью, а не на весь экран под стеклом, как карта Crux. Нужен Android 9 или новее со свободными окнами.
+Maintenance · soonest first	Обслуживание · сначала ближайшее
+Overdue	Просрочено
+Your photo	Ваше фото
+A big arc speedometer in your accent color: it leaves a trail of light as you speed up and sends out a ring every 20 km/h. Swipe it aside and the map opens in a circle; the speedometer stays small on top, in any corner and at any size you like. Below, your maintenance (soonest first, with arrows) and the player with the cover art and a wavy timeline. On the right, Android Auto and CarPlay, the volume and the photo of your vehicle. A single app bar on one side.	Большой спидометр-дуга вашего акцентного цвета: при разгоне оставляет световой след, а каждые 20 км/ч выпускает кольцо. Сдвиньте его в сторону — и карта раскроется кругом; спидометр останется маленьким поверх, в любом углу и любого размера. Ниже — ваше обслуживание (ближайшее первым, со стрелками) и плеер с обложкой и волнистой шкалой времени. Справа — Android Auto и CarPlay, громкость и фото вашего автомобиля. Одна панель приложений сбоку.
+With {} the player goes below the speedometer	В теме {} плеер находится под спидометром
+The car shown until you add your vehicle's photo (the «Your photo» button on the card).	Машина, которая показывается, пока вы не добавите фото своего автомобиля (кнопка «Ваше фото» на карточке).
+Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle	Возвращает исходный размер и левый нижний угол. На карте его можно перетаскивать и менять размер за ручку
++ Shortcut	+ Ярлык
++  New shortcut	+  Новый ярлык
++  New shortcut (Radio, Equalizer, MacroDroid…)	+  Новый ярлык (Радио, Эквалайзер, MacroDroid…)
+New shortcut	Новый ярлык
+Your own shortcuts	Свои ярлыки
+A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid	Отдельный экран приложения (радио или эквалайзер магнитолы) или ярлык другого приложения, например MacroDroid
+That shortcut no longer exists	Этого ярлыка больше нет
+A screen of an app	Экран приложения
+Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu	Радио, Эквалайзер, Bluetooth, Настройки авто… по отдельности, без заводского меню
+A shortcut from another app	Ярлык другого приложения
+The app itself creates it: a MacroDroid macro, a contact, a route…	Его создаёт само приложение: макрос MacroDroid, контакт, маршрут…
+Which app creates the shortcut?	Какое приложение создаёт ярлык?
+That app only creates shortcuts if Crux is your home screen (Settings → System)	Это приложение создаёт ярлыки, только если Crux — главный экран (Настройки → Система)
+The app didn't provide any shortcut	Приложение не передало ярлык
+Add this shortcut?	Добавить этот ярлык?
+Add	Добавить
+Couldn't add the shortcut	Не удалось добавить ярлык
+Done: it's in the app drawer	Готово: ярлык в списке приложений
+Saved	Сохранено
+Shortcut created	Ярлык создан
+“{}” is now in the app drawer. Do you want to put it on the bar too?	«{}» уже в списке приложений. Поставить его и на панель?
+Choose a button	Выбрать кнопку
+No, thanks	Нет, спасибо
+On which button?	На какую кнопку?
+Looking for screens…	Поиск экранов…
+No apps with screens to open were found	Нет приложений с доступными экранами
+All blocked by the manufacturer	Все заблокированы производителем
+1 screen	1 экран
+{} screens	Экранов: {}
+From which app?	Из какого приложения?
+Blocked by the manufacturer	Заблокирован производителем
+Blocked screen	Экран заблокирован
+The manufacturer doesn't let other apps open this screen, so Crux can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.	Производитель не разрешает другим приложениям открывать этот экран, поэтому Crux тоже не может. Попробуйте другой из списка: иногда та же функция есть на доступном экране.
+Name	Название
+Tap the icon to change it. “Test” opens it: come back with Back or Home	Нажмите значок, чтобы сменить его. «Проверить» откроет ярлык: вернитесь кнопкой «Назад» или «Домой»
+Crux icons	Значки Crux
+An image	Изображение
+Keep the previous one	Оставить прежний
+Edit shortcut	Изменить ярлык
+Edit name and icon	Изменить название и значок
+Put on the bar	Поставить на панель
+Shortcut removed	Ярлык убран
+This shortcut needs Android 8 or newer	Этому ярлыку нужен Android 8 или новее
+For security, Crux doesn't open this shortcut	В целях безопасности Crux не открывает этот ярлык
+The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app	Производитель не разрешает открывать этот экран из другого приложения. Попробуйте другой экран того же приложения
+That shortcut no longer exists: the app changed or was uninstalled	Этого ярлыка больше нет: приложение изменилось или удалено
+Couldn't open the shortcut	Не удалось открыть ярлык
+Android only lets this shortcut open if Crux is your home screen (Settings → System)	Android открывает этот ярлык, только если Crux — главный экран (Настройки → Система)
+That shortcut no longer exists: create it again from its app	Этого ярлыка больше нет: создайте его снова в его приложении
+The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub	USB-кабель не отвечает. Если есть хаб, подключите сканер напрямую или возьмите хаб с собственным питанием
+The connection with the USB cable was lost	Соединение с USB-кабелем прервалось
+The scanner isn't answering: check that it's on and nearby	Сканер не отвечает: проверьте, что он включён и рядом
+Couldn't connect to the scanner: check that the unit is on its Wi-Fi network	Не удалось подключиться к сканеру: проверьте, что магнитола в его сети Wi-Fi
+The connection with the scanner was lost	Соединение со сканером прервалось
+NWD factory music: {}	Заводская музыка NWD: {}
+time events: {} · buttons sent: {} · file: {}	события времени: {} · отправлено кнопок: {} · файл: {}
+events that couldn't be read: {}	события, которые не удалось прочитать: {}
+NWD: {} button to the factory music app	NWD: кнопка «{}» в заводскую музыку
+NWD: error {}	NWD: ошибка {}
+with cover art	с обложкой
+no cover art	без обложки
+couldn't be read ({})	не удалось прочитать ({})
+Distance	Пробег
+Average	Средняя
+Altitude	Высота
+Your trip	Ваша поездка
+Your trip (GPS)	Ваша поездка (GPS)
+Engine (OBD scanner)	Двигатель (сканер OBD)
+Reset the trip	Сбросить поездку
+Home screen data	Данные на главном экране
+Crux settings	Настройки Crux
+Head unit settings (Android)	Настройки магнитолы (Android)
+Adjust	Изменить
+By time of day	По времени суток
+Day	День
+Evening	Вечер
+Night	Ночь
+By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day	По времени суток: день, вечер (и рассвет) и ночь. Если также выбрать Оформление → Режим → Авто, днём тема становится светлой
+Hide the cards	Скрытие карточек
+Which way they go	Куда они уходят
+Downwards	Вниз
+Upwards	Вверх
+What should we open here?	Что открыть здесь?
+Show or hide	Показать или скрыть
+Show or hide both	Показать или скрыть обе
+Switch sides	Поменять местами
+One above the other	Одна над другой
+Two apps one above the other don’t fit on this screen	На этом экране два приложения одно над другим не помещаются
+With {} you choose from the bar what goes in each card	С темой {} вы выбираете на панели, что будет в каждой карточке
+Opening another app in a card requires Android 9 or newer. You can put the Crux map or videos here	Чтобы открыть другое приложение в карточке, нужен Android 9 или новее. Здесь можно показать карту или видео Crux
+To be able to move and hide it, close the app in Recents and open it again from Crux	Чтобы его можно было перемещать и скрывать, закройте приложение в «Недавних» и откройте снова из Crux
+Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the Crux map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the Crux map and videos.	Два приложения одновременно, каждое в своей карточке: на панели вы выбираете, какое будет с каждой стороны, показываете их, скрываете, меняете местами или ставите одно над другим. В карточке также можно показать карту Crux или видео из памяти. Без карточек остаётся чистая приборная панель: кольцевой спидометр с подсветкой вашего цвета, время из точек, данные поездки или двигателя, обслуживание и музыка на градиенте, который меняется днём, вечером и ночью. Для приложений в карточках нужен Android 9 или новее со свободными окнами; на других экранах карточки показывают карту и видео Crux.
+Video	Видео
+Navigation button in the bar	Кнопка навигации на панели
+The first one in the bar. Without it, you navigate with “Go to…” on the map	Первая на панели. Без неё навигация через «Перейти к…» на карте
+Head unit Bluetooth ({}): {}	Bluetooth магнитолы ({}): {}
+events: {} · buttons sent: {}	уведомления: {} · отправлено кнопок: {}
+last event: {} s ago	последнее уведомление: {} с назад
+song: {} — {}	трек: {} — {}
+phone: {} · {}	телефон: {} · {}
+listening	ожидание
+different version of the factory app	другая версия заводского приложения
+the factory app did not respond	заводское приложение не ответило
+FYT sound source: {} · given back after an alert: {} · {}	источник звука FYT: {} · возвращён после оповещения: {} · {}
+Microntek: {} button	Microntek: кнопка {}
+nFore: {} button	nFore: кнопка {}
+Goodocom: {} button	Goodocom: кнопка {}
+FYT: {} button	FYT: кнопка {}
+Hide	Скрыть
+To see it again: Settings → Personalization → Halo settings	Чтобы показать их снова: Настройки → Персонализация → Настройки Halo
+Automatic: engine data when the OBD scanner is connected; otherwise, your trip	Автоматически: данные двигателя, когда подключён сканер OBD; иначе данные поездки
+The app didn't open in a window	Приложение не открылось в окне
+It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and Crux can't change it.\n\nYou can keep using the Crux map on the home screen and open the other app in full screen.	Оно открылось на весь экран. Возможны три причины:\n\n• Оно уже было открыто. Закройте его в «Недавних» и попробуйте снова.\n• Свободные окна выключены. Их включают в настройках для разработчиков, а затем перезагружают магнитолу.\n• Ваша магнитола не разрешает их, даже если включить. Это зависит от производителя, и Crux не может это изменить.\n\nМожно и дальше пользоваться картой Crux на главном экране, а другое приложение открывать на весь экран.
+See how to turn them on	Как их включить
+Keep the Crux map	Оставить карту Crux
+Open Play Store	Открыть Play Маркет
+Android volume: {} · fixed: {} · last tap: {}	Громкость Android: {} · фиксированная: {} · последнее нажатие: {}
+It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from Crux.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and Crux cannot change it.	Приложение открылось на весь экран, хотя свободные окна включены. Попробуйте по порядку:\n\n1. Выключите и включите экран. После включения свободных окон это нужно сделать один раз.\n2. Закройте приложение в «Недавних» и снова откройте его из Crux.\n3. Попробуйте другое приложение: некоторые не поддерживают окна.\n\nЕсли ни одно не открывается в окне, ваш экран этого не позволяет. Это зависит от производителя, и Crux не может это изменить.
+Are Android's bars showing?	Видны панели Android?
+When another app is in a window	Когда другое приложение открыто в окне
+While another app is in a window, Android shows its own bars and Crux can't always hide them. When you remove the window, the top one (time and notifications) hides by itself.\n\nThe bar with Back, Home and Recents is hidden in Settings → System → “Hide the system bar”. Some screens keep it fixed.	Пока другое приложение открыто в окне, Android показывает свои панели, и Crux не всегда может их скрыть. Когда вы уберёте окно, верхняя панель (время и уведомления) скроется сама.\n\nПанель с кнопками «Назад», «Домой» и «Недавние» скрывается в разделе Настройки → Система → «Скрыть системную панель». На некоторых экранах она закреплена.
+Note: to see other apps in the cards you need Android 9 or newer with free-form windows, and some screens do not allow them. The Crux map and videos work on every screen.	Внимание: чтобы видеть другие приложения в карточках, нужен Android 9 или новее со свободными окнами, и некоторые экраны их не допускают. Карта и видео Crux видны на всех экранах.
+Fill the circle with the icon	Заполнить круг иконкой
+The icon's background reaches the edge of the circle. Icons without a background stay the same	Фон иконки доходит до края круга. Иконки без фона остаются прежними
+Player source	Источник плеера
+Automatic: whatever is playing. If you choose an app, the card keeps that app's song even if the phone sends another one over Bluetooth. While that app has no song, it stays automatic	Автоматически: то, что играет. Если выбрать приложение, карточка показывает его песню, даже если телефон передаёт другую по Bluetooth. Пока у этого приложения нет песни, остаётся автоматический режим
+Note: Android deletes this backup if you uninstall Crux. Before uninstalling, use “Save a backup” → “Choose another folder…”	Внимание: Android удалит эту копию, если вы удалите Crux. Перед удалением используйте «Сохранить копию» → «Выбрать другую папку…»
+Note: Android deletes that folder if you uninstall Crux. If you are going to uninstall it, save another backup with “Choose another folder…” or copy this file somewhere else.	Внимание: Android удалит эту папку, если вы удалите Crux. Если собираетесь его удалить, сохраните ещё одну копию через «Выбрать другую папку…» или скопируйте этот файл в другое место.
+If you saved it before reinstalling Crux, Android doesn't show it here: look in the Crux folder of the storage or on your USB drive	Если вы сохранили её до переустановки Crux, Android не покажет её здесь: поищите в папке Crux в памяти или на USB
+This screen's ID	ID этого экрана
+We ask for it if you write about a theme you already had	Мы попросим его, если вы напишете о теме, которая у вас уже была
+Custom data	Свои данные
+Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list	Для опытных: добавьте данные своей марки (коробка, бак…) или импортируйте список Torque Pro
+The scanner disconnected twice while reading your data, so Crux paused it. Everything else keeps working	Сканер дважды отключился при чтении ваших данных, поэтому Crux поставил их на паузу. Всё остальное продолжает работать
+Your data	Ваши данные
+They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”	Они также отображаются на панели авто, в разделе «Данные в реальном времени» и, если вы их выберете, на верхней панели. Чтобы получать предупреждение, нажмите на значение и выберите «Уведомления»
+Add a value	Добавить значение
+With its header, its PID and its formula	С заголовком, PID и формулой
+Import a Torque Pro list	Импортировать список Torque Pro
+A .csv file from storage or a USB drive	Файл .csv из памяти или с USB
+Add examples	Добавить примеры
+Four values the simulated car answers, to get to know the feature	Четыре значения, на которые отвечает симулированный автомобиль, чтобы познакомиться с функцией
+Delete all	Удалить все
+What they are and where they come from	Что это и откуда они берутся
+Crux only reads: it never changes anything in the car	Crux только читает: он никогда ничего не меняет в автомобиле
+Looking for lists…	Поиск списков…
+No list was found	Список не найден
+Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.	Скопируйте файл .csv из Torque Pro в память экрана или на USB и повторите попытку.
+Choose the list	Выберите список
+No alert	Без уведомления
+Remove the alerts	Убрать уведомления
+Check the value	Проверьте значение
+Header (computer)	Заголовок (блок управления)
+General	Общий
+Formula	Формула
+Minimum	Минимум
+Maximum	Максимум
+Read it	Считывать
+Delete	Удалить
+{} are already on: turn one off first	Уже включено {}: сначала отключите одно
+PID (in hexadecimal)	PID (в шестнадцатеричном виде)
+Gearbox oil	Масло коробки
+7E0 = engine · 7E1 = gearbox · empty = general	7E0 = двигатель · 7E1 = коробка · пусто = общий
+21D9 or 221E1C	21D9 или 221E1C
+The maximum must be higher than the minimum	Максимум должен быть больше минимума
+There are already {} saved values: delete some	Уже сохранено значений: {}. Удалите некоторые
+Saved, but turned off: {} are already on	Сохранено, но отключено: уже включено {}
+Delete this value?	Удалить это значение?
+Delete all your data?	Удалить все ваши данные?
+They are removed from this screen. Nothing changes in the car.	Они удаляются с этого экрана. В автомобиле ничего не меняется.
+Asking the car…	Запрос к автомобилю…
+It is outside the minimum and maximum you set: check the formula	Значение вне заданных минимума и максимума: проверьте формулу
+The car answered. The formula is missing	Автомобиль ответил. Не хватает формулы
+Answer	Ответ
+The car answered	Автомобиль ответил
+No value came out	Значение не получено
+The scanner didn't answer in time. Try again	Сканер не ответил вовремя. Повторите попытку
+This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.	Этот файл не является списком Torque Pro. Нужен файл .csv со столбцами Name, ModeAndPID и Equation.
+Values added: {}	Добавлено значений: {}
+They were left off: turn on the ones you want to see, up to {} at a time.	Они отключены: включите те, которые хотите видеть, до {} одновременно.
+Not added because they can change something in the car: {}	Не добавлены, так как могут что-то изменить в автомобиле: {}
+Not added because Crux doesn't understand their code or formula: {}	Не добавлены, так как Crux не понимает их код или формулу: {}
+You already had them: {}	Уже были: {}
+Torque Pro list	Список Torque Pro
+Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.	Помимо стандартных данных многие автомобили передают другие, зависящие от марки и модели: температуру автоматической коробки, литры в баке, давление турбины…\n\nЧтобы прочитать такое значение, нужны его заголовок (блок управления), PID и формула. Другие владельцы публикуют их на форумах вашей модели, почти всегда в виде списков для Torque Pro (.csv): их можно импортировать здесь.\n\n1. Добавьте значение или импортируйте список.\n2. Нажмите на него и выберите «Проверить» при работающем двигателе.\n3. Сравните с другим сканером или с ожидаемым значением: формула от другой модели может дать неверное число.\n\nCrux только читает. Коды, которые могут что-то изменить в автомобиле, не отправляются.
+This scanner doesn't allow that header (it happens with some very basic ELM327 units)	Этот сканер не позволяет использовать такой заголовок (бывает у очень простых ELM327)
+This car doesn't use CAN: only custom data without a header can be read here	Этот автомобиль не использует CAN: здесь можно читать только свои данные без заголовка
+This car uses 29-bit headers, such as 18DA10F1	Этот автомобиль использует 29-битные заголовки, например 18DA10F1
+This car uses 3-digit headers, such as 7E0	Этот автомобиль использует трёхзначные заголовки, например 7E0
+This scanner doesn't return properly to normal reading after using that header, so Crux doesn't use it	После этого заголовка сканер не возвращается к обычному чтению, поэтому Crux его не использует
+The scanner didn't return to normal reading	Сканер не вернулся к обычному чтению
+The connection with the scanner was lost while asking for this value	Соединение со сканером прервалось при запросе этого значения
+The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)	PID указывается в шестнадцатеричном виде: 4 знака (21D9) или 6 (221E1C)
+That code can change something in the car. Crux only reads, so it doesn't send it	Этот код может что-то изменить в автомобиле. Crux только читает, поэтому не отправляет его
+The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1	Заголовок должен быть диагностическим: 3 знака (7E1) или, для 29-битных автомобилей, 18DAxxF1
+The car doesn't have that value (it rejected it)	В автомобиле нет такого значения (запрос отклонён)
+The car didn't answer. Check the header and the PID, and that the engine is running	Автомобиль не ответил. Проверьте заголовок и PID и убедитесь, что двигатель работает
+I don't understand the formula. Example: A*256+B or (A-40)/2	Не удалось понять формулу. Пример: A*256+B или (A-40)/2
+Crux doesn't understand this Torque function yet: {}	Crux пока не понимает эту функцию Torque: {}
+The formula uses {}, but the car's answer doesn't have that many bytes	В формуле используется {}, но в ответе автомобиля нет столько байтов
+The formula doesn't give a number with this answer	С этим ответом формула не даёт числа
+Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.	Пользуйтесь темой {} бесплатно {1} минут. Деньги не списываются, карту добавлять не нужно.
+Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.	Каждую тему можно попробовать только один раз, минуты считаются только при включённом экране. После окончания вернётся ваша текущая тема; если вы едете, она сменится, когда машина остановится.
+If you start, the {} trial ends.	Если начать, пробный период {} закончится.
+Start the trial	Начать пробный период
+Want to try it first?	Хотите сначала попробовать?
+Will you use Crux in your car?	Вы будете использовать Crux в машине?
+Crux is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.	Crux создана для Android-экрана автомобиля. Подойдёт и планшет или телефон, которым вы больше не пользуетесь, закреплённый горизонтально на панели.\n\nЕсли в машине есть экран на Android, установите её туда, чтобы получить максимум.
+Use it on this device	Использовать на этом устройстве
+How to install it on my car screen	Как установить на мой экран
+Install Crux on the car screen	Установка Crux на экран автомобиля
+1. On the car screen, open github.com/nothanks91/Crux and download Crux. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose Crux as the home screen.	1. На экране автомобиля откройте github.com/nothanks91/Crux и скачайте Crux. Можно также скачать здесь и перенести файл на флешке.\n2. Откройте файл, чтобы установить. Работает на Android 4.1 и новее.\n3. Выберите Crux главным экраном.

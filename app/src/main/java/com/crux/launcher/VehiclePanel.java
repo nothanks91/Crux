@@ -60,9 +60,9 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
     private final Ring[] rings = new Ring[GAUGE_COUNT];
     private final TextView[] ringLabels = new TextView[GAUGE_COUNT];
     private final TextView perfValTv, tripValTv, healthBatTv, healthTrimTv, healthEmisTv, scanBtn;
-    private final LinearLayout minis, alertsBox, codesBox;
+    private final LinearLayout minis, mine, alertsBox, codesBox;
     private final TextView milPill;
-    private String listKey = "", miniKey = "";
+    private String listKey = "", miniKey = "", mineKey = "";
     private boolean open;
     private Bitmap shot;
 
@@ -252,6 +252,13 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         ml.topMargin = px(8);
         body.addView(minis, ml);
 
+        // Custom OBD-II PIDs that have responded; hidden when none exist.
+        mine = new LinearLayout(c);
+        mine.setVisibility(GONE);
+        LinearLayout.LayoutParams ol = new LinearLayout.LayoutParams(-1, px(54));
+        ol.topMargin = px(8);
+        body.addView(mine, ol);
+
         // ── Alerts & Trouble codes ──
         LinearLayout cols = new LinearLayout(c);
         alertsBox = new LinearLayout(c);
@@ -358,7 +365,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         if (!deferred) timedShot();
         setVisibility(VISIBLE);
         Obd.addListener(this);
-        listKey = ""; miniKey = "";
+        listKey = ""; miniKey = ""; mineKey = "";
         onObd();
         float from = (left ? -1 : 1) * (px(sheetW) + px(30));
         sheet.setTranslationX(from);
@@ -477,6 +484,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         for (Ring r : rings) if (r.drawn != r.s.pushes || r.drawnLevel != r.s.level) r.invalidate();
         updatePerfAndHealth();
         fillMinis();
+        fillMine();
         fillLists(on);
     }
 
@@ -525,11 +533,21 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         Obd.Sensor[] want = {Obd.SPEED, Obd.POWER, Obd.TORQUE, Obd.THROTTLE, Obd.ATFT, Obd.OILT, Obd.INTAKE, Obd.FUEL, Obd.TIMING, Obd.LOAD};
         for (Obd.Sensor s : want) if (!inRings(s) && s.has() && show.size() < 3) show.add(s);
         if (show.isEmpty()) { show.add(Obd.SPEED); show.add(Obd.THROTTLE); show.add(Obd.INTAKE); }
+        miniKey = fillRow(minis, show, miniKey);
+    }
+
+    private void fillMine() {
+        List<Obd.Sensor> show = new ArrayList<Obd.Sensor>();
+        for (Obd.Sensor s : Obd.all()) if (s.own && s.has() && show.size() < 4) show.add(s);
+        mine.setVisibility(show.isEmpty() ? GONE : VISIBLE);
+        mineKey = fillRow(mine, show, mineKey);
+    }
+
+    private String fillRow(LinearLayout row, List<Obd.Sensor> show, String was) {
         StringBuilder key = new StringBuilder();
-        for (Obd.Sensor s : show) key.append(s.key).append(',');
-        if (!key.toString().equals(miniKey)) {
-            miniKey = key.toString();
-            minis.removeAllViews();
+        for (Obd.Sensor s : show) key.append(s.key).append(s.own ? "@" + System.identityHashCode(s) : "").append(',');
+        if (!key.toString().equals(was)) {
+            row.removeAllViews();
             for (int i = 0; i < show.size(); i++) {
                 final Obd.Sensor s = show.get(i);
                 LinearLayout cell = new LinearLayout(getContext());
@@ -537,7 +555,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
                 cell.setGravity(Gravity.CENTER_VERTICAL);
                 cell.setPadding(px(14), 0, px(10), 0);
                 cell.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 14));
-                TextView lbl = tv(I18n.t(s.label), 12, Main.MUTED, false);
+                TextView lbl = tv(s.name(), 12, Main.MUTED, false);
                 lbl.setSingleLine(true);
                 lbl.setEllipsize(TextUtils.TruncateAt.END);
                 cell.addView(lbl);
@@ -548,16 +566,17 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
                 cell.setOnClickListener(new OnClickListener() { public void onClick(View v) { closeNow(); host.openChart(s.key); } });
                 LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, -1, 1);
                 if (i > 0) cl.leftMargin = px(12);
-                minis.addView(cell, cl);
+                row.addView(cell, cl);
             }
         }
-        for (int i = 0; i < minis.getChildCount(); i++) {
-            TextView val = (TextView) ((LinearLayout) minis.getChildAt(i)).getChildAt(1);
+        for (int i = 0; i < row.getChildCount(); i++) {
+            TextView val = (TextView) ((LinearLayout) row.getChildAt(i)).getChildAt(1);
             Obd.Sensor s = (Obd.Sensor) val.getTag();
             String t = s.full();
             if (!t.contentEquals(val.getText())) val.setText(t);
             val.setTextColor(s.level == Obd.CRIT ? ObdDialogs.DANGER : s.level == Obd.WARN ? ObdDialogs.AMBER : Main.TEXT);
         }
+        return key.toString();
     }
 
     private void fillLists(boolean on) {

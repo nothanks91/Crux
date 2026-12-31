@@ -60,8 +60,32 @@ public class AppIcons {
         return names;
     }
 
-    /** Después de guardar o de restaurar una copia: se vuelve a leer la carpeta. */
-    static synchronized void reload() { names = null; cache.clear(); }
+    // Default icon for a custom activity shortcut (Accesos), stored in the same folder and backup.
+    private static String baseFile(String key) { return key.replace('/', '@') + ".base.png"; }
+
+    static synchronized Bitmap base(Context c, String key) {
+        String f = baseFile(key);
+        if (!names(c).contains(f)) return null;
+        if (cache.containsKey(f)) return cache.get(f);
+        Bitmap b = null;
+        try { b = BitmapFactory.decodeFile(new File(dir(c), f).getAbsolutePath()); }
+        catch (Throwable e) { Guard.log("Shortcut icon " + f + ": " + e); }
+        cache.put(f, b);
+        return b;
+    }
+
+    static synchronized void saveBase(Context c, String key, Bitmap b) throws Exception {
+        try {
+            if (b != null) write(dir(c), baseFile(key), b);
+            else new File(dir(c), baseFile(key)).delete();
+        } finally { reload(); }
+    }
+
+    /** After saving or restoring a backup: reload folder listing and clear cache. */
+    static synchronized void reload() { names = null; cache.clear(); version++; }
+
+    /** Increments whenever a custom icon is saved or removed. */
+    static volatile int version;
 
     /** ¿La app tiene algún ícono propio? */
     static synchronized boolean has(Context c, String key) {

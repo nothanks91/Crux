@@ -2427,3 +2427,244 @@ To move and hide it, close the map app from Recents and reopen it from Crux	لت
 Trip avg	متوسط الاستهلاك
 Instant fuel	الاستهلاك اللحظي
 Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	الخريطة بملء الشاشة وفوقها زجاج سائل. لوحة كبيرة بخمس علامات تبويب: المشغّل بغلاف كبير وشريط زمني متموج، وصياناتك، والطقس، واثنا عشر اختصارًا لتطبيقاتك، والسرعة مع بيانات المحرك. انقلها إلى الجانب الآخر أو أخفها بإصبعك فيُعاد ترتيب كل شيء. في الأسفل عداد سرعة بخطوط مع حد السرعة، وعلى الجانب شريط التطبيقات مع الساعة. على أندرويد 9 أو أحدث يمكنك أيضًا عرض Waze أو Google Maps أو تطبيق آخر مكان الخريطة.
+NWD: {} button through the unit's service	NWD: زر {} عبر خدمة الجهاز
+TW: when tapped, the card showed {} / {}	TW: عند اللمس كانت البطاقة تعرض {} / {}
+TW: {} button to {} via {}	TW: زر {} إلى {} عبر {}
+its controls	عناصر التحكم الخاصة به
+the key to its session	المفتاح إلى جلسته
+the system key	مفتاح النظام
+TW: {}, error on path {}: {}	TW: {}، خطأ في المسار {}: {}
+TW: {} responded (path {})	TW: استجاب {} (المسار {})
+TW: {} didn't respond within 2 s (path {})	TW: لم يستجب {} خلال ثانيتين (المسار {})
+TW: {} didn't respond on any path	TW: لم يستجب {} عبر أي مسار
+TW: {} button: no app playing on the screen (source {} / {})	TW: زر {}: لا يوجد تطبيق يعمل على الشاشة (المصدر {} / {})
+TW: error {}	TW: خطأ {}
+TW: {} button: the TW Bluetooth is playing (source {} / {})	TW: زر {}: بلوتوث TW يعمل (المصدر {} / {})
+TW: {} button: previous path (source {} / {})	TW: زر {}: المسار السابق (المصدر {} / {})
+buttons to an app on the screen: {} · {}	الأزرار إلى تطبيق على الشاشة: {} · {}
+Columns	الأعمدة
+App drawer size	حجم درج التطبيقات
+Text in their notifications: {}	نصوص إشعاراتها: {}
+Z-Link / NowaLink events: {}	تنبيهات Z-Link / NowaLink: {}
+NWD Bluetooth (com.bt): {}	NWD Bluetooth (com.bt): {}
+Music from the phone	موسيقى من الهاتف
+Note: Waze, Google Maps or another app opens in a window in the free space next to the panel, not full screen under the glass like the Crux map. Requires Android 9 or newer with free-form windows.	تنبيه: يُفتح Waze أو خرائط Google أو أي تطبيق آخر في نافذة في المساحة الفارغة بجانب اللوحة، وليس بملء الشاشة تحت الزجاج مثل خريطة Crux. يتطلب Android 9 أو أحدث مع النوافذ الحرة.
+Maintenance · soonest first	الصيانة · الأقرب أولاً
+Overdue	متأخرة
+Your photo	صورتك
+A big arc speedometer in your accent color: it leaves a trail of light as you speed up and sends out a ring every 20 km/h. Swipe it aside and the map opens in a circle; the speedometer stays small on top, in any corner and at any size you like. Below, your maintenance (soonest first, with arrows) and the player with the cover art and a wavy timeline. On the right, Android Auto and CarPlay, the volume and the photo of your vehicle. A single app bar on one side.	عدّاد سرعة كبير على شكل قوس بلون التمييز الخاص بك: عند التسارع يترك أثرًا من الضوء وكل 20 كم/س يطلق حلقة. اسحبه جانبًا فتنفتح الخريطة في دائرة؛ ويبقى العداد صغيرًا فوقها، في الزاوية وبالحجم الذي تريده. في الأسفل، صيانتك (الأقرب أولاً، مع أسهم) والمشغّل مع صورة الغلاف وخط زمني متموّج. على اليمين، Android Auto وCarPlay ومستوى الصوت وصورة مركبتك. شريط تطبيقات واحد على جانب.
+With {} the player goes below the speedometer	مع {} يكون المشغّل أسفل عداد السرعة
+The car shown until you add your vehicle's photo (the «Your photo» button on the card).	السيارة التي تظهر ما دمت لم تضع صورة مركبتك (زر «صورتك» في البطاقة).
+Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle	يعيده إلى حجمه وإلى الزاوية السفلية اليسرى. فوق الخريطة يمكن سحبه وتكبيره أو تصغيره بمقبضه
++ Shortcut	+ اختصار
++  New shortcut	+  اختصار جديد
++  New shortcut (Radio, Equalizer, MacroDroid…)	+  اختصار جديد (الراديو، المعادل، MacroDroid…)
+New shortcut	اختصار جديد
+Your own shortcuts	اختصاراتك الخاصة
+A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid	شاشة واحدة من تطبيق (راديو جهازك أو المعادل) أو اختصار من تطبيق آخر مثل MacroDroid
+That shortcut no longer exists	هذا الاختصار لم يعد موجوداً
+A screen of an app	شاشة من تطبيق
+Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu	الراديو والمعادل والبلوتوث وإعدادات السيارة… كلٌّ على حدة دون المرور بقائمة المصنع
+A shortcut from another app	اختصار من تطبيق آخر
+The app itself creates it: a MacroDroid macro, a contact, a route…	ينشئه التطبيق نفسه: ماكرو من MacroDroid أو جهة اتصال أو مسار…
+Which app creates the shortcut?	أي تطبيق ينشئ الاختصار؟
+That app only creates shortcuts if Crux is your home screen (Settings → System)	هذا التطبيق لا ينشئ اختصارات إلا إذا كان Crux شاشتك الرئيسية (الإعدادات ← النظام)
+The app didn't provide any shortcut	لم يقدّم التطبيق أي اختصار
+Add this shortcut?	هل تريد إضافة هذا الاختصار؟
+Add	إضافة
+Couldn't add the shortcut	تعذّرت إضافة الاختصار
+Done: it's in the app drawer	تم: إنه في درج التطبيقات
+Saved	تم الحفظ
+Shortcut created	تم إنشاء الاختصار
+“{}” is now in the app drawer. Do you want to put it on the bar too?	«{}» موجود الآن في درج التطبيقات. هل تريد وضعه في الشريط أيضاً؟
+Choose a button	اختيار زر
+No, thanks	لا، شكراً
+On which button?	على أي زر؟
+Looking for screens…	جارٍ البحث عن الشاشات…
+No apps with screens to open were found	لم أجد تطبيقات بها شاشات يمكن فتحها
+All blocked by the manufacturer	كلها محظورة من الشركة المصنّعة
+1 screen	شاشة واحدة
+{} screens	{} شاشات
+From which app?	من أي تطبيق؟
+Blocked by the manufacturer	محظورة من الشركة المصنّعة
+Blocked screen	شاشة محظورة
+The manufacturer doesn't let other apps open this screen, so Crux can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.	لا تسمح الشركة المصنّعة للتطبيقات الأخرى بفتح هذه الشاشة، لذلك لا يستطيع Crux أيضاً. جرّب شاشة أخرى من القائمة: أحياناً توجد الوظيفة نفسها في شاشة غير محظورة.
+Name	الاسم
+Tap the icon to change it. “Test” opens it: come back with Back or Home	المس الأيقونة لتغييرها. «تجربة» تفتحه: عُد بزر الرجوع أو الرئيسية
+Crux icons	أيقونات Crux
+An image	صورة
+Keep the previous one	إبقاء السابقة
+Edit shortcut	تعديل الاختصار
+Edit name and icon	تعديل الاسم والأيقونة
+Put on the bar	وضع في الشريط
+Shortcut removed	تمت إزالة الاختصار
+This shortcut needs Android 8 or newer	يحتاج هذا الاختصار إلى Android 8 أو أحدث
+For security, Crux doesn't open this shortcut	لأسباب أمنية، لا يفتح Crux هذا الاختصار
+The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app	لا تسمح الشركة المصنّعة بفتح هذه الشاشة من تطبيق آخر. جرّب شاشة أخرى من التطبيق نفسه
+That shortcut no longer exists: the app changed or was uninstalled	هذا الاختصار لم يعد موجوداً: تغيّر التطبيق أو أُزيل
+Couldn't open the shortcut	تعذّر فتح الاختصار
+Android only lets this shortcut open if Crux is your home screen (Settings → System)	لا يسمح Android بفتح هذا الاختصار إلا إذا كان Crux شاشتك الرئيسية (الإعدادات ← النظام)
+That shortcut no longer exists: create it again from its app	هذا الاختصار لم يعد موجوداً: أنشئه مجدداً من تطبيقه
+The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub	كابل USB لا يستجيب. إذا كنت تستخدم موزّع USB، فوصّل الماسح مباشرة أو جرّب موزّعاً له تغذية خاصة
+The connection with the USB cable was lost	انقطع الاتصال بكابل USB
+The scanner isn't answering: check that it's on and nearby	الماسح لا يرد: تأكد من أنه يعمل وقريب
+Couldn't connect to the scanner: check that the unit is on its Wi-Fi network	تعذّر الاتصال بالماسح: تأكد من أن الشاشة متصلة بشبكة Wi-Fi الخاصة به
+The connection with the scanner was lost	انقطع الاتصال بالماسح
+NWD factory music: {}	موسيقى المصنع NWD: {}
+time events: {} · buttons sent: {} · file: {}	إشعارات الوقت: {} · الأزرار المرسلة: {} · الملف: {}
+events that couldn't be read: {}	إشعارات تعذرت قراءتها: {}
+NWD: {} button to the factory music app	NWD: زر {} إلى موسيقى المصنع
+NWD: error {}	NWD: خطأ {}
+with cover art	مع غلاف
+no cover art	بدون غلاف
+couldn't be read ({})	تعذرت القراءة ({})
+Distance	المسافة
+Average	المتوسط
+Altitude	الارتفاع
+Your trip	رحلتك
+Your trip (GPS)	رحلتك (GPS)
+Engine (OBD scanner)	المحرك (ماسح OBD)
+Reset the trip	تصفير الرحلة
+Home screen data	بيانات الشاشة الرئيسية
+Crux settings	إعدادات Crux
+Head unit settings (Android)	إعدادات الشاشة (Android)
+Adjust	تعديل
+By time of day	حسب الوقت
+Day	نهار
+Evening	مساء
+Night	ليل
+By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day	حسب الوقت: نهار ومساء (وعند الفجر أيضًا) وليل. وإذا ضبطت أيضًا المظهر ← الوضع على تلقائي، يتحول إلى الفاتح نهارًا
+Hide the cards	إخفاء البطاقات
+Which way they go	إلى أين تتجه
+Downwards	إلى الأسفل
+Upwards	إلى الأعلى
+What should we open here?	ماذا نفتح هنا؟
+Show or hide	إظهار أو إخفاء
+Show or hide both	إظهار أو إخفاء الاثنتين
+Switch sides	تبديل الجانبين
+One above the other	واحدة فوق الأخرى
+Two apps one above the other don’t fit on this screen	لا تتسع هذه الشاشة لتطبيقين أحدهما فوق الآخر
+With {} you choose from the bar what goes in each card	مع {} تختار من الشريط ما يظهر في كل بطاقة
+Opening another app in a card requires Android 9 or newer. You can put the Crux map or videos here	يتطلب فتح تطبيق آخر في بطاقة Android 9 أو أحدث. يمكنك هنا وضع خريطة Crux أو مقاطع الفيديو
+To be able to move and hide it, close the app in Recents and open it again from Crux	لتتمكن من تحريكه وإخفائه، أغلق التطبيق من التطبيقات الأخيرة وافتحه مجددًا من Crux
+Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the Crux map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the Crux map and videos.	تطبيقان في الوقت نفسه، كل منهما في بطاقته: من الشريط تختار التطبيق لكل جانب، وتظهرهما أو تخفيهما أو تبدل جانبيهما أو تضع أحدهما فوق الآخر. ويمكنك أيضًا أن تضع في البطاقة خريطة Crux أو مقاطع الفيديو من ذاكرتك. ومن دون بطاقات تبقى لوحة قيادة أنيقة: عداد سرعة دائري مضاء بلونك، والساعة بالنقاط، وبيانات رحلتك أو المحرك، والصيانة والموسيقى، فوق تدرج لوني يتغير نهارًا ومساءً وليلًا. تتطلب التطبيقات في البطاقات Android 9 أو أحدث مع النوافذ الحرة؛ وفي الشاشات الأخرى تعرض البطاقات خريطة Crux ومقاطع الفيديو.
+Video	فيديو
+Navigation button in the bar	زر الملاحة في الشريط
+The first one in the bar. Without it, you navigate with “Go to…” on the map	الأول في الشريط. بدونه تتم الملاحة عبر «اذهب إلى…» فوق الخريطة
+Head unit Bluetooth ({}): {}	بلوتوث الشاشة ({}): {}
+events: {} · buttons sent: {}	الإشعارات: {} · الأزرار المرسلة: {}
+last event: {} s ago	آخر إشعار: قبل {} ث
+song: {} — {}	الأغنية: {} — {}
+phone: {} · {}	الهاتف: {} · {}
+listening	يستمع
+different version of the factory app	إصدار آخر من تطبيق المصنع
+the factory app did not respond	لم يستجب تطبيق المصنع
+FYT sound source: {} · given back after an alert: {} · {}	مصدر الصوت FYT: {} · أُعيد بعد التنبيه: {} · {}
+Microntek: {} button	Microntek: زر {}
+nFore: {} button	nFore: زر {}
+Goodocom: {} button	Goodocom: زر {}
+FYT: {} button	FYT: زر {}
+Hide	إخفاء
+To see it again: Settings → Personalization → Halo settings	لإظهارها مجددًا: الإعدادات → التخصيص → إعدادات Halo
+Automatic: engine data when the OBD scanner is connected; otherwise, your trip	تلقائي: بيانات المحرك عند اتصال ماسح OBD، وإلا فبيانات رحلتك
+The app didn't open in a window	لم يُفتح التطبيق في نافذة
+It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and Crux can't change it.\n\nYou can keep using the Crux map on the home screen and open the other app in full screen.	فُتح بملء الشاشة. هناك ثلاثة أسباب محتملة:\n\n• كان التطبيق مفتوحًا من قبل. أغلقه من التطبيقات الأخيرة وحاول مجددًا.\n• النوافذ الحرة غير مفعّلة. فعّلها من خيارات المطور، ثم أعد تشغيل الشاشة.\n• شاشتك لا تسمح بها حتى لو فعّلتها. هذا يعتمد على الشركة المصنّعة ولا يستطيع Crux تغييره.\n\nيمكنك مواصلة استخدام خريطة Crux في الشاشة الرئيسية وفتح التطبيق الآخر بملء الشاشة.
+See how to turn them on	اعرف كيف تفعّلها
+Keep the Crux map	الإبقاء على خريطة Crux
+Open Play Store	فتح متجر Play
+Android volume: {} · fixed: {} · last tap: {}	مستوى صوت Android: {} · ثابت: {} · آخر ضغطة: {}
+It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from Crux.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and Crux cannot change it.	فُتح التطبيق بملء الشاشة رغم أن النوافذ الحرة مفعّلة. جرّب بهذا الترتيب:\n\n1. أطفئ الشاشة ثم شغّلها. هذا ضروري مرة واحدة بعد تفعيل النوافذ الحرة.\n2. أغلق التطبيق من «الحديثة» وافتحه من جديد من Crux.\n3. جرّب تطبيقًا آخر: بعضها لا يقبل النوافذ.\n\nإذا لم يُفتح أي تطبيق في نافذة فشاشتك لا تسمح بذلك. هذا يعتمد على الشركة المصنّعة ولا يستطيع Crux تغييره.
+Are Android's bars showing?	هل تظهر أشرطة أندرويد؟
+When another app is in a window	عند وجود تطبيق آخر في نافذة
+While another app is in a window, Android shows its own bars and Crux can't always hide them. When you remove the window, the top one (time and notifications) hides by itself.\n\nThe bar with Back, Home and Recents is hidden in Settings → System → “Hide the system bar”. Some screens keep it fixed.	ما دام هناك تطبيق آخر في نافذة، يعرض أندرويد أشرطته ولا يستطيع Crux إخفاءها دائمًا. عند إزالة النافذة يختفي الشريط العلوي (الوقت والإشعارات) تلقائيًا.\n\nشريط الرجوع والرئيسية والحديثة يُخفى من الإعدادات ← النظام ← «إخفاء شريط النظام». بعض الشاشات تُبقيه ثابتًا.
+Note: to see other apps in the cards you need Android 9 or newer with free-form windows, and some screens do not allow them. The Crux map and videos work on every screen.	تنبيه: لرؤية تطبيقات أخرى في البطاقات يلزم أندرويد 9 أو أحدث مع النوافذ الحرة، وبعض الشاشات لا تسمح بها. أما خريطة Crux وفيديوهاته فتظهر على جميع الشاشات.
+Fill the circle with the icon	ملء الدائرة بالأيقونة
+The icon's background reaches the edge of the circle. Icons without a background stay the same	تمتد خلفية الأيقونة حتى حافة الدائرة. الأيقونات بلا خلفية تبقى كما هي
+Player source	مصدر المشغّل
+Automatic: whatever is playing. If you choose an app, the card keeps that app's song even if the phone sends another one over Bluetooth. While that app has no song, it stays automatic	تلقائي: ما يُشغَّل الآن. إذا اخترت تطبيقًا تبقى البطاقة على أغنية ذلك التطبيق حتى لو أرسل الهاتف أغنية أخرى عبر البلوتوث. ما دام التطبيق بلا أغنية يبقى الوضع تلقائيًا
+Note: Android deletes this backup if you uninstall Crux. Before uninstalling, use “Save a backup” → “Choose another folder…”	تنبيه: يحذف أندرويد هذه النسخة إذا أزلت تثبيت Crux. قبل الإزالة استخدم «حفظ نسخة احتياطية» ← «اختيار مجلد آخر…»
+Note: Android deletes that folder if you uninstall Crux. If you are going to uninstall it, save another backup with “Choose another folder…” or copy this file somewhere else.	تنبيه: يحذف أندرويد هذا المجلد إذا أزلت تثبيت Crux. إذا كنت ستزيله فاحفظ نسخة أخرى عبر «اختيار مجلد آخر…» أو انسخ هذا الملف إلى مكان آخر.
+If you saved it before reinstalling Crux, Android doesn't show it here: look in the Crux folder of the storage or on your USB drive	إذا حفظتها قبل إعادة تثبيت Crux فلن يعرضها أندرويد هنا: ابحث عنها في مجلد Crux في الذاكرة أو في USB
+This screen's ID	معرّف هذه الشاشة
+We ask for it if you write about a theme you already had	نطلبه إذا راسلتنا بشأن سمة كانت لديك
+Custom data	بيانات مخصصة
+Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list	متقدم: أضف بيانات ماركتك (ناقل الحركة، الخزان…) أو استورد قائمة من Torque Pro
+The scanner disconnected twice while reading your data, so Crux paused it. Everything else keeps working	انقطع الماسح مرتين أثناء قراءة بياناتك، لذلك أوقفها Crux مؤقتًا. كل شيء آخر يواصل العمل
+Your data	بياناتك
+They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”	تظهر أيضًا في لوحة المركبة وفي «بيانات مباشرة» وفي الشريط العلوي إذا اخترتها. لتلقي تنبيه من أحدها، المسه واختر «تحذيرات»
+Add a value	إضافة بيان
+With its header, its PID and its formula	مع الترويسة وPID والمعادلة
+Import a Torque Pro list	استيراد قائمة من Torque Pro
+A .csv file from storage or a USB drive	ملف ‎.csv من الذاكرة أو من USB
+Add examples	إضافة أمثلة
+Four values the simulated car answers, to get to know the feature	أربعة بيانات تجيب عنها السيارة المحاكاة، للتعرف على الميزة
+Delete all	حذف الكل
+What they are and where they come from	ما هي ومن أين تأتي
+Crux only reads: it never changes anything in the car	Crux يقرأ فقط: لا يغيّر أي شيء في السيارة أبدًا
+Looking for lists…	جارٍ البحث عن القوائم…
+No list was found	لم يتم العثور على أي قائمة
+Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.	انسخ ملف ‎.csv الخاص بـ Torque Pro إلى ذاكرة الشاشة أو إلى USB ثم حاول مجددًا.
+Choose the list	اختر القائمة
+No alert	بلا تحذير
+Remove the alerts	إزالة التحذيرات
+Check the value	راجع البيان
+Header (computer)	الترويسة (وحدة التحكم)
+General	عام
+Formula	المعادلة
+Minimum	الحد الأدنى
+Maximum	الحد الأقصى
+Read it	قراءته
+Delete	حذف
+{} are already on: turn one off first	يوجد {} قيد التشغيل بالفعل: أوقف واحدًا أولًا
+PID (in hexadecimal)	PID (بالنظام السداسي عشر)
+Gearbox oil	زيت ناقل الحركة
+7E0 = engine · 7E1 = gearbox · empty = general	7E0 = المحرك · 7E1 = ناقل الحركة · فارغ = عام
+21D9 or 221E1C	21D9 أو 221E1C
+The maximum must be higher than the minimum	يجب أن يكون الحد الأقصى أكبر من الحد الأدنى
+There are already {} saved values: delete some	يوجد {} من البيانات المحفوظة بالفعل: احذف بعضها
+Saved, but turned off: {} are already on	تم الحفظ لكنه متوقف: يوجد {} قيد التشغيل بالفعل
+Delete this value?	حذف هذا البيان؟
+Delete all your data?	حذف كل بياناتك؟
+They are removed from this screen. Nothing changes in the car.	تُحذف من هذه الشاشة. لا يتغير شيء في السيارة.
+Asking the car…	جارٍ سؤال السيارة…
+It is outside the minimum and maximum you set: check the formula	القيمة خارج الحد الأدنى والأقصى اللذين حددتهما: راجع المعادلة
+The car answered. The formula is missing	أجابت السيارة. المعادلة ناقصة
+Answer	الإجابة
+The car answered	أجابت السيارة
+No value came out	لم يظهر البيان
+The scanner didn't answer in time. Try again	لم يجب الماسح في الوقت المناسب. حاول مجددًا
+This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.	هذا الملف ليس قائمة من Torque Pro. يجب أن يكون ملف ‎.csv يحتوي على الأعمدة Name وModeAndPID وEquation.
+Values added: {}	البيانات المضافة: {}
+They were left off: turn on the ones you want to see, up to {} at a time.	بقيت متوقفة: شغّل ما تريد رؤيته، حتى {} في الوقت نفسه.
+Not added because they can change something in the car: {}	لم تُضف لأنها قد تغيّر شيئًا في السيارة: {}
+Not added because Crux doesn't understand their code or formula: {}	لم تُضف لأن Crux لا يفهم رمزها أو معادلتها: {}
+You already had them: {}	كانت لديك بالفعل: {}
+Torque Pro list	قائمة Torque Pro
+Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.	إضافة إلى البيانات القياسية، تقدم سيارات كثيرة بيانات أخرى تختلف حسب الماركة والطراز: حرارة ناقل الحركة الأوتوماتيكي، لترات الخزان، ضغط التيربو…\n\nلقراءة أحدها تحتاج إلى الترويسة (وحدة التحكم) وPID والمعادلة. ينشرها مالكون آخرون في منتديات طرازك، وغالبًا على شكل قوائم لتطبيق Torque Pro (‎.csv): يمكنك استيرادها هنا.\n\n1. أضف البيان أو استورد القائمة.\n2. المسه واختر «تجربة» والمحرك يعمل.\n3. قارنه بماسح آخر أو بالقيمة المتوقعة: قد تعطي معادلة طراز آخر رقمًا خاطئًا.\n\nCrux يقرأ فقط. الرموز التي قد تغيّر شيئًا في السيارة لا تُرسل.
+This scanner doesn't allow that header (it happens with some very basic ELM327 units)	هذا الماسح لا يسمح باستخدام هذه الترويسة (يحدث ذلك مع بعض أجهزة ELM327 البسيطة جدًا)
+This car doesn't use CAN: only custom data without a header can be read here	هذه السيارة لا تستخدم CAN: يمكن هنا قراءة البيانات المخصصة بلا ترويسة فقط
+This car uses 29-bit headers, such as 18DA10F1	تستخدم هذه السيارة ترويسات 29 بت، مثل 18DA10F1
+This car uses 3-digit headers, such as 7E0	تستخدم هذه السيارة ترويسات من 3 خانات، مثل 7E0
+This scanner doesn't return properly to normal reading after using that header, so Crux doesn't use it	لا يعود هذا الماسح إلى القراءة العادية بشكل صحيح بعد استخدام هذه الترويسة، لذلك لا يستخدمها Crux
+The scanner didn't return to normal reading	لم يعد الماسح إلى القراءة العادية
+The connection with the scanner was lost while asking for this value	انقطع الاتصال بالماسح أثناء طلب هذا البيان
+The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)	يُكتب PID بالنظام السداسي عشر: 4 خانات (21D9) أو 6 (221E1C)
+That code can change something in the car. Crux only reads, so it doesn't send it	قد يغيّر هذا الرمز شيئًا في السيارة. Crux يقرأ فقط، لذلك لا يرسله
+The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1	يجب أن تكون الترويسة تشخيصية: 3 خانات (7E1) أو 18DAxxF1 في سيارات 29 بت
+The car doesn't have that value (it rejected it)	لا تملك السيارة هذا البيان (رفضته)
+The car didn't answer. Check the header and the PID, and that the engine is running	لم تجب السيارة. راجع الترويسة وPID وتأكد من أن المحرك يعمل
+I don't understand the formula. Example: A*256+B or (A-40)/2	لا أفهم المعادلة. مثال: A*256+B أو (A-40)/2
+Crux doesn't understand this Torque function yet: {}	لا يفهم Crux وظيفة Torque هذه بعد: {}
+The formula uses {}, but the car's answer doesn't have that many bytes	تستخدم المعادلة {}، لكن إجابة السيارة لا تحتوي على هذا العدد من البايتات
+The formula doesn't give a number with this answer	لا تعطي المعادلة رقمًا مع هذه الإجابة
+Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.	استخدم {} مجانًا لمدة {1} دقيقة. لا يُخصم أي مبلغ ولا تحتاج إلى إضافة بطاقة.
+Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.	التجربة مرة واحدة فقط لكل سمة، وتُحسب الدقائق فقط والشاشة مشغّلة. عند انتهائها تعود السمة التي لديك الآن؛ وإذا كنت تقود، تتغيّر عندما تتوقف السيارة.
+If you start, the {} trial ends.	إذا بدأت، ستنتهي تجربة {}.
+Start the trial	بدء التجربة
+Want to try it first?	هل تريد تجربتها أولًا؟
+Will you use Crux in your car?	هل ستستخدم Crux في سيارتك؟
+Crux is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.	صُمّم Crux لشاشة السيارة التي تعمل بنظام Android. ويعمل أيضًا على جهاز لوحي أو هاتف لم تعد تستخدمه، مثبّتًا بالعرض على لوحة القيادة.\n\nإذا كانت في سيارتك شاشة Android، فثبّته عليها لتستفيد منه أكثر.
+Use it on this device	استخدامه على هذا الجهاز
+How to install it on my car screen	كيف أثبّته على شاشة سيارتي
+Install Crux on the car screen	تثبيت Crux على شاشة السيارة
+1. On the car screen, open github.com/nothanks91/Crux and download Crux. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose Crux as the home screen.	1. على شاشة السيارة، افتح github.com/nothanks91/Crux ونزّل Crux. يمكنك أيضًا تنزيله هنا ونقل الملف بذاكرة USB.\n2. افتح الملف لتثبيته. يعمل من Android 4.1 فما فوق.\n3. اختر Crux شاشةً رئيسية.

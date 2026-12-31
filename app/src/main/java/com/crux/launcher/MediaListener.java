@@ -17,6 +17,7 @@ public class MediaListener extends NotificationListenerService {
         String p = n.getPackageName();
         if (!Projection.isProjection(p)) return;
         Projection.any.add(p);
+        Projection.note(p, n.getNotification());
         if (isMedia(n)) Projection.media.add(p);
     }
 

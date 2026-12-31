@@ -121,6 +121,7 @@ public class Nav {
     public static volatile Route active;
     public static volatile List<Route> altRoutes;
     public static volatile int curPtIdx, curStepIdx;
+    public static volatile double curSegT, curCrossM;
     public static volatile double distToStepM, remDistM, remDurS;
     public static volatile int trafficDelayS;
     public static volatile boolean rerouting;
@@ -134,8 +135,11 @@ public class Nav {
     public static volatile float startHeadingDeg = Float.NaN;
 
     private static volatile int routeGen;
-    private static int offRouteCount;
+    private static int offRouteCount, backCount;
     private static long lastRerouteAt;
+    private static volatile double fixLat = Double.NaN, fixLon = Double.NaN, headLat, headLon;
+    private static volatile float heading = Float.NaN;
+    private static volatile long headingAt;
     private static int[] spokenMask;
     private static double smoothSpeedMs;
     private static int smoothSpeedSamples;
@@ -671,6 +675,8 @@ public class Nav {
         active = r;
         altRoutes = null;
         curPtIdx = 0;
+        curSegT = 0;
+        curCrossM = 0;
         curStepIdx = r != null && r.steps.size() > 1 ? 1 : 0;
         remDistM = r != null ? r.totalDistM : 0;
         remDurS = r != null ? r.totalDurS : 0;
@@ -680,6 +686,7 @@ public class Nav {
             distToStepM = r.cumDistM[r.stepPtIdx[1]];
         }
         offRouteCount = 0;
+        backCount = 0;
         offRouteM = 0;
         offlineOffRoute = false;
         rerouting = false;
@@ -716,6 +723,8 @@ public class Nav {
         active = null;
         altRoutes = null;
         curPtIdx = 0;
+        curSegT = 0;
+        curCrossM = 0;
         curStepIdx = 0;
         distToStepM = 0;
         remDistM = 0;
@@ -725,6 +734,7 @@ public class Nav {
         offlineOffRoute = false;
         offRouteM = 0;
         offRouteCount = 0;
+        backCount = 0;
         smoothSpeedMs = 0;
         smoothSpeedSamples = 0;
         lastSpeedAt = 0;
@@ -756,6 +766,8 @@ public class Nav {
             active = r;
             int nPts = r.pts.length / 2;
             curPtIdx = Math.max(0, Math.min(nPts - 1, root.optInt("ptIdx", 0)));
+            curSegT = 0;
+            curCrossM = 0;
             curStepIdx = Math.max(0, Math.min(r.steps.size() - 1, root.optInt("stepIdx", r.steps.size() > 1 ? 1 : 0)));
             double along = curPtIdx < r.cumDistM.length ? r.cumDistM[curPtIdx] : 0;
             double totalM = r.cumDistM[nPts - 1];
@@ -767,6 +779,7 @@ public class Nav {
             curSpeedLimitKmh = r.segMaxSpeedKmh != null && curPtIdx < r.segMaxSpeedKmh.length ? r.segMaxSpeedKmh[curPtIdx] : 0;
             spokenMask = new int[r.steps.size()];
             offRouteCount = 0;
+            backCount = 0;
             offlineOffRoute = false;
             offRouteM = 0;
             rerouting = false;
@@ -813,6 +826,7 @@ public class Nav {
         }
         final List<Place> stopsCopy = new ArrayList<Place>(stops);
         final Place dest = stopsCopy.get(stopsCopy.size() - 1);
+        final float head = headingAt(lat1, lon1);
         new Thread(new Runnable() {
             public void run() {
                 if (app != null) Net.init(app);
@@ -839,10 +853,10 @@ public class Nav {
                 if ((routes == null || routes.isEmpty()) && hasNetwork(app)) {
                     String[] errOut = new String[1];
                     if (useTraffic && ttKey.length() > 0 && customOsrm == null) {
-                        routes = fetchTomTomList(app, ttKey, lat1, lon1, stopsCopy, wantAlternatives, avoidTolls, avoidHighways, errOut);
+                        routes = fetchTomTomList(app, ttKey, lat1, lon1, head, stopsCopy, wantAlternatives, avoidTolls, avoidHighways, errOut);
                     }
                     if (routes == null || routes.isEmpty()) {
-                        routes = fetchOsrmList(app, customOsrm, lat1, lon1, stopsCopy, wantAlternatives, avoidTolls, avoidHighways, errOut);
+                        routes = fetchOsrmList(app, customOsrm, lat1, lon1, head, stopsCopy, wantAlternatives, avoidTolls, avoidHighways, errOut);
                     }
                     if (routes == null || routes.isEmpty()) err = errOut[0];
                 }
@@ -889,7 +903,7 @@ public class Nav {
         return u + "/route/v1/driving/";
     }
 
-    private static List<Route> fetchTomTomList(Context c, String key, double lat1, double lon1, List<Place> stops,
+    private static List<Route> fetchTomTomList(Context c, String key, double lat1, double lon1, float head, List<Place> stops,
                                                boolean wantAlternatives, boolean avoidTolls, boolean avoidHighways, String[] errOut) {
         try {
             StringBuilder coords = new StringBuilder();
@@ -902,6 +916,8 @@ public class Nav {
                 .append("&routeType=fastest&sectionType=speedLimit");
             if (avoidTolls) base.append("&avoid=tollRoads");
             if (avoidHighways) base.append("&avoid=motorways");
+            float effHead = !Float.isNaN(head) ? head : startHeadingDeg;
+            if (!Float.isNaN(effHead)) base.append("&vehicleHeading=").append((Math.round(effHead) % 360 + 360) % 360);
             String url = base.toString();
             if (wantAlternatives && stops.size() == 1) url += "&maxAlternatives=2";
             String raw;
@@ -936,19 +952,25 @@ public class Nav {
         return "en-US";
     }
 
-    private static List<Route> fetchOsrmList(Context c, String customOsrm, double lat1, double lon1, List<Place> stops,
+    private static List<Route> fetchOsrmList(Context c, String customOsrm, double lat1, double lon1, float head, List<Place> stops,
                                              boolean wantAlternatives, boolean avoidTolls, boolean avoidHighways, String[] errOut) {
         StringBuilder coords = new StringBuilder();
         coords.append(String.format(Locale.US, "%.6f,%.6f", lon1, lat1));
         for (Place st : stops) coords.append(String.format(Locale.US, ";%.6f,%.6f", st.lon, st.lat));
         boolean tryMaxspeed = !osrmNoMaxspeed;
         boolean tryExclude = (avoidTolls || avoidHighways) && !osrmNoExclude;
-        float hdg = startHeadingDeg;
-        boolean tryBearing = !Float.isNaN(hdg) && hdg >= 0f && hdg <= 360f;
+        float effHead = !Float.isNaN(head) ? head : startHeadingDeg;
+        boolean tryHeading = !Float.isNaN(effHead) && effHead >= 0f && effHead <= 360f;
 
         for (int attempt = 0; attempt < 4; attempt++) {
             StringBuilder tail = new StringBuilder(coords);
             tail.append("?overview=full&geometries=polyline&steps=true");
+            if (tryHeading) {
+                tail.append("&bearings=").append((Math.round(effHead) % 360 + 360) % 360).append(",60");
+                for (int si = 0; si < stops.size(); si++) tail.append(";");
+                tail.append("&radiuses=50");
+                for (int si = 0; si < stops.size(); si++) tail.append(";");
+            }
             if (wantAlternatives && stops.size() == 1) tail.append("&alternatives=true");
             if (tryMaxspeed) tail.append("&annotations=maxspeed");
             if (tryExclude) {
@@ -956,10 +978,6 @@ public class Nav {
                 if (avoidTolls && avoidHighways) tail.append("toll,motorway");
                 else if (avoidTolls) tail.append("toll");
                 else tail.append("motorway");
-            }
-            if (tryBearing) {
-                tail.append("&bearings=").append((Math.round(hdg) % 360 + 360) % 360).append(",45");
-                for (int si = 0; si < stops.size(); si++) tail.append(";");
             }
             String tailStr = tail.toString();
             boolean[] sslOut = new boolean[1];
@@ -980,9 +998,9 @@ public class Nav {
                 }
             }
             if (res != null && !res.isEmpty()) return res;
-            if (tryBearing) { tryBearing = false; continue; }
             if (!http400Out[0]) break;
             if (tryMaxspeed) { osrmNoMaxspeed = true; tryMaxspeed = false; }
+            else if (tryHeading) tryHeading = false;
             else if (tryExclude) { osrmNoExclude = true; tryExclude = false; }
             else break;
         }
@@ -2197,8 +2215,22 @@ public class Nav {
         double crossM = res[0];
         int segIdx = (int) res[1];
         double segT = res[2];
+        double turn = routeTurn(r, segIdx, l);
+        if (turn > 120) {
+            boolean near = segIdx >= lo && segIdx <= hi;
+            int a = near ? lo : Math.max(0, segIdx - 8), b = near ? hi : Math.min(nPts - 2, segIdx + 60);
+            double bestD = 30;
+            for (int i = a; i <= b; i++) {
+                double[] s = closestOnRange(r.pts, lat, lon, i, i);
+                if (s[0] > bestD) continue;
+                double st = routeTurn(r, i, l);
+                if (st < 60) { bestD = s[0]; crossM = s[0]; segIdx = i; segT = s[2]; turn = st; }
+            }
+        }
 
         curPtIdx = segIdx;
+        curSegT = segT;
+        curCrossM = crossM;
         double segLen = r.cumDistM[segIdx + 1] - r.cumDistM[segIdx];
         double alongM = r.cumDistM[segIdx] + segLen * segT;
         double totalM = r.cumDistM[nPts - 1];
@@ -2324,16 +2356,22 @@ public class Nav {
 
         // desvío de ruta -> recalcular (conservando paradas aún pendientes)
         boolean goodFix = !l.hasAccuracy() || l.getAccuracy() <= 55;
-        if (crossM <= 45) {
+        boolean turned = turn > 60;
+        boolean off = goodFix && (crossM > 65 || (crossM > 25 && turned));
+        boolean back = goodFix && !off && crossM <= 25 && turn > 150;
+        if (back) backCount++;
+        else if (!Double.isNaN(turn) || crossM > 25) backCount = 0;
+        if (!off && !back && crossM <= 45) {
             offRouteCount = 0;
             offlineOffRoute = false;
             offRouteM = 0;
-        } else if (crossM > 65 && goodFix) {
-            offRouteCount++;
-            if (offlineOffRoute) offRouteM = crossM;
+        } else if (off || back) {
+            if (off) offRouteCount++;
+            if (off && offlineOffRoute) offRouteM = crossM;
             long now = SystemClock.elapsedRealtime();
-            long waitMs = offlineOffRoute ? 25000 : 12000;
-            if (offRouteCount >= 3 && !rerouting && now - lastRerouteAt > waitMs) {
+            long waitMs = offlineOffRoute ? 25000 : 8000;
+            boolean go = off ? offRouteCount >= (turned ? 2 : 3) : backCount >= 5;
+            if (go && !rerouting && now - lastRerouteAt > waitMs) {
                 rerouting = true;
                 lastRerouteAt = now;
                 final int gen = routeGen;
@@ -2358,6 +2396,7 @@ public class Nav {
                         Route nr = routes != null && !routes.isEmpty() ? routes.get(0) : null;
                         if (nr != null) {
                             activate(c, nr);
+                            snapToCar(nr);
                             speakRaw(c, I18n.t("Route recalculated"));
                         } else {
                             offlineOffRoute = true;
@@ -2374,6 +2413,44 @@ public class Nav {
 
     private static void playAlertTone(Context c, int kind, int ms) {
         Beep.play(c, kind, ms);   // 2.49 (#129): audio focus via Beep
+    }
+
+    /** Records every GPS fix (with or without an active route) so new/rerouted paths start heading forward. */
+    public static void noteFix(Location l) {
+        if (l == null) return;
+        fixLat = l.getLatitude();
+        fixLon = l.getLongitude();
+        if (l.hasBearing() && l.hasSpeed() && l.getSpeed() >= 4.2f) {
+            headLat = fixLat;
+            headLon = fixLon;
+            heading = l.getBearing();
+            headingAt = SystemClock.elapsedRealtime();
+        }
+    }
+
+    private static float headingAt(double lat, double lon) {
+        float h = heading;
+        if (Float.isNaN(h) || SystemClock.elapsedRealtime() - headingAt > 90000L) return Float.NaN;
+        return approxDist(lat, lon, headLat, headLon) <= 40 ? h : Float.NaN;
+    }
+
+    private static double routeTurn(Route r, int seg, Location l) {
+        if (!l.hasBearing() || !l.hasSpeed() || l.getSpeed() < 4.2f) return Double.NaN;
+        int nPts = r.pts.length / 2, a = seg, b = seg + 1;
+        while (b < nPts - 1 && r.cumDistM[b] - r.cumDistM[a] < 12) b++;
+        if (r.cumDistM[b] - r.cumDistM[a] < 4) return Double.NaN;
+        double dx = (r.pts[b * 2 + 1] - r.pts[a * 2 + 1]) * Math.cos(Math.toRadians(r.pts[a * 2])), dy = r.pts[b * 2] - r.pts[a * 2];
+        double br = Math.toDegrees(Math.atan2(dx, dy));
+        return Math.abs(((l.getBearing() - br) % 360 + 540) % 360 - 180);
+    }
+
+    private static void snapToCar(Route r) {
+        double la = fixLat, lo = fixLon;
+        if (Double.isNaN(la) || r.pts == null || r.pts.length < 4) return;
+        double[] s = closestOnRange(r.pts, la, lo, 0, Math.min(r.pts.length / 2 - 2, 60));
+        curPtIdx = (int) s[1];
+        curSegT = s[2];
+        curCrossM = s[0];
     }
 
     private static double[] closestOnRange(double[] pts, double lat, double lon, int lo, int hi) {
@@ -2458,6 +2535,7 @@ public class Nav {
     @SuppressWarnings("deprecation")
     private static void requestNavFocus(Context c, int approxMs) {
         if (c == null) return;
+        FytSound.hold(Math.max(2500, approxMs), tts);
         try {
             if (duckAm == null) duckAm = (AudioManager) c.getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
             if (duckAm == null) return;

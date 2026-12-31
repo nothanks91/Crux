@@ -20,10 +20,10 @@ import java.util.regex.Pattern;
  * "{}" defines a wildcard pattern: "Saved: {}<TAB>Guardado: {}". Captured parts are recursively translated.
  */
 public class I18n {
-    static final String[] CODES = {"en", "es", "ar", "ur", "id", "hi", "ru", "zh", "fr", "de", "it", "pt", "ms", "tr", "hu", "pl"};
+    static final String[] CODES = {"en", "es", "ar", "ur", "id", "hi", "ru", "zh", "fr", "de", "it", "pt", "ms", "tr", "hu", "pl", "ja"};
     static final String[] NAMES = {
         "English", "Español", "العربية", "اردو", "Bahasa Indonesia", "हिन्दी",
-        "Русский", "中文", "Français", "Deutsch", "Italiano", "Português", "Melayu", "Türkçe", "Magyar", "Polski"
+        "Русский", "中文", "Français", "Deutsch", "Italiano", "Português", "Melayu", "Türkçe", "Magyar", "Polski", "日本語"
     };
 
     static String lang = "en";
@@ -85,6 +85,7 @@ public class I18n {
             : "tr".equals(code) ? new Locale("tr", "TR")
             : "hu".equals(code) ? new Locale("hu", "HU")
             : "pl".equals(code) ? new Locale("pl", "PL")
+            : "ja".equals(code) ? Locale.JAPAN
             : Locale.US;
         num = ("ar".equals(code) || "ur".equals(code)) ? Locale.US : loc;
         map.clear();
@@ -100,7 +101,8 @@ public class I18n {
                 if (tab <= 0) continue;
                 String k = line.substring(0, tab).replace("\\n", "\n");
                 String t = line.substring(tab + 1).replace("\\n", "\n");
-                if (k.contains("{}")) addPattern(k, t);
+                if (k.contains("{}") && k.contains("{1}")) map.put(k, t);
+                else if (k.contains("{}")) addPattern(k, t);
                 else map.put(k, t);
             }
             r.close();
@@ -235,6 +237,7 @@ public class I18n {
         if ("zh".equals(lang)) return "EEEE, M月d日";
         if ("hu".equals(lang)) return "MMMM d., EEEE";
         if ("pl".equals(lang) || "ru".equals(lang)) return "EEEE, d MMMM";
+        if ("ja".equals(lang)) return "M月d日 EEEE";
         return "EEEE, d 'de' MMMM";
     }
 }

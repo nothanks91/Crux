@@ -190,8 +190,13 @@ final class UsbSerial {
         epOut = p[1];
     }
 
-    private int ctrl(int reqType, int req, int value, int index, byte[] b, int n) {
-        return conn.controlTransfer(reqType, req, value, index, b, n, TIMEOUT);
+    /** 2.56 (#158): el cable se soltó (o el hub se quedó sin corriente) mientras se usaba. */
+    static final String GONE = "The USB cable was disconnected";
+
+    private int ctrl(int reqType, int req, int value, int index, byte[] b, int n) throws IOException {
+        UsbDeviceConnection c = conn;      // close() la quita desde otro hilo
+        if (c == null) throw new IOException(GONE);
+        return c.controlTransfer(reqType, req, value, index, b, n, TIMEOUT);
     }
 
     private void init(UsbDevice d) throws IOException {
@@ -238,7 +243,7 @@ final class UsbSerial {
     }
 
     /** DTR y RTS encendidos: algunos cables no hablan sin ellos. */
-    private void setLines(boolean on) {
+    private void setLines(boolean on) throws IOException {
         switch (type) {
             case CH34X: ctrl(0x40, 0xA4, on ? ~((1 << 5) | (1 << 6)) & 0xFFFF : 0xFFFF, 0, null, 0); break;
             case FTDI: ctrl(0x40, 1, on ? 0x0303 : 0x0300, 1, null, 0); break;
@@ -256,7 +261,7 @@ final class UsbSerial {
                 factor = 1532620800L / baud;
                 divisor = 3;
                 while (factor > 0xFFF0 && divisor > 0) { factor >>= 3; divisor--; }
-                if (factor > 0xFFF0) throw new IOException("The USB cable didn't accept the speed");
+                if (factor > 0xFFF0) throw new IOException("Couldn't set up the USB cable");
                 factor = 0x10000 - factor;
                 divisor |= 0x0080;
                 ctrl(0x40, 0x9A, 0x1312, (int) ((factor & 0xFF00) | divisor), null, 0);
@@ -294,7 +299,7 @@ final class UsbSerial {
                 break;
             }
         }
-        if (r < 0) throw new IOException("The USB cable didn't accept the speed");
+        if (r < 0) throw new IOException("The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub");
         pos = len = 0;
     }
 
@@ -302,8 +307,9 @@ final class UsbSerial {
 
     /** Llena el búfer con lo que haya llegado, esperando como mucho waitMs. FTDI antepone 2 bytes de estado a cada paquete. */
     private void fill(int waitMs) {
-        if (pos < len || conn == null) return;
-        int n = conn.bulkTransfer(epIn, rx, rx.length, Math.max(1, waitMs));
+        UsbDeviceConnection c = conn;
+        if (pos < len || c == null) return;
+        int n = c.bulkTransfer(epIn, rx, rx.length, Math.max(1, waitMs));
         pos = len = 0;
         if (n <= 0) return;
         if (type == FTDI) {
@@ -338,10 +344,11 @@ final class UsbSerial {
     final OutputStream out = new OutputStream() {
         @Override public void write(int b) throws IOException { write(new byte[]{(byte) b}, 0, 1); }
         @Override public void write(byte[] b, int off, int n) throws IOException {
-            if (conn == null) throw new IOException("Not connected");
+            UsbDeviceConnection c = conn;
+            if (c == null) throw new IOException(GONE);
             byte[] chunk = off == 0 ? b : java.util.Arrays.copyOfRange(b, off, off + n);
-            int done = conn.bulkTransfer(epOut, chunk, n, TIMEOUT);
-            if (done < 0) throw new IOException("The USB cable was disconnected");
+            int done = c.bulkTransfer(epOut, chunk, n, TIMEOUT);
+            if (done < 0) throw new IOException(GONE);
         }
     };
 

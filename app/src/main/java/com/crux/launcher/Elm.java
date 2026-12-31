@@ -42,6 +42,8 @@ public class Elm {
     private Demo demo;
     /** Protocolo CAN (ISO 15765): cambia cómo vienen los códigos de falla. */
     boolean can;
+    /** CAN con cabeceras de 29 bits (18DA…); si no, de 11 (7E0). */
+    boolean can29;
     String protocol = "";
     String version = "";
     /** Protocolo forzado desde Ajustes: «auto» o el número de ATSP (6 = CAN 11 bits/500 kbps). */
@@ -81,6 +83,13 @@ public class Elm {
 
     void open(String addr) throws IOException {
         close();
+        if (Obd.testHang) {       // solo lo enciende la regresión en StradaOS Prueba
+            Obd.testHang = false;
+            Obd.log("prueba: conexión colgada");
+            for (long end = android.os.SystemClock.elapsedRealtime() + 90000; android.os.SystemClock.elapsedRealtime() < end; )
+                try { Thread.sleep(1000); } catch (InterruptedException ignored) { }
+            throw new IOException("prueba: conexión colgada");
+        }
         if ("demo".equals(addr)) {
             demo = new Demo();
         } else if (addr.startsWith("tcp:")) {
@@ -97,13 +106,26 @@ public class Elm {
             // los clones del ELM327 a veces solo aceptan la conexión insegura, otros solo el canal 1 por reflexión
             for (int i = 0; i < 3 && bt == null; i++) {
                 BluetoothSocket s = null;
+                Runnable limit = null;
+                Obd.beat();
                 try {
                     if (i == 0) s = d.createInsecureRfcommSocketToServiceRecord(SPP);
                     else if (i == 1) s = d.createRfcommSocketToServiceRecord(SPP);
                     else s = (BluetoothSocket) d.getClass().getMethod("createRfcommSocket", int.class).invoke(d, 1);
+                    // 2.54: connect() no tiene límite de tiempo y al volver del reposo a veces no termina nunca: se corta
+                    // cerrando el socket desde otro hilo, que es la única forma
+                    final BluetoothSocket fs = s;
+                    limit = new Runnable() { public void run() {
+                        Obd.log("el Bluetooth no contestó en " + Obd.BT_LIMIT_MS / 1000 + " s: se corta el intento");
+                        Obd.aside(new Runnable() { public void run() { try { fs.close(); } catch (Throwable ignored) { } } });
+                    } };
+                    Obd.aux().postDelayed(limit, Obd.BT_LIMIT_MS);
                     s.connect();
+                    Obd.aux().removeCallbacks(limit);
+                    limit = null;
                     bt = s;
                 } catch (Throwable t) {
+                    if (limit != null) Obd.aux().removeCallbacks(limit);
                     try { if (s != null) s.close(); } catch (Throwable ignored) { }
                     last = t instanceof IOException ? (IOException) t : new IOException(t.toString());
                 }
@@ -132,31 +154,41 @@ public class Elm {
         android.hardware.usb.UsbDevice d = UsbSerial.byAddr(c, addr);
         if (d == null) throw new IOException("I can't see the scanner's USB cable: check that it's plugged in");
         if (!UsbSerial.waitPermission(c, d)) throw new IOException("Permission to use the USB cable is missing: accept it on the screen");
-        usb = UsbSerial.open(c, d);
+        // 2.56 (#158): «usb» puede quedar en null desde otro hilo (close); aquí se usa siempre el mismo cable
+        final UsbSerial u;
+        try { u = UsbSerial.open(c, d); }
+        catch (IOException e) {
+            // el cable ya no está (se soltó o el hub se apagó): eso, y no «otra app lo usa» ni «no responde»
+            if (UsbSerial.byAddr(c, addr) == null) throw new IOException(UsbSerial.GONE);
+            throw e;
+        }
+        usb = u;
         android.content.SharedPreferences p = Obd.prefs(c);
         int saved = p.getInt("obd_usb_baud", 0);
         List<Integer> order = new ArrayList<Integer>();
         if (saved > 0) order.add(saved);
         for (int b : BAUDS) if (b != saved) order.add(b);
         for (int b : order) {
+            Obd.beat();
             try {
-                usb.setBaud(b);
-                usb.drain();
-                usb.out.write("\rATI\r".getBytes("US-ASCII"));
-                String r = usb.readFor(1500).toUpperCase(Locale.US);
+                u.setBaud(b);
+                u.drain();
+                u.out.write("\rATI\r".getBytes("US-ASCII"));
+                String r = u.readFor(1500).toUpperCase(Locale.US);
                 if (r.contains("ELM") || r.contains("OBD") || r.contains(">")) {
                     if (b != saved) p.edit().putInt("obd_usb_baud", b).apply();
-                    in = usb.in;
-                    out = usb.out;
+                    in = u.in;
+                    out = u.out;
                     return;
                 }
             } catch (IOException e) {
-                usb.close();
+                u.close();
                 usb = null;
+                if (UsbSerial.byAddr(c, addr) == null) throw new IOException(UsbSerial.GONE);
                 throw e;
             }
         }
-        usb.close();
+        u.close();
         usb = null;
         throw new IOException("The USB cable doesn't respond like an ELM327 scanner");
     }
@@ -168,16 +200,18 @@ public class Elm {
      */
     private void openTcp(String host, int port) throws IOException {
         IOException last = null;
-        // 2.52 (#137): Android 5+ where scanner Wi-Fi isn't the default network (4G/dual-network headunits):
-        // try routing explicitly over the Wi-Fi network first so Android doesn't send TCP over 4G.
+        // 2.52 (#137): Android 5+ con la Wi-Fi del escáner que no es la red por defecto (pantallas con chip 4G o con otra
+        // red con internet): primero por la red Wi-Fi misma; así Android no manda los datos por la otra red ni la cambia
         android.content.Context ctx = Obd.ctx();
         boolean wifiFirst = false;
         if (android.os.Build.VERSION.SDK_INT >= 21 && ctx != null) {
             try { wifiFirst = WifiNet.wifiNotDefault(ctx); } catch (Throwable ignored) { }
         }
+        // si la Wi-Fi ya es la red por defecto, salir «por la Wi-Fi» es lo mismo que lo normal: un solo intento
         for (int attempt = wifiFirst ? 0 : 1; attempt < 2; attempt++) {
             boolean viaWifi = attempt == 0;
             Socket s = null;
+            Obd.beat();
             try {
                 if (viaWifi) {
                     if (android.os.Build.VERSION.SDK_INT < 21 || ctx == null) continue;
@@ -186,7 +220,7 @@ public class Elm {
                 } else s = new Socket();
                 s.connect(new InetSocketAddress(host, port), 6000);
                 use(s);
-                if (viaWifi) Obd.log("connected via scanner Wi-Fi network");
+                if (viaWifi) Obd.log("conectado por la red Wi-Fi del escáner");
                 return;
             } catch (Throwable e) {
                 last = e instanceof IOException ? (IOException) e : new IOException(e.toString());
@@ -198,6 +232,7 @@ public class Elm {
         try { target = InetAddress.getByName(host); } catch (Throwable ignored) { }
         for (InetAddress local : localAddresses(target)) {
             s = new Socket();
+            Obd.beat();
             try {
                 s.bind(new InetSocketAddress(local, 0));
                 s.connect(new InetSocketAddress(host, port), 4000);
@@ -216,7 +251,7 @@ public class Elm {
     private void use(Socket s) throws IOException {
         tcp = s;
         s.setSoTimeout(8000);
-        // 2.52 (#137): short per-PID queries; disable Nagle and enable keepalive to spot drops quickly
+        // 2.52 (#137): cada consulta es un mensaje corto; sin esperas de Nagle y con aviso si la conexión se cae
         try { s.setTcpNoDelay(true); } catch (Throwable ignored) { }
         try { s.setKeepAlive(true); } catch (Throwable ignored) { }
         in = s.getInputStream();
@@ -250,16 +285,19 @@ public class Elm {
 
     void protocol(String p) { protocolPref = p != null ? p : "auto"; }
 
-    /** Connection milestone for diagnostics/disconnect classification. */
+    /** Paso de la conexión en el que va (para el registro: dice dónde se cortó). */
     volatile String step = "";
-    /** 2.52 (#137): avoid ATZ on Wi-Fi scanners that drop TCP when reset; use ATI + ATD instead. */
+    /**
+     * 2.52 (#137): no reiniciar el escáner con ATZ. Hay escáneres Wi-Fi que con ATZ se reinician enteros y cortan la
+     * conexión (se conectaba y se desconectaba sin parar); con estos se usa ATD (valores de fábrica, sin reiniciar).
+     */
     boolean noReset;
-    /** True if the scanner dropped during a grouped multi-PID query. */
+    /** La conexión se cortó justo en una consulta de varios datos (el escáner no la aguanta). */
     volatile boolean groupDied;
 
     private void init() throws IOException {
         step = noReset ? "ATI" : "ATZ";
-        String z = noReset ? cmd("ATI", 2000) : cmd("ATZ", 4000);
+        String z = noReset ? cmd("ATI", 2000) : cmd("ATZ", 4000);   // reinicio: responde «ELM327 v1.5»
         version = z.replace("ATZ", "").replace("ATI", "").trim();
         step = "ATE0";
         if (noReset) cmd("ATD", 1500);
@@ -279,6 +317,7 @@ public class Elm {
             throw new IOException("The scanner can't talk to the car. Is the ignition on?");
         String dp = cmd("ATDPN", 1500).replace("A", "");
         can = dp.length() > 0 && dp.charAt(0) >= '6' && dp.charAt(0) <= '9';
+        can29 = can && (dp.charAt(0) == '7' || dp.charAt(0) == '9');
         protocol = cmd("ATDP", 1500);
         java.util.Arrays.fill(supported, false);
         java.util.Arrays.fill(responders, 0);
@@ -289,7 +328,7 @@ public class Elm {
         }
         multi = can;
         counted = true;
-        step = "read";
+        step = "lectura";
     }
 
     /**
@@ -372,7 +411,11 @@ public class Elm {
      * Como {@link #cmd}, pero si no llega el «>» no cuenta como respuesta perdida: devuelve null después de comprobar
      * que el escáner sigue vivo. Solo lanza la excepción si tampoco contesta a eso.
      */
-    private synchronized String soft(String c, int timeoutMs) throws IOException {
+    private String soft(String c, int timeoutMs) throws IOException { return soft(c, timeoutMs, false); }
+
+    /** «own»: es un dato propio (2.61); si el escáner se corta, no es culpa de la consulta agrupada. */
+    private synchronized String soft(String c, int timeoutMs, boolean own) throws IOException {
+        Obd.beat();
         if (demo != null) return demo.answer(c);
         if (out == null) throw new IOException("Not connected");
         String r;
@@ -382,11 +425,11 @@ public class Elm {
             out.flush();
             r = readPrompt(timeoutMs);
         } catch (IOException e) {
-            groupDied = true;
+            if (!own) groupDied = true;            // 2.52 (#137): el escáner cortó la conexión con la consulta agrupada
             throw e;
         }
         if (r == null) {
-            if (!resync()) { groupDied = true; throw new IOException("The scanner isn't responding"); }
+            if (!resync()) { if (!own) groupDied = true; throw new IOException("The scanner isn't responding"); }
             return null;
         }
         String s = r.toUpperCase(Locale.US).replace("SEARCHING...", "").replace(" ", "");
@@ -457,7 +500,9 @@ public class Elm {
             case 0x04: case 0x11: case 0x2E: case 0x2F: case 0x45: case 0x47: case 0x49: case 0x4A: case 0x4C:
                 return a * 100f / 255f;
             case 0x43: return (a * 256 + c) * 100f / 255f;
-            case 0x05: case 0x0F: case 0x46: case 0x5C: return a - 40f;
+            // #133: 0xFF y 0xFE quieren decir «no disponible» (algunos autos o escáneres contestan así un PID que no
+            // tienen): darían 215 y 214 °C, que no existen; mejor sin dato que una alerta falsa
+            case 0x05: case 0x0F: case 0x46: case 0x5C: return a >= 0xFE ? null : a - 40f;
             case 0x06: case 0x07: case 0x55: case 0x56: return (a - 128) * 100f / 128f;
             case 0x0B: case 0x30: case 0x33: return (float) a;
             case 0x0C: return (a * 256 + c) / 4f;
@@ -466,7 +511,7 @@ public class Elm {
             case 0x10: return (a * 256 + c) / 100f;
             case 0x14: case 0x15: return a / 200f;
             case 0x1F: case 0x21: case 0x31: case 0x4D: case 0x4E: return (float) (a * 256 + c);
-            case 0x3C: case 0x3E: return (a * 256 + c) / 10f - 40f;
+            case 0x3C: case 0x3E: return a == 0xFF && c >= 0xFE ? null : (a * 256 + c) / 10f - 40f;   // #133: igual que arriba
             case 0x44: return (a * 256 + c) / 32768f;
             case 0x42: return b.length >= 2 ? (a * 256 + c) / 1000f : null;
             case 0x5E: return (a * 256 + c) / 20f;
@@ -474,6 +519,80 @@ public class Elm {
             case 0xA6: return b.length >= 4 ? ((long) a << 24 | (long) c << 16 | (long) (b[2] & 0xFF) << 8 | (b[3] & 0xFF)) / 10f : null;
             default: return null;
         }
+    }
+
+    // ───────────────────────── 2.61 (#152): datos propios ─────────────────────────
+
+    /** El escáner se cortó o quedó mal mientras leía un dato propio (Obd avisa a {@link Own}). */
+    boolean ownDied;
+    /** Ya se comprobó en esta conexión que la lectura de siempre vuelve después de usar otra cabecera. */
+    boolean ownChecked;
+    /** Se reconecta porque la lectura de siempre no volvió después de usar otra cabecera (no es un corte del escáner). */
+    boolean ownStuck;
+    /** Cabeceras cuya respuesta no llega en «cabecera + 8» (Nissan y otros): se escucha toda la zona de diagnóstico. */
+    private final java.util.HashSet<String> openFilter = new java.util.HashSet<String>();
+    /** Cabeceras con respuestas largas a las que hay que decirles cómo seguir (control de flujo). */
+    private final java.util.HashSet<String> flow = new java.util.HashSet<String>();
+
+    static final String NO_FILTER = "This scanner doesn't allow that header (it happens with some very basic ELM327 units)";
+
+    /** true si la cabecera es la de los computadores estándar (7E0-7E7): no hay que tocar el filtro del escáner. */
+    static boolean std(String header) { return header.length() == 0 || OwnPid.wide(header) || header.matches("7E[0-7]"); }
+
+    /**
+     * Un dato propio: le pregunta a un computador en particular y deja el escáner exactamente como estaba (cabecera 7DF y
+     * filtro 7E8-7EF), para que la lectura de siempre no cambie. SOLO LECTURA: {@link OwnPid#refuse} se revisa aquí otra vez,
+     * porque la lista guardada puede venir de una copia de seguridad o de otro archivo.
+     */
+    synchronized OwnPid.Reply ask(String header, String c) throws IOException {
+        OwnPid.Reply r = new OwnPid.Reply();
+        r.why = OwnPid.refuse(header, c);
+        if (r.why != null) return r;
+        if (header.length() > 0 && !can) { r.why = "This car doesn't use CAN: only custom data without a header can be read here"; return r; }
+        if (header.length() > 0 && OwnPid.wide(header) != can29) {
+            r.why = can29 ? "This car uses 29-bit headers, such as 18DA10F1" : "This car uses 3-digit headers, such as 7E0";
+            return r;
+        }
+        try {
+            if (header.length() == 0) return OwnPid.parse(soft(c, 3000, true), c);
+            boolean std = std(header);
+            try {
+                cmd("ATSH" + (header.length() == 8 ? header.substring(2) : header), 1500);
+                if (std) return OwnPid.parse(soft(c, 3000, true), c);
+                if (!filter(header, openFilter.contains(header))) { r.why = NO_FILTER; return r; }
+                r = answer(header, c);
+                if (r.data == null && !r.raw.startsWith("7F") && !openFilter.contains(header)) {
+                    filter(header, true);
+                    OwnPid.Reply w = answer(header, c);
+                    if (w.data != null) { openFilter.add(header); r = w; }
+                }
+                if (r.cut && flow.add(header)) {
+                    OwnPid.Reply w = answer(header, c);
+                    if (w.data != null && !w.cut) r = w; else flow.remove(header);
+                }
+                return r;
+            } finally {
+                if (!std) { cmd("ATCF7E8", 1500); cmd("ATCM7F8", 1500); }
+                cmd(can29 ? "ATSHDB33F1" : "ATSH7DF", 1500);
+            }
+        } catch (IOException e) {
+            ownDied = true;
+            throw e;
+        }
+    }
+
+    private OwnPid.Reply answer(String header, String c) throws IOException {
+        boolean f = flow.contains(header);
+        if (f) { cmd("ATFCSH" + header, 1500); cmd("ATFCSD300000", 1500); cmd("ATFCSM1", 1500); }
+        OwnPid.Reply r = OwnPid.parse(soft(c, 3000, true), c);
+        if (f) cmd("ATFCSM0", 1500);
+        return r;
+    }
+
+    /** Escuchar solo «cabecera + 8» o, con «open», toda la zona (6xx o 7xx). false si el escáner no lo entiende. */
+    private boolean filter(String header, boolean open) throws IOException {
+        String id = open ? header.charAt(0) + "00" : String.format(Locale.US, "%03X", (Integer.parseInt(header, 16) + 8) & 0x7FF);
+        return !cmd("ATCF" + id, 1500).contains("?") && !cmd("ATCM" + (open ? "700" : "7FF"), 1500).contains("?");
     }
 
     /** Todas las respuestas a un PID (una por computador que contesta). */
@@ -577,6 +696,7 @@ public class Elm {
 
     /** Envía un comando y lee hasta el «>» del ELM327. Devuelve la respuesta en mayúsculas, sin espacios. */
     synchronized String cmd(String c, int timeoutMs) throws IOException {
+        Obd.beat();
         if (demo != null) return demo.answer(c);
         if (out == null) throw new IOException("Not connected");
         while (in.available() > 0) in.read();                      // restos de la respuesta anterior
@@ -649,16 +769,36 @@ public class Elm {
     static class Demo {
         final long t0 = System.currentTimeMillis();
         boolean cleared;
+        /** 2.61: cabecera y filtro puestos; si algo los deja cambiados, la lectura de siempre no contesta (así se nota). */
+        private String head = "7DF", filter = "7E8";
+        /** Solo para la regresión (#180): voltaje fijo (NaN = el normal) y motor apagado con el contacto puesto. */
+        static float testVolt = Float.NaN;
+        static boolean testStopped;
 
         double t() { return (System.currentTimeMillis() - t0) / 1000.0; }
 
         String answer(String c) {
             try { Thread.sleep(25); } catch (InterruptedException ignored) { }
             double t = t();
-            double volt = t > 100 ? Math.max(11.6, 14.2 - (t - 100) * 0.04) : 14.2;
+            double volt = !Float.isNaN(testVolt) ? testVolt : t > 100 ? Math.max(11.6, 14.2 - (t - 100) * 0.04) : 14.2;
             if (c.equals("ATRV")) return String.format(Locale.US, "%.1fV", volt);
+            if (c.startsWith("ATSH")) head = c.substring(4);
+            if (c.startsWith("ATCF")) filter = c.substring(4);
             if (c.startsWith("AT")) return c.equals("ATZ") ? "ELM327v1.5(demo)" : c.equals("ATDPN") ? "A6" : c.equals("ATDP") ? "ISO15765-4(CAN11/500)" : "OK";
             double climb = t > 40 && t < 140 ? 1 : 0;
+            if (head.startsWith("7C")) {
+                // aire acondicionado (7C4) y tablero (7C0) de un Toyota: contestan en 7CC y 7C8
+                if (!filter.equals("700") && !filter.equals(head.equals("7C4") ? "7CC" : "7C8")) return "NODATA";
+                if (head.equals("7C4") && c.equals("213D")) return "613D" + hex1((14 + 23.44) * 255 / 147);
+                if (head.equals("7C0") && c.equals("2129")) return "6129" + hex1(Math.max(5, 40 - t * 0.05) * 2);
+                return "NODATA";
+            }
+            if (!filter.equals("7E8")) return "NODATA";
+            if (head.equals("7E1") && c.equals("21D9")) {
+                double atf = Math.min(30 + t, 80) + climb * Math.min(35, Math.max(0, t - 60) * 0.5);
+                return "00A\r0:61D900112233\r1:" + hex1(atf + 40) + "00" + hex2((atf + 9 + 40) * 256) + "000000";
+            }
+            if (head.equals("7E1") && c.startsWith("01")) return "NODATA";
             if (c.equals("0100")) return "4100BE3FA813";
             if (c.equals("0120")) return "41208003A011";
             if (c.equals("0140")) return "4140F4000004";   // incluye 5E (consumo del motor)
@@ -694,7 +834,7 @@ public class Elm {
             }
             if (c.length() != 4 || !c.startsWith("01")) return "NODATA";
             int pid = Integer.parseInt(c.substring(2), 16);
-            double rpm = 1900 + climb * 1500 + 120 * Math.sin(t / 3);
+            double rpm = testStopped ? 0 : 1900 + climb * 1500 + 120 * Math.sin(t / 3);
             // calienta hasta 90 °C, en la cuesta sube hasta 110 °C y después baja de nuevo a 90 °C
             double cool = t < 60 ? Math.min(25 + t * 3, 90) : t < 140 ? 90 + (t - 60) * 0.25 : Math.max(90, 110 - (t - 140) * 0.5);
             switch (pid) {

@@ -218,7 +218,7 @@ class ObdDialogs {
         String[] labels = new String[list.size()];
         for (int i = 0; i < list.size(); i++) {
             BluetoothDevice d = list.get(i);
-            labels[i] = (looksObd(name(d)) ? "★ " : "") + name(d) + (d.getBondState() == BluetoothDevice.BOND_BONDED ? "  · " + I18n.t("emparejado") : "");
+            labels[i] = (looksObd(name(d)) ? "★ " : "") + name(d) + (d.getBondState() == BluetoothDevice.BOND_BONDED ? "  · " + I18n.t("paired") : "");
         }
         TB b = (TB) tb().raw().wide()
             .setTitle(I18n.t(finished ? (list.isEmpty() ? "No devices found. Is the scanner plugged in and the ignition on?" : "Choose your scanner")
@@ -253,6 +253,7 @@ class ObdDialogs {
 
     static Obd.Sensor sensorOf(String key) {
         for (Obd.Sensor s : Obd.ALL) if (s.key.equals(key)) return s;
+        if (Own.isKey(key)) return Own.cached(key);
         return "coolant_rise".equals(key) ? Obd.COOLANT : null;
     }
 
@@ -264,6 +265,7 @@ class ObdDialogs {
             if (!s.alerts() && (s.def == null || (Float.isNaN(s.def[0]) && Float.isNaN(s.def[2]) && Float.isNaN(s.def[4])))) continue;
             list.add(s);
         }
+        for (Obd.Sensor s : Own.on(p)) list.add(s);          // 2.61: los propios, para ponerles un aviso
         return list;
     }
 
@@ -290,16 +292,17 @@ class ObdDialogs {
 
     static String limits(Obd.Sensor s) {
         if (!s.enabled) return I18n.t("Off");
+        if (s.own && !s.alerts()) return I18n.t("No alert");
         StringBuilder b = new StringBuilder();
-        if (!Float.isNaN(s.hi1)) b.append(thr(s, s.hi1)).append(" / ").append(thr(s, s.hi2)).append(' ').append(s.dunit());
-        if (!Float.isNaN(s.lo1)) { if (b.length() > 0) b.append(" · "); b.append("< ").append(thr(s, s.lo1)).append(" / ").append(thr(s, s.lo2)).append(' ').append(s.dunit()); }
+        if (!Float.isNaN(s.hi1) || s.own && !Float.isNaN(s.hi2)) b.append(thr(s, s.hi1)).append(" / ").append(thr(s, s.hi2)).append(' ').append(s.dunit());
+        if (!Float.isNaN(s.lo1) || s.own && !Float.isNaN(s.lo2)) { if (b.length() > 0) b.append(" · "); b.append("< ").append(thr(s, s.lo1)).append(" / ").append(thr(s, s.lo2)).append(' ').append(s.dunit()); }
         if (!Float.isNaN(s.abs1)) { if (b.length() > 0) b.append(" · "); b.append("±").append(num(s.abs1)).append(" / ±").append(num(s.abs2)).append(" %"); }
         return b.toString();
     }
 
     static String num(float v) { return v == Math.round(v) ? I18n.integer(Math.round(v)) : String.format(I18n.num, "%.1f", v); }
 
-    /** 2.52 (#115): metric threshold formatted in active display unit (°F rounded to int). */
+    /** 2.52 (#115): un umbral (guardado en métricas) en la unidad que se ve; los °F, enteros. */
     static String thr(Obd.Sensor s, float v) {
         if (Float.isNaN(v)) return "—";
         float d = s.disp(v);
@@ -311,8 +314,8 @@ class ObdDialogs {
     void editAlert(final Obd.Sensor s) {
         if (s.def == null) s.load(prefs);
         final List<String[]> fields = new ArrayList<String[]>();   // sufijo, nombre
-        if (!Float.isNaN(s.def[0])) { fields.add(new String[]{"hi1", "Warning above"}); fields.add(new String[]{"hi2", "Alert above"}); }
-        if (!Float.isNaN(s.def[2])) { fields.add(new String[]{"lo1", "Warning below"}); fields.add(new String[]{"lo2", "Alert below"}); }
+        if (s.own || !Float.isNaN(s.def[0])) { fields.add(new String[]{"hi1", "Warning above"}); fields.add(new String[]{"hi2", "Alert above"}); }
+        if (s.own || !Float.isNaN(s.def[2])) { fields.add(new String[]{"lo1", "Warning below"}); fields.add(new String[]{"lo2", "Alert below"}); }
         if (!Float.isNaN(s.def[4])) { fields.add(new String[]{"abs1", "Warning above ±"}); fields.add(new String[]{"abs2", "Alert above ±"}); }
         final float[] cur = {s.hi1, s.hi2, s.lo1, s.lo2, s.abs1, s.abs2};
         final String[] sufs = {"hi1", "hi2", "lo1", "lo2", "abs1", "abs2"};
@@ -323,18 +326,21 @@ class ObdDialogs {
             float cv = cur[java.util.Arrays.asList(sufs).indexOf(f[0])];
             labels.add(I18n.t(f[1]) + ": " + (pct ? num(cv) + " %" : thr(s, cv) + " " + s.dunit()));
         }
-        labels.add(I18n.t("Factory values"));
-        tb().raw().wide().setTitle(I18n.t(s.label))
+        labels.add(I18n.t(s.own ? "Remove the alerts" : "Factory values"));
+        tb().raw().wide().setTitle(s.name())
             .setItems(labels.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 if (w == 0) { prefs.edit().putBoolean("obd_alert_" + s.key, !s.enabled).apply(); applyAlerts(); editAlert(s); }
                 else if (w <= fields.size()) {
                     final String[] f = fields.get(w - 1);
                     final float v = cur[java.util.Arrays.asList(sufs).indexOf(f[0])];
                     final boolean pct = f[0].startsWith("abs");
-                    askText(I18n.t(f[1]) + " (" + (pct ? "%" : s.dunit()) + ")", (pct ? num(v) : thr(s, v)).replace(" ", ""), "", new TextCb() { public void on(String t) {
-                        try {
+                    askText(I18n.t(f[1]) + " (" + (pct ? "%" : s.dunit()) + ")", Float.isNaN(v) ? "" : (pct ? num(v) : thr(s, v)).replace(" ", ""), "", new TextCb() { public void on(String t) {
+                        if (s.own && t.trim().length() == 0) {      // en blanco: sin ese aviso
+                            prefs.edit().remove("obd_thr_" + s.key + "_" + f[0]).apply();
+                            applyAlerts();
+                        } else try {
                             float nv = Float.parseFloat(t.trim().replace(',', '.'));
-                            if (!pct) nv = Units.from(s.unit, nv);
+                            if (!pct) nv = Units.from(s.unit, nv);       // se guarda en métricas
                             prefs.edit().putFloat("obd_thr_" + s.key + "_" + f[0], nv).apply();
                             applyAlerts();
                         } catch (Throwable e) { toast("Enter a number"); }
@@ -416,6 +422,181 @@ class ObdDialogs {
             .setMessage("The check engine light turns off and the data the garage uses for diagnosis is erased; emission monitors are reset too. It can't be undone and, if the fault persists, the code will come back. Write the codes down first.")
             .setPositiveButton("Clear", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { Obd.requestClear(); } })
             .setNegativeButton("Cancel", null).show();
+    }
+
+    // ───────────────────────── datos propios (2.61, #152) ─────────────────────────
+
+    private void warn(String es) { tb().raw().wide().setTitle(I18n.t("Check the value")).setMessage(I18n.t(es)).setPositiveButton(I18n.t("Got it"), null).show(); }
+
+    /** Agregar un dato (null) o editar uno guardado. */
+    void ownEdit(OwnPid x) { ownEdit(x == null ? new OwnPid() : x.copy(), x == null); }
+
+    private void ownEdit(final OwnPid x, final boolean fresh) {
+        if (a.isFinishing()) return;
+        final Obd.Sensor live = fresh ? null : Own.sensor(prefs, x.key());
+        final List<String> items = new ArrayList<String>();
+        String no = "—";
+        items.add(I18n.t("Name") + ": " + (x.name.length() > 0 ? x.name : no));
+        items.add(I18n.t("Header (computer)") + ": " + (x.header.length() > 0 ? x.header : I18n.t("General")));
+        items.add("PID: " + (x.cmd.length() > 0 ? x.cmd : no));
+        items.add(I18n.t("Formula") + ": " + (x.formula.length() > 0 ? x.formula : no));
+        items.add(I18n.t("Unit") + ": " + (x.unit.length() > 0 ? x.unit : no));
+        items.add(I18n.t("Minimum") + ": " + num(x.min));
+        items.add(I18n.t("Maximum") + ": " + num(x.max));
+        if (!fresh) {
+            items.add(I18n.t("Read it") + ": " + I18n.t(x.on ? "Yes" : "No"));
+            items.add(I18n.t("Delete"));
+        }
+        if (live != null) items.add(I18n.t("Notices") + ": " + limits(live));
+        tb().raw().wide().setTitle(fresh ? I18n.t("Add a value") : x.name)
+            .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (w == 7) {
+                    if (!x.on && Own.countOn(Own.all(prefs)) >= Own.MAX_ON) toast(I18n.t("{} are already on: turn one off first").replace("{}", String.valueOf(Own.MAX_ON)));
+                    else x.on = !x.on;
+                    ownEdit(x, fresh);
+                } else if (w == 8) ownDelete(x);
+                else if (w == 9) editAlert(live);
+                else ownField(x, fresh, w);
+            }})
+            .setPositiveButton(I18n.t("Save"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { ownSave(x, fresh); } })
+            .setNeutralButton(I18n.t("Test"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { ownTest(x, fresh); } })
+            .setNegativeButton(I18n.t("Cancel"), null).show();
+    }
+
+    private void ownField(final OwnPid x, final boolean fresh, final int w) {
+        String[] titles = {"Name", "Header (computer)", "PID (in hexadecimal)", "Formula", "Unit", "Minimum", "Maximum"};
+        String[] hints = {"Gearbox oil", "7E0 = engine · 7E1 = gearbox · empty = general", "21D9 or 221E1C", "A-40", "°C, V, L, %", "0", "100"};
+        String[] now = {x.name, x.header, x.cmd, x.formula, x.unit, num(x.min), num(x.max)};
+        askText(I18n.t(titles[w]), now[w].replace("\u00A0", ""), hints[w], new TextCb() { public void on(String v) {
+            v = v.trim();
+            if (w == 0) x.name = v.length() > 40 ? v.substring(0, 40) : v;
+            else if (w == 1) x.header = OwnPid.cleanHeader(v);
+            else if (w == 2) x.cmd = OwnPid.cleanCmd(v);
+            else if (w == 3) x.formula = v;
+            else if (w == 4) x.unit = OwnPid.cleanUnit(v);
+            else if (w == 5) x.min = OwnPid.num(v, x.min);
+            else x.max = OwnPid.num(v, x.max);
+            ownEdit(x, fresh);
+            String bad = (w == 1 || w == 2) && x.cmd.length() > 0 ? OwnPid.refuse(x.header, x.cmd) : w == 3 && v.length() > 0 ? OwnPid.check(v) : null;
+            if (bad != null) warn(bad);
+        }});
+    }
+
+    private void ownSave(OwnPid x, boolean fresh) {
+        String bad = OwnPid.refuse(x.header, x.cmd);
+        if (bad == null) bad = OwnPid.check(x.formula);
+        if (bad == null && !(x.max > x.min)) bad = "The maximum must be higher than the minimum";
+        if (bad != null) { ownEdit(x, fresh); warn(bad); return; }
+        if (x.name.length() == 0) x.name = x.cmd;
+        List<OwnPid> l = Own.all(prefs);
+        if (fresh) {
+            if (l.size() >= OwnPid.MAX_SAVED) { toast(I18n.t("There are already {} saved values: delete some").replace("{}", String.valueOf(OwnPid.MAX_SAVED))); return; }
+            x.on = Own.countOn(l) < Own.MAX_ON;
+            l.add(x);
+        } else for (int i = 0; i < l.size(); i++) if (l.get(i).id.equals(x.id)) l.set(i, x);
+        ownStore(l);
+        if (fresh && !x.on) toast(I18n.t("Saved, but turned off: {} are already on").replace("{}", String.valueOf(Own.MAX_ON)));
+    }
+
+    private void ownStore(List<OwnPid> l) {
+        Own.save(prefs, l);
+        Own.retry(prefs);
+        done();
+    }
+
+    private void ownDelete(final OwnPid x) {
+        tb().raw().setTitle(I18n.t("Delete this value?")).setMessage(x.name)
+            .setPositiveButton(I18n.t("Delete"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                List<OwnPid> l = Own.all(prefs);
+                for (int i = l.size() - 1; i >= 0; i--) if (l.get(i).id.equals(x.id)) l.remove(i);
+                SharedPreferences.Editor e = prefs.edit().remove("obd_alert_" + x.key());
+                for (String s : new String[]{"hi1", "hi2", "lo1", "lo2", "abs1", "abs2"}) e.remove("obd_thr_" + x.key() + "_" + s);
+                e.apply();
+                ownStore(l);
+            }})
+            .setNegativeButton(I18n.t("Cancel"), null).show();
+    }
+
+    void ownDeleteAll() {
+        tb().setTitle("Delete all your data?").setMessage("They are removed from this screen. Nothing changes in the car.")
+            .setPositiveButton("Delete", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { ownStore(new ArrayList<OwnPid>()); } })
+            .setNegativeButton("Cancel", null).show();
+    }
+
+    /** Se lo pide al auto una vez y muestra la respuesta, los bytes con su letra y el resultado de la fórmula. */
+    void ownTest(final OwnPid x, final boolean fresh) {
+        final Runnable back = new Runnable() { public void run() { ownEdit(x, fresh); } };
+        String bad = OwnPid.refuse(x.header, x.cmd);
+        if (bad != null) { back.run(); warn(bad); return; }
+        if (!Obd.running() || Obd.status != Obd.LIVE && Obd.status != Obd.WAITING) {
+            back.run();
+            warn("Connect the scanner with the ignition on (ideally with the engine running) and try again.");
+            return;
+        }
+        final AlertDialog wait = tb().setTitle("Test").setMessage("Asking the car…").setNegativeButton("Close", null).show();
+        final boolean[] ended = {false};
+        final Own.TestCb cb = new Own.TestCb() { public void on(OwnPid.Reply r) {
+            if (ended[0]) return;
+            ended[0] = true;
+            try { wait.dismiss(); } catch (Throwable ignored) { }
+            if (a.isFinishing()) return;
+            StringBuilder m = new StringBuilder();
+            String why = r.why;
+            if (r.data != null) {
+                if (x.formula.length() > 0) try {
+                    Obd.Sensor s = new Obd.Sensor("own_", x.name, x.unit, Obd.OWN, false, x.min, x.max);
+                    s.oneDecimal = true;
+                    s.value = (float) OwnPid.eval(x.formula, r.data);
+                    m.append(x.name.length() > 0 ? x.name : x.cmd).append(": ").append(s.full());
+                    if (s.value < x.min || s.value > x.max) m.append("\n").append(I18n.t("It is outside the minimum and maximum you set: check the formula"));
+                } catch (OwnPid.Bad e) { why = e.getMessage(); }
+                else m.append(I18n.t("The car answered. The formula is missing"));
+            }
+            if (why != null) m.append(I18n.t(why));
+            if (r.data != null) m.append("\n\n").append(OwnPid.letters(r.data));
+            if (r.raw.length() > 0) m.append("\n\n").append(I18n.t("Answer")).append(": ").append(r.raw.replaceAll("[\r\n]+", " "));
+            android.util.Log.i("StradaCaso", "propio probar " + x.header + " " + x.cmd + " = " + m.toString().replaceAll("\\s+", " "));
+            tb().raw().wide().setTitle(I18n.t(r.data != null && why == null ? "The car answered" : "No value came out")).setMessage(m.toString())
+                .setPositiveButton(I18n.t("Back"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { back.run(); } }).show();
+        }};
+        Own.test(x.copy(), cb);
+        new android.os.Handler().postDelayed(new Runnable() { public void run() {
+            OwnPid.Reply r = new OwnPid.Reply();
+            r.why = "The scanner didn't answer in time. Try again";
+            cb.on(r);
+        } }, 25000);
+    }
+
+    /** Agrega lo que trae un archivo .csv de Torque Pro y cuenta qué pasó. */
+    void ownImport(String text) {
+        List<OwnPid> l = Own.all(prefs);
+        OwnPid.Import r = text == null ? null : OwnPid.torque(text, l);
+        if (r == null || !r.torque && r.writes + r.bad == 0) {
+            warn("This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.");
+            return;
+        }
+        boolean on = Own.countOn(l) + r.ok.size() <= Own.MAX_ON;
+        for (OwnPid x : r.ok) { x.on = on; x.id = ""; l.add(x); }
+        if (!r.ok.isEmpty()) ownStore(l);
+        StringBuilder m = new StringBuilder();
+        m.append(I18n.t("Values added: {}").replace("{}", String.valueOf(r.ok.size())));
+        if (!on && !r.ok.isEmpty()) m.append("\n\n").append(I18n.t("They were left off: turn on the ones you want to see, up to {} at a time.").replace("{}", String.valueOf(Own.MAX_ON)));
+        if (r.writes > 0) m.append("\n\n").append(I18n.t("Not added because they can change something in the car: {}").replace("{}", String.valueOf(r.writes)));
+        if (r.bad > 0) m.append("\n\n").append(I18n.t("Not added because Crux doesn't understand their code or formula: {}").replace("{}", String.valueOf(r.bad)));
+        if (r.repeated > 0) m.append("\n\n").append(I18n.t("You already had them: {}").replace("{}", String.valueOf(r.repeated)));
+        android.util.Log.i("StradaCaso", "propio importar ok=" + r.ok.size() + " escriben=" + r.writes + " malos=" + r.bad + " repetidos=" + r.repeated + " encendidos=" + on);
+        tb().raw().wide().setTitle(I18n.t("Torque Pro list")).setMessage(m.toString()).setPositiveButton(I18n.t("Got it"), null).show();
+    }
+
+    /** Los cuatro datos del #152 (Toyota), que el auto simulado contesta: para conocer la función sin escáner. */
+    static final String EXAMPLES = "Name,ShortName,ModeAndPID,Equation,Min Value,Max Value,Units,Header\n"
+        + "ATF,ATF,21D9,E-40,-40,215,°C,7E1\nTC,TC,21D9,((G*256)+H)/256-40,-40,215,°C,7E1\n"
+        + "Fuel,Fuel,2129,A*500/3785*3.785,0,127.5,L,7C0\nAdjAmb,AdjAmb,213D,A*147/255-23.44,-23.44,123.56,°C,7C4\n";
+
+    void ownHelp() {
+        tb().wide().setTitle("Custom data")
+            .setMessage("Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.")
+            .setNegativeButton("Close", null).show();
     }
 
     // ───────────────────────── motor y protocolo ─────────────────────────
@@ -507,7 +688,7 @@ class ObdDialogs {
             String[] labels = new String[ids.size() + 1];
             int cur = -1;
             for (int i = 0; i < ids.size(); i++) {
-                labels[i] = ids.get(i) + (ids.get(i).equals(rec) ? "  · " + I18n.t("recomendado") : "");
+                labels[i] = ids.get(i) + (ids.get(i).equals(rec) ? "  · " + I18n.t("recommended") : "");
                 if (ids.get(i).equals(DtcInfo.model(a))) cur = i;
             }
             labels[ids.size()] = I18n.t("Type another…");

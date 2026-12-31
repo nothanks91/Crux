@@ -97,10 +97,16 @@ public class Net {
         }
     }
 
-    /** Conexión configurada (TLS 1.2 y raíces actuales en Android 4.x) para descargas grandes por partes. */
-    public static HttpURLConnection open(String url, int timeoutMs) throws Exception {
+    /** Configured connection (TLS 1.2 and current roots on Android 4.x) for large chunked downloads. */
+    public static HttpURLConnection open(String url, int timeoutMs) throws Exception { return open(url, timeoutMs, false); }
+
+    /** Whether a custom SSLSocketFactory is active. */
+    static boolean own() { return factory != null; }
+
+    /** system: use system TLS stack when retrying after a custom SSL failure. */
+    static HttpURLConnection open(String url, int timeoutMs, boolean system) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-        if (c instanceof HttpsURLConnection && factory != null) ((HttpsURLConnection) c).setSSLSocketFactory(factory);
+        if (!system && c instanceof HttpsURLConnection && factory != null) ((HttpsURLConnection) c).setSSLSocketFactory(factory);
         c.setConnectTimeout(timeoutMs);
         c.setReadTimeout(timeoutMs);
         c.setRequestProperty("User-Agent", "Crux (Android head unit launcher; offline maps)");

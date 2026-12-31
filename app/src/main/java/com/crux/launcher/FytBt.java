@@ -44,7 +44,7 @@ final class FytBt implements ServiceConnection {
 
     // diagnóstico
     static boolean present;
-    static volatile String state = "sin conectar";
+    static volatile String state = "not connected";
     static volatile int got;
     static volatile long lastAt;
 
@@ -77,6 +77,9 @@ final class FytBt implements ServiceConnection {
     /** Botones: -1 anterior, 1 siguiente, 0 play/pausa. false si no se pudo (quedan las teclas multimedia). */
     static boolean command(int dir) {
         FytBt f = inst;
+        // 2.58 (#127, Sp1ke08, TS18): la canción llega por el launcher y el módulo de com.syu.ms no atiende: la orden se
+        // perdía sin avisar. com.syu.bt trae tres servicios para los botones del inicio, que sirven en los dos modos.
+        if (f != null && byWidget && !testOff) return f.widgetCommand(dir);
         IBinder m = f != null ? f.mod : null;
         if (m == null) return false;
         Parcel d = Parcel.obtain();
@@ -93,9 +96,9 @@ final class FytBt implements ServiceConnection {
         } finally { d.recycle(); }
     }
 
-    // 2.49 r3 (#127): en algunas FYT el módulo de com.syu.ms no avisa a Crux; com.syu.bt también le manda la canción
+    // 2.49 r3 (#127): en algunas FYT el módulo de com.syu.ms no avisa a StradaOS; com.syu.bt también le manda la canción
     // al launcher con un servicio («com.syu.widget.BtavService»: btav, btav_art, btav_totaltime, btav_curtime en ms y
-    // btav_playpause = "1" sonando), un dato por vez. Llega por FytMusicService si Crux es el launcher.
+    // btav_playpause = "1" sonando), un dato por vez. Llega por FytMusicService si StradaOS es el launcher.
     static volatile int widgetGot;
     static volatile long widgetAt;
 
@@ -108,8 +111,28 @@ final class FytBt implements ServiceConnection {
         if (p >= 0) posMs = p;
         if (x.containsKey("btav_playpause")) playState = "1".equals(String.valueOf(x.getString("btav_playpause")).trim()) ? 1 : 0;
         if (a2dp == 0 && title != null) a2dp = -1;   // si suena con título, el celular está conectado
+        if (!byModule && title != null && title.length() > 0) byWidget = true;
         widgetGot++;
         widgetAt = SystemClock.elapsedRealtime();
+    }
+
+    /** true = la última canción llegó por el launcher (y nunca por el módulo de com.syu.ms). */
+    private static volatile boolean byWidget, byModule;
+    /** Solo para la regresión (gancho «fyt-botones:0»): como antes de la 2.58. */
+    static boolean testOff;
+
+    private boolean widgetCommand(int dir) {
+        try {
+            Intent i = new Intent(dir > 0 ? "com.syu.bt.byav.widgetNext" : dir < 0 ? "com.syu.bt.byav.widgetPrev" : "com.syu.bt.byav.widgetPlayPause");
+            i.setClassName(BT_PKG, dir > 0 ? "com.syu.broadcast.BtavNextService" : dir < 0 ? "com.syu.broadcast.BtavPrevService"
+                : "com.syu.broadcast.BtavPlayPauseService");
+            boolean ok = ctx.startService(i) != null;
+            BtBridge.log("FYT: botón " + (dir > 0 ? "next" : dir < 0 ? "previous" : "play/pause") + (ok ? "" : ": no disponible"));
+            return ok;
+        } catch (Throwable e) {
+            Guard.log("FYT BT, botón: " + e);
+            return false;
+        }
     }
 
     private static long num(String s) {
@@ -142,7 +165,7 @@ final class FytBt implements ServiceConnection {
 
     private final IBinder.DeathRecipient death = new IBinder.DeathRecipient() {
         public void binderDied() {
-            state = "com.syu.ms se reinició";
+            state = "com.syu.ms restarted";
             ui.postDelayed(new Runnable() { public void run() { if (!closed) { unbind(); bind(); } } }, 3000);
         }
     };
@@ -163,7 +186,7 @@ final class FytBt implements ServiceConnection {
             } catch (Throwable ignored) { }
         }
         bound = ok;
-        state = ok ? "conectando" : "no se encontró com.syu.ms";
+        state = ok ? "connecting" : "com.syu.ms not found";
     }
 
     private void unbind() {
@@ -178,7 +201,7 @@ final class FytBt implements ServiceConnection {
         closed = true;
         ui.removeCallbacksAndMessages(null);
         unbind();
-        state = "sin conectar";
+        state = "not connected";
     }
 
     public void onServiceConnected(ComponentName name, IBinder service) {
@@ -186,12 +209,12 @@ final class FytBt implements ServiceConnection {
         IBinder m = module(service);
         synchronized (this) { tk = service; mod = m; }
         if (m != null) for (int c : CODES) send(m, 3, c, true);
-        state = m != null ? "conectado" : "com.syu.ms no respondió";
+        state = m != null ? "connected" : "com.syu.ms didn't respond";
     }
 
     public void onServiceDisconnected(ComponentName name) {
         synchronized (this) { tk = mod = null; }
-        state = "desconectado";
+        state = "disconnected";
     }
 
     private static IBinder module(IBinder t) {
@@ -224,7 +247,10 @@ final class FytBt implements ServiceConnection {
         String s = strs != null && strs.length > 0 ? strs[0] : null;
         int v = ints != null && ints.length > 0 ? ints[0] : Integer.MIN_VALUE;
         switch (code) {
-            case U_TITLE: title = s; break;
+            case U_TITLE:
+                title = s;
+                if (s != null && s.length() > 0) { byModule = true; byWidget = false; }
+                break;
             case U_ARTIST: artist = s; break;
             case U_ALBUM: album = s; break;
             case U_TOTAL: if (v != Integer.MIN_VALUE) durMs = v; break;

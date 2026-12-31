@@ -1147,7 +1147,9 @@ public class OfflineMap {
      * las que cruzan de lado cuentan como más lejos (así, en un cruce gana la calle por la que se va y no la que
      * atraviesa). Sin nombre pero con número de vía («45») se usa el número. null si no hay ninguna cerca.
      */
-    String roadNameAt(double lat, double lon, float br) throws IOException {
+    String roadNameAt(double lat, double lon, float br) throws IOException { return roadNameAt(lat, lon, br, null); }
+
+    String roadNameAt(double lat, double lon, float br, String cur) throws IOException {
         if (!contains(lat, lon)) return null;
         final int z = 16;
         int x = (int) tileX(lon, z), y = (int) tileY(lat, z);
@@ -1176,6 +1178,7 @@ public class OfflineMap {
                         double diff = Math.toRadians(segBr - br);
                         score += 22 * Math.abs(Math.sin(diff));   // de lado: hasta 22 m «más lejos» (doble sentido: da igual ida o vuelta)
                     }
+                    if (cur != null && cur.equals(nm)) score = Math.max(0, score - 14);
                     if (score < best) { best = score; out = nm; }
                 }
             }

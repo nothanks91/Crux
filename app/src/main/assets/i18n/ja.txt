@@ -1,0 +1,2540 @@
+# Japanese translation for Crux
+Radio	ラジオ
+Camera	バックカメラ
+Files	ファイル
+Settings	設定
+Music	音楽
+Navigation	ナビ
+Browser	ブラウザ
+Web browser	ウェブブラウザ
+Head unit	車載機
+First choose the Bluetooth music app	先にBluetooth音楽アプリを選んでください
+Bluetooth music	Bluetooth音楽
+Couldn't open the app	アプリを開けませんでした
+My app	マイアプリ
+My vehicle	マイカー
+Tap to add a photo of your vehicle	タップして車両の写真を設定
+Speed	速度
+Map diagnostics	地図の診断
+Searching for GPS…	GPSを検索中…
+Searching GPS	GPS検索中
+Live · offline	ライブ · オフライン
+Last position · offline	最終位置 · オフライン
+Live map	地図（オンライン）
+Last known position	最後に確認した位置
+Nothing playing	再生中の曲なし
+Radio, Bluetooth or USB	ラジオ、Bluetooth、USB
+Internet on the screen	車載機でインターネット
+Couldn't open “{}”. Long-press it to choose another app.	「{}」を開けませんでした。長押しして別のアプリを選んでください。
+Button {} · {}	ボタン {} · {}
+Change app or function	アプリ／機能を変更
+Rename	名前を変更
+Reset ({})	リセット（{}）
+Button reset	ボタンをリセットしました
+Close	閉じる
+Close  ✕	閉じる  ✕
+★  Crux functions (Music, Navigation, Android Auto…)	★  Cruxの機能（音楽、ナビ、Android Auto…）
+What does button {} open?	ボタン{}で何を開きますか？
+Button {} function	ボタン{}の機能
+Button {} name (empty = the app's name)	ボタン{}の名前（空欄 = アプリ名）
+Save	保存
+Cancel	キャンセル
+Saved: {}	保存しました: {}
+Choose your music app	音楽アプリを選んでください
+Choose your navigation app	ナビアプリを選んでください
+Automatic · {}	自動 · {}
+{}\n    → {}	{}\n    → {}
+Good morning	おはようございます
+Good afternoon	こんにちは
+Good evening	こんばんは
+Player diagnostics	プレーヤーの診断
+Accessibility	ユーザー補助
+Turn on “Android Auto album art” (Crux)	「Android Autoのアルバムアート」（Crux）をオンにしてください
+Couldn't open Accessibility	ユーザー補助を開けませんでした
+Turn on “AA current track” in Open Headunit	Open Headunitで「AAの現在の曲」をオンにしてください
+“No installed apps work with this USB accessory”	「このUSBアクセサリで動作するアプリがインストールされていません」
+That message is caused by a factory mirroring app (EasyConnection/CarbitLink) that grabs the USB before the app you chose.\n\n1. Unplug the phone.\n2. Settings → Apps → EasyConnection → “Clear data”.\n3. Turn the car off and on.\n4. In Open Headunit → USB, if your phone shows as “Ignored”, tap it to allow it.	この表示は、純正のミラーリングアプリ（EasyConnection/CarbitLink）が、選んだアプリより先にUSBを取得するために表示されます。\n\n1. スマホを取り外してください。\n2. 設定 → アプリ → EasyConnection → 「データを消去」。\n3. エンジンを停止して、再度始動してください。\n4. Open Headunit → USBで、スマホが「無視」と表示されている場合は、タップして許可してください。
+Open EasyConnection	EasyConnectionを開く
+No mirroring apps installed	ミラーリングアプリがインストールされていません
+Exporting… this can take a minute	エクスポート中… 1分ほどかかる場合があります
+Diagnostics ready	診断完了
+Saved to:\n{}\n\nCopy the StradaDiag folder to a USB drive and attach it to an issue in the Crux repository on GitHub.	保存先:\n{}\n\nStradaDiagフォルダーをUSBメモリーにコピーし、GitHubのCruxリポジトリの「issue」に添付してください。
+12 hours	12時間
+24 hours	24時間
+Automatic	自動
+Auto	自動
+12 hours (a.m./p.m.)	12時間（午前/午後）
+Time format	時刻形式
+Applies when Crux restarts	Cruxの再起動時に適用されます
+Red	赤
+Orange	オレンジ
+Yellow	黄色
+Green	緑
+Teal	ターコイズ
+Blue	青
+Purple	紫
+Pink	ピンク
+Silver	シルバー
+Welcome to Crux	Cruxへようこそ
+Let's set up the launcher your way: your name, your vehicle, the color and the photo. It takes less than a minute and you can change it later with the gear ⚙.	ランチャーを好みに合わせて設定しましょう。名前、車両、色、写真を設定します。1分もかからず、後から歯車アイコン ⚙ で変更できます。
+Start	始める
+What's your name?	お名前は？
+Vehicle name (e.g. Mazda 2, Spark GT)	車両名（例: Mazda 2、Spark GT）
+Short tag (trim or plate). Leave it empty if you don't want one	短いラベル（グレード／ナンバー）。不要なら空欄のままにしてください
+Later	あとで
+Not found	見つかりませんでした
+Which app does each button open?	各ボタンで開くアプリは？
+Looks good	このままでOK
+Next	次へ
+Accent color	アクセントカラー
+Choose another photo	別の写真を選ぶ
+Remove the photo	写真を削除
+Choose photo	写真を選ぶ
+Vehicle photo	車両の写真
+Where should we get the photo from?	写真をどこから選びますか？
+Tip: use a side or front photo of the car. It's used as is, so it looks best cropped (PNG without background) or on a plain background.	ヒント：車を横または正面から撮影した写真を使ってください。そのまま使用されるため、切り抜き済み（背景なしPNG）または無地の背景の写真がきれいに表示されます。
+Storage / USB	ストレージ / USB
+Gallery	ギャラリー
+Choose the photo	写真を選んでください
+Looking for photos…	写真を検索中…
+No photos found (.jpg/.png). Copy them to the USB drive or to Download.	写真（.jpg/.png）が見つかりませんでした。USBメモリーまたはDownloadにコピーしてください。
+Removing the background…	背景を削除中…
+Couldn't open the image	画像を開けませんでした
+Couldn't open the image: {}	画像を開けませんでした: {}
+The photo already has a transparent background	この写真はすでに背景が透明です
+No plain background detected (it will be used as is)	無地の背景が検出されませんでした（そのまま使用します）
+Preview · level {} of 4	プレビュー · レベル {} / 4
+Preview · level {} of 4 (also removes the floor reflection)	プレビュー · レベル {} / 4（床の反射も削除）
+Use this one	これを使う
+Photo saved	写真を保存しました
+Couldn't save the photo	写真を保存できませんでした
+Remove more background	背景をもっと削除
+Removing more background…	背景をさらに削除中…
+Not a valid image	有効な画像ではありません
+Chosen app	選択したアプリ
+Got it	OK
+Choose app	アプリを選ぶ
+Back to home	ホームに戻る
+Your vehicle	車両
+Appearance	外観
+Connection	接続
+Shortcuts & apps	ショートカットとアプリ
+Map & weather	地図と天気
+System	システム
+About	バージョン情報
+Details	詳細
+Your name	名前
+Shown in the home screen greeting	ホーム画面のあいさつに表示されます
+Vehicle name	車両名
+Tag	ラベル
+Trim or plate. Leave it empty to hide it	グレードまたはナンバー。非表示にする場合は空欄にしてください
+Tag (empty to hide it)	ラベル（空欄で非表示）
+Photo	写真
+It's cropped and its background removed automatically	自動で切り抜かれ、背景が削除されます
+Set	設定済み
+No photo	写真なし
+Language	言語
+Automatic: the system's language	自動: システムの言語
+Theme	テーマ
+Mode	モード
+Automatic: light from 6 a.m. to 6 p.m.	自動: 午前6時から午後6時までライト
+Dark	ダーク
+Light	ライト
+Color	色
+Buttons, player ring, route and tags	ボタン、プレーヤーのリング、ルート、ラベル
+Clock	時計
+Phone	スマホ
+How to connect the phone	スマホの接続方法
+The app that opens when connecting via USB	USB接続時に開くアプリ
+Ask	毎回確認
+Android Auto app	Android Autoアプリ
+Orange button on the center card	中央カードのオレンジ色のボタン
+CarPlay app	CarPlayアプリ
+Needs a screen with CarPlay or an adapter	CarPlay対応画面またはアダプターが必要です
+None	なし
+Help	ヘルプ
+The phone says “No installed apps work…”	スマホに「動作するアプリがありません…」と表示される
+How to stop EasyConnection from grabbing the USB	EasyConnectionがUSBを取得しないようにする方法
+Bottom bar (long-press them on the home screen to change them)	下部バー（ホーム画面で長押しして変更）
+App: {}	アプリ: {}
+Function: {}	機能: {}
+Preferred apps	優先アプリ
+Opens when you tap the player	プレーヤーをタップすると開きます
+Tap to choose	タップして選択
+Opens with the map button	地図ボタンで開きます
+App for each function	機能ごとのアプリ
+The app that plays Bluetooth audio (used to switch the sound)	Bluetoothの音声を再生するアプリ（音声の切り替えに使用）
+Review all buttons	すべてのボタンを確認
+Quick list of what each one opens, like in the setup wizard	セットアップウィザードと同様に、各ボタンで開くものを一覧表示します
+Reset	リセット
+Reset shortcuts	ショートカットをリセット
+The bar goes back to default and factory apps are searched again	バーがデフォルトに戻り、純正アプリが再検索されます
+Shortcuts reset	ショートカットをリセットしました
+Weather	天気
+Show the weather	天気を表示
+At the top, next to the greeting (needs internet)	上部、あいさつの横（インターネット接続が必要）
+Unit	単位
+City	都市
+Empty = automatic via GPS	空欄 = GPSで自動取得
+{} (GPS)	{} (GPS)
+City (empty = automatic via GPS)	都市（空欄 = GPSで自動取得）
+Preferred navigation app	優先ナビアプリ
+Opens with the map button (Waze, Maps, OsmAnd…)	地図ボタンで開きます（Waze、Maps、OsmAnd…）
+Map	地図
+Map brightness	地図の明るさ
+Dark mode only	ダークモードのみ
+Low	低
+Medium	中
+High	高
+Sources tried and errors	試したソースとエラー
+Map unavailable	地図を利用できません
+Map source (advanced)	地図ソース（詳細）
+Custom URL with {z}/{x}/{y}	{z}/{x}/{y}を含むカスタムURL
+Custom	カスタム
+Tile URL {z}/{x}/{y} (empty = automatic)	タイルURL {z}/{x}/{y}（空欄 = 自動）
+© OpenStreetMap contributors	© OpenStreetMap contributors
+Music app	音楽アプリ
+Preferred music app	優先音楽アプリ
+Opens when you tap the player on the home screen	ホーム画面のプレーヤーをタップすると開きます
+Now playing	再生中の曲
+Android Auto album art	Android Autoのアルバムアート
+Reads the Open Headunit notification (accessibility)	Open Headunitの通知を読み取ります（ユーザー補助）
+On	オン
+Off	オフ
+Music from any app	すべてのアプリの音楽
+Android 5+: notification access	Android 5以降: 通知へのアクセス
+Couldn't open the setting	設定を開けませんでした
+Active source, notification reader and Bluetooth	現在のソース、通知リーダー、Bluetooth
+Bluetooth audio	Bluetoothオーディオ
+Back to Bluetooth when Android Auto disconnects	Android Auto切断時にBluetoothに戻る
+When the cable is unplugged, briefly opens the Bluetooth music app so the sound keeps playing over Bluetooth	ケーブルを外すと、Bluetoothで音声が続くよう、Bluetooth音楽アプリを一瞬開きます
+Listen to Bluetooth	Bluetooth音声を聞く
+On this screen, tap ▶ on the home screen: Crux switches the sound to Bluetooth (for example, coming from the radio)	この画面では、ホーム画面で▶をタップしてください。Cruxが音声をBluetoothに切り替えます（例：ラジオから切り替える場合）。
+Switch to Bluetooth when you press play on the phone (beta)	スマホで再生するとBluetoothに切り替え（テスト中）
+Briefly opens “Bluetooth audio” and comes back. Some screens don't detect play from the phone	「Bluetoothオーディオ」を一瞬開いて戻ります。一部の画面では、スマホの再生を検出できません。
+Try now	今すぐテスト
+Briefly opens “Bluetooth audio” and returns home	「Bluetoothオーディオ」を一瞬開いてホームに戻ります
+Open the Bluetooth music app when the phone connects	スマホ接続時にBluetooth音楽アプリを開く
+For screens that only play Bluetooth with their app open: opens it for a moment and returns home	アプリを開いている間だけBluetooth音声が再生される画面向けです。アプリを少しの間開いてからホームに戻ります。
+Bluetooth music app	Bluetooth音楽アプリ
+The one that plays Bluetooth on this screen	この画面でBluetooth音声を再生するアプリ
+Time before returning home	ホームに戻るまでの時間
+Raise it if the audio cuts out when returning	戻ったときに音声が途切れる場合は長くしてください
+Opens the Bluetooth music app and returns home	Bluetooth音楽アプリを開いてホームに戻ります
+Advanced	詳細設定
+Extra music broadcasts	追加の音楽ブロードキャスト
+Broadcast names from other head units	他の車載機のブロードキャスト名
+Extra broadcast actions (comma separated)	追加ブロードキャストのアクション（カンマ区切り）
+Head unit settings	車載機の設定
+The screen's settings (the brand's own, if any)	画面の設定（メーカー独自の設定がある場合はそちら）
+Setup wizard	セットアップウィザード
+Name, vehicle, color and photo	名前、車両、色、写真
+Compatibility	互換性
+What works on this screen	この画面で動作する機能
+Each feature, the Android version it needs and its status here	各機能に必要なAndroidバージョンと、この画面での状態
+Support	サポート
+Export diagnostics	診断情報をエクスポート
+Saves information about the audio apps to internal storage	オーディオアプリの情報を内部ストレージに保存します
+This screen:	この画面:
+Note: the screen says Android {}, but inside it's {}.	注意: 画面にはAndroid {}と表示されますが、実際は{}です。
+Requires:	要件:
+Here:	この画面では:
+Home, map, weather, speedometer	ホーム、地図、天気、スピードメーター
+Track and album art over Bluetooth	Bluetoothによる曲情報とアルバムアート
+factory Bluetooth app detected	純正Bluetoothアプリを検出
+depends on the brand	メーカーにより異なります
+Home ▶ button switches the sound to Bluetooth	ホーム画面の▶ボタンで音声をBluetoothに切り替え
+Clinkway / Autochips screens	Clinkway / Autochips画面
+works even coming from the radio	ラジオ使用後でも動作します
+on other brands: “Open the Bluetooth music app when the phone connects”	他社製では「接続時にBluetooth音楽アプリを開く」
+on	オン
+off; some screens don't detect play from the phone	オフ。一部の画面ではスマホの再生を検出できません
+Android Auto album art (Open Headunit)	Android Autoのアルバムアート（Open Headunit）
+Android 4.1+ · accessibility	Android 4.1+ · ユーザー補助
+Music from any app (Spotify, YouTube…)	すべてのアプリの音楽（Spotify、YouTube…）
+notification access not granted yet	通知へのアクセスがまだ許可されていません
+not available on {}	{}では利用できません
+Android Auto with Open Headunit	Open HeadunitでAndroid Auto
+Android 4.1+ · USB cable	Android 4.1+ · USBケーブル
+Open Headunit installed	Open Headunitインストール済み
+Open Headunit not installed yet	Open Headunitがまだインストールされていません
+Screen's own Android Auto / CarPlay	車載機のAndroid Auto / CarPlay
+If the screen has it	車載機に搭載されている場合
+not detected	未検出
+Screen with CarPlay or USB adapter	CarPlay搭載車載機またはUSBアダプター
+Map with secure internet (TLS 1.2)	地図（安全な接続、TLS 1.2）
+Android 4.1+ (Crux enables it)	Android 4.1+（Cruxが有効化します）
+on Android 4.x only some map servers respond	Android 4.xでは一部の地図サーバーしか応答しません
+Install updates from the app	アプリからアップデートをインストール
+asks for “Install unknown apps” permission	「不明なアプリのインストール」権限を求めます
+No crashes logged	記録されたクラッシュはありません
+Crash log	クラッシュログ
+Clear	削除
+Log cleared	ログを削除しました
+Free and open source. A new life for Android car screens.	無料・オープンソース。車のAndroid画面に新しい命を吹き込みます。
+Version	バージョン
+Screen's Android	車載機のAndroid
+Actual: {} · see what works here	実機：{} · ここで使える機能を確認
+Unexpected crashes or freezes of Crux on this screen	この車載機でのCruxの予期しない終了やフリーズ
+No crashes	クラッシュなし
+View	表示
+Updates	アップデート
+Installed from {}	{}からインストール
+Updates arrive through that app	アップデートはそのアプリから届きます
+Also notify about versions on GitHub	GitHubのバージョンも通知する
+Check for updates automatically	アップデートを自動で確認
+Optional: GitHub downloads don't go through the store's review	任意：GitHubからのダウンロードはストアの審査を通りません
+When Crux opens with internet, once a day	インターネット接続時にCruxを開いたとき、1日1回
+Updates from GitHub	GitHubからのアップデート
+You installed Crux from {}. If you turn this on, Crux will check the versions published at github.com/{} once a day and offer to download them from there.\n\nThose downloads don't go through the store's review. GitHub may have a version a little before the store.	Cruxは{}からインストールされています。これをオンにすると、Cruxはgithub.com/{}に公開されたバージョンを1日1回確認し、そこからのダウンロードを提案します。\n\nそのダウンロードはストアの審査を通りません。GitHubではストアより少し早く新しいバージョンが公開される場合があります。
+Update channel	アップデートチャンネル
+Check for updates	アップデートを確認
+Not checked yet	まだ確認していません
+Last checked: {}	最終確認：{}
+Community	コミュニティ
+Star it on GitHub	GitHubでスターを付ける
+Helps more people find Crux	より多くの人がCruxを見つける助けになります
+Give it a star ⭐	スターを付ける ⭐
+Open the repository and tap “Star”. Thanks!	リポジトリを開いて「Star」をタップしてください。ありがとうございます！
+Donate	寄付
+If Crux brought your screen back to life, buy me a coffee	Cruxで車載機がよみがえったら、コーヒーをおごってください
+Support the project ☕	プロジェクトを支援 ☕
+Crux is free. Donations help maintain it and test it on more screens.	Cruxは無料です。寄付は維持と、より多くの車載機でのテストに役立ちます。
+Report a problem or suggest something	問題を報告する／提案する
+Create an issue on GitHub (attach the diagnostics)	GitHubで「issue」を作成してください（診断情報を添付）
+Report a problem	問題を報告
+Tell us your screen model and its Android version. You can attach the StradaDiag folder (System → Export diagnostics).	車載機のモデルとAndroidバージョンを教えてください。StradaDiagフォルダーを添付できます（システム → 診断情報をエクスポート）。
+Source code	ソースコード
+Maps	地図
+© OpenStreetMap contributors, OpenTopoMap, Esri	© OpenStreetMap、OpenTopoMap、Esriの協力者
+Open Headunit (GPL-3.0) · Android Auto is a Google trademark	Open Headunit（GPL-3.0）· Android AutoはGoogleの商標です
+QR codes	QRコード
+Icons	アイコン
+Root certificates	ルート証明書
+Checking for updates…	アップデートを確認中…
+Couldn't check	確認できませんでした
+This screen couldn't connect to GitHub ({}). You can check the versions from your phone:	この車載機はGitHubに接続できませんでした（{}）。スマホからバージョンを確認できます：
+You have the latest version ({})	最新バージョンです（{}）
+Sources checked:\n{}	確認したソース：\n{}
+incompatible encryption	互換性のない暗号化
+no internet	インターネット接続なし
+no internet / DNS	インターネット接続なし / DNS
+timed out	タイムアウト
+network error	ネットワークエラー
+your app store	お使いのアプリストア
+You have {} · new: {}	現在：{} · 新バージョン：{}
+Improvements and fixes.	改善と修正。
+New Crux version	Cruxの新しいバージョン
+You have {} · on GitHub: {}\nUpdate from {} when it arrives. Downloading from GitHub skips the store's review.	現在：{} · GitHub：{}\n公開されたら{}からアップデートしてください。GitHubからのダウンロードはストアの審査を省略します。
+View on GitHub	GitHubで表示
+Download from GitHub:	GitHubからダウンロード：
+Download and install	ダウンロードしてインストール
+Download the new version from:	新しいバージョンのダウンロード元：
+Skip this version	このバージョンをスキップ
+Downloading Crux {}…	Crux {}をダウンロード中…
+Download it from your phone	スマホからダウンロードしてください
+This screen couldn't download the file. Scan the code, download the APK and copy it via USB.	この車載機ではファイルをダウンロードできませんでした。コードをスキャンしてAPKをダウンロードし、USBでコピーしてください。
+Enjoying Crux?	Cruxを楽しんでいますか？
+If you like using Crux, give it a star on GitHub. And if it brought your screen back to life, consider buying me a coffee ☕	Cruxが気に入ったら、GitHubでスターを付けてください。車載機がよみがえったら、コーヒーをおごることもご検討ください ☕
+Give a star	スターを付ける
+Crux is free. Donations help maintain it.	Cruxは無料です。寄付は維持に役立ちます。
+Scan it with your phone's camera or go to:	スマホのカメラでスキャンするか、こちらにアクセスしてください：
+Open here	ここで開く
+No browser available	利用できるブラウザがありません
+Open Headunit · USB	Open Headunit · USB
+Tap to install	タップしてインストール
+Screen or adapter	車載機またはアダプター
+Choose your screen's settings app	車載機の設定アプリを選んでください
+Couldn't open settings	設定を開けませんでした
+Couldn't find the {} app. Choose it from the list.	{}のアプリが見つかりませんでした。一覧から選んでください。
+↺  Automatic (default)	↺  自動（デフォルト）
+Which app opens “{}”?	「{}」を開くアプリはどれですか？
+This screen doesn't have built-in Android Auto.\n\nInstall the free app “Open Headunit” (github.com/andreknieriem/headunit-revived): copy its APK to the USB drive or to Download and tap the button again. Then connect the phone with a USB cable.	この車載機にはAndroid Autoが内蔵されていません。\n\n無料アプリ「Open Headunit」（github.com/andreknieriem/headunit-revived）をインストールしてください：APKをUSBメモリまたはDownloadにコピーして、もう一度ボタンをタップしてください。その後、スマホをUSBケーブルで接続してください。
+Android Auto via USB cable (needs the Android Auto app on the phone)	USBケーブルでAndroid Auto（スマホにAndroid Autoアプリが必要です）
+Screen mirroring (needs the CarbitLink app on the phone)	画面ミラーリング（スマホにCarbitLinkアプリが必要です）
+Android Auto / CarPlay built into the screen	車載機内蔵のAndroid Auto / CarPlay
+Another app…	その他のアプリ…
+How do you want to connect your phone?	スマホをどのように接続しますか？
+Connection: {}. Change it by long-pressing the button.	接続：{}。変更するにはボタンを長押ししてください。
+the browser	ブラウザ
+“{}” needs a newer Android than this screen has. Opening the factory browser.	「{}」にはこの車載機より新しいAndroidが必要です。純正ブラウザを開きます。
+No browser found. Long-press it to choose one.	ブラウザが見つかりませんでした。長押しして選んでください。
+Allow “Install unknown apps” for Crux and tap again.	Cruxに「不明なアプリのインストール」を許可して、もう一度タップしてください。
+Turn on “Unknown sources” and tap again.	「提供元不明のアプリ」をオンにして、もう一度タップしてください。
+Couldn't prepare {}	{}を準備できませんでした
+Couldn't open the installer for {}	{}のインストーラーを開けませんでした
+Apps  ·  Android {} (API {})	アプリ  ·  Android {}（API {}）
+Partly cloudy	一部曇り
+Cloudy	曇り
+Fog	霧
+Drizzle	霧雨
+Rain	雨
+Snow	雪
+Storm	雷雨
+Live map off	オンライン地図オフ
+Performance	パフォーマンス
+Turn it off if the screen is slow: a decorative map stays and the speedometer keeps working	車載機の動作が遅い場合はオフにしてください：装飾用の地図が残り、スピードメーターは動作し続けます
+Crux isn't your home screen yet	Cruxはまだホーム画面ではありません
+That's why the factory menu shows up when you start the car or tap Home.\n\nTap “Set now”, choose Crux and then “Always”.	そのため、エンジン始動時やホームをタップしたときに純正メニューが表示されます。\n\n「今すぐ設定」をタップし、Cruxを選んで「常時」をタップしてください。
+Set now	今すぐ設定
+Not now	今はしない
+Don't ask again	今後表示しない
+Choose Crux and tap “Always”	Cruxを選んで「常時」をタップしてください
+Done: Crux is your home screen	完了：Cruxがホーム画面になりました
+Set Crux manually	Cruxを手動で設定
+Some screens don't show the list to choose from. Try this:\n\n1. Tap the screen's Home button (the house). If it asks which app to use, choose Crux → Always.\n2. If it doesn't ask: in the screen's settings look for Apps → Default apps → Home app and choose Crux.\n3. On Android 10 or newer, don't choose it from the screen's factory mode (“Launcher”, “Interface” or “UI”): on some brands that leaves other apps unable to open. On Android 4 to 9 you can use that option.\n\nIf your screen always goes back to its factory menu when it starts, turn on “Open Crux at startup” in Settings → System.	一部の車載機では選択リストが表示されません。次の方法をお試しください：\n\n1. 車載機のホームボタン（家のアイコン）をタップしてください。どのアプリを使うか聞かれたら、Crux → 常時を選んでください。\n2. 聞かれない場合：車載機の設定で「アプリ → デフォルトのアプリ → ホーム画面」（または「ホームアプリ」）を探し、Cruxを選んでください。\n3. Android 10以降では、車載機の純正モード（「Launcher」「Interfaz」「UI」）から選ばないでください：一部のメーカーでは他のアプリが開けなくなります。Android 4〜9ではその方法も使えます。\n\n起動のたびに純正メニューに戻る場合は、設定 → システムで「起動時にCruxを開く」をオンにしてください。
+Home screen	ホーム画面
+The one that shows at startup and when you tap Home	起動時とホームをタップしたときに表示される画面
+Crux ✓	Crux ✓
+Another · tap to change	その他 · タップして変更
+Open Crux at startup	起動時にCruxを開く
+For screens that always start on their factory menu (Android 4 to 9)	常に純正メニューで起動する車載機向け（Android 4〜9）
+Bluetooth music cuts out or doesn't show?	Bluetooth音楽が途切れたり、表示されなかったりしますか？
+What to do in each case	ケース別の対処法
+• It cuts out when you leave the Bluetooth app: leave with the Home button (the house), not Back. Back closes the factory app, and the music with it.\n\n• It doesn't play until you open the Bluetooth app: turn on “Open the Bluetooth music app when the phone connects” (right here). It opens the app for a moment and returns home.\n\n• The song doesn't show on the home screen (Android 5 or newer): turn on “Music from any app” above and give Crux notification access.\n\n• Check in Settings → Shortcuts & apps that “Bluetooth music” is your screen's Bluetooth app.	• Bluetoothアプリを離れると途切れる場合：戻るではなく、ホームボタン（家のアイコン）で離れてください。戻るでは純正アプリが閉じ、音楽も止まります。\n\n• Bluetoothアプリを開くまで再生されない場合：「スマホ接続時にBluetooth音楽アプリを開く」をオンにしてください（この画面）。アプリが一瞬開いてホームに戻ります。\n\n• 曲がホーム画面に表示されない場合（Android 5以降）：上の「すべてのアプリの音楽」をオンにし、Cruxに通知へのアクセスを許可してください。\n\n• 設定 → ショートカットとアプリで、「Bluetooth音楽」が車載機のBluetoothアプリになっているか確認してください。
+No permission	権限がありません
+GPS off	GPSオフ
+Units	単位
+Automatic: mph in the US and UK	自動：米国と英国ではmph
+Permissions → Location → Allow	権限 → 位置情報 → 許可
+Turn on location for Crux in the screen's settings	車載機の設定でCruxの位置情報をオンにしてください
+Turn on location (GPS)	位置情報（GPS）をオンにしてください
+Turn on location (GPS) in the screen's settings	車載機の設定で位置情報（GPS）をオンにしてください
+No location permission · tap here	位置情報の権限がありません · タップしてください
+Location off · tap here	位置情報がオフです · タップしてください
+No GPS signal · tap here	GPS信号がありません · タップしてください
+Test version	テストバージョン
+Simulate screen	画面をシミュレート
+To try other sizes on a tablet or phone	タブレットやスマホで他のサイズを試すため
+Real	実機
+Oil	オイル
+Set up	設定
+Change it!	交換する！
+Estimated odometer	推定総走行距離
+Next change	次回交換
+{} to go	あと{}
+It's due!	交換時期です！
+Oil change	オイル交換
+I've done the oil change	オイルを交換しました
+Correct the current odometer	現在の総走行距離を修正
+Change how often it's done	交換間隔を変更
+Oil change reminder	オイル交換リマインダー
+Crux can't read the car's dashboard odometer. Enter it once and Crux will add the distance you drive using GPS, to remind you when the change is due.\n\nNow and then you can correct it with the real dashboard reading.	Cruxは車のメーターの総走行距離を読み取れません。一度入力すると、CruxがGPSで走行した距離を加算し、交換時期にお知らせします。\n\nときどき、メーターの実際の値で修正できます。
+Odometer at the last oil change ({})	前回交換時の総走行距離（{}）
+Current dashboard odometer	メーターの現在の総走行距離
+How many {} between oil changes?	何{}ごとにオイルを交換しますか？
+Enter a valid number	有効な数値を入力してください
+Dashboard odometer at the change	交換時のメーター総走行距離
+Time for an oil change	オイル交換の時期です
+The estimated odometer is ≈ {} and the oil change is due (every {}).	推定総走行距離は≈ {}で、オイル交換時期です（{}ごと）。
+Have you done it?	交換しましたか？
+Done	交換済み
+Not yet	まだです
+Shown next to the speed; alerts you when it's due	速度の横に表示され、交換時期に知らせます
+Current odometer	現在の総走行距離
+Estimated with GPS. Correct it with the dashboard reading anytime	GPSで推定。いつでもメーターの値で修正できます
+How often	交換間隔
+Map orientation	地図の向き
+Map points	地図の表示方向
+Direction of travel: turns with the car while you drive	進行方向：走行中、車と一緒に回転します
+North up	ノースアップ
+Direction of travel	ヘディングアップ
+Last change	前回交換
+Correct the last change	前回交換を修正
+Does your dashboard show kilometers or miles?	メーターはキロメートル表示ですか、マイル表示ですか？
+Kilometers (km)	キロメートル（km）
+Miles (mi)	マイル（mi）
+Check the last change	前回交換を確認してください
+The last change ({}) is higher than the current odometer ({}). Did you type it in a different unit?	前回交換（{}）が現在の総走行距離（{}）より大きくなっています。別の単位で入力しましたか？
+Correct	修正する
+Save anyway	そのまま保存
+Dashboard odometer when it was done	交換したときのメーター総走行距離
+Hidden: {}	非表示：{}
+Hide from the drawer	ドロワーから非表示にする
+App info	アプリ情報
+Hidden. To show it again: Settings → Shortcuts & apps → Hidden apps	非表示です。再表示するには：設定 → ショートカットとアプリ → 非表示アプリ
+App drawer	アプリドロワー
+Hidden apps	非表示アプリ
+Not shown in the drawer, but still installed and available for the buttons	ドロワーには表示されませんが、インストールされたままで、ボタンにも設定できます
+Search apps	アプリを検索
+Apps hidden from the drawer	ドロワーで非表示のアプリ
+All apps are shown	すべてのアプリが表示されています
+Hidden apps: {}	非表示アプリ：{}
+Uninstall	アンインストール
+Leave Crux	Cruxを終了
+Open the factory launcher	純正ランチャーを開く
+Leaves Crux without uninstalling it	アンインストールせずにCruxを終了します
+If the screen got stuck on Crux: it turns itself off, with no Android pop-ups	車載機がCruxから抜け出せなくなった場合：Androidの確認画面なしで自動的に無効化されます
+Uninstall Crux	Cruxをアンインストール
+Android asks for confirmation	Androidが確認を求めます
+I couldn't find another home screen on this device	この車載機に他のホーム画面が見つかりませんでした
+Which one is the factory launcher?	純正ランチャーはどれですか？
+Couldn't open it	開けませんでした
+Crux stops being the home screen, no longer opens at startup and the factory launcher comes back. It doesn't need Android confirmations, so it works even if the screen got stuck.\n\nTo use it again later: uninstall it from the screen's settings and install it again.	Cruxはホーム画面でなくなり、起動時に開かなくなり、純正ランチャーが戻ります。Androidの確認は不要なので、車載機が抜け出せなくなった場合にも使えます。\n\n後で再び使うには：車載機の設定からアンインストールし、再インストールしてください。
+Home layout	ホーム画面のレイアウト
+Music player	音楽プレーヤー
+Put it on the driver's side to keep it within reach	手の届くよう、運転席側に置いてください
+Right	右
+Left	左
+Vehicle card	車両カード
+If you hide it, the speed moves to the top and the map and player get more room	非表示にすると速度が上部に移動し、地図とプレーヤーのスペースが広がります
+Button bar	ボタンバー
+Side: the buttons go to the side and everything looks bigger on short screens like 1280×480	サイド：ボタンが横に配置され、1280×480のような低い画面でも全体が大きく見えます
+Normal	通常
+Compact	コンパクト
+Side	サイド
+Oil: set up	オイル：設定する
+Change the oil!	オイル交換！
+Oil: {}	オイル：{}
+Offline map	オフライン地図
+Map file	地図ファイル
+A .map file (e.g. colombia.map) in the screen's storage or on a USB drive: the map works without internet	.mapファイル（例：colombia.map）を車載機のストレージまたはUSBメモリに置くと、インターネットなしで地図を表示できます
+Error	エラー
+Couldn't open: {}	開けませんでした：{}
+Tap to stop using it	タップして使用を停止
+Offline map removed	オフライン地図を解除しました
+Where do I get the map?	地図はどこで入手できますか？
+Free OpenStreetMap maps by country	OpenStreetMapの国別無料地図
+Looking for maps…	地図を検索中…
+No map found	地図が見つかりませんでした
+There are no .map files in the screen's storage or on connected USB drives. Tap “How to get it” to see where to download one.	車載機のストレージにも接続中のUSBメモリにも.mapファイルがありません。ダウンロード方法は「入手方法」をタップしてください。
+How to get it	入手方法
+Choose the map	地図を選択
+This file can't be used	このファイルは使用できません
+It must be a mapsforge map (.map), copied completely.	mapsforge形式の地図（.map）で、完全にコピーされたファイルである必要があります。
+Offline map ready: {}	オフライン地図の準備完了：{}
+Without storage permission, maps can't be searched	ストレージ権限がないため、地図を検索できません
+Last position · offline map	最終位置 · オフライン地図
+file not found	ファイルが見つかりません
+no permission to read the file	ファイルを読み取る権限がありません
+not a mapsforge map (.map)	mapsforgeの地図（.map）ではありません
+the file is incomplete (was it copied completely?)	ファイルが不完全です（最後までコピーされましたか？）
+1. On a computer or phone, download your country's map (mapsforge format, free):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Copy it to a USB drive or to the screen's Download folder.\n\n3. In Settings → Map & weather → Offline map, tap “Map file” and choose it.\n\nThe map is used on the home screen even with internet. To update it, download a new one and replace the file.	1. パソコンまたはスマホで、使用する国の地図をダウンロードしてください（mapsforge形式、無料）：\ndownload.mapsforge.org/maps/v5\n\nコロンビア：\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. USBメモリ、または車載機のDownloadフォルダーにコピーしてください。\n\n3. 設定 → 地図と天気 → オフライン地図で「地図ファイル」をタップし、選択してください。\n\nインターネット接続時もホーム画面でこの地図が使用されます。更新する場合は新しい地図をダウンロードし、ファイルを置き換えてください。
+Tap to stop using or delete it	タップして使用停止または削除
+Download a map	地図をダウンロード
+Choose your country: it downloads free from OpenStreetMap (mapsforge) and works without internet	国を選択してください。OpenStreetMap（mapsforge）から無料でダウンロードされ、インターネットなしで使用できます
+Loading the list of maps…	地図リストを読み込み中…
+Couldn't load the list of maps	地図リストを読み込めませんでした
+Check your internet connection and try again.	インターネット接続を確認して、もう一度お試しください。
+by region	地域別
+Choose the continent	大陸を選択
+Size	サイズ
+Saved to	保存先
+Free space	空き容量
+storage	ストレージ
+Uses data: best on WiFi or a generous plan. You can keep using the screen; if the signal drops or you turn it off, the download resumes later.	データ通信を使用します。Wi-Fiまたは大容量プランでの利用をおすすめします。ダウンロード中も車載機を使用できます。電波が途切れたり電源を切ったりしても、ダウンロードは後で再開されます。
+There isn't enough free storage.	ストレージの空き容量が不足しています。
+Download	ダウンロード
+Downloading the map… you can keep using the screen	地図をダウンロード中… 車載機はそのまま使用できます
+Download in progress	ダウンロード中
+Download paused	ダウンロード一時停止中
+Pause	一時停止
+Resume	再開
+Cancel download	ダウンロードをキャンセル
+Download canceled	ダウンロードをキャンセルしました
+Crux downloaded this map. You can stop using it or delete it to free up space.	この地図はCruxがダウンロードしました。使用を停止するか、削除して空き容量を増やすことができます。
+You can stop using this map (the file isn't deleted).	この地図の使用を停止できます（ファイルは削除されません）。
+Stop using it	使用を停止
+Delete the file	ファイルを削除
+Map deleted	地図を削除しました
+Map downloaded and ready: {}	地図のダウンロード完了：{}
+Downloading	ダウンロード中
+Africa	アフリカ
+Australia & Oceania	オーストラリア・オセアニア
+Central America & Caribbean	中央アメリカ・カリブ海
+Europe	ヨーロッパ
+North America	北アメリカ
+Russia	ロシア
+South America	南アメリカ
+no connection, retrying…	接続なし、再試行中…
+the file is incomplete	ファイルが不完全な状態です
+couldn't save the file	ファイルを保存できませんでした
+not enough space	空き容量が不足しています
+the download was interrupted	ダウンロードが中断されました
+No GPS signal · offline map	GPS信号なし · オフライン地図
+No GPS signal or internet	GPS信号・インターネットなし
+No GPS signal · last position	GPS信号なし · 最終位置
+Auto: by schedule. System: follows the screen's dark mode (some switch it when you turn on the headlights)	自動：時間帯で切り替え。システム：車載機のダークモードに従います（一部の機種ではヘッドライト点灯時に切り替わります）
+Dark from	ダークモード開始
+Light from	ライトモード開始
+Wi-Fi and Bluetooth icons	Wi-FiとBluetoothのアイコン
+At the top, next to the weather. Tap to turn on or off; press and hold to open its settings	上部、天気の横に表示します。タップでオン／オフ、長押しで設定を開きます
+Turn off Wi-Fi?	Wi-Fiをオフにしますか？
+The screen will lose internet (live map, weather and updates).	車載機がインターネットに接続できなくなります（オンライン地図、天気、アップデート）。
+Turn off	オフにする
+This screen doesn't let other apps change Wi-Fi: opening its settings	この車載機では他のアプリからWi-Fiを変更できません。設定を開きます
+Turning on Wi-Fi…	Wi-Fiをオンにしています…
+Wi-Fi off	Wi-Fiオフ
+Turn off Bluetooth?	Bluetoothをオフにしますか？
+Your phone will disconnect (music and calls).	スマホが切断されます（音楽と通話）。
+This screen doesn't let other apps change Bluetooth: opening its settings	この車載機では他のアプリからBluetoothを変更できません。設定を開きます
+Turning on Bluetooth…	Bluetoothをオンにしています…
+Bluetooth off	Bluetoothオフ
+Side bar position	サイドバーの位置
+Automatic: on the player's side	自動：プレーヤー側
+Button names	ボタン名
+Under each icon in the bar	バーの各アイコンの下に表示
+Location permission: {}	位置情報の権限：{}
+NO (tap the map label)	なし（地図の表示をタップ）
+yes	はい
+Head unit GPS: {} · network location: {}	車載機のGPS：{} · ネットワーク位置情報：{}
+not found	見つかりません
+off	オフ
+Last signal: {}	最終信号：{}
+none since Crux opened	Crux起動後、信号なし
+{} s ago	{}秒前
+{} min ago	{}分前
+Searching for {} min	{}分前から検索中
+Position: {}	位置：{}
+no GPS	GPSなし
+Zoom: {}	ズーム：{}
+Offline map: {}	オフライン地図：{}
+none	なし
+error: {}	エラー：{}
+{} · in use	{} · 使用中
+{} · outside the file's area	{} · ファイルの範囲外
+Tiles drawn from the file: {} · {} ms each	ファイルから描画したタイル：{} · 1枚あたり{} ms
+Provider: {}	プロバイダー：{}
+{} · no source answered ({} rounds)	{} · どのソースからも応答なし（{}回）
+Tiles downloaded: {} · cached: {}	ダウンロード済みタイル：{} · キャッシュ：{}
+Errors in a row: {}	連続エラー：{}
+Last error: {}	最後のエラー：{}
+Sources tried:	試行したソース：
+• {}: {}	• {}：{}
+not tried	未試行
+certificate	証明書
+OSM Germany	OSM ドイツ
+OSM France	OSM フランス
+OSM Humanitarian	OSM Humanitarian
+Esri dark gray	Esri ダークグレー
+not started	未開始
+TLS ready ({}), {} roots	TLS準備完了（{}）、ルート証明書{}件
+TLS ready ({}), {} roots, {} skipped	TLS準備完了（{}）、ルート証明書{}件、{}件をスキップ
+TLS not available: {}	TLSを利用できません：{}
+Wi-Fi and Bluetooth icons at the top	上部にWi-FiとBluetoothのアイコン
+Bluetooth: phone status from the factory app; tap to open it	Bluetooth：純正アプリによるスマホの状態表示。タップでアプリを開きます
+Theme that follows the system dark mode	システムのダークモードに従う
+Screens that switch it (e.g. with the headlights)	切り替えに対応する車載機（例：ヘッドライト連動）
+the system is in dark mode	システムはダークモードです
+the system is in light mode	システムはライトモードです
+Loading…	読み込み中…
+Waiting for location…	位置情報を待っています…
+High {} · Low {}	最高{} · 最低{}
+Feels like {}	体感{}
+Humidity {}	湿度{}
+Wind {}	風{}
+NEXT HOURS	今後数時間
+NEXT DAYS	今後数日
+Now	現在
+Today	今日
+Weather is off in Settings → Map & weather	天気は設定 → 地図と天気でオフになっています
+Waiting for location to get the weather…	天気取得のため位置情報を待っています…
+Loading the weather…	天気を読み込み中…
+Speed and service	速度・メンテナンス
+On the vehicle card (or at the top if you hide it). Turn it off if your car or screen has no GPS: the photo takes that space	車両カードに表示します（非表示の場合は上部）。車または車載機にGPSがない場合はオフにしてください。そのスペースに写真が表示されます
+Oil on the home screen	ホーム画面にオイルを表示
+Next to the speed. Even if you hide it, the oil change alert still shows up	速度の横に表示します。非表示にしても、オイル交換の警告は表示されます
+Player card	プレーヤーカード
+If you hide it, the map gets more space	非表示にすると、地図が広くなります
+Connection buttons	接続ボタン
+With one or none, the weather fills the free space on the map	1つだけ、または表示しない場合、地図の空きスペースに天気が表示されます
+Android Auto and CarPlay	Android AutoとCarPlay
+Android Auto only	Android Autoのみ
+CarPlay only	CarPlayのみ
+Navigation button	ナビボタン
+The round map button that opens your navigation app	ナビアプリを開く、地図上の丸いボタン
+Large	大
+Extra large	特大
+Hidden	非表示
+Navigation button side	ナビボタンの位置
+Automatic: on the player's side (the driver's side)	自動：プレーヤー側（運転席側）
+Use the original photo, without cropping or removing the background	元の写真をそのまま使用（切り抜き・背景除去なし）
+The background is removed automatically, or you can use it as is	背景は自動で除去されます。そのまま使用することもできます
+Rain {}	降水 {}
+Opening the photo…	写真を開いています…
+Preview	プレビュー
+Background removed · level {} of 4	背景除去 · レベル{}/4
+Background removed · level {} of 4 (also removes the floor reflection)	背景除去 · レベル{}/4（床の映り込みも除去）
+Use the original photo, with background	背景付きの元の写真を使用
+Remove background	背景を除去
+No plain background found: the photo is used as is	無地の背景を検出できませんでした。写真をそのまま使用します
+Used as is; you can remove the background if you want	そのまま使用します。必要に応じて背景を除去できます
+Number of buttons	ボタンの数
+"Apps" always stays last	「Apps」は常に最後に表示されます
+Icon size	アイコンサイズ
+Small	小
+Bar icons	バーのアイコン
+Apps: the icon of the app each button opens (radio, camera…)	アプリ：各ボタンで開くアプリのアイコン（ラジオ、バックカメラ…）
+Icon pack	アイコンパック
+Install one (Nova or ADW packs work) and pick it here	アイコンパックをインストールし（NovaやADW用が使用できます）、ここで選択してください
+Changes the icons of the bar and the app drawer	バーとアプリドロワーのアイコンを変更します
+None (default icons)	なし（標準アイコン）
+No icon packs installed	アイコンパックがインストールされていません
+That pack has no icon list (appfilter)	そのパックにはアイコンリスト（appfilter）がありません
+Pack ready: {} icons	パックの準備完了：アイコン{}個
+Side: buttons go on the side and everything looks bigger on short screens like 1280×480. Hidden: the Apps button goes at the top	サイド：ボタンが横に配置され、1280×480のような縦の短い画面でも全体が大きく表示されます。非表示：Appsボタンが上部に表示されます
+Text size	文字サイズ
+To read better from afar or fit more	遠くから読みやすくしたり、表示量を増やしたりできます
+Speedometer	スピードメーター
+On the vehicle card. Uses the accent color	車両カードに表示します。アクセントカラーを使用します
+Digital	デジタル
+Analog	アナログ
+Mixed	併用
+Speedometer on the map	地図上のスピードメーター
+Round, in a corner of the map (instead of the speed at the top)	地図の隅に丸型で表示します（上部の速度表示の代わり）
+Maintenance	メンテナンス
+Other maintenance	その他のメンテナンス
+Add maintenance	メンテナンスを追加
+Filters, spark plugs, brakes, belt, insurance… Reminds you by distance, by time or whichever comes first	フィルター、スパークプラグ、ブレーキ、ベルト、SOAT… 走行距離、期間、またはどちらか早い方でお知らせします
+Air filter	エアフィルター
+Spark plugs	スパークプラグ
+Brake pads	ブレーキパッド
+Brake fluid	ブレーキフルード
+Coolant	冷却水
+Timing belt	タイミングベルト
+Tire rotation	タイヤローテーション
+Alignment and balancing	ホイールアライメント・バランス
+Battery check	バッテリー点検
+Mandatory insurance	強制保険（SOAT）
+Vehicle inspection	車両検査
+Other (type the name)	その他（名前を入力）
+Maintenance name	メンテナンス名
+By distance	距離基準
+By time	期間基準
+Whichever comes first	早い方
+Every how many months?	何か月ごとですか？
+Every how many {}?	何{}ごとですか？
+At how many {} was the last time?	前回は何{}のときでしたか？
+When was the last time?	前回はいつですか？
+Dashboard odometer	オドメーターの走行距離
+Crux can't read the car's odometer. Type it once and Crux adds what you drive using GPS.	Cruxは車の走行距離を読み取れません。一度入力すると、GPSで計測した走行分を加算します。
+Type it	入力する
+Last time	前回
+Change how often	間隔を変更
+Fix the last time	前回の記録を修正
+Delete "{}"?	「{}」を削除しますか？
+Dashboard odometer when done	実施時のオドメーター走行距離
+Time for: {}	そろそろ{}の時期です
+Due: {}!	{}の時期です！
+Every {}	{}ごと
+every {} month	{}か月ごと
+every {} months	{}か月ごと
+How often?	どのくらいの間隔ですか？
+Days	日
+Weeks	週
+Months	か月
+every day	毎日
+every week	毎週
+every month	毎月
+every {} days	{}日ごと
+every {} weeks	{}週間ごと
+(whichever first)	（早い方）
+{} months	{}か月
+{} day	{}日
+{} days	{}日
+App bar	アプリバー
+Cards	カード
+Top bar	トップバー
+Bar layout	バーのレイアウト
+Buttons (press and hold them on the home screen to change them)	ボタン（ホーム画面で長押しして変更）
+Text	テキスト
+Odometer	オドメーター
+Type it once and Crux adds what you drive using GPS	一度入力すれば、GPSで走行した分をCruxが加算します
+Reminds you when the change is due	時期が来たら通知します
+On the home screen	ホーム画面に表示
+Maintenance on the home screen	ホーム画面のメンテナンス
+Next to the speed you see the closest one (oil or another). Alerts still show up even if you hide it	速度の横に最も近いもの（オイルなど）が表示されます。非表示にしても通知は表示されます
+Shown next to the speed: turn on "Speed and service" in Home screen	速度の横に表示されます：ホーム画面で「速度とサービス」をオンにしてください
+Oil, filters, insurance and more	オイル、フィルター、強制保険など
+They now have their own section	専用セクションに移動しました
+At startup	起動時
+Default launcher	デフォルトのランチャー
+Speedometer corner	スピードメーターの位置
+Automatic: top, opposite the navigation button	自動：上部、ナビボタンの反対側
+Top left	左上
+Top right	右上
+Bottom left	左下
+Bottom right	右下
+Speedometer size	スピードメーターのサイズ
+On short screens it's limited so it doesn't cover the map	縦の短い画面では、地図を隠さないよう制限されます
+Choose an icon	アイコンを選択
+Change the icon	アイコンを変更
+Fuel filter	燃料フィルター
+Air conditioning	エアコン
+Car wash	洗車
+Source: {}	ソース：{}
+Track: {}	曲：{}
+Album art: {}	アルバムアート：{}
+Notification reader (accessibility): {}	通知リーダー（ユーザー補助）：{}
+ACTIVE	有効
+Last Open Headunit notification: {}	Open Headunitの最新通知：{}
+{} s, album art {}, texts {}	{}秒、アルバムアート{}、テキスト{}
+Open Headunit running: {} · phone on USB in Android Auto mode: {}	Open Headunit実行中：{} · USB接続のスマホ（Android Autoモード）：{}
+unknown	不明
+Android Auto connected (for Crux): {}	Android Auto接続済み（Crux用）：{}
+Bluetooth app connected: {}	Bluetoothアプリ接続済み：{}
+Automatic Bluetooth audio: {}	Bluetoothオーディオ自動：{}
+not applicable (other brand)	対象外（他ブランド）
+Bluetooth music app: {} · open on connect: {}	Bluetooth音楽アプリ：{} · 接続時に開く：{}
+Sound on Bluetooth (estimated): {} · app in front: {}	Bluetoothで再生中（推定）：{} · 前面のアプリ：{}
+Activations: {}	起動回数：{}
+Bluetooth events:	Bluetoothイベント：
+(no events)	（イベントなし）
+no	いいえ
+connected to the Bluetooth app	Bluetoothアプリに接続しました
+the Bluetooth app closed	Bluetoothアプリが終了しました
+it restarts too often: pausing for 15 min	再起動が頻繁なため、15分間一時停止します
+Bluetooth audio mode requested	Bluetoothオーディオモードを要求しました
+the phone started playing	スマホの再生が始まりました
+check failed: {}	チェックに失敗：{}
+another source in front: {}	別のソースが前面にあります：{}
+not switched: Crux has just started	切り替えませんでした：Cruxが起動したばかりです
+not switched: call in progress	切り替えませんでした：通話中です
+not switched: Android Auto has the sound	切り替えませんでした：Android Autoが音声を使用中です
+the sound is already on Bluetooth	音声はすでにBluetoothです
+phone connected over Bluetooth	スマホがBluetooth接続されました
+BT app not opened: reverse camera in front	BTアプリを開きませんでした：バックカメラが前面にあります
+BT app not opened: can't tell which app is in front	BTアプリを開きませんでした：前面のアプリが不明です
+BT app not opened: settings are open	BTアプリを開きませんでした：設定が開いています
+opened {} to take the sound (then back to {})	音声取得のため{}を開きました（その後{}に戻ります）
+opened {} to take the sound	音声取得のため{}を開きました
+didn't return: the user opened {}	戻りませんでした：ユーザーが{}を開きました
+Android Auto disconnected	Android Autoが切断されました
+Technical log to send to the developer (it is kept in Spanish).	開発者に送る技術ログです（スペイン語で保存されます）。
+Preparing {}…	{}を準備中…
+Backup	バックアップ
+Save a backup	バックアップを保存
+Settings, maintenance, odometer and the vehicle photo in one file, on the screen or on a USB drive. Nothing is uploaded to the internet	設定、メンテナンス、オドメーター、車両の写真を1つのファイルにまとめ、車載機内またはUSBに保存します。インターネットへアップロードされません
+Restore a backup	バックアップを復元
+Get everything back after resetting the screen, or move it to another screen	車載機の初期化後にすべて復元したり、別の車載機へ移行したりできます
+Automatic backup	自動バックアップ
+Every time you change something, a backup is updated on the screen and on the connected USB drive	変更のたびに、車載機内と接続中のUSBのバックアップが更新されます
+Screen storage	車載機のストレージ
+USB drive	USBメモリ
+Choose another folder…	別のフォルダーを選択…
+Where should the backup be saved?	バックアップの保存先は？
+Couldn't open the file picker	ファイル選択画面を開けませんでした
+Couldn't save the backup	バックアップを保存できませんでした
+That storage didn't allow writing the file. Try another one or “Choose another folder…”.	そのストレージにはファイルを書き込めませんでした。別のストレージか「別のフォルダーを選択…」をお試しください。
+Backup saved	バックアップを保存しました
+Saved to:	保存先：
+A factory reset of the screen can also erase its storage: keep another backup on a USB drive to be safe.	車載機を工場出荷状態にリセットするとストレージも消去される場合があります。安全のため、別のバックアップをUSBにも保存してください。
+Couldn't read the file	ファイルを読み込めませんでした
+Looking for backups…	バックアップを検索中…
+No backup found	バックアップが見つかりません
+There are no Crux backups in the screen's storage or on connected USB drives. The file is called “Crux-backup” and ends in .json.	車載機のストレージにも接続中のUSBにもCruxのバックアップがありません。ファイル名は「Crux-backup」で、拡張子は.jsonです。
+automatic	自動
+Browse for the file…	ファイルを探す…
+Choose the backup	バックアップを選択
+Couldn't restore	復元できませんでした
+This file is not a Crux backup	このファイルはCruxのバックアップではありません
+Backup from	バックアップ作成日
+Screen:	車載機：
+Settings saved:	保存された設定：
+with the vehicle photo	車両の写真付き
+All current Crux settings are replaced with the ones in the backup.	Cruxの現在の設定がすべてバックアップの内容に置き換わります。
+Restore this backup?	このバックアップを復元しますか？
+Restore	復元
+Backup restored	バックアップを復元しました
+This backup was made with a newer version of Crux. Update Crux and try again	このバックアップは新しいバージョンのCruxで作成されています。Cruxを更新して、もう一度お試しください
+Couldn't save the settings	設定を保存できませんでした
+The backup is damaged or incomplete	バックアップが破損しているか不完全です
+Open an app at startup	起動時にアプリを開く
+Crux opens it for a moment when it starts (for example the radio, so it starts playing) and returns home	Cruxの起動時に一瞬開き（例：ラジオの再生開始）、ホームに戻ります
+Backup to a file (screen or USB)	ファイルへのバックアップ（車載機またはUSB）
+on Android 10+ you choose the folder with the file picker	Android 10以降では、ファイル選択画面でフォルダーを選びます
+Portrait layout	縦向きレイアウト
+Portrait screens (Tesla style)	縦向き画面（Teslaタイプ）
+in use	使用中
+this screen is landscape	この画面は横向きです
+Full screen	全画面
+Hide the system bar	システムバーを隠す
+Also hides your screen's navigation bar (bottom or side). Swipe from the edge to see it for a moment	画面のナビゲーションバー（下または横）も隠します。端からスワイプすると一時的に表示されます
+Speedometer correction	スピードメーター補正
+Adds or subtracts from the GPS speed so it matches your car's dashboard	車のメーターに合うよう、GPS速度に加算・減算します
+Layout	レイアウト
+Screen layout	画面レイアウト
+Automatic: based on the screen's shape. Choose Vertical if your screen is vertical and looks small in the middle	自動：画面の形に合わせます。縦向き画面で中央に小さく表示される場合は「縦向き」を選んでください
+Horizontal	横向き
+Vertical	縦向き
+you can choose it in Settings → Home screen → Layout	設定 → ホーム画面 → レイアウトで選べます
+Usable screen area:	画面の有効エリア：
+Schedule	スケジュール
+Sunrise and sunset: calculated with GPS, no internet	日の出と日没：GPSで計算し、インターネットは不要です
+Fixed hours	固定時刻
+Sunrise and sunset	日の出と日没
+Sunrise	日の出
+Sunset	日没
+dark from sunset to sunrise	日没から日の出までダーク
+Waiting for GPS location	GPS位置情報を待機中
+Uses the fixed hours in the meantime	それまでは固定時刻を使用します
+Order	並び順
+Recently used	最近使用した順
+Recently installed	最近インストールした順
+Manual	手動
+App order	アプリの並び順
+Long-press an app and choose “Move” to change its place	アプリを長押しして「移動」を選ぶと場所を変更できます
+Move	移動
+Tap the spot where you want to put “{}”	「{}」を置く場所をタップしてください
+Idle screen	待機画面
+If you don't touch the screen for a while, it turns black with the time, date and speed. One tap brings it back	しばらく画面に触れないと、時刻・日付・速度だけの黒い画面になります。タップすると戻ります
+1 minute	1分
+{} minutes	{}分
+After	開始までの時間
+Time without touching the screen	画面に触れていない時間
+With the speedometer style you prefer	お好みのスピードメーター表示で
+No speed	速度なし
+Text color	文字色
+White	白
+Soft gray	ソフトグレー
+Amber	アンバー
+Preview now	プレビュー
+Tap the screen to go back	画面をタップして戻る
+Go to…	行き先…
+Rerouting…	再計算中…
+You have arrived at your destination	目的地に到着しました
+Turn on Live map in Settings → Map & weather	設定 → 地図と天気で地図（オンライン）をオンにしてください
+Type an address or place	住所または場所を入力
+RECENTS	最近
+Where to?	どこへ行きますか？
+Search	検索
+Stop	停止
+Searching…	検索中…
+Couldn't search	検索できませんでした
+No results found	結果が見つかりません
+Results	検索結果
+Waiting for GPS signal to calculate the route	ルート計算のためGPS信号を待機中
+Calculating route…	ルートを計算中…
+Couldn't calculate route	ルートを計算できませんでした
+Change destination	目的地を変更
+Mute voice guidance	音声案内をミュート
+North up view	ノースアップ表示
+Direction of travel view	進行方向表示
+Open in another app	別のアプリで開く
+Stop navigation	ナビを停止
+Map navigation	地図でのナビ
+Voice on	音声オン
+Voice muted	音声ミュート
+On Crux map	Cruxの地図で
+Opens with the map button (Waze, Maps, OsmAnd… or built-in on map)	地図ボタンで開きます（Waze、Maps、OsmAnd…、または地図内蔵）
+Navigation voice	ナビ音声
+Spoken turn-by-turn directions during the trip	走行中にターンバイターン案内を音声で読み上げます
+★  On Crux map (built-in)	★  Cruxの地図で（内蔵）
+Saved: Map navigation	保存しました：地図でのナビ
+Coordinates	座標
+No route found	ルートが見つかりません
+Route recalculated	ルートを再計算しました
+Start on {}	{}へ進んでください
+Start driving	出発してください
+At the roundabout, take exit {} onto {}	ロータリーで{}番出口から{}へ進んでください
+At the roundabout, take exit {}	ロータリーで{}番出口へ進んでください
+At the roundabout, continue onto {}	ロータリーで{}へ進んでください
+At the roundabout, take the exit	ロータリーで出口へ進んでください
+Make a U-turn onto {}	{}へUターンしてください
+Make a U-turn	Uターンしてください
+Turn slight right onto {}	{}へ緩やかに右折してください
+Turn slight right	緩やかに右折してください
+Turn right onto {}	{}へ右折してください
+Turn right	右折してください
+Turn sharp right onto {}	{}へ大きく右折してください
+Turn sharp right	大きく右折してください
+Turn slight left onto {}	{}へ緩やかに左折してください
+Turn slight left	緩やかに左折してください
+Turn left onto {}	{}へ左折してください
+Turn left	左折してください
+Turn sharp left onto {}	{}へ大きく左折してください
+Turn sharp left	大きく左折してください
+Merge onto {}	{}に合流してください
+Take the ramp	出口ランプへ進んでください
+Continue on {}	{}を進んでください
+Go straight	直進してください
+In 500 meters	500m先
+In 150 meters	150m先
+In 500 feet	500フィート先
+In a quarter mile	4分の1マイル先
+In {}	{}先
+Offline · return to route	オフライン · ルートに戻ってください
+Home	自宅
+Work	職場
+Tap to save current GPS	タップして現在のGPS位置を保存
+Go now	今すぐ出発
+Update with current GPS	現在のGPS位置で更新
+Removed	削除しました
+Waiting for GPS signal to save location	位置保存のためGPS信号を待機中
+Saved as Home	自宅として保存しました
+Saved as Work	職場として保存しました
+Fuel	燃料
+Health	健康
+Parking	駐車場
+Food	飲食
+FAVORITES	お気に入り
+Remove from favorites	お気に入りから削除
+Add to favorites	お気に入りに追加
+Save as Home	自宅として保存
+Save as Work	職場として保存
+Added to favorites	お気に入りに追加しました
+Removed from favorites	お気に入りから削除しました
+Approximate route (local offline map)	概算ルート（ローカル地図・オフライン）
+Saved route (offline)	保存済みルート（オフライン）
+Recalculate route	ルートを再計算
+saved route	保存済みルート
+offline · approximate	オフライン · 概算
+approximate	概算
+Internet is required for long routes or without a local map	長距離ルートやローカル地図がない場合はインターネットが必要です
+Local map	ローカル地図
+Town	町
+Neighborhood	地区
+Street	通り
+Gas station	ガソリンスタンド
+Hospital	病院
+Clinic	クリニック
+Pharmacy	薬局
+Restaurant	レストラン
+Cafe	カフェ
+Supermarket	スーパーマーケット
+Hotel	ホテル
+Airport	空港
+Station	駅
+Place	場所
+with traffic	交通情報込み
+Live traffic enabled	リアルタイム交通情報オン
+Live traffic	リアルタイム交通情報
+Shows road congestion on the map and avoids jams (uses free TomTom key)	地図に渋滞を表示し、渋滞を回避します（TomTomの無料キーを使用）
+Free TomTom key	TomTom無料キー
+For live traffic layers and traffic-aware routes (free sign-up at developer.tomtom.com)	交通情報レイヤーと交通情報を考慮したルート用（developer.tomtom.comで無料登録）
+Free TomTom API key	TomTom無料APIキー
+Custom traffic layer (advanced)	カスタム交通情報レイヤー（詳細）
+Transparent traffic tile URL with {z}/{x}/{y}	{z}/{x}/{y} を使う透明な交通情報タイルURL
+Traffic layer URL {z}/{x}/{y} (empty = automatic)	交通情報レイヤーURL {z}/{x}/{y}（空欄 = 自動）
+OSRM routing server (advanced)	OSRMルートサーバー（詳細）
+Custom OSRM-compatible URL (empty = automatic)	OSRM互換のカスタムURL（空欄 = 自動）
+OSRM server URL (empty = automatic)	OSRMサーバーURL（空欄 = 自動）
+TLS compatibility for routing	ルート検索のTLS互換性
+For older head units where HTTPS routing or search fails	ルート検索や検索のHTTPSが失敗する古い車載機向け
+Showing arrival time	到着時刻を表示中
+Showing remaining time	残り時間を表示中
+Speed camera	速度取締りカメラ
+Navigate Home	自宅へ
+Navigate Work	職場へ
+Set up “{}” first in Navigation	先にナビで「{}」を設定してください
+STOPS	経由地
++ Add stop along route	+ 経由地を追加
+Stop mode active: pick a stop	経由地モード：経由地を選択してください
+Search stop along route	経由地を検索
+Add stop along route	ルート上に経由地を追加
+Choose final destination	最終目的地を選択
+Add as stop	経由地として追加
+Stop added	経由地を追加しました
+Pick a stop	経由地を選択
+Choose route	ルートを選択
+Route	ルート
+Fastest	最速
+incident	交通障害
+incidents	交通障害
+incident on route	ルート上の交通障害
+incidents on route	ルート上の交通障害
+Route incidents	ルート上の交通障害
+Show remaining time	残り時間を表示
+Show arrival time	到着時刻を表示
+Avoid tolls	有料道路を回避
+Try to avoid toll roads when routing	ルート計算時に有料道路の回避を試みます
+Avoid highways	高速道路を回避
+Try to avoid motorways or freeways	高速道路や自動車専用道路の回避を試みます
+Alternative routes	代替ルート
+Show 2 or 3 route options before starting	開始前にルート候補を2〜3件表示します
+Show estimated arrival clock time instead of remaining duration	残り時間の代わりに到着予定時刻を表示します
+Check closures or accidents once when routing (TomTom)	ルート計算時に通行止めや事故を1回だけ確認します（TomTom）
+Speed limit & alert	制限速度と警告
+Show speed limit sign on the map and alert when exceeding it	地図に制限速度標識を表示し、超過時に警告します
+Overspeed threshold	速度超過の許容値
+Speeding alert sound	制限速度超過時の警告音
+Play a beep when exceeding the threshold	許容値を超えると警告音を鳴らします
+Offline speed camera alerts	オフライン速度取締りカメラ警告
+Alert when approaching speed cameras in the local .map file	ローカル地図（.map）の速度取締りカメラに近づくと警告します
+Road closed	通行止め
+Lane closed	車線閉鎖
+Accident	事故
+Roadworks	道路工事
+Stopped traffic	渋滞・停止中
+Road incident	道路上の交通障害
+Speed camera ahead	前方に速度取締りカメラ
+Personalization	カスタマイズ
+Change the look of the home screen with one tap. You can still fine-tune every detail in the other sections.	ワンタップでホーム画面の見た目を変更できます。各詳細は他のセクションで引き続き調整できます。
+Free themes	無料テーマ
+Premium themes	プレミアムテーマ
+Coming soon	近日公開
+In use	使用中
+Theme applied:	適用したテーマ：
+Classic	クラシック
+Music on the left	左に音楽
+Wide map	ワイド地図
+Minimal	ミニマル
+Vehicle on the left, map in the middle and music on the right	左に車両、中央に地図、右に音楽
+Map on top; below, vehicle on the left and music on the right	上に地図、下の左に車両、右に音楽
+Music on the left, map in the middle and vehicle on the right	左に音楽、中央に地図、右に車両
+Map on top; below, music on the left and vehicle on the right	上に地図、下の左に音楽、右に車両
+No vehicle card: wider map, speedometer bottom left and music on the right	車両カードなし：地図を広くし、左下にスピードメーター、右に音楽
+No vehicle card: taller map with the speedometer bottom left and full-width music	車両カードなし：地図を高くし、左下にスピードメーター、音楽は全幅
+Music on the left, speedometer bottom right, connection panel folded and compact bar	左に音楽、右下にスピードメーター、接続パネルは折りたたみ、コンパクトバー
+Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar	ほぼ全画面の地図：右下にスピードメーター、接続パネルは折りたたみ、音楽は全幅、コンパクトバー
+Each theme adapts on its own to the screen orientation.	各テーマは画面の向きに自動で適応します。
+Premium theme	プレミアムテーマ
+Aurora in use	Aurora使用中
+The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.	テーマがホーム画面を構成します。ここにあるカード、バー、スピードメーターは、カスタマイズでテーマを解除すると再び使われます。
+Premium theme removed	プレミアムテーマを解除しました
+Premium	プレミアム
+Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.	ぼかした色のアーチと粒子感のある背景、半透明カード、大きな時刻表示と上部の音楽・車両・天気、全幅の地図、ピル型バー。「地図のみ」ボタンで地図が大きくなります。
+Follows the light or dark mode from Appearance.	外観のライト／ダークモードに従います。
+Remove the premium theme	プレミアムテーマを解除
+Apply	適用
+Test version: can be applied without a code.	テスト版：コードなしで適用できます。
+Cobalt	コバルト
+Night blue in three columns: the map fades into the player with a round cover, and your vehicle shows the speedometer on top, its photo in the middle and maintenance below. The temperature sits above the map.	夜の青の3列レイアウト：地図は丸いアルバムアートのプレーヤーへ溶け込み、車両は上にスピードメーター、中央に写真、下にメンテナンスを表示します。気温は地図の上に表示されます。
+Free	無料
+Screen brightness	画面の明るさ
+Sunrise and sunset: calculated with GPS, no internet. Brightness: for screens that dim when you turn on the lights	日の出・日没：GPSで計算し、インターネットは不要です。明るさ：ライト点灯時に暗くなる画面向けです
+Current brightness	現在の明るさ
+Turn the car lights on and off to see how much it changes	車のライトをオン／オフして変化量を確認してください
+Dark when brightness is below	次の明るさ未満でダークモード
+Pick a level between your daytime and nighttime brightness	昼間と夜間の明るさの間のレベルを選んでください
+This screen doesn't report its brightness	この画面では明るさを取得できません
+Gulf countries	湾岸諸国
+Northern Ireland	北アイルランド
+Canary Islands	カナリア諸島
+Time in Crux: {}	Cruxの時刻：{}
+Last time from Bluetooth: {}	Bluetoothからの最終時刻：{}
+Charcoal background (pearl in light mode) with a diagonal beam of light. On the left, the speedometer and a top-down car that turns its headlights on at night; in the center, the map blended into the background; on the right, the hourly weather and your upcoming maintenance, with the player and the app bar below.	チャコール（ライトではパール）の背景に斜めの光の筋。左にスピードメーターと、夜にヘッドライトが点く上から見た車。中央に背景へ溶け込んだ地図。右に時間ごとの天気と今後のメンテナンス、その下にプレーヤーとアプリバー。
+Car color	車の色
+The car in the Faro theme, seen from above. You can also change it by long-pressing the car.	Faroテーマの車を上から見たものです。車を長押ししても変更できます。
+Map intensity	地図の表示強度
+How visible the map is over the background. Auto makes it stronger on the simple screens of car radios and softer on high-end screens. Turn it up if it's hard to see in the sun.	背景に対する地図の見えやすさです。自動では、車載機の簡易な画面では強く、高級な画面では柔らかくします。日光で見にくい場合は上げてください。
+Black	黒
+No maintenance scheduled	予定されたメンテナンスはありません
+Tap to add one	タップして追加
+Navigate	ナビ開始
+Music playing	再生中の音楽
+Tap to see the song	タップして曲を表示
+See the song from your apps	アプリの曲を表示
+To show the song, artist and cover from Spotify, YouTube Music and other apps, Crux needs “Notification access”. It only uses it to read what's playing: nothing is stored or sent.	Spotify、YouTube Music、その他のアプリの曲、アーティスト、アルバムアートを表示するには、Cruxに「通知へのアクセス」が必要です。再生中の内容を読むためだけに使い、保存も送信もしません。
+Don't show again	今後表示しない
+Spotify, YouTube Music and other apps on the screen (notification access)	画面上のSpotify、YouTube Music、その他のアプリ（通知へのアクセス）
+Delay before switching to dark	ダークへの切替待ち時間
+How long the change (lights on, low brightness…) must last before going dark	変化（ライト点灯、明るさの低下…）が続いてからダークになるまでの時間です。
+Delay before switching to light	ライトへの切替待ち時間
+Useful if, when you turn off the car at night, the lights go off and the screen suddenly turns light	夜に車を止めてライトが消え、画面が急にライトになる場合に便利です
+No delay	待ち時間なし
+Head unit brand	車載機ブランド
+Generic	汎用
+Detected:	検出：
+No brand with its own features was detected	専用機能を持つブランドは検出されませんでした
+Car data	車両データ
+Current reading	現在の読み取り値
+com.syu.ms service:	com.syu.msサービス：
+no CAN box	CANボックスなし
+Waiting for data	データ待機中
+Car lights	車のライト
+No data	データなし
+not connected	未接続
+connecting	接続中
+connected	接続済み
+disconnected	切断済み
+com.syu.ms not found	com.syu.msが見つかりません
+com.syu.ms didn't respond	com.syu.msが応答しませんでした
+com.syu.ms restarted	com.syu.msが再起動しました
+Theme by the lights, battery and outside temperature	ライト、バッテリー、外気温に応じたテーマ
+FYT head units (com.syu.ms)	FYT車載機（com.syu.ms）
+lights detected	ライトを検出
+Auto: by schedule. System: follows the car's lights (FYT head unit)	自動：スケジュールに従います。システム：車のライトに従います（FYT車載機）
+Delay theme changes	テーマ切替の待ち時間
+Avoids sudden changes, e.g. when turning off the car at night	夜に車を止めたときなど、急な変化を防ぎます
+To follow them, choose Appearance → Theme → Mode → System	連動させるには、外観 → テーマ → モード → システムを選んでください
+Choose which car data appears at the top, next to Wi-Fi	Wi-Fiの横、上部に表示する車両データを選んでください
+Battery voltage	バッテリー電圧
+Measured by the head unit; doesn't need the CAN box	車載機で測定します。CANボックスは不要です
+Outside temperature	外気温
+From the car's sensor; needs the CAN box	車のセンサーから取得します。CANボックスが必要です
+FYT screen detected: choose it in Your vehicle → Head unit	FYT画面を検出：車両 → 車載機で選択してください
+this screen doesn't report the lights	この画面ではライトの状態を取得できません
+Vehicle	車両
+Vehicle monitor	車両モニター
+Battery	バッテリー
+Engine load	エンジン負荷
+Throttle	スロットル
+Intake air	吸気
+Short fuel trim	短期燃料補正
+Long fuel trim	長期燃料補正
+Air flow	空気流量
+Manifold pressure	吸気マニホールド圧力
+Engine fuel rate	燃料消費率
+Fuel rate	時間あたりの燃料消費量
+Engine oil	エンジンオイル
+Data panel	データパネル
+Panel data	パネルのデータ
+Engine data	エンジンデータ
+Engine displacement	エンジン排気量
+Engine displacement (liters)	エンジン排気量（リットル）
+Protocol	プロトコル
+CAN 11-bit · 500 kbps	CAN 11ビット · 500 kbps
+CAN 29-bit · 500 kbps	CAN 29ビット · 500 kbps
+CAN 11-bit · 250 kbps	CAN 11ビット · 250 kbps
+CAN 29-bit · 250 kbps	CAN 29ビット · 250 kbps
+Enter a number between 0.5 and 8	0.5〜8の数値を入力してください
+Maximum 6 values	最大6項目
+Up to 6 scanner values, for example RPM, speed, coolant and fuel consumption	スキャナーのデータを最大6項目まで。例：RPM、速度、冷却水、燃費
+Connecting to the scanner…	スキャナーに接続中…
+Connected	接続済み
+Waiting for the car (ignition off?)	車両を待機中（イグニッションオフ？）
+Scanner connected. Watching the engine.	スキャナー接続済み。エンジンを監視中です。
+Lost connection to the scanner.	スキャナーとの接続が切れました。
+Codes cleared.	故障コードを消去しました。
+The car didn't accept clearing the codes.	車両が故障コードの消去を受け付けませんでした。
+The scanner can't talk to the car. Is the ignition on?	スキャナーが車両と通信できません。イグニッションはオンですか？
+The scanner isn't responding	スキャナーが応答しません
+The scanner closed the connection	スキャナーが接続を閉じました
+Bluetooth is off	Bluetoothがオフです
+This device has no Bluetooth	この車載機にはBluetoothがありません
+Couldn't connect	接続できませんでした
+Engine overheating: {}	エンジン過熱：{}
+Coolant high: {}	冷却水温が高い：{}
+Coolant rising fast: {}	冷却水温が急上昇中：{}
+Voltage high: {}	電圧が高い：{}
+Voltage low: {}	電圧低下: {}
+RPM very high: {}	RPMが高すぎます: {}
+Engine working very hard: {}	エンジン高負荷: {}
+Intake air very hot: {}	吸気温度が高すぎます: {}
+Low fuel: {}	燃料残量低下: {}
+Lean mixture ({}): {}	混合気が薄い ({}): {}
+Rich mixture ({}): {}	混合気が濃い ({}): {}
+Engine oil very hot: {}	エンジンオイル温度が高すぎます: {}
+Trouble code {}	故障コード {}
+Pending code {}	保留中コード {}
+check the details on the screen	画面で詳細を確認してください
+Stop somewhere safe and turn off the engine. Don't open the radiator cap while hot. Let it cool, then check the coolant level, the radiator fan and the belt.	安全な場所に停車し、エンジンを止めてください。熱いうちにラジエーターキャップを開けないでください。冷えるまで待ち、冷却水の量、電動ファン、ベルトを確認してください。
+Ease off: use a lower gear, turn off the A/C and, if it keeps rising, set the heater to maximum and find a place to stop.	負荷を下げてください。低いギアを使い、エアコンを切り、それでも上がり続ける場合はヒーターを最大にして、停車できる場所を探してください。
+Ease off: use a lower gear, turn off the A/C and check that the radiator fan turns on.	負荷を下げてください。低いギアを使い、エアコンを切り、電動ファンが作動するか確認してください。
+The alternator is overcharging and may damage the battery. Have it checked soon.	オルタネーターが過充電しており、バッテリーを損傷するおそれがあります。早めに点検してください。
+The alternator isn't charging properly: turn off what you don't need (A/C, extra lights) and get to a garage before the battery runs flat. Check the belt.	オルタネーターが十分に充電できていません。不要なもの（エアコン、追加ライト）を切り、バッテリーが上がる前に整備工場へ行ってください。ベルトも確認してください。
+Slow down or use a higher gear. On descents, engine-brake without entering the red zone.	速度を落とすか、高いギアを使ってください。下り坂ではレッドゾーンに入らないようエンジンブレーキを使ってください。
+The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.	エンジンが高負荷の状態が続いています。長い上り坂では低いギアを使い、エンジンとトランスミッションを休ませてください。
+The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.	エンジンに入る空気が熱すぎるため、出力が低下します。停車中なら、空気が流れるよう少し走行してください。
+Refuel at the next station. In the mountains there may be none further on.	次の給油所で給油してください。山間部ではこの先にない場合があります。
+The engine is getting less fuel than it needs: it could be a vacuum leak, the fuel filter or the MAF sensor. It may lose power on climbs.	エンジンへの燃料が不足しています。真空漏れ、燃料フィルター、MAFセンサーが原因の可能性があります。上り坂で力が落ちる場合があります。
+The engine is getting more fuel than it needs: check the air filter, the MAF sensor or a leaking injector.	エンジンへの燃料が多すぎます。エアフィルター、MAFセンサー、漏れているインジェクターを確認してください。
+Ease off and check the oil level when you can stop.	負荷を下げ、停車できるようになったらオイル量を確認してください。
+code	コード
+codes	コード
+Body (airbag, seat belts, lights, locks…)	ボディ（エアバッグ、シートベルト、ライト、ドアロック…）
+Chassis (ABS brakes, steering, suspension, 4x4)	シャシー（ABSブレーキ、ステアリング、サスペンション、4x4）
+Communication between the car's computers	車両コンピューター間の通信
+Engine: air and fuel mixture	エンジン：空気と燃料の混合
+Engine: ignition and misfires	エンジン：点火と失火
+Emission control	排出ガス制御
+Speed, idle and auxiliary inputs	速度、アイドリング、補助入力
+Engine computer and its outputs	エンジンコンピューターとその出力
+Transmission	トランスミッション
+Engine or transmission (hybrid or other)	エンジンまたはトランスミッション（ハイブリッド等）
+manufacturer-specific code	メーカー固有コード
+The API key isn't valid	APIキーが無効です
+The AI is busy or out of credit. Try again later.	AIが混み合っているか、残高がありません。後でもう一度お試しください。
+The AI declined to answer	AIが回答を拒否しました
+The AI returned an empty answer	AIの回答が空でした
+Check engine	エンジン警告灯
+Connect	接続
+Simulated car	シミュレーション車両
+Live	ライブ
+Connect your OBD-II scanner	OBD-IIスキャナーを接続
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. If it's Bluetooth, pair it first in the head unit's Bluetooth settings (PIN 1234 or 0000).\n3. Tap ⚙ to choose it, then Connect.\n\nCrux watches temperature, voltage, fuel mixture and trouble codes, and warns you by voice even while you use another app.	1. ELM327スキャナーをOBDコネクター（ステアリング下）に差し込み、イグニッションをオンにしてください。\n2. Bluetoothの場合は、先に車載機のBluetooth設定でペアリングしてください（キー 1234 または 0000）。\n3. ⚙をタップして選択し、「接続」をタップしてください。\n\nCruxは温度、電圧、混合気、故障コードを監視し、他のアプリ使用中でも音声でお知らせします。
+Choose scanner	スキャナーを選択
+Try with a simulated car	シミュレーション車両で試す
+Alerts	警告
+All normal for now.	現在、すべて正常です。
+Monitor not running.	モニターは動作していません。
+Trouble codes	故障コード
+The car has no stored codes.	車両に保存されたコードはありません。
+Checked on connect and every 30 seconds.	接続時と30秒ごとに確認します。
+Pending	保留中
+Serious	重大
+Minor	軽微
+Check	確認
+Tap to see what to do	タップして対処法を表示
+Clear codes	コードを消去
+What to do	対処法
+AI explanation	AIによる説明
+This code isn't in the offline table: it's usually a manufacturer-specific code. The AI can explain it.	このコードはオフライン表にありません。通常はメーカー固有コードです。AIが説明できます。
+Note: airbag, ABS and body codes usually can't be read with generic OBD-II; if it shows here, the car reports it to the engine computer.	注意：エアバッグ、ABS、ボディのコードは通常、汎用OBD-IIでは読み取れません。ここに表示される場合は、車両がエンジンコンピューターに報告しているためです。
+Ask the AI again	AIにもう一度質問
+Explain with AI	AIで説明
+To have an AI explain the codes, add your API key (Claude, Groq, Gemini or another) in ⚙ → Artificial intelligence. Explanations are saved on the device and then work offline.	AIにコードを説明させるには、⚙ → 人工知能 にAPIキー（Claude、Groq、Geminiなど）を入力してください。説明は車載機に保存され、その後はオフラインで使えます。
+Asking the AI…	AIに質問中…
+Couldn't reach the AI	AIに接続できませんでした
+Turn off the engine and leave only the ignition on to clear the codes.	コードを消去するには、エンジンを止め、イグニッションだけをオンにしてください。
+Clear the trouble codes?	故障コードを消去しますか？
+The check-engine light turns off and the data the garage uses for diagnosis is erased. If the fault persists, the code will come back. Write the codes down first.	エンジン警告灯が消え、整備工場が診断に使うデータも消去されます。故障が続いていればコードは再び表示されます。事前にコードを控えてください。
+Scanner	スキャナー
+My vehicle (for the AI)	自分の車両（AI用）
+Artificial intelligence	人工知能
+Not set up	未設定
+Voice alerts	音声通知
+Yes	はい
+Start the monitor when Crux starts	Crux起動時にモニターをオンにする
+Connection log	接続ログ
+Vehicle settings	車両設定
+Your vehicle: make, model, year, engine and transmission	車両：メーカー、モデル、年式、エンジン、トランスミッション
+E.g.: Kia Sorento 2010 2.4 petrol 4x4 automatic	例：Kia Sorento 2010 2.4 ガソリン 4x4 オートマ
+Wi-Fi scanner (enter IP and port)	Wi-Fiスキャナー（IPとポートを入力）
+Simulated car (for testing)	シミュレーション車両（テスト用）
+No paired Bluetooth scanners: pair it in the head unit's settings	ペアリング済みのBluetoothスキャナーがありません。車載機の設定でペアリングしてください
+Choose your scanner	スキャナーを選択してください
+Wi-Fi scanner IP and port	Wi-FiスキャナーのIPとポート
+Enter IP:port, for example 192.168.0.10:35000	IP:ポートを入力してください（例：192.168.0.10:35000）
+Provider	プロバイダー
+Model	モデル
+API address	APIアドレス
+Delete the API key	APIキーを削除
+The AI only receives the code, the vehicle you entered and the engine data; never your location. Each request is billed by your provider to your API key.	AIが受け取るのはコード、入力した車両、エンジンデータのみで、位置情報は決して送信されません。各リクエストはAPIキーを通じてプロバイダーから課金されます。
+Warning above	上回ったら警告
+alert above	上回ったらアラート
+Warning below	下回ったら警告
+alert below	下回ったらアラート
+Warning above ±	±を超えたら警告
+alert above ±	±を超えたらアラート
+With the engine running it should be 13.5 to 14.8 V. With the engine off, 12.4 to 12.8 V is normal.	エンジン作動中は13.5〜14.8 Vが正常です。エンジン停止時は12.4〜12.8 Vが正常です。
+Normal when running: 85 to 98 °C. It also warns if it rises more than 4 °C per minute above 95 °C.	作動中の正常範囲：85〜98 °C。95 °Cを超えて1分に4 °Cより速く上昇した場合も警告します。
+How much the computer corrects the mixture. Positive = short of fuel (air leak); negative = too much fuel.	コンピューターが混合気をどれだけ補正しているかです。プラス＝燃料不足（空気漏れ）、マイナス＝燃料過多です。
+Information only: this value doesn't trigger alerts.	参考情報のみです。この値では警告は発生しません。
+Other OpenAI-compatible	その他（OpenAI互換）
+choose…	選択…
+Test the AI	AIをテスト
+Enter the API key first	先にAPIキーを入力してください
+Fetching the provider's models…	プロバイダーのモデルを取得中…
+recommended	おすすめ
+Type another…	その他を入力…
+Asking about sample code P0711…	サンプルコードP0711について質問中…
+The AI works · sample P0711	AIは動作しています · サンプルP0711
+Back	戻る
+Choose the AI model in the settings	設定でAIモデルを選択してください
+Enter the API address in the settings	設定でAPIアドレスを入力してください
+Scanning	スキャン中
+Scan finished.	スキャンが完了しました。
+The scan was interrupted	スキャンが中断されました
+Scan everything the car provides	車両が提供するすべてをスキャン
+Connect the scanner with the ignition on (ideally with the engine running) and try again.	イグニッションをオンにしてスキャナーを接続し（エンジン作動中が最適です）、もう一度お試しください。
+Asks the car for every standard value and for the manufacturer's own engine and transmission data. Takes up to 2 minutes and alerts pause meanwhile, so do it while stopped. It only reads; it changes nothing in the car.	車両に標準データすべてと、メーカー固有のエンジン／トランスミッションデータを問い合わせます。最大2分ほどかかり、その間警告は一時停止するため、停車中に行ってください。読み取りのみで、車両には何も変更しません。
+Scan	スキャン
+What your car provides	車両が提供するデータ
+Fuel consumption	燃費
+calculated	計算値
+Dashboard	ダッシュボード
+All data	すべてのデータ
+Live data	ライブデータ
+Emission monitors	排出ガスモニター
+✓ ready · ✗ test not finished yet (normal after clearing codes or disconnecting the battery).	✓ 完了 · ✗ テスト未完了（コード消去後やバッテリー切断後は正常です）。
+Misfire	失火
+Fuel system	燃料システム
+Components	コンポーネント
+Catalyst	触媒
+Heated catalyst	加熱触媒
+Fuel vapor (EVAP)	燃料蒸発ガス（EVAP）
+Secondary air	二次空気
+Oxygen sensors	酸素センサー
+Oxygen sensor heater	酸素センサーヒーター
+Exhaust gas recirculation (EGR)	排気ガス再循環（EGR）
+Ask the AI	AIに質問
+Adjust this alert	この警告を調整
+Alerts to watch	監視する警告
+Fast coolant rise	冷却水温の急上昇
+New trouble codes (voice alert)	新しい故障コード（音声通知）
+warning	警告
+alert	アラート
+low	低い
+Watch	監視
+Factory values	初期値
+Enter a number	数値を入力してください
+Engine data when the fault was recorded	故障記録時のエンジンデータ
+Search for nearby Bluetooth scanners	近くのBluetoothスキャナーを検索
+Paired	ペアリング済み
+paired	ペアリング済み
+Couldn't pair. Try PIN 1234 or 0000.	ペアリングできませんでした。キー1234または0000をお試しください。
+Without location permission Android won't allow searching for Bluetooth devices	位置情報の権限がないと、AndroidではBluetooth機器を検索できません
+No devices found. Is the scanner plugged in and the ignition on?	機器が見つかりませんでした。スキャナーは接続され、イグニッションはオンですか？
+Searching… (plug in the scanner and turn the ignition on)	検索中…（スキャナーを接続し、イグニッションをオンにしてください）
+Pairing… if asked for a PIN, enter 1234 or 0000	ペアリング中…キーを求められたら1234または0000を入力してください
+Pair it in the head unit's Bluetooth settings	車載機のBluetooth設定でペアリングしてください
+Scanners are usually called OBDII, OBD2, V-LINK or Vgate.	スキャナーは通常、OBDII、OBD2、V-LINK、Vgateといった名前です。
+Search again	再検索
+Live charts	ライブグラフ
+Slide your finger over a chart to see the value at each moment. Tap the items above to compare up to 3.	グラフ上を指でなぞると各時点の値が見られます。上のデータをタップすると最大3つまで比較できます。
+min	最小
+max	最大
+avg	平均
+now	現在
+ago	前
+Waiting for data…	データ待ち…
+Monitor off · tap to connect	モニターオフ · タップして接続
+monitor off	モニターオフ
+VEHICLE	車両
+What each card shows	各カードの表示内容
+Music, the vehicle monitor (temperature, voltage, RPM and alerts) or a live chart	音楽、車両モニター（温度、電圧、RPM、警告）、またはライブグラフ
+Live chart	ライブグラフ
+Player card chart	プレーヤーカードのグラフ
+Scanner value to chart (last 5 minutes)	グラフ表示するスキャナーデータ（直近5分）
+Center card	中央カード
+The map, the vehicle monitor or a live chart. Without the map, Android Auto and CarPlay open from the button bar	地図、車両モニター、またはライブグラフ。地図がない場合、Android AutoとCarPlayはボタンバーから開きます
+Center card chart	中央カードのグラフ
+Speed (GPS)	速度（GPS）
+Speed box	速度表示枠
+GPS speed or, in large type, another scanner value (for example coolant temperature)	GPS速度、または別のスキャナーデータ（例：冷却水温）を大きく表示
+This card	このカード
+Change this card…	このカードを変更…
+Which value to chart?	どのデータをグラフ表示しますか？
+Monitor off	モニターオフ
+Change what it shows…	表示内容を変更…
+◀  Move left	◀  左へ移動
+Move right  ▶	右へ移動  ▶
+Card width…	カードの幅…
+Card width	カードの幅
+Back to the default order and size	既定の順序とサイズに戻す
+It's already on the left	すでに左端です
+It's already on the right	すでに右端です
+Wide	広い
+Extra wide	とても広い
+✋  Adjust by touch (move and resize)	✋  指で調整（移動とサイズ変更）
+Drag the handle between two cards to resize · drag a card to move it	2枚のカード間のハンドルをドラッグして幅を変更 · カードをドラッグして移動
+limit	上限
+adjusts itself	自動調整
+width	幅
+TRIP	トリップ
+ALTITUDE	標高
+APPS	アプリ
+grade —	勾配 —
+normal	通常
+Long-press to reset the trip or change the widgets	長押しでトリップをリセット、またはウィジェットを変更
+Remove this shortcut	このショートカットを削除
+Shortcut {}	ショートカット {}
+Altitude, grade and heading	標高、勾配、方位
+Trip (km, time, consumption)	トリップ（km、時間、燃費）
+Vehicle value…	車両データ…
+Shortcuts (3 apps)	ショートカット（3アプリ）
+Vehicle value	車両データ
+Widget	ウィジェット
+Reset trip	トリップをリセット
+Remove the strip	バーを削除
+Widget strip	ウィジェットバー
+Which value to show?	どのデータを表示しますか？
+Trip reset	トリップをリセットしました
+Remove the widget strip below	下部のウィジェットバーを削除
+Widget strip below (altitude, trip, apps…)	下部のウィジェットバー（標高、トリップ、アプリ…）
+Drag the handles to resize · drag a card to move it · tap a widget to change it	ハンドルをドラッグしてサイズ変更 · カードをドラッグして移動 · ウィジェットをタップして変更
+Add widget strip	ウィジェットバーを追加
+Add a widget	ウィジェットを追加
+Adjust sizes by touch	指でサイズを調整
+Remove this widget	このウィジェットを削除
+Shortcuts (apps)	ショートカット（アプリ）
+MUSIC	音楽
+Music (song and controls)	音楽（曲と操作）
+Drag the handles to resize · drag a card to move it · tap a widget to change it · ✕ hides a card	ハンドルをドラッグしてサイズ変更 · カードをドラッグして移動 · ウィジェットをタップして変更 · ✕でカードを非表示
+Hide the vehicle card	車両カードを非表示
+Hide the music card	音楽カードを非表示
+Show the vehicle card	車両カードを表示
+Show the music card	音楽カードを表示
+Ignition timing	点火時期進角
+O2 sensor bank 1	O2センサー バンク1
+O2 sensor bank 1 sensor 2	O2センサー バンク1 センサー2
+Run time	作動時間
+Distance with check engine light	エンジン警告灯点灯後の走行距離
+Commanded EGR	EGR指令値
+Warm-ups since codes cleared	コード消去後の暖機回数
+Distance since codes cleared	コード消去後の走行距離
+Barometric pressure	大気圧
+Catalyst bank 1	触媒 バンク1
+Catalyst bank 1 sensor 2	触媒 バンク1 センサー2
+Absolute load	絶対負荷
+Commanded equivalence ratio	指令当量比
+Relative throttle	相対スロットル開度
+Throttle B	スロットルB
+Pedal D	ペダルD
+Pedal E	ペダルE
+Commanded throttle	指令スロットル開度
+Time with check engine light	エンジン警告灯の点灯時間
+Time since codes cleared	コード消去後の時間
+O2 trim bank 1	O2トリム バンク1
+O2 trim bank 1 sensor 2	O2トリム バンク1 センサー2
+API key	API key
+Send the VIN to the AI	VINをAIに送信
+The AI receives only the code, the vehicle you typed and the engine data; never your location. The VIN is sent only if you enable it here. Each query is charged by your provider with your API key.	AIに送られるのは、コードと入力した車両情報、エンジンデータのみで、位置情報は送られません。VINはここでオンにした場合のみ送信されます。各問い合わせは、API keyの提供元から請求されます。
+RPM	RPM
+OBD-II scanner	OBD-IIスキャナー
+Turn on the engine monitor in “OBD-II scanner”	「OBD-IIスキャナー」でエンジンモニターをオンにしてください
+Connecting…	接続中…
+Engine monitor	エンジンモニター
+It's off: turn it on to connect the scanner	オフです：スキャナーを接続するにはオンにしてください
+Status	状態
+Open the vehicle panel	車両パネルを開く
+Gauges, alerts and codes on top of your theme	使用中のテーマの上にメーター、警告、コードを表示
+Diagnostics	診断
+What Crux watches and when it speaks up	Cruxが監視する項目と、音声で知らせるタイミング
+All normal	すべて正常
+What they mean and what to do; clear them with the engine off	意味と対処法。消去はエンジン停止時に
+Every value your car provides, with charts	車が提供するすべてのデータをグラフで表示
+More	その他
+Optional: explains codes for your specific car	任意：車種に合わせたコードの説明
+Engine, protocol, panel and full scan	エンジン、プロトコル、パネル、フルスキャン
+Paired Bluetooth, Wi-Fi (IP and port) or a simulated car for testing	ペアリング済みBluetooth、Wi-Fi（IPとポート）、またはテスト用のシミュレーション車両
+Pair the scanner without leaving Crux (PIN 1234 or 0000)	Cruxを離れずにスキャナーをペアリング（PIN 1234または0000）
+Reconnect	再接続
+Connect when Crux starts	Crux起動時に接続
+Alerts work even while you're in another app (with a persistent notification)	他のアプリ使用中でも警告が動作します（常駐通知あり）
+How to connect the scanner	スキャナーの接続方法
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000).\n3. Choose it above in “Scanner”.	1. ELM327スキャナーをOBDコネクター（ステアリング下）に差し込み、イグニッションをオンにしてください。\n2. Bluetooth：PIN 1234または0000でペアリングしてください。Wi-Fi：車載機をスキャナーのネットワークに接続し、IPとポートを入力してください（通常は192.168.0.10:35000）。\n3. 上の「スキャナー」で選択してください。
+What the scanner replied (to report a problem)	スキャナーの応答（問題報告用）
+All normal for now	今のところすべて正常
+Alert	警告
+Warning	注意
+Notices	お知らせ
+Speaks even while you're in Waze or playing music	Waze使用中や音楽再生中でも音声で知らせます
+Open the panel on a serious alert	重大な警告でパネルを開く
+For example, the engine very hot or the battery not charging	例：エンジンの過熱やバッテリーが充電されない場合
+More than 4 °C per minute with the engine warm	エンジンが温まった状態で1分あたり4 °C超の上昇
+When each value alerts	各データの警告タイミング
+Codes stored in the car	車に保存されたコード
+The car has no stored codes	車に保存されたコードはありません
+Checked when connecting and every 30 seconds	接続時と30秒ごとに確認します
+Check engine light on	エンジン警告灯点灯
+The engine computer confirmed a fault	エンジンコンピューターが故障を確認しました
+With the engine off and the ignition on. Write the codes down first: it can't be undone	エンジンを止め、イグニッションをオンにした状態で。先にコードを記録してください。元に戻せません
+Connect the scanner to see the data	データを表示するにはスキャナーを接続してください
+Charts	グラフ
+Up to 3 values at a time, from 1 to 30 minutes	同時に最大3項目、1〜30分間
+Your own: each request is billed by your provider	自分のもの：各問い合わせは提供元から請求されます
+Privacy	プライバシー
+What is sent	送信される内容
+Only the code, the vehicle you enter and the engine data at that moment; never your location. Answers are saved on the head unit	コードと入力した車両情報、その時点のエンジンデータのみで、位置情報は送られません。回答は車載機に保存されます
+Your vehicle (for the AI)	車両情報（AI用）
+Make, model, year, engine and transmission	メーカー、モデル、年式、エンジン、トランスミッション
+Uniquely identifies your car. Off by default	車を一意に特定します。既定ではオフ
+Test	テスト
+Asks about a sample code	サンプルコードについて質問します
+Engine	エンジン
+To calculate fuel consumption on engines without a MAF sensor	MAFセンサーのないエンジンで燃料消費量を計算するため
+Automatic almost always; force one if the scanner doesn't detect it	通常は自動。スキャナーが検出できない場合は指定してください
+Vehicle panel	車両パネル
+Panel side	パネルの位置
+Edge tab	端のタブ
+Tap or swipe the tab to open the panel. Without it, open it with a bar button	タブをタップまたはスワイプしてパネルを開きます。タブがない場合はバーのボタンで開いてください
+Report of every standard value and the manufacturer's own. Read-only	標準データとメーカー固有データのレポート。読み取り専用
+View the last report	最新のレポートを見る
+With an ELM327 scanner over Wi-Fi or Bluetooth: temperature, battery, voice alerts and trouble codes	ELM327スキャナーをWi-FiまたはBluetoothで接続：温度、バッテリー、音声警告、故障コード
+Also with the edge tab or a bar button	端のタブやバーのボタンでも開けます
+Vehicle (OBD-II)	車両（OBD-II）
+Not chosen	未選択
+Alert above	上限で警告
+Alert below	下限で警告
+Alert above ±	±上限で警告
+No	いいえ
+For an AI to explain the codes, enter your API key (Claude, Groq, Gemini or another) in Settings → Your vehicle → OBD-II scanner → Artificial intelligence. Explanations are saved on the device and then work offline.	AIにコードを説明させるには、設定 → 車両 → OBD-IIスキャナー → AI でAPI key（Claude、Groq、Geminiなど）を入力してください。説明は車載機に保存され、その後はオフラインでも使えます。
+The check engine light turns off and the data the garage uses for diagnosis is erased; emission monitors are reset too. It can't be undone and, if the fault persists, the code will come back. Write the codes down first.	エンジン警告灯が消え、整備工場が診断に使うデータが消去されます。排出ガスモニターもリセットされます。元に戻せず、故障が続いていればコードは再び表示されます。先にコードを記録してください。
+E.g.: Kia Picanto 2019 1.2 petrol manual	例：Kia Picanto 2019 1.2 ガソリン MT
+Not set	未設定
+Scanning… progress shows in the scanner status	スキャン中… 進捗はスキャナーの状態に表示されます
+There's no report yet	まだレポートがありません
+No active monitor	アクティブなモニターなし
+No stored codes	保存されたコードなし
+Checked when connecting	接続時に確認します
+See all	すべて見る
+1 active	1件アクティブ
+{} active	{}件アクティブ
+Stopover	経由地
+Intake camshaft more advanced than expected (CVVT phaser).	吸気カムシャフトが想定より進角しています（CVVTバリアブルバルブタイミング）。
+Check the oil level and condition: the phaser works on oil pressure. If the oil is fine, check the OCV solenoid valve.	オイルの量と状態を確認してください。バリアブル機構は油圧で動作します。オイルに問題がなければ、OCVソレノイドバルブを確認してください。
+Intake camshaft more retarded than expected (CVVT phaser).	吸気カムシャフトが想定より遅角しています（CVVTバリアブルバルブタイミング）。
+Check the oil level and condition. If it persists, check the OCV valve and the timing chain.	オイルの量と状態を確認してください。続く場合は、OCVバルブとタイミングチェーンを確認してください。
+Exhaust camshaft more advanced than expected.	排気カムシャフトが想定より進角しています。
+Check the oil level and condition. If it persists, check the exhaust OCV valve.	オイルの量と状態を確認してください。続く場合は、排気側OCVバルブを確認してください。
+Crankshaft and camshaft positions don't match.	クランクシャフトとカムシャフトの位置が一致していません。
+The timing chain may be stretched or have jumped a tooth. Avoid pushing the engine and take it to a shop soon.	タイミングチェーンの伸びやコマ飛びの可能性があります。エンジンに負荷をかけず、早めに整備工場へ持ち込んでください。
+The mass air flow sensor (MAF) reads out of range.	エアフローセンサー（MAF）の値が想定範囲外です。
+Check the air filter and look for loose hoses after the sensor. Clean the MAF with a dedicated cleaner.	エアフィルターと、センサー後方のホースの緩みを確認してください。MAFは専用クリーナーで清掃してください。
+Mass air flow sensor (MAF) signal low.	エアフローセンサー（MAF）の信号が低すぎます。
+Check the MAF connector and wiring.	MAFのコネクターと配線を確認してください。
+Mass air flow sensor (MAF) signal high.	エアフローセンサー（MAF）の信号が高すぎます。
+The manifold pressure sensor (MAP) reads out of range.	インテークマニホールド圧力センサー（MAP）の値が想定範囲外です。
+Check the vacuum hoses and the MAP sensor connector.	負圧ホースとMAPセンサーのコネクターを確認してください。
+The intake air temperature sensor reads out of range.	吸気温度センサーの値が想定範囲外です。
+Check the sensor connector. It rarely leaves you stranded.	センサーのコネクターを確認してください。走行不能になることは通常ありません。
+Intake air temperature sensor signal low.	吸気温度センサーの信号が低すぎます。
+Check the sensor connector and wiring.	センサーのコネクターと配線を確認してください。
+Intake air temperature sensor signal high.	吸気温度センサーの信号が高すぎます。
+The coolant temperature sensor reads out of range.	冷却水温センサーの値が想定範囲外です。
+Don't trust the temperature gauge until it's checked. Make sure the radiator fan turns on.	確認するまで水温計を信頼しないでください。電動ファンが作動するか確認してください。
+Coolant temperature sensor signal low.	冷却水温センサーの信号が低すぎます。
+Without this reading the engine can overheat without warning. Check the coolant level and the sensor connector.	このデータがないと、警告なしにオーバーヒートするおそれがあります。冷却水量とセンサーのコネクターを確認してください。
+Coolant temperature sensor signal high.	冷却水温センサーの信号が高すぎます。
+The throttle position sensor reads out of range.	スロットルポジションセンサーの値が想定範囲外です。
+The engine may go into limp mode (low power). Check the throttle body and its connector.	エンジンが緊急モード（出力低下）に入る場合があります。スロットルボディとそのコネクターを確認してください。
+Throttle position sensor signal low.	スロットルポジションセンサーの信号が低すぎます。
+It may go into limp mode. Check the throttle body connector.	緊急モードに入る場合があります。スロットルボディのコネクターを確認してください。
+Throttle position sensor signal high.	スロットルポジションセンサーの信号が高すぎます。
+The engine takes too long to warm up for fuel control.	混合気制御に必要な温度まで、エンジンの暖機に時間がかかりすぎています。
+Usually a thermostat stuck open or the temperature sensor. Have it checked at a shop.	通常はサーモスタットの開きっぱなし、または温度センサーの不具合です。整備工場で確認してください。
+The coolant doesn't reach thermostat temperature.	冷却水がサーモスタットの温度に達していません。
+Almost always a thermostat stuck open. It uses more fuel and heats the cabin poorly; replace it when you can.	ほぼ確実にサーモスタットが開いたまま固着しています。燃料消費が増え、車内の暖房も効きにくくなります。早めに交換してください。
+Front oxygen sensor circuit fault (bank 1).	フロントO2センサー回路の故障（バンク1）。
+Check the sensor connector. Fuel use will be a bit higher.	センサーのコネクターを確認してください。燃料消費がやや増えます。
+The front oxygen sensor responds slowly.	フロントO2センサーの応答が遅くなっています。
+The sensor is worn out. Replace it when you can.	センサーが劣化しています。早めに交換してください。
+Front oxygen sensor heater fault.	フロントO2センサーのヒーター故障。
+Check the fuse and the sensor connector. You can keep driving.	ヒューズとセンサーのコネクターを確認してください。走行は続けられます。
+Rear oxygen sensor heater fault.	リアO2センサーのヒーター故障。
+Lean mixture: more air is getting in or less fuel is arriving than it should.	混合気が薄い状態です。空気が多すぎるか、燃料が不足しています。
+Look for vacuum leaks (hoses, intake gasket), check the MAF, fuel pressure and filter. It may lose power on long climbs.	負圧漏れ（ホース、吸気ガスケット）を探し、MAF、燃料圧力、フィルターを確認してください。長い上り坂で出力が落ちる場合があります。
+Rich mixture: more fuel is arriving than it should.	混合気が濃い状態です。燃料が多すぎます。
+Check the air filter, the MAF, leaking injectors and the pressure regulator.	エアフィルター、MAF、漏れているインジェクター、圧力レギュレーターを確認してください。
+Engine temperature too high.	エンジン温度が高すぎます。
+Stop in a safe place and turn off the engine. Don't open the radiator cap while hot. Check the coolant, fan and belt.	安全な場所に停車してエンジンを止めてください。熱いうちにラジエーターキャップを開けないでください。冷却水、ファン、ベルトを確認してください。
+Fuel pump relay circuit fault.	燃料ポンプリレー回路の故障。
+The engine may stall without warning. Check the pump relay and fuse.	警告なしにエンジンが止まる場合があります。ポンプのリレーとヒューズを確認してください。
+Cylinder {} injector fault.	{}番シリンダーのインジェクター故障。
+Cylinder {} may misfire. Check the injector connector.	{}番シリンダーが失火する可能性があります。インジェクターのコネクターを確認してください。
+Misfires in several cylinders.	複数シリンダーで失火しています。
+If the engine light is flashing, slow down and don't push the engine: the catalytic converter can be damaged. Check spark plugs, coils, fuel and vacuum leaks.	エンジン警告灯が点滅する場合は減速し、エンジンに負荷をかけないでください。触媒を損傷するおそれがあります。点火プラグ、コイル、燃料、負圧漏れを確認してください。
+Misfire in cylinder {}.	{}番シリンダーで失火しています。
+If the light is flashing, don't push the engine. Swap the cylinder {} coil with another to see if the misfire moves; check the spark plug.	警告灯が点滅する場合は、エンジンに負荷をかけないでください。{}番シリンダーのコイルを別のものと入れ替えて故障が移動するか確認し、点火プラグも点検してください。
+Knock sensor circuit fault.	ノックセンサー回路の故障。
+The engine protects itself by retarding ignition: it will have less power. Use the recommended fuel and check the sensor connector.	エンジンは点火時期を遅らせて保護するため、出力が低下します。推奨燃料を使用し、センサーのコネクターを確認してください。
+Crankshaft position sensor fault.	クランクシャフトポジションセンサーの故障。
+The engine may stall or not restart. Avoid isolated places and check the sensor and its connector.	エンジンが止まったり、再始動できなくなったりする場合があります。人里離れた場所を避け、センサーとそのコネクターを確認してください。
+The crankshaft position sensor reads out of range.	クランクシャフトポジションセンサーの値が想定範囲外です。
+The engine may stall or not restart. Check the sensor and its connector.	エンジンが止まったり、再始動できなくなったりする場合があります。センサーとそのコネクターを確認してください。
+Camshaft position sensor fault.	カムシャフトポジションセンサーの故障。
+It may be hard to start or may stall. Check the sensor and its connector.	始動しにくくなったり、エンジンが止まったりする場合があります。センサーとそのコネクターを確認してください。
+The camshaft sensor reads out of range.	カムシャフトセンサーの値が想定範囲外です。
+Check the sensor, its connector and the timing.	センサー、そのコネクター、バルブタイミングを確認してください。
+Cylinder {} ignition coil circuit fault.	{}番シリンダーのイグニッションコイル回路の故障。
+Cylinder {} may misfire. Check the coil and its connector.	{}番シリンダーが失火する可能性があります。コイルとそのコネクターを確認してください。
+The catalytic converter (bank 1) no longer cleans the exhaust as it should.	触媒（バンク1）が排気ガスを十分に浄化できなくなっています。
+You can keep driving. Before replacing it, rule out misfires, exhaust leaks and oxygen sensors.	走行は続けられます。交換前に、失火、排気漏れ、O2センサーの不具合を除外してください。
+Incorrect flow in the fuel vapor system (EVAP).	燃料蒸発ガスシステム（EVAP）の流量が異常です。
+It doesn't affect how the car drives. Check the purge valve.	走行性能には影響しません。パージバルブを確認してください。
+Small leak in the fuel vapor system (EVAP).	燃料蒸発ガスシステム（EVAP）に小さな漏れがあります。
+Make sure the fuel cap closes properly. It doesn't affect how the car drives.	燃料キャップがしっかり閉まっているか確認してください。走行性能には影響しません。
+Large leak in the fuel vapor system (EVAP).	燃料蒸発ガスシステム（EVAP）に大きな漏れがあります。
+Make sure the fuel cap is on and properly closed.	燃料キャップが付いていて、しっかり閉まっているか確認してください。
+Very small leak in the fuel vapor system (EVAP).	燃料蒸発ガスシステム（EVAP）にごく小さな漏れがあります。
+Check the fuel cap. It doesn't affect how the car drives.	燃料キャップを確認してください。走行性能には影響しません。
+Vehicle speed sensor fault.	車速センサーの故障。
+The automatic transmission may shift badly and the speedometer may fail. Check the sensor and its connector.	ATの変速が悪くなったり、スピードメーターが故障したりする場合があります。センサーとそのコネクターを確認してください。
+Idle control fault.	アイドル制御の故障。
+The engine may idle high or stall at idle. Clean the throttle body.	アイドリング回転数が高くなったり、エンストしたりする場合があります。スロットルボディを清掃してください。
+Idle lower than expected.	アイドリング回転数が想定より低すぎます。
+Clean the throttle body and check for vacuum leaks.	スロットルボディを清掃し、負圧漏れを確認してください。
+Idle higher than expected.	アイドリング回転数が想定より高すぎます。
+Usually a vacuum leak or a dirty throttle body.	通常は負圧漏れか、スロットルボディの汚れが原因です。
+System voltage low.	システム電圧が低すぎます。
+The alternator may not be charging. Check the belt, the battery terminals and the alternator before a long trip.	オルタネーターが充電できていない可能性があります。長距離走行前にベルト、バッテリー端子、オルタネーターを確認してください。
+System voltage high.	システム電圧が高すぎます。
+The alternator regulator may be failing and could damage the battery. Have it checked soon.	オルタネーターのレギュレーターが故障し、バッテリーを損傷するおそれがあります。早めに確認してください。
+Engine computer internal communication fault.	エンジンコンピューター内部の通信故障。
+Check the computer grounds and connectors.	コンピューターのアースとコネクターを確認してください。
+Engine computer memory fault.	エンジンコンピューターのメモリ故障。
+Take it to a shop.	整備工場へ持ち込んでください。
+The automatic transmission logged a fault (read the transmission computer).	ATが故障を記録しました（ATコンピューターの読み取りが必要です）。
+There is another code stored in the transmission computer. If it stays in one gear (limp mode), drive gently to a shop.	ATコンピューターに別のコードが保存されています。1速固定（緊急モード）になった場合は、穏やかに運転して整備工場へ向かってください。
+Gear selector position sensor fault.	シフトレバーポジションセンサーの故障。
+It may not start in P or N or may show the wrong gear. Check the range switch.	PまたはNで始動できなかったり、ギア表示が誤ったりする場合があります。インヒビタースイッチを確認してください。
+Automatic transmission fluid temperature sensor circuit fault.	ATフルード温度センサー回路の故障。
+Shifts may be harsh. Check the transmission fluid level and color and the sensor connector. Avoid towing or long steep climbs that strain the transmission.	変速ショックが大きくなる場合があります。ATフルードの量と色、センサーのコネクターを確認してください。牽引や、ATに負荷のかかる長い上り坂は避けてください。
+The automatic transmission fluid temperature sensor reads out of range.	ATフルード温度センサーの値が想定範囲外です。
+Shifts may be harsh or it may go into limp mode. Check the transmission fluid level and color (dark or a burnt smell is a bad sign) and the sensor connector. On long climbs use a low gear and let the transmission rest.	変速ショックが大きくなったり、緊急モードに入ったりする場合があります。ATフルードの量と色（黒い、または焦げた臭いは悪い兆候です）とセンサーのコネクターを確認してください。長い上り坂では低速ギアを使い、ATを休ませてください。
+Automatic transmission fluid temperature sensor signal low.	ATフルード温度センサーの信号が低すぎます。
+Check the sensor connector and wiring. Shifts may be harsh.	センサーのコネクターと配線を確認してください。変速ショックが大きくなる場合があります。
+Automatic transmission fluid temperature sensor signal high.	ATフルード温度センサーの信号が高すぎます。
+Transmission input speed sensor fault.	AT入力軸回転センサーの故障。
+Shifts may be harsh or it may go into limp mode. Check the sensor and its connector.	変速ショックが大きくなったり、緊急モードに入ったりする場合があります。センサーとそのコネクターを確認してください。
+Transmission output speed sensor fault.	AT出力軸回転センサーの故障。
+Shifts may be harsh and the speedometer may fail. Check the sensor and its connector.	変速ショックが大きくなったり、スピードメーターが故障したりする場合があります。センサーとそのコネクターを確認してください。
+Incorrect gear ratio (the transmission is slipping).	ギア比が正しくありません（ATが滑っています）。
+Check the transmission fluid level right away. Drive gently: pushing it further can damage it.	すぐにATフルードの量を確認してください。穏やかに運転してください。負荷をかけ続けると損傷するおそれがあります。
+Incorrect ratio in 1st gear: the transmission slips in first.	1速のギア比異常：1速でATが滑っています。
+Check the transmission fluid level. Drive gently to a shop.	ATフルードの量を確認してください。穏やかに運転して整備工場へ向かってください。
+Incorrect ratio in 2nd gear: the transmission slips in second.	2速のギア比異常：2速でATが滑っています。
+Incorrect ratio in 3rd gear: the transmission slips in third.	3速のギア比異常：3速でATが滑っています。
+Incorrect ratio in 4th gear: the transmission slips in fourth.	4速のギア比異常：4速でATが滑っています。
+Torque converter clutch circuit fault.	トルクコンバーターロックアップクラッチ回路の故障。
+It will use more fuel and the transmission will run hotter. Check the transmission fluid.	燃料消費が増え、ATの温度が上がりやすくなります。ATフルードを確認してください。
+The torque converter clutch doesn't engage or slips.	トルクコンバーターロックアップクラッチが接続しないか、滑っています。
+The transmission runs hotter: avoid long demanding climbs and check the transmission fluid.	ATの温度が上がりやすくなります。負荷の大きい長い上り坂を避け、ATフルードを確認してください。
+Torque converter clutch electrical fault.	トルクコンバーターロックアップクラッチの電気的故障。
+Check the transmission connector. It will use more fuel.	ATのコネクターを確認してください。燃料消費が増えます。
+Shift solenoid {} fault.	シフトソレノイド{}の故障。
+The transmission may stay in one gear. Drive gently to a shop.	ATが1つのギアに固定される場合があります。穏やかに運転して整備工場へ向かってください。
+The rear oxygen sensor sees a lean mixture after the catalytic converter.	リアO2センサーが触媒後で薄い混合気を検出しています。
+Check for exhaust leaks before the sensor.	センサーより前の排気漏れを確認してください。
+The rear oxygen sensor sees a rich mixture after the catalytic converter.	リアO2センサーが触媒後で濃い混合気を検出しています。
+Check the oxygen sensors and the catalytic converter.	O2センサーと触媒を確認してください。
+Lean mixture at idle.	アイドリング時に混合気が薄い状態です。
+Usually a vacuum leak. Check the hoses and the PCV valve.	通常は負圧漏れが原因です。ホースとPCVバルブを確認してください。
+Rich mixture at idle.	アイドリング時に混合気が濃い状態です。
+Check the injectors and the EVAP purge valve.	インジェクターとEVAPパージバルブを確認してください。
+Scanning: {}	スキャン中：{}
+Standard data (mode 01)…	標準データ（モード01）…
+Vehicle information (mode 09)…	車両情報（モード09）…
+Mode 01 · PID {}	モード01 · PID {}
+Not connected	未接続
+Interrupted	中断されました
+Invalid address: {}	無効なアドレス：{}
+Apps	アプリ
+Scanner guide	スキャナーガイド
+Guide	ガイド
+Unlock	ロック解除
+Test: apply without a code again	テスト：コードなしで再適用
+Test: unlock like the regular version	テスト：通常版と同様にロック解除
+3. We'll send you a code STRD-XXXX-XXXX, usually the same day. Enter it under “I have a code”.	3. STRD-XXXX-XXXX形式のコードを、通常は当日中にお送りします。「コードを持っています」に入力してください。
+The theme stays on this screen. If you change head units or reset it, write to us with the new ID and we'll send you another code at no cost.	テーマはこの画面に紐付きます。車載機を交換したり初期化したりした場合は、新しいIDを添えてご連絡ください。追加費用なしで別のコードをお送りします。
+Unlock {}	{}のロック解除
+I have a code	コードを持っています
+File via USB	USB経由のファイル
+This screen's ID: {}. You only need internet this once.	この画面のID：{}。インターネットが必要なのは今回だけです。
+Enter your code	コードを入力
+The code has 8 letters or numbers after STRD, for example STRD-7KQ2-M9XA.	コードはSTRDの後に8文字の英数字が続きます。例：STRD-7KQ2-M9XA。
+Checking the code…	コードを確認中…
+We couldn't find that code for this screen. Check that it's typed correctly and that the ID you sent is {}.	この画面用のコードが見つかりませんでした。入力内容と、送信したIDが{}であることを確認してください。
+Couldn't unlock	ロック解除できませんでした
+Try again	もう一度試す
+Done!	完了！
+{} is now unlocked on this screen. Thanks for supporting Crux.	この画面で{}のロックが解除されました。Cruxをご支援いただきありがとうございます。
+Apply now	今すぐ適用
+Use the scanner's speed	スキャナーの速度を使う
+With the scanner connected, the home screen shows the car's speed instead of GPS speed: more accurate, no lag	スキャナー接続中は、ホーム画面にGPSではなく車両の速度を表示します。より正確で遅延がありません
+1. Plug the ELM327 scanner into the OBD port (under the steering wheel) and turn the ignition on.\n2. Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the head unit to the scanner's network and enter its IP and port (almost always 192.168.0.10:35000). USB cable: plug it into the screen and accept the permission Android asks for.\n3. Choose it above in “Scanner”.	1. ELM327スキャナーをOBDコネクター（ステアリング下）に接続し、イグニッションをオンにしてください。\n2. Bluetooth：PIN 1234または0000でペアリングしてください。Wi-Fi：車載機をスキャナーのネットワークに接続し、IPとポートを入力してください（通常は192.168.0.10:35000）。USBケーブル：車載機に接続し、Androidが求める権限を許可してください。\n3. 上の「スキャナー」で選択してください。
+USB cable scanner	USBケーブル接続のスキャナー
+ELM327 USB cable (CH340, FTDI, PL2303 or CP2102 chips)	ELM327 USBケーブル（CH340、FTDI、PL2303、CP2102チップ）
+Paired Bluetooth, Wi-Fi (IP and port), USB cable or a simulated car for testing	ペアリング済みBluetooth、Wi-Fi（IPとポート）、USBケーブル、またはテスト用のシミュレーション車両
+I can't see any USB scanner connected. Plug the ELM327 USB cable into the screen (with an OTG adapter if needed), plug it into the OBD port with the ignition on and try again. Cables with a CH340, FTDI, PL2303 or CP2102 chip work.	接続されたUSBスキャナーが見つかりません。ELM327 USBケーブルを車載機に接続し（必要に応じてOTGアダプターを使用）、イグニッションをオンにした状態でOBDコネクターに接続して、もう一度お試しください。CH340、FTDI、PL2303、CP2102チップのケーブルが使えます。
+I can't see the scanner's USB cable: check that it's plugged in	スキャナーのUSBケーブルが見つかりません。接続を確認してください
+Permission to use the USB cable is missing: accept it on the screen	USBケーブル使用の権限がありません。画面で許可してください
+The USB cable doesn't respond like an ELM327 scanner	USBケーブルがELM327スキャナーとして応答しません
+This USB cable doesn't look like a scanner	このUSBケーブルはスキャナーではないようです
+Android didn't allow opening the USB cable	AndroidによりUSBケーブルを開けませんでした
+This device has no USB for accessories	この車載機にはアクセサリー用USBがありません
+Couldn't set up the USB cable	USBケーブルを準備できませんでした
+The USB cable has no data channel	USBケーブルにデータチャンネルがありません
+Another app is using the USB cable	別のアプリがUSBケーブルを使用中です
+The USB cable didn't accept the speed	USBケーブルが通信速度を受け付けませんでした
+The USB cable was disconnected	USBケーブルが切断されました
+Android Auto / CarPlay apps with a notification: {} · media: {}	通知ありのAndroid Auto / CarPlayアプリ：{} · マルチメディア：{}
+▶ with nothing playing opens your music app: {}	▶ 再生中でないときは音楽アプリを開きます：{}
+no (Android Auto / CarPlay connected)	なし（Android Auto / CarPlay接続中）
+Music from any app (Android 5+): {}	任意のアプリの音楽（Android 5+）：{}
+not available on this Android	このAndroidでは対象外
+notification access {} · reader connected {}	通知アクセス {} · リーダー接続 {}
+YES	はい
+NO	いいえ
+Music audio in the system: {}	システムの音楽音声：{}
+Media sessions: {}	メディアセッション：{}
+none (no app publishes what's playing)	なし（再生中の内容を公開しているアプリがありません）
+the reader didn't start	リーダーが起動しませんでした
+no access ({})	アクセスなし（{}）
+HCN screen (sourceinfo service): {}	HCN画面（sourceinfoサービス）：{}
+not applicable (this screen isn't HCN)	対象外（この画面はHCNではありません）
+not tested	未テスト
+connected, polled every 2 s (no events)	接続済み、2 sごとに照会（イベントなし）
+connected, with service events	接続済み、サービスイベントあり
+System Bluetooth (AVRCP): {}	システムのBluetooth（AVRCP）：{}
+no events	イベントなし
+{} events, the last one {} s ago: {}	{}件のイベント、最後は{} s前：{}
+Live traffic: {}	リアルタイム交通情報：{}
+active	有効
+inactive	無効
+unit source: {}	車載機のソース：{}
+last reading: {}	最終読み取り：{}
+events received: {}	受信したイベント：{}
+file tags: {}	ファイルタグ：{}
+{} s, {} s ago	{} s、{} s前
+simulated (test hook)	シミュレーション（テスト用フック）
+read: «{}» — {} · {}/{} s · {}	読み取り：「{}」— {} · {}/{} s · {}
+«{}» — {} · {} · {} s	「{}」— {} · {} · {} s
+playing	再生中
+paused	一時停止中
+state ?	状態 ?
+Magnetic gray	マグネティックグレー
+Pearl white	パールホワイト
+Deep black	ディープブラック
+Platinum gray	プラチナグレー
+Graphite	グラファイト
+Racing red	レーシングレッド
+Arctic blue	アークティックブルー
+Modern beige	モダンベージュ
+Next service	次回メンテナンス
+The Carbono theme car, seen from above. You can also change it with a long press on the car.	Carbonoテーマの車を上から見た表示です。車を長押ししても変更できます。
+Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.	質感のあるカーボン背景に、すっきりしたカードと下からの柔らかな光（ライトモードではパールグレー）。スピードメーターと直近2件のメンテナンスとともに車両を大きく表示し、プレーヤーと天気が浮かぶ地図、ピル型のアプリバーを備えています。
+RPM next to the speedometer	スピードメーター横の回転数
+A small tachometer beside it, with the RPM from the OBD scanner (only while it's connected)	横に小型の回転計を表示し、OBDスキャナーからの回転数（rpm）を表示します（接続中のみ）
+Car mileage (OBD scanner)	車両の走行距離（OBDスキャナー）
+The car's odometer is {} and the oil change is due (every {}).	車両の走行距離は{}で、オイル交換の時期です（{}ごと）。
+In the center card	中央カード内
+Map and video: swipe the card to go from the map to the videos on the memory and USB drives	地図と動画：カードをスワイプして、地図から内蔵メモリとUSBドライブの動画へ切り替え
+Map and video	地図と動画
+Video folder	動画フォルダー
+Tap to choose. If you don't choose one, it searches the whole memory and the USB drives	タップして選択。選択しない場合は、内蔵メモリ全体とUSBドライブを検索します
+All	すべて
+Video while moving	走行中の動画
+Above 5 km/h. The law forbids watching video while driving	5 km/h超。走行中の動画視聴は法律で禁止されています
+Always cover	常に隠す
+Without storage permission videos can't be searched	ストレージ権限がないため動画を検索できません
+Searching for videos…	動画を検索中…
+videos	動画
+Can't play here	ここでは再生できません
+open it in full screen	全画面で開いてください
+Searching for videos in the memory and USB drives…	内蔵メモリとUSBドライブで動画を検索中…
+No videos. Copy videos (MP4 or MKV) to the memory or a USB drive, or choose the folder in Settings → Map & weather.	動画がありません。動画（MP4またはMKV）を内蔵メモリまたはUSBドライブにコピーするか、設定 → 地図と天気でフォルダーを選択してください。
+Watch in full screen	全画面で見る
+No video app for full screen	全画面用の動画アプリがありません
+Do you want to keep watching the video?	動画の視聴を続けますか？
+Picture paused while driving · audio keeps playing	走行中は映像を一時停止 · 音声は継続
+Only shown when the car is stopped	車両停止中のみ表示
+Without GPS or scanner, it's unknown whether the car is moving	GPSもスキャナーもないため、車両が走行中かどうかわかりません
+Choose video	動画を選択
+Careful while driving	運転にご注意ください
+Keep your eyes on the road. Watching video while driving is dangerous and illegal in many countries. If you continue, you do so at your own risk.	視線は道路に向けてください。走行中の動画視聴は危険で、多くの国で禁止されています。続ける場合は自己責任となります。
+Keep watching	視聴を続ける
+Storage	ストレージ
+No videos in this folder	このフォルダーに動画がありません
+No videos	動画なし
+Playing	再生中
+Thumbnail in progress: opening anyway	サムネイル作成中：そのまま開きます
+Open	開く
+retry	再試行
+Ready	準備完了
+First frame	最初のフレーム
+no picture	画像なし
+The screen can't show the picture of this video	画面ではこの動画の映像を表示できません
+Press and hold the full-screen button to open it in VLC or another app	全画面ボタンを長押ししてVLCなどのアプリで開いてください
+None of the videos in the list could be opened	リスト内のどの動画も開けませんでした
+no video	動画なし
+Video diagnostics	動画診断
+Format of each video and what the screen can decode	各動画の形式と、画面がデコードできる内容
+Video decoders	動画デコーダー
+Latest videos	最近の動画
+No video has been opened yet	まだ動画が開かれていません
+Saved to StradaDiag/video.txt	StradaDiag/video.txtに保存されます
+read with the video stopped	動画停止中に読み取ります
+the screen has no decoder for	画面に対応デコーダーがありません
+asks for more than the screen can decode	画面のデコード能力を超えています
+Not compatible with this screen	この画面と互換性がありません
+Convert it to H.264 at 720p or 1080p landscape, 30 frames per second	H.264の720pまたは1080p横向き、30フレーム/秒に変換してください
+No thumbnail	サムネイルなし
+Read several values per request	1回の照会で複数の値を読み取る
+Your scanner doesn't support it: Crux reads one value at a time. Turn it on to try again	スキャナーが対応していません。Cruxは値を1つずつ読み取ります。オンにして再試行してください
+Faster. Turn it off if your scanner keeps disconnecting	高速になります。スキャナーが頻繁に切断される場合はオフにしてください
+Thumbnail taken from the video	動画から取得したサムネイル
+Huge	超特大
+«Extra large» and «Huge» also make the names bigger	「特大」と「超特大」では名前も大きくなります
+Find album art online	インターネットでアルバムアートを検索
+If a song arrives without album art (e.g. over Bluetooth), it is looked up on MusicBrainz and Cover Art Archive and, if not found, on iTunes or Deezer. Only the title and artist are sent	曲にアルバムアートがない場合（例：Bluetooth経由）、MusicBrainzとCover Art Archiveで検索し、なければiTunesまたはDeezerで検索します。送信されるのはタイトルとアーティストのみです
+Delete saved album art	保存済みアルバムアートを削除
+Covers downloaded from the internet and saved on this unit	インターネットからダウンロードして車載機に保存されたもの
+Album art deleted	アルバムアートを削除しました
+Testing…	テスト中…
+Test the album art search	アルバムアート検索をテスト
+Tests each server with the song that's playing and shows the exact error	再生中の曲で各サーバーをテストし、正確なエラーを表示します
+Album art test	アルバムアートのテスト
+Saved to StradaDiag/caratulas.txt	StradaDiag/caratulas.txtに保存されます
+Navigate here	ここへナビ
+Car position	車両位置
+Center	中央
+Bottom	下部
+Welcome at startup	起動時のウェルカム
+A light glides behind the logo and the name, everything lights up and it greets you (about 7 seconds). Tap it to skip	光がロゴと名前の背後を通り、全体が光って挨拶します（約7秒）。タップでスキップできます
+Voice greeting	音声挨拶
+Uses the screen's voice, no internet needed. If there's no voice for your language, only the text appears	画面の音声を使用し、インターネットは不要です。言語に対応する音声がない場合はテキストのみ表示されます
+Watch the welcome	ウェルカムを見る
+To be greeted by name, enter it in Your vehicle → Your name	名前で挨拶するには、車両 → 名前に入力してください
+No voice was found on this screen	この画面で音声が見つかりませんでした
+There's no voice for this language on this screen: only the text is shown	この画面にはこの言語の音声がありません。テキストのみ表示されます
+Export the factory Bluetooth app	純正Bluetoothアプリをエクスポート
+If Bluetooth music doesn't show on the home screen: save that app to a .zip file (on the screen or a USB drive) so you can send it and Crux can learn to read it. No ADB needed	Bluetoothの音楽がホーム画面に表示されない場合：そのアプリを.zipファイルに保存して（画面上またはUSBドライブ）送信できるようにし、Cruxが読み取れるようにします。ADBは不要です
+Export Bluetooth app	Bluetoothアプリをエクスポート
+No factory Bluetooth apps were found	純正Bluetoothアプリが見つかりませんでした
+All factory Bluetooth and music apps (recommended)	純正のBluetoothと音楽アプリすべて（推奨）
+detected	検出済み
+Which app should be exported?	どのアプリをエクスポートしますか？
+Where should the file be saved?	どこに保存しますか？
+Couldn't export	エクスポートできませんでした
+Couldn't save the file	ファイルを保存できませんでした
+Attach that .zip file to your GitHub report (or to the message where you were asked for it). If it's larger than 25 MB, upload it to Google Drive and share the link.	その.zipファイルをGitHubの報告（または依頼されたメッセージ）に添付してください。25 MBを超える場合はGoogle Driveにアップロードしてリンクを共有してください。
+Export ready	エクスポート完了
+Clean cards in three columns with your accent color: a tall player with big cover art (it slides away to one side and the map grows), the map with your city, a large clock, the weather for the coming days and your next maintenance with three app shortcuts. The app bar goes at the bottom or on one side.	アクセントカラーを使った3列の落ち着いたカード：大きなアルバムアートの縦型プレーヤー（横に隠れると地図が大きくなります）、都市を表示する地図、大きな時刻、今後数日の天気、次回メンテナンスとアプリへのショートカット3つ。アプリバーは下部または側面に配置されます。
+Shortcut	ショートカット
+Change app	アプリを変更
+Remove shortcut	ショートカットを削除
+Couldn't open the app. Long-press it to choose another one.	アプリを開けませんでした。長押しして別のアプリを選択してください。
+It's hidden in App bar → Bar layout. On the sides, the cards reach all the way down.	アプリバー → バーのレイアウトで非表示になっています。側面配置では、カードは下端まで届きます。
+On the sides, the cards reach all the way down.	側面配置では、カードは下端まで届きます。
+A pill-shaped dashboard with your accent color: the sporty speedometer and the map in circles with the logo in the middle, plus the time, weather and date on its tab. Swipe the pill to enlarge the map or watch a video. Below, the player with round cover art and your upcoming maintenance (swap their sides). The app bar goes on one side or at the bottom.	アクセントカラーを使ったピル型ダッシュボード：中央にロゴを置き、スポーティーなスピードメーターと地図を円形に表示し、タブに時刻・天気・日付を表示します。ピルをスワイプして地図を拡大したり動画を見たりできます。下部には円形アルバムアートのプレーヤーと今後のメンテナンス（左右入れ替え可能）。アプリバーは側面または下部に配置されます。
+Upcoming maintenance	今後のメンテナンス
+Maintenance goes on the other side.	メンテナンスは反対側に表示されます。
+On one side or along the bottom.	側面または最下部に配置します。
+It's hidden in App bar → Bar layout.	アプリバー → バーのレイアウトで非表示になっています。
+Edit icon	アイコンを編集
+Same for both themes	両テーマで共通
+One for each theme	テーマごとに設定
+Tap an icon to change it. A square PNG with a transparent background works best	アイコンをタップして変更してください。背景が透明な正方形PNG画像が最適です
+Icon for both themes	両テーマ用のアイコン
+Icon for the light theme	ライトテーマ用のアイコン
+Icon for the dark theme	ダークテーマ用のアイコン
+Original icon	元のアイコン
+Choose the image	画像を選択
+Looking for images…	画像を検索中…
+Opening the image…	画像を開いています…
+No images found (.png/.jpg). Copy them to the USB drive or to Download.	画像（.png/.jpg）が見つかりませんでした。USBメモリまたはDownloadにコピーしてください。
+Couldn't save the icon	アイコンを保存できませんでした
+Map mode	地図モード
+Separate from the interface theme. Auto: by schedule. System: follows the screen's dark mode	インターフェースのテーマとは別です。自動：スケジュールによる。システム：画面のダークモードに従います
+Same as the interface	インターフェースと同じ
+Dark map from	ダーク地図開始
+Light map from	ライト地図開始
+Your dashboard's unit, for oil and maintenance (e.g. an imported car that shows miles)	オイルとメンテナンスに使うダッシュボードの単位です（例：マイル表示の輸入車）
+Same as speed	速度と同じ
+Play when opened	開いたときに再生
+Asks the app to start playing. Almost all music apps accept it; some factory radios don't	アプリに再生開始を要求します。ほとんどの音楽アプリは対応していますが、一部の純正ラジオは対応していません
+You didn't choose an image: the icon stays as it was. Tap Light or Dark to choose one	画像が選択されていません。アイコンはそのままです。ライトまたはダークをタップして選択してください
+Beware of scams	詐欺にご注意ください
+Crux is free and not for sale. stradaos.com and similar sites are not ours: don't pay or download anything there. The only official sources are:	Cruxは無料で、販売されていません。stradaos.comや類似サイトは公式ではありません。そこで支払ったりダウンロードしたりしないでください。公式の入手先は次のとおりです：
+If there is ever a new website, we'll announce it here and wherever we've always promoted Crux.	新しい公式ページができた場合は、ここといつもCruxを紹介してきた場所でお知らせします。
+Official download	公式ダウンロード
+Crux is free. Only download it from GitHub or from our website	Cruxは無料です。GitHubまたは公式ページからのみダウンロードしてください
+Crux is free and not for sale. The only official sources are GitHub (github.com/lordnordic-debug/Crux) and our website:	Cruxは無料で、販売されていません。公式の入手先はGitHub（github.com/lordnordic-debug/Crux）と公式ページのみです：
+In {} the player sits on the map	{}ではプレーヤーが地図の上に表示されます
+In {} the cards have a fixed place	{}ではカードの位置が固定されています
+{} always shows your vehicle	{}は常に車両を表示します
+{} has no vehicle card	{}には車両カードがありません
+{} has its own speedometer	{}には専用のスピードメーターがあります
+In {} you navigate with “Go to…” on the map	{}では地図の「行き先…」でナビします
+The {} bar has no room for names	{}のバーには名前を表示するスペースがありません
+{} has its own maintenance card	{}には専用のメンテナンスカードがあります
+Theme in use: {}	使用中のテーマ：{}
+Dimmed options don't change anything with this theme. They work again if you change themes.	薄く表示されたオプションは、このテーマでは何も変わりません。テーマを変更すると再び機能します。
+Change theme	テーマを変更
+With a premium theme, the bar is either shown or hidden. Its side is below if the theme allows it	プレミアムテーマでは、バーは表示または非表示になります。テーマが許可する場合は、位置を下で設定できます
+Shown	表示
+Bar position	バーの位置
+On the driver's side (right-hand drive: Right)	運転席側（右ハンドル：右）
+In {}, Extra large and Huge look like Large	{}では、特大と超特大は大として表示されます
+Map buttons	地図ボタン
+{} settings	{}の設定
+Display	画面
+Your car	マイカー
+Remove	外す
+Map view	地図表示
+3D: the map tilts so you see more road ahead (best with «Direction of travel»). If the screen gets slow, go back to 2D	3D：地図が傾き、前方の道路がより広く見えます（「進行方向」表示との併用が最適です）。画面の動作が重い場合は2Dに戻してください
+Street name	道路名
+Below the car, like in Waze. With the offline map it comes from the .map file; otherwise it is looked up online	Wazeのように車両の下に表示されます。オフライン地図では.mapファイルから取得し、それ以外はインターネットで検索します
+3D (tilted) map and street name	3D（傾斜）地図と道路名
+street name from the offline map	オフライン地図からの道路名
+street name online (Photon)	インターネット経由の道路名（Photon）
+Phone screen	スマホ画面
+Enlarge	拡大
+Phone screen settings	スマホ画面の設定
+Off in Settings → Connection	設定 → 接続でオフになっています
+This screen: %s	この画面：%s
+See and use your phone here: maps, music or any app you like	スマホをここで表示・操作できます：地図、音楽、お好きなアプリなど
+No network: connect the screen to Wi-Fi	ネットワークなし：車載機をWi-Fiに接続してください
+iPhone: not for now. With iPhone use CarPlay (adapter); with Android you can also use Android Auto.	iPhone：現時点では未対応です。iPhoneではCarPlay（アダプター）を使用してください。AndroidではAndroid Autoも使用できます。
+Install Crux Link	Crux Linkをインストール
+On your Android phone (5 or newer): scan the code or go to the Crux website.	Androidスマホ（5以降）でコードをスキャンするか、Cruxのウェブサイトにアクセスしてください。
+Connect both to the same network	両方を同じネットワークに接続
+Easiest: the screen connects to the phone's hotspot.	最も簡単な方法：車載機をスマホのアクセスポイント（ホットスポット）に接続します。
+Tap “Cast” on the phone	スマホで「キャスト」をタップ
+Android asks for permission every time. Sound keeps going through the car's Bluetooth.	Androidでは毎回許可を求められます。音声は引き続き車のBluetoothから出力されます。
+Different Crux Link version: update both apps	Crux Linkのバージョンが異なります：両方のアプリを更新してください
+That app is not the official Crux Link	このアプリは公式のCrux Linkではありません
+See your Android phone here with the Crux Link app, over Wi-Fi	Wi-Fi経由で、Crux Linkアプリを使ってAndroidスマホをここに表示
+Open the phone panel	スマホパネルを開く
+Also with the edge tab or a “Phone” button on the bar	画面端のタブ、またはバー上の「スマホ」ボタンからも開けます
+On the side opposite the vehicle panel	車両パネルとは反対側
+This screen's address	この画面のアドレス
+In case the phone doesn't find it by itself: type it in Crux Link	スマホが自動で見つけられない場合は、Crux Linkに入力してください
+No network	ネットワークなし
+Download Crux Link	Crux Linkをダウンロード
+The free app for your phone (Android 5 or newer)	スマホ用の無料アプリ（Android 5以降）
+Install Crux Link on your Android phone to see its screen here.	ここにスマホ画面を表示するには、AndroidスマホにCrux Linkをインストールしてください。
+Phone connected: open it with the edge tab	スマホ接続済み：画面端のタブから開けます
+Turn on “Phone screen” to use Crux Link	Crux Linkを使うには「スマホ画面」をオンにしてください
+Cards next to the phone	スマホの横のカード
+Weather, speed and shortcuts next to the video	映像の横に天気、速度、ショートカットを表示
+Switch sound to Bluetooth	音声をBluetoothに切り替え
+When the phone connects, briefly opens “Bluetooth Audio” so the sound plays through the car	スマホ接続時に「Bluetoothオーディオ」を短時間開き、音声が車から出力されるようにします
+While driving, use the phone screen only for maps, music and calls. Don't watch videos or play games: it's dangerous and illegal in many countries.	運転中は、スマホ画面を地図、音楽、通話にのみ使用してください。動画視聴やゲームは危険で、多くの国で禁止されています。
+Recents	最近使ったアプリ
+Update Crux Link to control your phone from here	ここからスマホを操作するにはCrux Linkを更新してください
+Your phone needs Android 7 or newer to be controlled from here	ここから操作するには、スマホにAndroid 7以降が必要です
+To control your phone from here, turn on touch control in Crux Link	ここからスマホを操作するには、Crux Linkでタッチ操作を有効にしてください
+Rotate phone	スマホを回転
+To rotate your phone from here, allow “Display over other apps” in Crux Link	ここからスマホを回転するには、Crux Linkで「他のアプリの上に表示」を許可してください
+Phone in landscape: apps that only work in portrait may look odd	スマホが横向きです：縦向き専用アプリは表示が崩れる場合があります
+Phone back to normal	スマホを元に戻す
+No phone	スマホなし
+Mirage Glass wallpaper	Mirage Glassの壁紙
+It shows behind the glass. Pick one of ours or your own image.	ガラスの後ろに表示されます。付属の壁紙か、自分の画像を選んでください。
+Liquid	リキッド
+Boreal	ボレアル
+Ocean	オーシャン
+Dunes	砂丘
+Neon	ネオン
+Forest	森
+Your image	自分の画像
+Storage or USB	ストレージまたはUSB
+Choose image…	画像を選択…
+Glass	ガラス
+Soft	弱い
+Strong	強い
+Darken the wallpaper	壁紙を暗くする
+A little	少し
+Wallpaper	壁紙
+Behind the glass. Also by long-pressing an empty spot on the home screen	ガラスの後ろに表示されます。ホーム画面の空きスペースを長押ししても変更できます
+Phone window	スマホウィンドウ
+With no phone connected it shows the live map	スマホ未接続時はオンライン地図を表示します
+In {} the window shows the map or your phone	{}では、ウィンドウに地図またはスマホが表示されます
+Glass cards over the wallpaper you choose (9 included or your own image). The Crux Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.	選んだ壁紙（付属9種または自分の画像）の上にガラスカードを表示します。Crux Linkのスマホウィンドウは片側に配置され、スマホがないときはオンライン地図を表示します。時刻、天気、3つのスタイルのスピードメーター、ガラスの後ろにアルバムアートを表示するプレーヤー。壁紙の空きスペースを長押しすると変更できます。
+If you enjoy Crux, give it a star on GitHub.	Cruxが気に入ったら、GitHubでスターを付けてください。
+To install it, open “{}” with the screen's file manager.	インストールするには、車載機のファイルマネージャーで「{}」を開いてください。
+Add folder…	フォルダーを追加…
+Choose your videos folder (in the memory or on a USB drive) in Settings → Map & weather → Video folder.	設定 → 地図と天気 → 動画フォルダーで、動画フォルダー（ストレージ内またはUSBドライブ上）を選んでください。
+Tap to choose your videos folder (in the memory or on a USB drive)	タップして動画フォルダー（ストレージ内またはUSBドライブ上）を選択
+Couldn't open the folder	フォルダーを開けませんでした
+Your payment is pending. When Google confirms it, the theme unlocks by itself.	お支払いは保留中です。Googleが確認すると、テーマは自動でロック解除されます。
+Check now	今すぐ確認
+All Crux features are still free.	Cruxのすべての機能は引き続き無料です。
+Payment pending	支払い保留中
+{} is yours. Thanks for supporting Crux.	{}は購入済みです。Cruxを応援していただきありがとうございます。
+Remove a folder…	フォルダーを外す…
+Crux will stop seeing the videos in this folder. The videos are not deleted.	Cruxはこのフォルダーの動画を表示しなくなります。動画自体は削除されません。
+View the page	ページを見る
+Download it and install it on this screen.	ダウンロードしてこの車載機にインストールしてください。
+Saves information about the audio apps in the Download folder	オーディオアプリの情報をDownloadフォルダーに保存します
+Every time you change something, a copy is updated in the Download/Crux folder	変更するたびに、Download/Cruxフォルダー内のコピーが更新されます
+Check-engine light and monitor status	エンジン警告灯とモニターの状態
+Fuel system status	燃料システムの状態
+Engine load (%)	エンジン負荷 (%)
+Coolant temperature (°C)	冷却水温度 (°C)
+Short-term fuel trim, bank 1 (%)	短期燃料補正、バンク1 (%)
+Long-term fuel trim, bank 1 (%)	長期燃料補正、バンク1 (%)
+Short-term fuel trim, bank 2 (%)	短期燃料補正、バンク2 (%)
+Long-term fuel trim, bank 2 (%)	長期燃料補正、バンク2 (%)
+Fuel pressure (kPa)	燃圧 (kPa)
+Intake manifold pressure MAP (kPa)	吸気マニホールド圧 MAP (kPa)
+Speed (km/h)	速度 (km/h)
+Ignition timing advance (°)	点火時期進角 (°)
+Intake air temperature (°C)	吸気温度 (°C)
+MAF air flow (g/s)	MAF空気流量 (g/s)
+Throttle position (%)	スロットル開度 (%)
+Oxygen sensors present	搭載O2センサー
+Oxygen sensor 1 (bank 1)	O2センサー1（バンク1）
+Oxygen sensor 2 (bank 1)	O2センサー2（バンク1）
+Oxygen sensor 3	O2センサー3
+Oxygen sensor 4	O2センサー4
+Vehicle OBD standard	車両のOBD規格
+Time since engine start (s)	エンジン始動からの時間 (s)
+Distance with check-engine light on (km)	エンジン警告灯点灯中の走行距離 (km)
+Fuel rail pressure (kPa)	燃料レール圧 (kPa)
+Wideband oxygen sensor 1	ワイドバンドO2センサー1
+Commanded EGR (%)	指令EGR (%)
+Commanded EVAP purge (%)	指令EVAPパージ (%)
+Fuel level (%)	燃料残量 (%)
+Warm-ups since codes were cleared	コード消去後の暖機回数
+Distance since codes were cleared (km)	コード消去後の走行距離 (km)
+EVAP vapor pressure (Pa)	EVAP蒸気圧 (Pa)
+Barometric pressure (kPa)	大気圧 (kPa)
+Wideband oxygen sensor 1 (current)	ワイドバンドO2センサー1（電流）
+Catalyst temperature, bank 1 (°C)	触媒温度、バンク1 (°C)
+Catalyst temperature, bank 1 sensor 2 (°C)	触媒温度、バンク1センサー2 (°C)
+Monitor status this drive cycle	今回の走行サイクルのモニター状態
+Control module voltage (V)	制御モジュール電圧 (V)
+Absolute load (%)	絶対負荷 (%)
+Commanded air/fuel ratio	指令空燃比
+Relative throttle position (%)	相対スロットル開度 (%)
+Ambient air temperature (°C)	外気温 (°C)
+Absolute throttle position B (%)	絶対スロットル開度B (%)
+Accelerator pedal position D (%)	アクセルペダル開度D (%)
+Accelerator pedal position E (%)	アクセルペダル開度E (%)
+Commanded throttle (%)	指令スロットル開度 (%)
+Time with check-engine light on (min)	エンジン警告灯点灯時間 (min)
+Time since codes were cleared (min)	コード消去後の時間 (min)
+Fuel type	燃料の種類
+Ethanol percentage (%)	エタノール濃度 (%)
+Short-term secondary O2 sensor trim, bank 1 (%)	二次O2センサー短期補正、バンク1 (%)
+Long-term secondary O2 sensor trim, bank 1 (%)	二次O2センサー長期補正、バンク1 (%)
+Relative pedal position (%)	相対アクセルペダル開度 (%)
+Hybrid battery (%)	ハイブリッドバッテリー残量 (%)
+Engine oil temperature (°C)	エンジンオイル温度 (°C)
+Fuel injection timing (°)	燃料噴射時期 (°)
+Fuel consumption (L/h)	燃料消費量 (L/h)
+Driver demand torque (%)	ドライバー要求トルク (%)
+Actual engine torque (%)	実エンジントルク (%)
+Reference engine torque (Nm)	基準エンジントルク (Nm)
+Odometer (km)	オドメーター (km)
+%d codes	故障コード%d件
+open loop (cold engine)	オープンループ（エンジン冷間時）
+closed loop (normal)	クローズドループ（通常）
+open loop (load or engine braking)	オープンループ（高負荷またはエンジンブレーキ時）
+open loop due to a fault	故障によるオープンループ
+closed loop with a sensor fault	センサー故障時のクローズドループ
+OBD and OBD-II	OBDとOBD-II
+EOBD (Europe)	EOBD（ヨーロッパ）
+EOBD and OBD-II	EOBDとOBD-II
+EOBD, OBD and OBD-II	EOBD、OBD、OBD-II
+JOBD (Japan)	JOBD（日本）
+type	種類
+Crux OBD-II report	Crux OBD-IIレポート
+Voltage at the connector	コネクター電圧
+the car doesn't provide it	車両から取得できません
+Standard data your car provides (mode 01)	車両が提供する標準データ（モード01）
+no response	応答なし
+%d standard data items.	標準データ%d件。
+Emission monitors (✓ ready, ✗ incomplete)	排出ガスモニター（✓準備完了、✗未完了）
+Information (mode 09)	情報（モード09）
+Available PIDs	利用可能なPID
+Calibration	キャリブレーション
+ECU name	ECU名
+Manufacturer-specific data (raw)	メーカー固有データ（生データ）
+To find a value (for example the transmission oil temperature), compare these bytes with what Torque shows.	値を見つけるには（例：トランスミッションオイル温度）、これらのバイトをTorqueの表示と比較してください。
+(The car doesn't use CAN: these readings aren't tried with this protocol.)	（この車はCANを使用していないため、このプロトコルではこれらの読み取りは試行されません。）
+engine	エンジン
+automatic transmission	オートマチックトランスミッション
+Missing the “Display over other apps” permission: tap to allow it	「他のアプリの上に表示」権限がありません：タップして許可
+For screens that always start on their factory menu. On Android 10 or newer it asks for “Display over other apps”	常に純正メニューで起動する車載機向け。Android 10以降では「他のアプリの上に表示」が必要です
+For screens that always start on their factory menu	常に純正メニューで起動する車載機向け
+Return to Crux on Home	ホームをタップしたらCruxに戻る
+For screens that go back to their factory menu even when Crux is the launcher. Uses Crux Accessibility	Cruxがランチャーでも純正メニューに戻る車載機向け。Cruxのユーザー補助を使用します
+Since Android 10, an app can only open by itself at startup if it has the “Display over other apps” permission. Crux uses it only for that.\n\nIn the window that opens, find Crux and turn it on.	Android 10以降、アプリが起動時に自動で開くには「他のアプリの上に表示」権限が必要です。Cruxはその目的にのみ使用します。\n\n開いた画面でCruxを探してオンにしてください。
+Open the setting	設定を開く
+This screen doesn't have that setting	この車載機にはその設定がありません
+Open Accessibility	ユーザー補助を開く
+TW screen (com.tw.bt): not applicable	TW画面（com.tw.bt）：対象外
+TW screen (com.tw.bt): requests {} · messages {}	TW画面（com.tw.bt）：リクエスト{}件・通知{}件
+TW screen (com.tw.bt): requests {} · messages {}, the last one {} s ago: {}	TW画面（com.tw.bt）：リクエスト{}件・通知{}件、最後は{}秒前：{}
+buttons through the unit's service: {}	車載機サービス経由のボタン：{}
+not available	利用できません
+no permission	権限なし
+TW: {} button through the unit's service	TW：車載機サービス経由の{}ボタン
+NWD: {} button through the unit's service	NWD：車載機サービス経由の{}ボタン
+TW: when tapped, the card showed {} / {}	TW：タップ時、カードには{} / {}と表示
+TW: {} button to {} via {}	TW：{}ボタンを{}に送信（経由：{}）
+its controls	そのコントロール
+the key to its session	そのセッションへのキー
+the system key	システムキー
+TW: {}, error on path {}: {}	TW：{}、経路{}でエラー：{}
+TW: {} responded (path {})	TW：{}が応答しました（経路{}）
+TW: {} didn't respond within 2 s (path {})	TW：{}は2秒以内に応答しませんでした（経路{}）
+TW: {} didn't respond on any path	TW：{}はどの経路でも応答しませんでした
+TW: {} button: no app playing on the screen (source {} / {})	TW：{}ボタン：車載機で再生中のアプリなし（ソース{} / {}）
+TW: error {}	TW：エラー{}
+TW: {} button: the TW Bluetooth is playing (source {} / {})	TW：{}ボタン：TWのBluetoothが再生中（ソース{} / {}）
+TW: {} button: previous path (source {} / {})	TW：{}ボタン：前回の経路（ソース{} / {}）
+buttons to an app on the screen: {} · {}	車載機のアプリへのボタン：{}・{}
+next	次の曲
+previous	前の曲
+play/pause	再生/一時停止
+Home: {} appeared and Crux came back	ホーム：{}が表示され、Cruxに戻りました
+light on	ライト点灯
+light off	ライト消灯
+1 code	故障コード1件
+Bottom: see more of the road ahead, with or without a route (with the map in direction of travel)	下寄せ：ルートの有無にかかわらず、前方の道路がより広く見えます（進行方向に合わせた地図の場合）
+Satellites: the GPS hasn't reported any	衛星：GPSから情報がありません
+Satellites: {} in view · {} in use	衛星：可視{}基・使用中{}基
+Satellites: {} in view · {} in use ({} s ago)	衛星：可視{}基・使用中{}基（{}秒前）
+Speed alert	速度警告
+Red warning on screen when you reach this speed, with or without a route	ルートの有無にかかわらず、この速度に達すると画面に赤い警告を表示します
+Alert sound	警告音
+A beep when you pass it and every 15 s while you stay above	超えたときに1回、その後も超えている間は15秒ごとにビープ音
+Over {}	{}超
+Road speed limits and alerts	道路の制限速度と警告
+Road speed limit	道路の制限速度
+The sign with the speed limit of the street you're on, with or without a route. The data comes from OpenStreetMap and needs internet the first time you drive a road; if the road has no limit mapped, it doesn't show	走行中の道路の制限速度を表示する標識です。ルートの有無にかかわらず表示されます。データはOpenStreetMapから取得し、初めて通る道路ではインターネット接続が必要です。制限速度が登録されていない道路では表示されません
+Sound when over the limit	制限速度を超えたときの音
+The sign turns red when you go over	超えると標識が赤くなります
+No sound	音なし
+One beep	ビープ音1回
+One beep, then repeated	ビープ音1回、その後繰り返し
+Repeated beep from	繰り返し開始の超過量
+Every 5 s while you're this far over the limit	制限速度をこの分だけ超えている間、5秒ごと
+Road alerts	道路警告
+A warning before speed cameras, railway crossings and other points on the road, with or without a route (OpenStreetMap, needs internet)	速度取締りカメラ、踏切、その他の道路上の地点に近づく前に警告します。ルートの有無にかかわらず表示されます（OpenStreetMap、インターネット接続が必要）
+Speed cameras	速度取締りカメラ
+Level crossings (railway)	踏切（鉄道）
+Speed bumps	ハンプ（減速帯）
+Tolls	料金所
+Tunnels	トンネル
+Only when you're going faster than 25 km/h	25 km/hを超えているときのみ
+Only when you're going faster than 15 mph	15 mphを超えているときのみ
+How to warn	警告方法
+The warning always shows on screen	警告は常に画面に表示されます
+Only on screen	画面表示のみ
+With a beep	ビープ音あり
+With voice	音声あり
+When to warn	警告するタイミング
+Based on your speed: a few seconds before you get there	速度に応じて、到着の数秒前
+Earlier	早め
+Saved roads	保存済みの道路
+To use them without internet. Tap to delete them	オフラインで使うためのものです。タップすると削除します
+1 area	1エリア
+{} areas	{}エリア
+Level crossing	踏切
+Speed bump	ハンプ（減速帯）
+Toll	料金所
+Tunnel	トンネル
+Level crossing ahead	前方に踏切
+Speed bump ahead	前方にハンプ
+Toll ahead	前方に料金所
+Tunnel ahead	前方にトンネル
+Cross streets	交差する道路
+Labels with the names of the streets you are about to cross, like in Google Maps. They come from the .map file or, without it, from OpenStreetMap over the internet	Google Mapsのように、これから交差する道路の名前をラベルで表示します。.mapファイルから取得し、ファイルがない場合はインターネット経由でOpenStreetMapから取得します
+Use the internet map when connected	接続時はインターネットの地図を使用
+The .map file is kept as a backup for when there is no internet. Off: inside the file's area the file is always used	.mapファイルはオフライン時のバックアップとして残ります。オフの場合、ファイルの対象エリア内では常にファイルが使われます
+Zoom out with speed	速度に応じてズームアウト
+Automatic: on small maps or in 3D it zooms out a little and only on the highway. Always: as before. Never: the map stays close	自動：小さい地図や3D表示では少しだけズームアウトし、高速道路でのみ行います。常時：従来どおりです。しない：地図は近いままです
+Always	常時
+Never	しない
+Screen's music	車載機の音楽
+How beeps sound	ビープ音の鳴らし方
+Like navigation: lowers the music or radio for a moment and then it continues. If you don't hear the beep or the radio goes silent, try the other one	ナビと同様：音楽やラジオの音量を一時的に下げ、その後元に戻ります。ビープ音が聞こえない、またはラジオが無音になる場合は、もう一方をお試しください
+Like navigation	ナビと同様
+Like a notification (before)	通知と同様（従来）
+Test the beep	ビープ音をテスト
+Sounds like when you go over the limit	制限速度を超えたときと同じ音が鳴ります
+Daytime map style	昼間の地図スタイル
+When the map is light. Clean: almost no colors. Contrast: bolder streets and names	地図がライト表示のとき。クリーン：ほぼ色なし。コントラスト：道路と名前をより強調
+Night map style	夜間の地図スタイル
+When the map is dark. Midnight: almost black, no glare. Contrast: bolder streets and names	地図がダーク表示のとき。ミッドナイト：ほぼ黒で、まぶしさなし。コントラスト：道路と名前をより強調
+Clean	クリーン
+Midnight	ミッドナイト
+Contrast	コントラスト
+Hide the alert	警告を消す
+It goes away on its own (and stops beeping) after this long above it; it comes back if you slow down and pass it again	この時間を超えたまま走ると自動で消え、ビープ音も止まります。速度を下げて再び超えると再表示されます
+No, while you stay above it	消さない：超えている間は表示
+After 30 s	30秒後
+After 1 minute	1分後
+Cobalto with your accent color	アクセントカラー版コバルト
+The glow, the glass of the cards and the bar take this color instead of blue	輝き、カードのガラス効果、バーが青ではなくこの色になります
+Greeting sound	あいさつの音
+If the greeting doesn't play, try “Like navigation” and tap “Watch the welcome”	あいさつが鳴らない場合は「ナビと同様」を試し、「ウェルカム画面を見る」をタップしてください
+Last time: {}	前回：{}
+started	開始
+finished	終了
+voice engine error	音声エンジンのエラー
+sent to the voice engine, no answer	音声エンジンに送信済み、応答なし
+Like music	音楽と同様
+Bluetooth with the same song as another source: {}	Bluetooth（他のソースと同じ曲）：{}
+Names always upright	名前を常に正向きに表示
+Streets, neighborhoods and places stay upright when the map turns or tilts. If the screen gets slow, turn it off	地図を回転・傾斜しても、道路名・地区名・地名が正向きに読めます。画面が遅くなる場合はオフにしてください
+Upright names: {} ms per frame	名前の正向き表示：1フレームあたり{} ms
+You can try a theme while the car is stopped.	車が停止しているときにテーマを試せます。
+Try {}	{}を試す
+You already tried {} today on this screen. You can try each theme once a day.	この画面では今日すでに{}を試しています。各テーマは1日1回まで試せます。
+Watch a short ad on your phone and try {} for free for {1} minutes on this screen. It's a way to support Crux without paying.	スマホで短い広告を見ると、この画面で{}を{1}分間無料で試せます。支払わずにCruxを応援できます。
+There's only an ad when you ask for it: Crux never shows ads on the home screen.	広告が表示されるのは希望したときだけです。Cruxがホーム画面に広告を表示することはありません。
+The ad is shown by Google on your phone. Crux doesn't receive your data.	広告はGoogleがスマホに表示します。Cruxがデータを受け取ることはありません。
+You can try each theme once a day. Minutes only count while the screen is on.	各テーマは1日1回まで試せます。時間は画面がオンの間だけカウントされます。
+Watch the ad on my phone	スマホで広告を見る
+1. Scan the code with your phone's camera.	1. スマホのカメラでコードをスキャンしてください。
+2. Watch the ad on the page that opens.	2. 開いたページで広告を見てください。
+3. {} turns on by itself on this screen if it has internet. If not, tap «Type the code».	3. この画面がインターネットに接続されていれば、{}は自動で有効になります。接続されていない場合は「コードを入力」をタップしてください。
+Waiting for the ad…	広告を待っています…
+Type the code	コードを入力
+This screen has no internet: when your phone gives you the code, tap «Type the code».	この画面はインターネットに接続されていません。スマホにコードが表示されたら「コードを入力」をタップしてください。
+It's the 8-character code your phone shows after the ad.	広告の後にスマホに表示される、英数字8文字のコードです。
+Enter the trial code	お試しコードを入力
+The code expired. Tap «Try» again to get a new one.	コードの有効期限が切れました。新しいコードを取得するには、もう一度「試す」をタップしてください。
+That code isn't for this trial. Check that it's typed correctly and that it's from the latest QR code.	そのコードはこのお試し用ではありません。正しく入力されているか、最新のQRコードのものか確認してください。
+Show the QR code	QRコードを表示
+Done! {} trial for {1} minutes.	完了！{}を{1}分間お試しいただけます。
+2 minutes left in the {} trial.	{}のお試しは残り2分です。
+The {} trial is over. The theme changes when the car stops.	{}のお試しが終了しました。テーマは車が停止したときに切り替わります。
+The {} trial is over	{}のお試しが終了しました
+Thanks for trying it. If you liked it, you can keep it forever on this screen.	お試しいただきありがとうございます。気に入ったら、この画面でずっと使えるようにできます。
+Trial · {} min	お試し · {}分
+Try free for {} min	{}分間無料で試す
+Test: the code doesn't match	テスト：コードが一致しません
+Watch the ad on this screen	この画面で広告を見る
+Couldn't open this screen's browser.	この画面のブラウザを開けませんでした。
+Instant consumption	瞬間燃費
+Average consumption	平均燃費
+Fuel level	燃料残量
+Engine data in the top bar	バーにエンジンデータ
+Engine data at the top	上部にエンジンデータ
+Engine data hidden	エンジンデータを非表示
+On screen	画面に表示
+Up to 4 live engine readings at the top, in any theme	どのテーマでも、上部に最大4つのエンジンデータをリアルタイム表示
+For the scanner data, charts and alerts	スキャナーのデータ、グラフ、警告用
+Automatic: like the rest of Crux	自動：Cruxの他の部分と同じ
+Metric	メートル法
+US	米国
+UK	英国
+Waiting for scanner data	スキャナーのデータを待っています
+In the top bar of any theme. Tap them to open the vehicle panel	どのテーマでも上部のバーに表示されます。タップすると車両パネルが開きます
+Button in the bar	バーのボタン
+Next to Wi-Fi: tap it to show or hide the data; hold it to come here	Wi-Fiの横にあります。タップでデータの表示／非表示、長押しでこの画面を開きます
+Readings (up to 4)	データ（最大4つ）
+Position {}	表示位置{}
+There are already {}: remove one to pick this	すでに{}個あります。これを選ぶには1つ外してください
+They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds	選んだ順に表示されます。画面にすべて収まらない場合は、数秒ごとに切り替わります
+Reset average consumption	平均燃費をリセット
+It also starts from zero on its own when you start the car after it was off for more than 30 minutes	車の電源が30分以上オフだった場合、次に始動したときにも自動でゼロに戻ります
+Average consumption reset	平均燃費をリセットしました
+Reset the scanner when connecting	接続時にスキャナーをリセット
+Your scanner disconnected when reset: Crux connects without resetting it. Turn it on to try again	スキャナーはリセットすると切断されていたため、Cruxはリセットせずに接続しています。もう一度試すにはオンにしてください
+The usual. Turn it off if your scanner keeps connecting and disconnecting	通常はこちらです。スキャナーの接続と切断が繰り返される場合はオフにしてください
+Zoom in	ズームイン
+Zoom out	ズームアウト
+Previous	前へ
+Show the panel	パネルを表示
+Hide the panel	パネルを非表示
+Move the panel to the other side	パネルを反対側へ移動
+You can also swipe it to the other side	指で反対側へスワイプしても移動できます
+Live glass	ライブガラス
+The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow	ガラスの背後で地図を1フレームごとにぼかします。車載機の動作が遅くなる場合はオフにしてください
+With {}, the map fills the whole screen	{}では地図が画面全体に広がります
+The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.	全画面の地図の上に、液体ガラスのような質感を重ねました。大きなパネルには5つのタブがあります。大きなアルバムアートと波形のタイムラインを表示するプレーヤー、メンテナンス、天気、アプリへのショートカット12個、そして速度とエンジンデータです。指で反対側へ移動したり隠したりすると、すべてが再配置されます。下部には道路の制限速度付きの目盛り式スピードメーター、側面には時刻付きのアプリバーがあります。Android 9以降では、地図の代わりにWaze、Google Maps、その他のアプリを表示することもできます。
+Home screen map	ホーム画面の地図
+Crux map	Cruxの地図
+Which map is shown	表示する地図
+The Crux map or an app like Waze or Google Maps, which opens by itself at startup	Cruxの地図、または起動時に自動で開くWazeやGoogle Mapsなどのアプリ
+Showing another app here needs Android 9 or newer	別のアプリを表示するにはAndroid 9以降が必要です
+Free-form windows are turned off	フリーフォームウィンドウがオフになっています
+Tap to see how	タップして方法を見る
+To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the Crux map stays.	地図の代わりに別のアプリを表示するには、Androidでフリーフォームウィンドウを許可する必要があります。設定は1回だけです：\n\n1. 車載機の設定 → デバイス情報で、「ビルド番号」を7回タップします。\n2. 戻って「開発者向けオプション」を開きます。\n3. 「フリーフォームウィンドウを有効にする」（または「フローティングウィンドウ」）をオンにします。\n4. 車載機を再起動します。\n\nこのオプションがない車載機では、Cruxの地図のままになります。
+Developer options	開発者向けオプション
+Try anyway	それでも試す
+Button to switch maps	地図切り替えボタン
+Tap it to switch between our map and the app, drag it to move it, hold it to choose another app	タップでCruxの地図とアプリを切り替え、ドラッグで移動、長押しで別のアプリを選択できます
+Reset its position	位置をリセット
+The app opened in full screen. Close it in Recents and try again from Crux	アプリが全画面で開きました。最近使ったアプリから閉じて、Cruxからもう一度お試しください
+To be able to move and hide it, close the map app in Recents and open it again from Crux	移動や非表示ができるようにするには、最近使ったアプリから地図アプリを閉じ、Cruxから開き直してください
+Columns	列数
+App drawer size	アプリドロワーのサイズ
+Text in their notifications: {}	その通知のテキスト：{}
+Z-Link / NowaLink events: {}	Z-Link / NowaLinkのイベント：{}
+NWD Bluetooth (com.bt): {}	NWD Bluetooth（com.bt）：{}
+Music from the phone	スマホの音楽
+Note: Waze, Google Maps or another app opens in a window in the free space next to the panel, not full screen under the glass like the Crux map. Requires Android 9 or newer with free-form windows.	注意：Waze、Google Maps、その他のアプリは、Cruxの地図のようにガラスの下に全画面表示されるのではなく、パネルの横の空きスペースにウィンドウで開きます。フリーフォームウィンドウに対応したAndroid 9以降が必要です。
+Maintenance · soonest first	メンテナンス · 近い順
+Overdue	期限超過
+Your photo	車の写真
+A big arc speedometer in your accent color: it leaves a trail of light as you speed up and sends out a ring every 20 km/h. Swipe it aside and the map opens in a circle; the speedometer stays small on top, in any corner and at any size you like. Below, your maintenance (soonest first, with arrows) and the player with the cover art and a wavy timeline. On the right, Android Auto and CarPlay, the volume and the photo of your vehicle. A single app bar on one side.	アクセントカラーの大きなアーチ型スピードメーターです。加速すると光の軌跡が残り、20 km/hごとにリングが広がります。横へスワイプすると地図が円形に開き、スピードメーターは小さくなってその上に残ります。位置は好きな隅に、サイズも自由に調整できます。下にはメンテナンス（近い順、矢印付き）と、アルバムアートと波形タイムライン付きのプレーヤーがあります。右側にはAndroid AutoとCarPlay、音量、車両の写真があります。アプリバーは側面に1つだけです。
+With {} the player goes below the speedometer	{}ではプレーヤーがスピードメーターの下に表示されます
+The car shown until you add your vehicle's photo (the «Your photo» button on the card).	車両の写真を設定するまで表示される車です（カードの「車の写真」ボタン）。
+Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle	元のサイズに戻り、左下の隅に配置されます。地図上ではドラッグで移動でき、ハンドルで拡大・縮小できます
++ Shortcut	+ ショートカット
++  New shortcut	+  新規ショートカット
++  New shortcut (Radio, Equalizer, MacroDroid…)	+  新規ショートカット（ラジオ、イコライザー、MacroDroid…）
+New shortcut	新規ショートカット
+Your own shortcuts	独自ショートカット
+A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid	アプリの単独画面（車載機のラジオやイコライザー）、またはMacroDroidなど別のアプリのショートカット
+That shortcut no longer exists	そのショートカットは存在しません
+A screen of an app	アプリの画面
+Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu	ラジオ、イコライザー、Bluetooth、車両設定などを、純正メニューを経由せず単独で開けます
+A shortcut from another app	別のアプリのショートカット
+The app itself creates it: a MacroDroid macro, a contact, a route…	アプリ自体が作成します。MacroDroidのマクロ、連絡先、ルートなど
+Which app creates the shortcut?	どのアプリでショートカットを作成しますか？
+That app only creates shortcuts if Crux is your home screen (Settings → System)	そのアプリは、Cruxがホーム画面の場合にのみショートカットを作成できます（設定 → システム）
+The app didn't provide any shortcut	アプリからショートカットが提供されませんでした
+Add this shortcut?	このショートカットを追加しますか？
+Add	追加
+Couldn't add the shortcut	ショートカットを追加できませんでした
+Done: it's in the app drawer	完了：アプリドロワーに追加されました
+Saved	保存しました
+Shortcut created	ショートカットを作成しました
+“{}” is now in the app drawer. Do you want to put it on the bar too?	「{}」はアプリドロワーに追加されました。バーにも配置しますか？
+Choose a button	ボタンを選択
+No, thanks	いいえ、結構です
+On which button?	どのボタンに配置しますか？
+Looking for screens…	画面を検索中…
+No apps with screens to open were found	開ける画面を持つアプリが見つかりませんでした
+All blocked by the manufacturer	すべてメーカーによりブロックされています
+1 screen	1画面
+{} screens	{}画面
+From which app?	どのアプリですか？
+Blocked by the manufacturer	メーカーによりブロック
+Blocked screen	ブロックされた画面
+The manufacturer doesn't let other apps open this screen, so Crux can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.	メーカーが他のアプリからこの画面を開くことを許可していないため、Cruxでも開けません。リストの別の画面をお試しください。同じ機能がブロックされていない画面にある場合があります。
+Name	名前
+Tap the icon to change it. “Test” opens it: come back with Back or Home	アイコンをタップすると変更できます。「試す」で開き、「戻る」または「ホーム」で戻ります
+Crux icons	Cruxのアイコン
+An image	画像
+Keep the previous one	前のままにする
+Edit shortcut	ショートカットを編集
+Edit name and icon	名前とアイコンを編集
+Put on the bar	バーに配置
+Shortcut removed	ショートカットを外しました
+This shortcut needs Android 8 or newer	このショートカットにはAndroid 8以降が必要です
+For security, Crux doesn't open this shortcut	セキュリティのため、Cruxはこのショートカットを開きません
+The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app	メーカーが他のアプリからこの画面を開くことを許可していません。同じアプリの別の画面をお試しください
+That shortcut no longer exists: the app changed or was uninstalled	そのショートカットは存在しません。アプリが変更またはアンインストールされました
+Couldn't open the shortcut	ショートカットを開けませんでした
+Android only lets this shortcut open if Crux is your home screen (Settings → System)	Androidでは、Cruxがホーム画面の場合にのみこのショートカットを開けます（設定 → システム）
+That shortcut no longer exists: create it again from its app	そのショートカットは存在しません。元のアプリからもう一度作成してください
+The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub	USBケーブルが応答しません。ハブを使っている場合は、スキャナーを直接接続するか、電源付きハブをお試しください
+The connection with the USB cable was lost	USBケーブルとの接続が切れました
+The scanner isn't answering: check that it's on and nearby	スキャナーが応答しません。電源が入っていて近くにあるか確認してください
+Couldn't connect to the scanner: check that the unit is on its Wi-Fi network	スキャナーに接続できませんでした。車載機がスキャナーのWi-Fiネットワークに接続されているか確認してください
+The connection with the scanner was lost	スキャナーとの接続が切れました
+NWD factory music: {}	NWD純正の音楽アプリ：{}
+time events: {} · buttons sent: {} · file: {}	時間の通知：{} · 送信したボタン：{} · ファイル：{}
+events that couldn't be read: {}	読み取れなかった通知：{}
+NWD: {} button to the factory music app	NWD：純正の音楽アプリへボタン{}
+NWD: error {}	NWD：エラー {}
+with cover art	アルバムアートあり
+no cover art	アルバムアートなし
+couldn't be read ({})	読み取れませんでした（{}）
+Video	動画
+Distance	走行距離
+Driving time	走行時間
+Average	平均
+Altitude	標高
+Your trip	今回の走行
+Your trip (GPS)	今回の走行（GPS）
+Engine (OBD scanner)	エンジン（OBDスキャナー）
+Reset the trip	走行データをリセット
+Home screen data	ホーム画面のデータ
+Crux settings	Cruxの設定
+Head unit settings (Android)	車載機の設定（Android）
+Adjust	調整
+By time of day	時間帯に合わせる
+Day	昼
+Evening	夕方
+Night	夜
+By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day	時間帯に合わせる：昼、夕方（日の出の頃も）、夜。さらに「外観」→「モード」を「自動」にすると、昼はライトになります
+Hide the cards	カードを隠す
+Which way they go	隠れる方向
+Downwards	下へ
+Upwards	上へ
+What should we open here?	ここに何を開きますか？
+Show or hide	表示／非表示
+Show or hide both	両方を表示／非表示
+Switch sides	左右を入れ替え
+One above the other	上下に並べる
+Two apps one above the other don’t fit on this screen	この画面では2つのアプリを上下に並べられません
+With {} you choose from the bar what goes in each card	{}では、各カードに表示するものをバーから選びます
+Opening another app in a card requires Android 9 or newer. You can put the Crux map or videos here	カードで他のアプリを開くにはAndroid 9以降が必要です。この車載機ではCruxの地図や動画を表示できます
+To be able to move and hide it, close the app in Recents and open it again from Crux	移動や非表示ができるようにするには、「最近使ったアプリ」でアプリを閉じ、Cruxから開き直してください
+Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the Crux map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the Crux map and videos.	2つのアプリを同時に、それぞれのカードで。どちら側に何を置くかをバーから選び、表示・非表示、左右の入れ替え、上下の配置ができます。カードにはCruxの地図や、ストレージ内の動画も表示できます。カードを隠すと、すっきりしたダッシュボードになります。選んだ色に光るリング型スピードメーター、ドットで描かれた時計、走行またはエンジンのデータ、メンテナンス、音楽が、昼・夕方・夜で変わるグラデーションの上に並びます。カードで他のアプリを開くには、フリーフォームウィンドウに対応したAndroid 9以降が必要です。それ以外の車載機では、カードにCruxの地図と動画を表示します。
+Navigation button in the bar	バーのナビボタン
+The first one in the bar. Without it, you navigate with “Go to…” on the map	バーの一番上（最初）のボタンです。オフにすると、地図の「行き先…」でナビします
+Head unit Bluetooth ({}): {}	車載機のBluetooth（{}）：{}
+events: {} · buttons sent: {}	通知：{} · 送信したボタン：{}
+last event: {} s ago	最後の通知：{}秒前
+song: {} — {}	曲：{} — {}
+phone: {} · {}	スマートフォン：{} · {}
+listening	待機中
+different version of the factory app	純正アプリの別バージョン
+the factory app did not respond	純正アプリが応答しませんでした
+FYT sound source: {} · given back after an alert: {} · {}	FYTの音源：{} · 警告後に復元：{} · {}
+Microntek: {} button	Microntek: ボタン {}
+nFore: {} button	nFore: ボタン {}
+Goodocom: {} button	Goodocom: ボタン {}
+FYT: {} button	FYT: ボタン {}
+Hide	非表示
+To see it again: Settings → Personalization → Halo settings	再表示するには：設定 → カスタマイズ → Haloの設定
+Automatic: engine data when the OBD scanner is connected; otherwise, your trip	自動：OBDスキャナーが接続されているときはエンジンのデータ、それ以外は今回の走行データを表示します
+The app didn't open in a window	アプリがウィンドウで開きませんでした
+It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and Crux can't change it.\n\nYou can keep using the Crux map on the home screen and open the other app in full screen.	全画面で開きました。考えられる理由は3つあります：\n\n• アプリがすでに開いていました。最近使ったアプリから閉じて、もう一度お試しください。\n• フリーフォームウィンドウがオフになっています。開発者向けオプションでオンにしてから、車載機を再起動してください。\n• オンにしても、お使いの車載機では許可されていません。これはメーカーによるもので、Cruxでは変更できません。\n\nホーム画面では引き続きCruxの地図を使い、ほかのアプリは全画面で開くことができます。
+See how to turn them on	オンにする方法を見る
+Keep the Crux map	Cruxの地図のままにする
+Open Play Store	Playストアを開く
+Android volume: {} · fixed: {} · last tap: {}	Androidの音量：{} · 固定：{} · 最後のタップ：{}
+It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from Crux.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and Crux cannot change it.	フリーフォームウィンドウはオンですが、全画面で開きました。次の順にお試しください：\n\n1. 画面の電源を切って入れ直します。フリーフォームウィンドウをオンにした後、一度必要です。\n2. 「最近使ったアプリ」でアプリを閉じ、Crux から開き直します。\n3. 別のアプリで試します。ウィンドウに対応しないアプリもあります。\n\nどのアプリもウィンドウで開かない場合、お使いの画面では使えません。これはメーカーによるもので、Crux では変更できません。
+Are Android's bars showing?	Android のバーが表示されますか？
+When another app is in a window	別のアプリがウィンドウにあるとき
+While another app is in a window, Android shows its own bars and Crux can't always hide them. When you remove the window, the top one (time and notifications) hides by itself.\n\nThe bar with Back, Home and Recents is hidden in Settings → System → “Hide the system bar”. Some screens keep it fixed.	別のアプリがウィンドウにある間、Android は自身のバーを表示し、Crux では隠せないことがあります。ウィンドウを閉じると、上のバー（時刻と通知）は自動で隠れます。\n\n「戻る」「ホーム」「最近使ったアプリ」のバーは、設定 → システム →「システムバーを隠す」で隠せます。固定されたままの画面もあります。
+Note: to see other apps in the cards you need Android 9 or newer with free-form windows, and some screens do not allow them. The Crux map and videos work on every screen.	ご注意：カードに他のアプリを表示するには、フリーフォームウィンドウに対応した Android 9 以降が必要で、対応しない画面もあります。Crux の地図と動画はすべての画面で表示されます。
+Fill the circle with the icon	アイコンで円を埋める
+The icon's background reaches the edge of the circle. Icons without a background stay the same	アイコンの背景が円の端まで広がります。背景のないアイコンは変わりません
+Player source	プレーヤーのソース
+Automatic: whatever is playing. If you choose an app, the card keeps that app's song even if the phone sends another one over Bluetooth. While that app has no song, it stays automatic	自動：再生中のもの。アプリを選ぶと、スマートフォンが Bluetooth で別の曲を送っても、カードはそのアプリの曲のままになります。そのアプリに曲がない間は自動のままです
+Note: Android deletes this backup if you uninstall Crux. Before uninstalling, use “Save a backup” → “Choose another folder…”	ご注意：Crux をアンインストールすると、Android はこのバックアップを削除します。その前に「バックアップを保存」→「別のフォルダーを選択…」をお使いください
+Note: Android deletes that folder if you uninstall Crux. If you are going to uninstall it, save another backup with “Choose another folder…” or copy this file somewhere else.	ご注意：Crux をアンインストールすると、Android はこのフォルダーを削除します。アンインストールする場合は、「別のフォルダーを選択…」で別のバックアップを保存するか、このファイルを別の場所にコピーしてください。
+If you saved it before reinstalling Crux, Android doesn't show it here: look in the Crux folder of the storage or on your USB drive	Crux を再インストールする前に保存した場合、Android はここに表示しません。ストレージの Crux フォルダーまたは USB を探してください
+This screen's ID	この画面の ID
+We ask for it if you write about a theme you already had	すでにお持ちのテーマについてご連絡いただく際にお尋ねします
+Custom data	カスタムデータ
+Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list	上級者向け：お使いのメーカー独自のデータ（変速機、燃料タンクなど）を追加するか、Torque Proのリストを読み込みます
+Paused	一時停止中
+The scanner disconnected twice while reading your data, so Crux paused it. Everything else keeps working	データの読み取り中にスキャナーが2回切断されたため、Cruxは一時停止しました。その他の機能は引き続き動作します
+Your data	あなたのデータ
+They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”	車両パネルと「ライブデータ」にも表示され、選択すれば上部バーにも表示されます。通知を受け取るには、データをタップして「お知らせ」を選んでください
+Add a value	データを追加
+With its header, its PID and its formula	ヘッダー、PID、計算式を指定
+Import a Torque Pro list	Torque Proのリストを読み込む
+A .csv file from storage or a USB drive	ストレージまたはUSBの.csvファイル
+Add examples	例を追加
+Four values the simulated car answers, to get to know the feature	機能を試すための、シミュレーション車両が応答する4つのデータ
+Delete all	すべて削除
+What they are and where they come from	データの内容と入手方法
+Crux only reads: it never changes anything in the car	Cruxは読み取り専用です。車両を変更することは一切ありません
+Looking for lists…	リストを検索中…
+No list was found	リストが見つかりません
+Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.	Torque Proの.csvファイルを画面のストレージまたはUSBにコピーして、もう一度お試しください。
+Choose the list	リストを選択
+No alert	通知なし
+Remove the alerts	通知を解除
+Check the value	データを確認してください
+Header (computer)	ヘッダー（制御ユニット）
+General	共通
+Formula	計算式
+Minimum	最小値
+Maximum	最大値
+Read it	読み取る
+Delete	削除
+{} are already on: turn one off first	すでに{}件がオンです。先に1つオフにしてください
+PID (in hexadecimal)	PID（16進数）
+Gearbox oil	変速機オイル
+7E0 = engine · 7E1 = gearbox · empty = general	7E0 = エンジン · 7E1 = 変速機 · 空欄 = 共通
+21D9 or 221E1C	21D9 または 221E1C
+The maximum must be higher than the minimum	最大値は最小値より大きくしてください
+There are already {} saved values: delete some	すでに{}件のデータが保存されています。いくつか削除してください
+Saved, but turned off: {} are already on	保存しましたがオフです。すでに{}件がオンです
+Delete this value?	このデータを削除しますか？
+Delete all your data?	すべてのデータを削除しますか？
+They are removed from this screen. Nothing changes in the car.	この画面から削除されます。車両には何も変更はありません。
+Asking the car…	車両に問い合わせ中…
+It is outside the minimum and maximum you set: check the formula	設定した最小値と最大値の範囲外です。計算式を確認してください
+The car answered. The formula is missing	車両が応答しました。計算式がありません
+Answer	応答
+The car answered	車両が応答しました
+No value came out	データを取得できませんでした
+The scanner didn't answer in time. Try again	スキャナーが時間内に応答しませんでした。もう一度お試しください
+This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.	このファイルはTorque Proのリストではありません。Name、ModeAndPID、Equationの列を含む.csvが必要です。
+Values added: {}	追加したデータ: {}
+They were left off: turn on the ones you want to see, up to {} at a time.	オフの状態です。表示したいものをオンにしてください（同時に最大{}件）。
+Not added because they can change something in the car: {}	車両を変更する可能性があるため追加しませんでした: {}
+Not added because Crux doesn't understand their code or formula: {}	Cruxがコードまたは計算式を認識できないため追加しませんでした: {}
+You already had them: {}	すでにあります: {}
+Torque Pro list	Torque Proのリスト
+Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.	標準データのほかに、多くの車両はメーカーや車種によって異なるデータを提供します。自動変速機の温度、燃料タンクの残量（リットル）、ターボ圧などです。\n\n読み取るには、ヘッダー（制御ユニット）、PID、計算式が必要です。ほかのオーナーが車種別のフォーラムで、多くはTorque Pro用のリスト（.csv）として公開しており、ここで読み込めます。\n\n1. データを追加するか、リストを読み込みます。\n2. エンジンをかけた状態でデータをタップし、「テスト」を選びます。\n3. ほかのスキャナーや想定される値と比べてください。別の車種の計算式では誤った数値になることがあります。\n\nCruxは読み取り専用です。車両を変更する可能性のあるコードは送信しません。
+This scanner doesn't allow that header (it happens with some very basic ELM327 units)	このスキャナーではそのヘッダーを使用できません（ごく基本的なELM327で起こることがあります）
+This car doesn't use CAN: only custom data without a header can be read here	この車両はCANを使用していません。ここではヘッダーなしのカスタムデータのみ読み取れます
+This car uses 29-bit headers, such as 18DA10F1	この車両は18DA10F1のような29ビットのヘッダーを使用します
+This car uses 3-digit headers, such as 7E0	この車両は7E0のような3桁のヘッダーを使用します
+This scanner doesn't return properly to normal reading after using that header, so Crux doesn't use it	このスキャナーはそのヘッダーの使用後に通常の読み取りへ正しく戻らないため、Cruxでは使用しません
+The scanner didn't return to normal reading	スキャナーが通常の読み取りに戻りませんでした
+The connection with the scanner was lost while asking for this value	このデータの要求中にスキャナーとの接続が切れました
+The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)	PIDは16進数で入力します: 4桁（21D9）または6桁（221E1C）
+That code can change something in the car. Crux only reads, so it doesn't send it	そのコードは車両を変更する可能性があります。Cruxは読み取り専用のため送信しません
+The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1	ヘッダーは診断用である必要があります: 3桁（7E1）、29ビットの車両では18DAxxF1
+The car doesn't have that value (it rejected it)	車両にそのデータはありません（拒否されました）
+The car didn't answer. Check the header and the PID, and that the engine is running	車両が応答しませんでした。ヘッダーとPID、エンジンがかかっていることを確認してください
+I don't understand the formula. Example: A*256+B or (A-40)/2	計算式を認識できません。例: A*256+B または (A-40)/2
+Crux doesn't understand this Torque function yet: {}	CruxはこのTorque関数にまだ対応していません: {}
+The formula uses {}, but the car's answer doesn't have that many bytes	計算式は{}を使用していますが、車両の応答にはそれだけのバイトがありません
+The formula doesn't give a number with this answer	この応答では計算式から数値が得られません
+Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.	{}を{1}分間無料で使えます。料金はかからず、カードの登録も不要です。
+Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.	お試しは各テーマ1回のみで、時間は画面がオンの間だけカウントされます。終了すると今のテーマに戻ります。走行中の場合は、停車してから切り替わります。
+If you start, the {} trial ends.	開始すると、{}のお試しは終了します。
+Start the trial	お試しを始める
+Want to try it first?	先に試してみますか？
+Will you use Crux in your car?	Cruxを車で使いますか？
+Crux is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.	Cruxは車のAndroid画面向けに作られています。使わなくなったタブレットやスマホを横向きでダッシュボードに固定して使うこともできます。\n\n車にAndroid画面があるなら、そちらにインストールするのがおすすめです。
+Use it on this device	この端末で使う
+How to install it on my car screen	車の画面へのインストール方法
+Install Crux on the car screen	車の画面にCruxをインストールする
+1. On the car screen, open github.com/nothanks91/Crux and download Crux. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose Crux as the home screen.	1. 車の画面でgithub.com/nothanks91/Cruxを開き、Cruxをダウンロードします。ここでダウンロードして、USBメモリでファイルを移すこともできます。\n2. ファイルを開いてインストールします。Android 4.1以降で動作します。\n3. ホーム画面にCruxを設定します。

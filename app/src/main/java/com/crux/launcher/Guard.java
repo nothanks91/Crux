@@ -83,6 +83,9 @@ public class Guard {
         watchdog = null;
     }
 
+    /** Something that resolved itself: logged to logcat only, not crash report file. */
+    static void note(String msg) { try { android.util.Log.w("Crux", msg); } catch (Throwable ignored) { } }
+
     static synchronized void log(String msg) {
         if (app == null) return;
         String head = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date())

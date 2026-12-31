@@ -37,7 +37,8 @@ public class Backup {
 
     /** Datos que no se copian ni se restauran: son de este equipo o de este momento (descargas, cachés, pruebas). */
     static final String[] SKIP = {"map_dl_", "map_file", "map_provider", "upd_last", "sim_screen", "city_key", "city_name",
-        "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo"};
+        "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo",
+        "map_win_proved", "map_win_failed", "map_win_ok", "map_win_tip"};
 
     static boolean skip(String k) {
         for (String p : SKIP) if (k.startsWith(p)) return true;
@@ -217,6 +218,9 @@ public class Backup {
         throw first;
     }
 
+    /** Saved inside Android/data/..., which Android deletes on uninstall. */
+    static boolean fragile(String path) { return path != null && path.contains("/Android/data/"); }
+
     private static File writeFile(File dir, String name, String json) throws Exception {
         if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new java.io.IOException("could not create " + dir);
         File tmp = new File(dir, name + ".tmp"), f = new File(dir, name);
@@ -239,20 +243,29 @@ public class Backup {
         try { os.write(json.getBytes("UTF-8")); os.flush(); } finally { os.close(); }
     }
 
+    /** True if the last auto backup only succeeded in a folder deleted on uninstall. */
+    static volatile boolean autoFragile;
+
     /**
      * Copia automática: un solo archivo (siempre el mismo nombre) en la memoria de la pantalla y en cada USB conectada.
      * Devuelve cuántas se guardaron.
      */
     static int auto(Context c) {
         int ok = 0;
+        boolean safe = false;
         try {
             String json = build(c);
             ArrayList<File> roots = new ArrayList<File>();
             roots.add(primary());
             roots.addAll(removable(c));
             for (File r : roots) {
-                try { save(c, r, AUTO, json); ok++; } catch (Throwable ignored) { }
+                try {
+                    File f = save(c, r, AUTO, json);
+                    ok++;
+                    safe |= !fragile(f.getAbsolutePath());
+                } catch (Throwable ignored) { }
             }
+            autoFragile = ok > 0 && !safe;
         } catch (Throwable e) {
             Guard.log("Auto backup: " + e);
         }

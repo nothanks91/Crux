@@ -67,6 +67,24 @@ class Dlg extends AlertDialog {
         w.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
+    /** Avoid crashing with BadTokenException when a late dialog opens after the activity finishes. */
+    @Override public void show() {
+        if (gone(getContext())) { Guard.note("dialog skipped: activity already closed"); return; }
+        try { super.show(); }
+        catch (android.view.WindowManager.BadTokenException e) { Guard.note("dialog skipped: " + e.getMessage()); }
+    }
+
+    private static boolean gone(Context c) {
+        for (int i = 0; i < 10 && c != null; i++) {
+            if (c instanceof android.app.Activity) {
+                android.app.Activity a = (android.app.Activity) c;
+                return a.isFinishing() || (android.os.Build.VERSION.SDK_INT >= 17 && a.isDestroyed());
+            }
+            c = c instanceof android.content.ContextWrapper ? ((android.content.ContextWrapper) c).getBaseContext() : null;
+        }
+        return false;
+    }
+
     static int open;
     static Runnable onChange;
     private boolean counted;

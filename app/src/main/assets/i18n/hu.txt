@@ -2173,3 +2173,246 @@ To move and hide it, close the map app from Recents and reopen it from Crux	Hogy
 Trip avg	Átlagfogyasztás
 Instant fuel	Pillanatnyi fogyasztás
 Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Teljes képernyős térkép, rajta folyékony üveggel. Nagy panel öt füllel: a lejátszó nagy borítóval és hullámzó idővonallal, a karbantartásaid, az időjárás, tizenkét alkalmazás-parancsikon, valamint a sebesség a motoradatokkal. Húzd át a másik oldalra vagy rejtsd el az ujjaddal, és minden átrendeződik. Alul vonalas sebességmérő az út sebességkorlátozásával, oldalt az alkalmazássáv az órával. Android 9-en vagy újabbon a térkép helyén a Waze, a Google Maps vagy más alkalmazás is megjelenhet.
+NWD: {} button through the unit's service	NWD: {} gomb a készülék szolgáltatásán át
+TW: when tapped, the card showed {} / {}	TW: érintéskor a kártya ezt mutatta: {} / {}
+TW: {} button to {} via {}	TW: {} gomb ide: {}, ezen át: {}
+its controls	a vezérlői
+the key to its session	a gomb a munkamenetének
+the system key	a rendszergomb
+TW: {}, error on path {}: {}	TW: {}, hiba a(z) {}. úton: {}
+TW: {} responded (path {})	TW: {} válaszolt ({}. út)
+TW: {} didn't respond within 2 s (path {})	TW: {} nem válaszolt 2 mp alatt ({}. út)
+TW: {} didn't respond on any path	TW: {} egyik úton sem válaszolt
+TW: {} button: no app playing on the screen (source {} / {})	TW: {} gomb: nem szól alkalmazás a kijelzőn (forrás {} / {})
+TW: error {}	TW: hiba {}
+TW: {} button: the TW Bluetooth is playing (source {} / {})	TW: {} gomb: a TW Bluetooth szól (forrás {} / {})
+TW: {} button: previous path (source {} / {})	TW: {} gomb: a korábbi út (forrás {} / {})
+buttons to an app on the screen: {} · {}	gombok egy kijelzőn lévő alkalmazásnak: {} · {}
+Columns	Oszlopok
+App drawer size	Alkalmazásfiók mérete
+Text in their notifications: {}	Az értesítéseik szövege: {}
+Z-Link / NowaLink events: {}	Z-Link / NowaLink jelzések: {}
+NWD Bluetooth (com.bt): {}	NWD Bluetooth (com.bt): {}
+Music from the phone	Zene a telefonról
+Note: Waze, Google Maps or another app opens in a window in the free space next to the panel, not full screen under the glass like the Crux map. Requires Android 9 or newer with free-form windows.	Figyelem: a Waze, a Google Térkép vagy más alkalmazás a panel melletti szabad területen, ablakban nyílik meg, nem teljes képernyőn az üveg alatt, mint a Crux térképe. Android 9 vagy újabb szükséges szabad ablakokkal.
+Maintenance · soonest first	Karbantartások · a legközelebbi elöl
+Overdue	Lejárt
+Your photo	Saját fotó
+A big arc speedometer in your accent color: it leaves a trail of light as you speed up and sends out a ring every 20 km/h. Swipe it aside and the map opens in a circle; the speedometer stays small on top, in any corner and at any size you like. Below, your maintenance (soonest first, with arrows) and the player with the cover art and a wavy timeline. On the right, Android Auto and CarPlay, the volume and the photo of your vehicle. A single app bar on one side.	Nagy, ív alakú sebességmérő a kiemelő színeddel: gyorsításkor fénycsíkot húz, és 20 km/h-nként gyűrűt bocsát ki. Húzd félre, és a térkép körben nyílik ki; a sebességmérő kicsiben a tetején marad, abban a sarokban és akkora méretben, ahogy szeretnéd. Alatta a karbantartásaid (a legközelebbi elöl, nyilakkal) és a lejátszó a borítóval és hullámos idővonallal. Jobbra Android Auto és CarPlay, a hangerő és a járműved fotója. Egyetlen alkalmazássáv az egyik oldalon.
+With {} the player goes below the speedometer	A(z) {} témában a lejátszó a sebességmérő alatt van
+The car shown until you add your vehicle's photo (the «Your photo» button on the card).	Az autó, amely addig látszik, amíg nem adod meg a járműved fotóját (a kártya «Saját fotó» gombja).
+Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle	Visszaállítja a méretét és a bal alsó sarokba teszi. A térképen húzható, és a fogantyújával nagyítható vagy kicsinyíthető
++ Shortcut	+ Parancsikon
++  New shortcut	+  Új parancsikon
++  New shortcut (Radio, Equalizer, MacroDroid…)	+  Új parancsikon (Rádió, Hangszínszabályzó, MacroDroid…)
+New shortcut	Új parancsikon
+Your own shortcuts	Saját parancsikonok
+A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid	Egy alkalmazás egyetlen képernyője (a készülék rádiója vagy hangszínszabályzója) vagy egy másik alkalmazás, pl. a MacroDroid parancsikonja
+That shortcut no longer exists	Ez a parancsikon már nem létezik
+A screen of an app	Egy alkalmazás képernyője
+Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu	Rádió, Hangszínszabályzó, Bluetooth, Autóbeállítások… külön, a gyári menü megkerülésével
+A shortcut from another app	Egy másik alkalmazás parancsikonja
+The app itself creates it: a MacroDroid macro, a contact, a route…	Maga az alkalmazás hozza létre: egy MacroDroid makró, egy névjegy, egy útvonal…
+Which app creates the shortcut?	Melyik alkalmazás hozza létre a parancsikont?
+That app only creates shortcuts if Crux is your home screen (Settings → System)	Ez az alkalmazás csak akkor hoz létre parancsikont, ha a Crux a kezdőképernyőd (Beállítások → Rendszer)
+The app didn't provide any shortcut	Az alkalmazás nem adott parancsikont
+Add this shortcut?	Hozzáadod ezt a parancsikont?
+Add	Hozzáadás
+Couldn't add the shortcut	Nem sikerült hozzáadni a parancsikont
+Done: it's in the app drawer	Kész: az alkalmazásfiókban van
+Saved	Mentve
+Shortcut created	Parancsikon létrehozva
+“{}” is now in the app drawer. Do you want to put it on the bar too?	A(z) „{}” már az alkalmazásfiókban van. A sávra is kiteszed?
+Choose a button	Gomb kiválasztása
+No, thanks	Nem, köszönöm
+On which button?	Melyik gombra?
+Looking for screens…	Képernyők keresése…
+No apps with screens to open were found	Nem találtam megnyitható képernyővel rendelkező alkalmazást
+All blocked by the manufacturer	A gyártó mindet letiltotta
+1 screen	1 képernyő
+{} screens	{} képernyő
+From which app?	Melyik alkalmazásból?
+Blocked by the manufacturer	A gyártó letiltotta
+Blocked screen	Letiltott képernyő
+The manufacturer doesn't let other apps open this screen, so Crux can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.	A gyártó nem engedi, hogy más alkalmazások megnyissák ezt a képernyőt, így a Crux sem tudja. Próbálj másikat a listából: néha ugyanaz a funkció egy nem letiltott képernyőn is megvan.
+Name	Név
+Tap the icon to change it. “Test” opens it: come back with Back or Home	Koppints az ikonra a cseréhez. A „Kipróbálás” megnyitja: vissza a Vissza vagy a Kezdőlap gombbal
+Crux icons	Crux ikonok
+An image	Egy kép
+Keep the previous one	Az előző megtartása
+Edit shortcut	Parancsikon szerkesztése
+Edit name and icon	Név és ikon szerkesztése
+Put on the bar	Kitesz a sávra
+Shortcut removed	Parancsikon eltávolítva
+This shortcut needs Android 8 or newer	Ehhez a parancsikonhoz Android 8 vagy újabb kell
+For security, Crux doesn't open this shortcut	Biztonsági okból a Crux nem nyitja meg ezt a parancsikont
+The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app	A gyártó nem engedi megnyitni ezt a képernyőt másik alkalmazásból. Próbáld ugyanennek az alkalmazásnak egy másik képernyőjét
+That shortcut no longer exists: the app changed or was uninstalled	Ez a parancsikon már nem létezik: az alkalmazás megváltozott vagy törölték
+Couldn't open the shortcut	Nem sikerült megnyitni a parancsikont
+Android only lets this shortcut open if Crux is your home screen (Settings → System)	Az Android csak akkor nyitja meg ezt a parancsikont, ha a Crux a kezdőképernyőd (Beállítások → Rendszer)
+That shortcut no longer exists: create it again from its app	Ez a parancsikon már nem létezik: hozd létre újra az alkalmazásában
+The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub	Az USB-kábel nem válaszol. Ha elosztót használsz, kösd be közvetlenül a szkennert, vagy próbálj saját tápos elosztót
+The connection with the USB cable was lost	Megszakadt a kapcsolat az USB-kábellel
+The scanner isn't answering: check that it's on and nearby	A szkenner nem válaszol: ellenőrizd, hogy be van-e kapcsolva és a közelben van-e
+Couldn't connect to the scanner: check that the unit is on its Wi-Fi network	Nem sikerült csatlakozni a szkennerhez: ellenőrizd, hogy a készülék a Wi-Fi-hálózatán van-e
+The connection with the scanner was lost	Megszakadt a kapcsolat a szkennerrel
+NWD factory music: {}	NWD gyári zene: {}
+time events: {} · buttons sent: {} · file: {}	időértesítések: {} · elküldött gombok: {} · fájl: {}
+events that couldn't be read: {}	nem olvasható értesítések: {}
+NWD: {} button to the factory music app	NWD: {} gomb a gyári zenének
+NWD: error {}	NWD: hiba {}
+with cover art	borítóval
+no cover art	borító nélkül
+couldn't be read ({})	nem olvasható ({})
+Distance	Megtett út
+Driving time	Menetidő
+Average	Átlag
+Altitude	Magasság
+Your trip	Az utad
+Your trip (GPS)	Az utad (GPS)
+Engine (OBD scanner)	Motor (OBD-olvasó)
+Reset the trip	Út nullázása
+Home screen data	A kezdőképernyő adatai
+Crux settings	Crux beállításai
+Head unit settings (Android)	A kijelző beállításai (Android)
+Adjust	Módosítás
+By time of day	Napszak szerint
+Day	Nappal
+Evening	Este
+Night	Éjszaka
+By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day	Napszak szerint: nappal, este (hajnalban is) és éjszaka. Ha a Megjelenés → Mód beállítást is Auto értékre teszed, nappal világosra vált
+Hide the cards	Kártyák elrejtése
+Which way they go	Merre tűnjenek el
+Downwards	Lefelé
+Upwards	Felfelé
+What should we open here?	Mit nyissunk meg itt?
+Show or hide	Megjelenítés vagy elrejtés
+Show or hide both	Mindkettő megjelenítése vagy elrejtése
+Switch sides	Oldalcsere
+One above the other	Egymás felett
+Two apps one above the other don’t fit on this screen	Ezen a kijelzőn nem fér el két alkalmazás egymás felett
+With {} you choose from the bar what goes in each card	A(z) {} témával a sávból választod ki, mi kerüljön az egyes kártyákra
+Opening another app in a card requires Android 9 or newer. You can put the Crux map or videos here	Másik alkalmazás kártyán való megnyitásához Android 9 vagy újabb kell. Ide a Crux térképét vagy videóit teheted
+To be able to move and hide it, close the app in Recents and open it again from Crux	Hogy mozgatni és elrejteni lehessen, zárd be az alkalmazást a Legutóbbiak között, majd nyisd meg újra a Crux-ből
+Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the Crux map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the Crux map and videos.	Két alkalmazás egyszerre, mindegyik a saját kártyáján: a sávból kiválasztod, melyik melyik oldalra kerüljön, megjeleníted, elrejted, felcseréled vagy egymás fölé teszed őket. Egy kártyára a Crux térképét vagy a tárhelyeden lévő videókat is teheted. Kártyák nélkül letisztult műszerfal marad: a színeddel megvilágított gyűrűs sebességmérő, a pontokból álló óra, az utad vagy a motor adatai, a karbantartásaid és a zene, nappal, este és éjszaka változó színátmeneten. A kártyákon futó alkalmazásokhoz Android 9 vagy újabb kell szabad ablakokkal; a többi kijelzőn a kártyák a Crux térképét és videóit mutatják.
+Video	Videó
+Navigation button in the bar	Navigációs gomb a sávban
+The first one in the bar. Without it, you navigate with “Go to…” on the map	A sáv első gombja. Nélküle a térkép „Úti cél…” mezőjével navigálsz
+Head unit Bluetooth ({}): {}	A fejegység Bluetooth-a ({}): {}
+events: {} · buttons sent: {}	értesítések: {} · elküldött gombok: {}
+last event: {} s ago	utolsó értesítés: {} mp-e
+song: {} — {}	dal: {} — {}
+phone: {} · {}	telefon: {} · {}
+listening	figyel
+different version of the factory app	a gyári alkalmazás más verziója
+the factory app did not respond	a gyári alkalmazás nem válaszolt
+FYT sound source: {} · given back after an alert: {} · {}	FYT hangforrás: {} · figyelmeztetés után visszaadva: {} · {}
+Microntek: {} button	Microntek: {} gomb
+nFore: {} button	nFore: {} gomb
+Goodocom: {} button	Goodocom: {} gomb
+FYT: {} button	FYT: {} gomb
+Hide	Elrejtés
+To see it again: Settings → Personalization → Halo settings	Így láthatod újra: Beállítások → Személyre szabás → Halo beállításai
+Automatic: engine data when the OBD scanner is connected; otherwise, your trip	Automatikus: csatlakoztatott OBD-olvasónál a motor adatai, különben az utadé
+The app didn't open in a window	Az alkalmazás nem ablakban nyílt meg
+It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and Crux can't change it.\n\nYou can keep using the Crux map on the home screen and open the other app in full screen.	Teljes képernyőn nyílt meg. Ennek három oka lehet:\n\n• Már korábban is nyitva volt. Zárd be a Legutóbbiak között, és próbáld újra.\n• A szabad ablakok ki vannak kapcsolva. A fejlesztői beállításokban kapcsolhatod be őket, utána indítsd újra a kijelzőt.\n• A kijelződ akkor sem engedi, ha bekapcsolod. Ez a gyártótól függ, a Crux nem tudja megváltoztatni.\n\nA kezdőképernyőn továbbra is használhatod a Crux térképét, a másik alkalmazást pedig teljes képernyőn nyithatod meg.
+See how to turn them on	Így kapcsolhatod be
+Keep the Crux map	Maradjon a Crux-térkép
+Open Play Store	Play Áruház megnyitása
+Android volume: {} · fixed: {} · last tap: {}	Android hangereje: {} · rögzített: {} · utolsó koppintás: {}
+It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from Crux.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and Crux cannot change it.	Teljes képernyőn nyílt meg, pedig a szabad ablakok be vannak kapcsolva. Próbáld ebben a sorrendben:\n\n1. Kapcsold ki, majd be a képernyőt. A szabad ablakok bekapcsolása után egyszer szükséges.\n2. Zárd be az alkalmazást a Legutóbbiak között, és nyisd meg újra a Crux-ből.\n3. Próbálj másik alkalmazást: némelyik nem fogad el ablakot.\n\nHa egyik sem nyílik ablakban, a képernyőd nem engedi. Ez a gyártótól függ, a Crux nem tudja megváltoztatni.
+Are Android's bars showing?	Látszanak az Android sávjai?
+When another app is in a window	Ha egy másik alkalmazás ablakban van
+While another app is in a window, Android shows its own bars and Crux can't always hide them. When you remove the window, the top one (time and notifications) hides by itself.\n\nThe bar with Back, Home and Recents is hidden in Settings → System → “Hide the system bar”. Some screens keep it fixed.	Amíg egy másik alkalmazás ablakban van, az Android megjeleníti a saját sávjait, és a Crux nem mindig tudja elrejteni őket. Az ablak eltávolításakor a felső (óra és értesítések) magától eltűnik.\n\nA Vissza, Kezdőképernyő és Legutóbbiak sávja a Beállítások → Rendszer → „A rendszersáv elrejtése” alatt rejthető el. Egyes képernyőkön rögzített marad.
+Note: to see other apps in the cards you need Android 9 or newer with free-form windows, and some screens do not allow them. The Crux map and videos work on every screen.	Figyelem: más alkalmazások megjelenítéséhez a kártyákon Android 9 vagy újabb kell szabad ablakokkal, és egyes képernyők ezt nem engedik. A Crux térképe és videói mindenhol láthatók.
+Fill the circle with the icon	A kör kitöltése az ikonnal
+The icon's background reaches the edge of the circle. Icons without a background stay the same	Az ikon háttere a kör széléig ér. A háttér nélküli ikonok nem változnak
+Player source	A lejátszó forrása
+Automatic: whatever is playing. If you choose an app, the card keeps that app's song even if the phone sends another one over Bluetooth. While that app has no song, it stays automatic	Automatikus: ami éppen szól. Ha alkalmazást választasz, a kártya annak a számát mutatja akkor is, ha a telefon Bluetoothon másikat küld. Amíg annak az alkalmazásnak nincs száma, automatikus marad
+Note: Android deletes this backup if you uninstall Crux. Before uninstalling, use “Save a backup” → “Choose another folder…”	Figyelem: az Android törli ezt a mentést, ha eltávolítod a Crux-t. Előtte használd ezt: „Biztonsági mentés készítése” → „Másik mappa választása…”
+Note: Android deletes that folder if you uninstall Crux. If you are going to uninstall it, save another backup with “Choose another folder…” or copy this file somewhere else.	Figyelem: az Android törli ezt a mappát, ha eltávolítod a Crux-t. Ha el akarod távolítani, készíts másik mentést a „Másik mappa választása…” paranccsal, vagy másold ezt a fájlt máshová.
+If you saved it before reinstalling Crux, Android doesn't show it here: look in the Crux folder of the storage or on your USB drive	Ha a Crux újratelepítése előtt mentetted, az Android itt nem mutatja: keresd a tárhely Crux mappájában vagy az USB-n
+This screen's ID	A képernyő azonosítója
+We ask for it if you write about a theme you already had	Ezt kérjük, ha egy már meglévő témád miatt írsz
+Custom data	Egyéni adatok
+Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list	Haladó: add hozzá a márkád saját adatait (váltó, tank…), vagy importálj egy Torque Pro listát
+Paused	Szüneteltetve
+The scanner disconnected twice while reading your data, so Crux paused it. Everything else keeps working	A szkenner kétszer megszakadt az adataid olvasása közben, ezért a Crux szüneteltette őket. Minden más tovább működik
+Your data	Saját adataid
+They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”	A járműpanelen, az „Élő adatok” között és – ha kiválasztod – a felső sávon is megjelennek. Ha figyelmeztetést szeretnél, koppints az adatra, és válaszd a „Figyelmeztetések” lehetőséget
+Add a value	Adat hozzáadása
+With its header, its PID and its formula	Fejléccel, PID-del és képlettel
+Import a Torque Pro list	Torque Pro lista importálása
+A .csv file from storage or a USB drive	.csv fájl a tárhelyről vagy USB-ről
+Add examples	Példák hozzáadása
+Four values the simulated car answers, to get to know the feature	Négy adat, amelyre a szimulált autó válaszol, a funkció megismeréséhez
+Delete all	Összes törlése
+What they are and where they come from	Mik ezek, és honnan származnak
+Crux only reads: it never changes anything in the car	A Crux csak olvas: soha nem változtat meg semmit az autóban
+Looking for lists…	Listák keresése…
+No list was found	Nem található lista
+Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.	Másold a Torque Pro .csv fájlját a kijelző tárhelyére vagy USB-re, és próbáld újra.
+Choose the list	Válaszd ki a listát
+No alert	Nincs figyelmeztetés
+Remove the alerts	Figyelmeztetések eltávolítása
+Check the value	Ellenőrizd az adatot
+Header (computer)	Fejléc (vezérlő)
+General	Általános
+Formula	Képlet
+Minimum	Minimum
+Maximum	Maximum
+Read it	Olvasás
+Delete	Törlés
+{} are already on: turn one off first	Már {} be van kapcsolva: előbb kapcsolj ki egyet
+PID (in hexadecimal)	PID (hexadecimális)
+Gearbox oil	Váltóolaj
+7E0 = engine · 7E1 = gearbox · empty = general	7E0 = motor · 7E1 = váltó · üres = általános
+21D9 or 221E1C	21D9 vagy 221E1C
+The maximum must be higher than the minimum	A maximumnak nagyobbnak kell lennie a minimumnál
+There are already {} saved values: delete some	Már {} mentett adat van: törölj néhányat
+Saved, but turned off: {} are already on	Elmentve, de kikapcsolva: már {} be van kapcsolva
+Delete this value?	Törlöd ezt az adatot?
+Delete all your data?	Törlöd az összes saját adatodat?
+They are removed from this screen. Nothing changes in the car.	Erről a kijelzőről törlődnek. Az autóban semmi sem változik.
+Asking the car…	Az autó lekérdezése…
+It is outside the minimum and maximum you set: check the formula	A megadott minimumon és maximumon kívül esik: ellenőrizd a képletet
+The car answered. The formula is missing	Az autó válaszolt. Hiányzik a képlet
+Answer	Válasz
+The car answered	Az autó válaszolt
+No value came out	Nem érkezett adat
+The scanner didn't answer in time. Try again	A szkenner nem válaszolt időben. Próbáld újra
+This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.	Ez a fájl nem Torque Pro lista. .csv fájlnak kell lennie Name, ModeAndPID és Equation oszlopokkal.
+Values added: {}	Hozzáadott adatok: {}
+They were left off: turn on the ones you want to see, up to {} at a time.	Kikapcsolva maradtak: kapcsold be, amelyeket látni szeretnél, egyszerre legfeljebb {} adatot.
+Not added because they can change something in the car: {}	Nem lettek hozzáadva, mert megváltoztathatnak valamit az autóban: {}
+Not added because Crux doesn't understand their code or formula: {}	Nem lettek hozzáadva, mert a Crux nem érti a kódjukat vagy a képletüket: {}
+You already had them: {}	Már megvoltak: {}
+Torque Pro list	Torque Pro lista
+Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.	A szabványos adatokon kívül sok autó mást is megad, márkától és modelltől függően: az automata váltó hőmérsékletét, a tankban lévő litereket, a turbónyomást…\n\nEgy ilyen olvasásához kell a fejléce (a vezérlő), a PID-je és a képlete. Más tulajdonosok a modelled fórumain teszik közzé őket, szinte mindig Torque Pro listaként (.csv): ezeket itt importálhatod.\n\n1. Add hozzá az adatot, vagy importáld a listát.\n2. Koppints rá, és járó motornál válaszd a „Kipróbálás” lehetőséget.\n3. Hasonlítsd össze egy másik szkennerrel vagy a várható értékkel: egy másik modell képlete hibás számot adhat.\n\nA Crux csak olvas. Azokat a kódokat, amelyek megváltoztathatnak valamit az autóban, nem küldi el.
+This scanner doesn't allow that header (it happens with some very basic ELM327 units)	Ez a szkenner nem engedi ezt a fejlécet (néhány nagyon egyszerű ELM327-nél előfordul)
+This car doesn't use CAN: only custom data without a header can be read here	Ez az autó nem használ CAN-t: itt csak fejléc nélküli egyéni adatok olvashatók
+This car uses 29-bit headers, such as 18DA10F1	Ez az autó 29 bites fejléceket használ, például 18DA10F1
+This car uses 3-digit headers, such as 7E0	Ez az autó 3 jegyű fejléceket használ, például 7E0
+This scanner doesn't return properly to normal reading after using that header, so Crux doesn't use it	Ez a szkenner nem tér vissza rendesen a normál olvasáshoz e fejléc használata után, ezért a Crux nem használja
+The scanner didn't return to normal reading	A szkenner nem tért vissza a normál olvasáshoz
+The connection with the scanner was lost while asking for this value	Megszakadt a kapcsolat a szkennerrel az adat kérése közben
+The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)	A PID hexadecimális: 4 jegy (21D9) vagy 6 (221E1C)
+That code can change something in the car. Crux only reads, so it doesn't send it	Ez a kód megváltoztathat valamit az autóban. A Crux csak olvas, ezért nem küldi el
+The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1	A fejlécnek diagnosztikainak kell lennie: 3 jegy (7E1), 29 bites autóknál 18DAxxF1
+The car doesn't have that value (it rejected it)	Az autóban nincs ilyen adat (elutasította)
+The car didn't answer. Check the header and the PID, and that the engine is running	Az autó nem válaszolt. Ellenőrizd a fejlécet és a PID-et, és hogy jár-e a motor
+I don't understand the formula. Example: A*256+B or (A-40)/2	Nem értem a képletet. Példa: A*256+B vagy (A-40)/2
+Crux doesn't understand this Torque function yet: {}	A Crux még nem érti ezt a Torque függvényt: {}
+The formula uses {}, but the car's answer doesn't have that many bytes	A képlet a(z) {} bájtot használja, de az autó válasza nem tartalmaz ennyi bájtot
+The formula doesn't give a number with this answer	A képlet ezzel a válasszal nem ad számot
+Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.	Használd ingyen a(z) {} témát {1} percig. Nem kerül semmibe, és kártyát sem kell megadnod.
+Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.	Minden téma csak egyszer próbálható ki, és a percek csak bekapcsolt kijelzőnél számítanak. A végén visszatér a mostani témád; menet közben csak akkor vált, amikor az autó megáll.
+If you start, the {} trial ends.	Ha elindítod, a(z) {} próbája véget ér.
+Start the trial	Próba indítása
+Want to try it first?	Kipróbálnád előbb?
+Will you use Crux in your car?	Az autódban fogod használni a Crux-t?
+Crux is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.	A Crux az autó androidos kijelzőjére készült. Egy már nem használt tablet vagy telefon is megfelel, fekvő helyzetben a műszerfalra rögzítve.\n\nHa az autódban androidos kijelző van, telepítsd arra, hogy a legtöbbet hozd ki belőle.
+Use it on this device	Használat ezen az eszközön
+How to install it on my car screen	Hogyan telepítsem a kijelzőmre
+Install Crux on the car screen	A Crux telepítése az autó kijelzőjére
+1. On the car screen, open github.com/nothanks91/Crux and download Crux. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose Crux as the home screen.	1. Az autó kijelzőjén nyisd meg a github.com/nothanks91/Crux oldalt, és töltsd le a Crux-t. Itt is letöltheted, és pendrive-on átviheted a fájlt.\n2. A telepítéshez nyisd meg a fájlt. Android 4.1-től működik.\n3. Válaszd a Crux-t kezdőképernyőnek.

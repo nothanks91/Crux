@@ -128,7 +128,7 @@ final class Cristal {
                     CristalLive.draw(c, node);
                     if (first) for (Glass g : glasses) g.invalidate();
                     return;
-                } catch (Throwable e) { Guard.log("Cristal: live glass error: " + e); node = null; }
+                } catch (Throwable e) { Guard.log("Cristal: vidrio en vivo: " + e); node = null; }
             }
             super.dispatchDraw(c);
         }
@@ -148,7 +148,7 @@ final class Cristal {
 
         private final Runnable shoot = new Runnable() { public void run() {
             try { if (isShown()) take(false); }
-            catch (Throwable e) { Guard.log("Cristal: stage snapshot error: " + e); }
+            catch (Throwable e) { Guard.log("Cristal: foto del mapa: " + e); }
             postDelayed(this, every());
         }};
 
@@ -188,7 +188,7 @@ final class Cristal {
         }
 
         /** Para el diagnóstico: cómo se está haciendo el vidrio. */
-        String info() { return live ? "live" : "snapshot every " + every() + " ms (" + cost + " ms)"; }
+        String info() { return live ? "en vivo" : "foto cada " + every() + " ms (" + cost + " ms)"; }
     }
 
     static ColorMatrixColorFilter vivid() {
@@ -312,7 +312,7 @@ final class Cristal {
                     node = CristalLive.glass(c, node, stage.node(), dx, dy, w, h, k, s, light);
                     c.restore();
                     return true;
-                } catch (Throwable e) { Guard.log("Cristal: live pane error: " + e); return false; }
+                } catch (Throwable e) { Guard.log("Cristal: pieza en vivo: " + e); return false; }
             }
             Bitmap b = stage.photo();
             if (b == null) return false;
@@ -504,7 +504,7 @@ final class Cristal {
         private long last;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), dot = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
-        private float pathW = -1;
+        private float pathW = -1, pathAmp = -1;
 
         Wave(Context c, float s, int accent, int track, boolean light) {
             super(c);
@@ -519,6 +519,10 @@ final class Cristal {
         }
 
         void set(float f) { if (Math.abs(f - progress) > 0.0005f) { progress = f; invalidate(); } }
+        /** 2.55 (Arco): en pausa la ola se aplana poco a poco (como Android Auto). Cristal la deja quieta (de fábrica). */
+        private boolean flatten;
+        private float ampK = 1;
+        void setFlatten(boolean on) { flatten = on; invalidate(); }
         void setPlaying(boolean on) {
             if (on == playing) return;
             playing = on;
@@ -530,13 +534,22 @@ final class Cristal {
             int w = getWidth(), h = getHeight();
             if (w <= 0 || progress < 0) return;
             float per = 22 * k, amp = 3.8f * k, y = h / 2f, kr = 8 * k;
-            if (pathW != w) {
+            float useAmp = flatten ? amp * ampK : amp;
+            if (pathW != w || pathAmp != useAmp) {
                 pathW = w;
+                pathAmp = useAmp;
                 path.reset();
                 path.moveTo(-per, y);
-                for (float x = -per; x <= w + per; x += 2 * k) path.lineTo(x, y + amp * (float) Math.sin(2 * Math.PI * x / per));
+                for (float x = -per; x <= w + per; x += 2 * k) path.lineTo(x, y + useAmp * (float) Math.sin(2 * Math.PI * x / per));
             }
             long now = SystemClock.uptimeMillis();
+            boolean settling = false;
+            if (flatten) {
+                float to = playing ? 1f : 0f, step = (last > 0 ? Math.min(100, now - last) : 16) / 260f;
+                ampK = ampK < to ? Math.min(to, ampK + step) : Math.max(to, ampK - step);
+                settling = ampK != to;
+                if (!playing) last = settling ? now : 0;
+            }
             if (playing) {
                 if (last > 0) phase = (phase + Math.min(100, now - last) / 1100f) % 1f;
                 last = now;
@@ -555,7 +568,7 @@ final class Cristal {
             c.drawCircle(x, y + 1.5f * k, kr + 0.6f * k, dot);
             dot.setColor(knob);
             c.drawCircle(x, y, kr, dot);
-            if (playing && isShown()) postInvalidateDelayed(Build.VERSION.SDK_INT < 21 ? 60 : 33);
+            if ((playing || settling) && isShown()) postInvalidateDelayed(Build.VERSION.SDK_INT < 21 ? 60 : 33);
         }
     }
 

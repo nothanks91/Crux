@@ -2173,3 +2173,246 @@ To move and hide it, close the map app from Recents and reopen it from Crux	Aby 
 Trip avg	Spalanie średnie
 Instant fuel	Spalanie chwilowe
 Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Mapa na pełnym ekranie, a na niej płynne szkło. Duży panel z pięcioma kartami: odtwarzacz z dużą okładką i falującą osią czasu, serwisy, pogoda, dwanaście skrótów do aplikacji oraz prędkość z danymi silnika. Przesuń go na drugą stronę lub ukryj palcem, a wszystko się dopasuje. Na dole kreskowy prędkościomierz z ograniczeniem drogi, a z boku pasek aplikacji z godziną. W Androidzie 9 lub nowszym w miejscu mapy możesz też zobaczyć Waze, Google Maps lub inną aplikację.
+NWD: {} button through the unit's service	NWD: przycisk {} przez usługę urządzenia
+TW: when tapped, the card showed {} / {}	TW: przy dotknięciu karta pokazywała {} / {}
+TW: {} button to {} via {}	TW: przycisk {} do {} przez {}
+its controls	jej sterowanie
+the key to its session	klawisz do jej sesji
+the system key	klawisz systemowy
+TW: {}, error on path {}: {}	TW: {}, błąd na ścieżce {}: {}
+TW: {} responded (path {})	TW: {} odpowiedziała (ścieżka {})
+TW: {} didn't respond within 2 s (path {})	TW: {} nie odpowiedziała w 2 s (ścieżka {})
+TW: {} didn't respond on any path	TW: {} nie odpowiedziała na żadnej ścieżce
+TW: {} button: no app playing on the screen (source {} / {})	TW: przycisk {}: żadna aplikacja na ekranie nie gra (źródło {} / {})
+TW: error {}	TW: błąd {}
+TW: {} button: the TW Bluetooth is playing (source {} / {})	TW: przycisk {}: gra Bluetooth TW (źródło {} / {})
+TW: {} button: previous path (source {} / {})	TW: przycisk {}: poprzednia ścieżka (źródło {} / {})
+buttons to an app on the screen: {} · {}	przyciski do aplikacji na ekranie: {} · {}
+Columns	Kolumny
+App drawer size	Rozmiar szuflady aplikacji
+Text in their notifications: {}	Teksty ich powiadomień: {}
+Z-Link / NowaLink events: {}	Sygnały Z-Link / NowaLink: {}
+NWD Bluetooth (com.bt): {}	NWD Bluetooth (com.bt): {}
+Music from the phone	Muzyka z telefonu
+Note: Waze, Google Maps or another app opens in a window in the free space next to the panel, not full screen under the glass like the Crux map. Requires Android 9 or newer with free-form windows.	Uwaga: Waze, Mapy Google lub inna aplikacja otwierają się w oknie w wolnym miejscu obok panelu, a nie na pełnym ekranie pod szkłem jak mapa Crux. Wymaga Androida 9 lub nowszego z oknami swobodnymi.
+Maintenance · soonest first	Serwisy · najbliższe najpierw
+Overdue	Po terminie
+Your photo	Twoje zdjęcie
+A big arc speedometer in your accent color: it leaves a trail of light as you speed up and sends out a ring every 20 km/h. Swipe it aside and the map opens in a circle; the speedometer stays small on top, in any corner and at any size you like. Below, your maintenance (soonest first, with arrows) and the player with the cover art and a wavy timeline. On the right, Android Auto and CarPlay, the volume and the photo of your vehicle. A single app bar on one side.	Duży prędkościomierz w kształcie łuku w twoim kolorze akcentu: przy przyspieszaniu zostawia smugę światła, a co 20 km/h wysyła pierścień. Przesuń go w bok, a mapa otworzy się w kole; prędkościomierz zostaje mały na wierzchu, w wybranym rogu i rozmiarze. Poniżej twoje serwisy (najbliższe najpierw, ze strzałkami) i odtwarzacz z okładką oraz falistą osią czasu. Po prawej Android Auto i CarPlay, głośność i zdjęcie twojego pojazdu. Jeden pasek aplikacji z boku.
+With {} the player goes below the speedometer	W motywie {} odtwarzacz jest pod prędkościomierzem
+The car shown until you add your vehicle's photo (the «Your photo» button on the card).	Samochód widoczny, dopóki nie dodasz zdjęcia swojego pojazdu (przycisk „Twoje zdjęcie” na karcie).
+Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle	Przywraca jego rozmiar i lewy dolny róg. Na mapie można go przeciągać oraz powiększać lub zmniejszać uchwytem
++ Shortcut	+ Skrót
++  New shortcut	+  Nowy skrót
++  New shortcut (Radio, Equalizer, MacroDroid…)	+  Nowy skrót (Radio, Korektor, MacroDroid…)
+New shortcut	Nowy skrót
+Your own shortcuts	Własne skróty
+A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid	Pojedynczy ekran aplikacji (radio lub korektor Twojego urządzenia) albo skrót z innej, np. MacroDroid
+That shortcut no longer exists	Ten skrót już nie istnieje
+A screen of an app	Ekran aplikacji
+Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu	Radio, Korektor, Bluetooth, Ustawienia auta… osobno, bez przechodzenia przez menu fabryczne
+A shortcut from another app	Skrót z innej aplikacji
+The app itself creates it: a MacroDroid macro, a contact, a route…	Tworzy go sama aplikacja: makro MacroDroid, kontakt, trasa…
+Which app creates the shortcut?	Która aplikacja tworzy skrót?
+That app only creates shortcuts if Crux is your home screen (Settings → System)	Ta aplikacja tworzy skróty tylko wtedy, gdy Crux jest ekranem głównym (Ustawienia → System)
+The app didn't provide any shortcut	Aplikacja nie przekazała żadnego skrótu
+Add this shortcut?	Dodać ten skrót?
+Add	Dodaj
+Couldn't add the shortcut	Nie udało się dodać skrótu
+Done: it's in the app drawer	Gotowe: jest w szufladzie aplikacji
+Saved	Zapisano
+Shortcut created	Utworzono skrót
+“{}” is now in the app drawer. Do you want to put it on the bar too?	„{}” jest już w szufladzie aplikacji. Umieścić go też na pasku?
+Choose a button	Wybierz przycisk
+No, thanks	Nie, dziękuję
+On which button?	Na którym przycisku?
+Looking for screens…	Szukanie ekranów…
+No apps with screens to open were found	Nie znaleziono aplikacji z ekranami do otwarcia
+All blocked by the manufacturer	Wszystkie zablokowane przez producenta
+1 screen	1 ekran
+{} screens	Ekrany: {}
+From which app?	Z której aplikacji?
+Blocked by the manufacturer	Zablokowany przez producenta
+Blocked screen	Zablokowany ekran
+The manufacturer doesn't let other apps open this screen, so Crux can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.	Producent nie pozwala innym aplikacjom otwierać tego ekranu, więc Crux też nie może. Wypróbuj inny z listy: czasem ta sama funkcja jest na ekranie, który nie jest zablokowany.
+Name	Nazwa
+Tap the icon to change it. “Test” opens it: come back with Back or Home	Dotknij ikony, aby ją zmienić. „Test” otwiera skrót: wróć przyciskiem Wstecz lub Home
+Crux icons	Ikony Crux
+An image	Obraz
+Keep the previous one	Zostaw poprzednią
+Edit shortcut	Edytuj skrót
+Edit name and icon	Edytuj nazwę i ikonę
+Put on the bar	Umieść na pasku
+Shortcut removed	Usunięto skrót
+This shortcut needs Android 8 or newer	Ten skrót wymaga Androida 8 lub nowszego
+For security, Crux doesn't open this shortcut	Ze względów bezpieczeństwa Crux nie otwiera tego skrótu
+The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app	Producent nie pozwala otwierać tego ekranu z innej aplikacji. Wypróbuj inny ekran tej samej aplikacji
+That shortcut no longer exists: the app changed or was uninstalled	Ten skrót już nie istnieje: aplikacja się zmieniła lub została odinstalowana
+Couldn't open the shortcut	Nie udało się otworzyć skrótu
+Android only lets this shortcut open if Crux is your home screen (Settings → System)	Android otwiera ten skrót tylko wtedy, gdy Crux jest ekranem głównym (Ustawienia → System)
+That shortcut no longer exists: create it again from its app	Ten skrót już nie istnieje: utwórz go ponownie w jego aplikacji
+The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub	Kabel USB nie odpowiada. Jeśli używasz huba, podłącz skaner bezpośrednio lub wypróbuj hub z własnym zasilaniem
+The connection with the USB cable was lost	Połączenie z kablem USB zostało przerwane
+The scanner isn't answering: check that it's on and nearby	Skaner nie odpowiada: sprawdź, czy jest włączony i w pobliżu
+Couldn't connect to the scanner: check that the unit is on its Wi-Fi network	Nie można połączyć ze skanerem: sprawdź, czy urządzenie jest w jego sieci Wi-Fi
+The connection with the scanner was lost	Połączenie ze skanerem zostało przerwane
+NWD factory music: {}	Muzyka fabryczna NWD: {}
+time events: {} · buttons sent: {} · file: {}	powiadomienia o czasie: {} · wysłane przyciski: {} · plik: {}
+events that couldn't be read: {}	powiadomienia, których nie udało się odczytać: {}
+NWD: {} button to the factory music app	NWD: przycisk {} do muzyki fabrycznej
+NWD: error {}	NWD: błąd {}
+with cover art	z okładką
+no cover art	bez okładki
+couldn't be read ({})	nie udało się odczytać ({})
+Distance	Dystans
+Driving time	Czas jazdy
+Average	Średnia
+Altitude	Wysokość
+Your trip	Twoja podróż
+Your trip (GPS)	Twoja podróż (GPS)
+Engine (OBD scanner)	Silnik (skaner OBD)
+Reset the trip	Wyzeruj podróż
+Home screen data	Dane na ekranie głównym
+Crux settings	Ustawienia Crux
+Head unit settings (Android)	Ustawienia ekranu (Android)
+Adjust	Dostosuj
+By time of day	Według pory dnia
+Day	Dzień
+Evening	Wieczór
+Night	Noc
+By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day	Według pory dnia: dzień, wieczór (także o świcie) i noc. Jeśli ustawisz też Wygląd → Tryb na Auto, w dzień przełączy się na jasny
+Hide the cards	Ukrywanie kart
+Which way they go	W którą stronę znikają
+Downwards	W dół
+Upwards	W górę
+What should we open here?	Co tu otworzyć?
+Show or hide	Pokaż lub ukryj
+Show or hide both	Pokaż lub ukryj obie
+Switch sides	Zamień strony
+One above the other	Jedna nad drugą
+Two apps one above the other don’t fit on this screen	Na tym ekranie nie zmieszczą się dwie aplikacje jedna nad drugą
+With {} you choose from the bar what goes in each card	Z motywem {} wybierasz na pasku, co trafi na każdą kartę
+Opening another app in a card requires Android 9 or newer. You can put the Crux map or videos here	Otwarcie innej aplikacji na karcie wymaga Androida 9 lub nowszego. Tutaj możesz umieścić mapę lub filmy Crux
+To be able to move and hide it, close the app in Recents and open it again from Crux	Aby można było ją przesuwać i ukrywać, zamknij aplikację w Ostatnich i otwórz ją ponownie ze Crux
+Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the Crux map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the Crux map and videos.	Dwie aplikacje naraz, każda na swojej karcie: na pasku wybierasz, która trafi na którą stronę, pokazujesz je, ukrywasz, zamieniasz stronami albo ustawiasz jedną nad drugą. Na karcie możesz też umieścić mapę Crux lub filmy z pamięci. Bez kart zostaje czysty pulpit: prędkościomierz w kształcie pierścienia podświetlony twoim kolorem, godzina z punktów, dane podróży lub silnika, przeglądy i muzyka, na gradiencie zmieniającym się w dzień, wieczorem i w nocy. Aplikacje na kartach wymagają Androida 9 lub nowszego z oknami swobodnymi; na innych ekranach karty pokazują mapę i filmy Crux.
+Video	Wideo
+Navigation button in the bar	Przycisk nawigacji na pasku
+The first one in the bar. Without it, you navigate with “Go to…” on the map	Pierwszy na pasku. Bez niego nawigujesz przez „Jedź do…” na mapie
+Head unit Bluetooth ({}): {}	Bluetooth radia ({}): {}
+events: {} · buttons sent: {}	powiadomienia: {} · wysłane przyciski: {}
+last event: {} s ago	ostatnie powiadomienie: {} s temu
+song: {} — {}	utwór: {} — {}
+phone: {} · {}	telefon: {} · {}
+listening	nasłuchuje
+different version of the factory app	inna wersja aplikacji fabrycznej
+the factory app did not respond	aplikacja fabryczna nie odpowiedziała
+FYT sound source: {} · given back after an alert: {} · {}	źródło dźwięku FYT: {} · przywrócone po ostrzeżeniu: {} · {}
+Microntek: {} button	Microntek: przycisk {}
+nFore: {} button	nFore: przycisk {}
+Goodocom: {} button	Goodocom: przycisk {}
+FYT: {} button	FYT: przycisk {}
+Hide	Ukryj
+To see it again: Settings → Personalization → Halo settings	Aby pokazać je ponownie: Ustawienia → Personalizacja → Ustawienia: Halo
+Automatic: engine data when the OBD scanner is connected; otherwise, your trip	Automatycznie: dane silnika przy połączonym skanerze OBD; w przeciwnym razie dane podróży
+The app didn't open in a window	Aplikacja nie otworzyła się w oknie
+It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and Crux can't change it.\n\nYou can keep using the Crux map on the home screen and open the other app in full screen.	Otworzyła się na pełnym ekranie. Możliwe są trzy powody:\n\n• Była już wcześniej otwarta. Zamknij ją w Ostatnich i spróbuj ponownie.\n• Swobodne okna są wyłączone. Włącza się je w opcjach programisty, a potem trzeba ponownie uruchomić ekran.\n• Twój ekran na nie nie pozwala, nawet po włączeniu. To zależy od producenta i Crux nie może tego zmienić.\n\nMożesz dalej używać mapy Crux na ekranie głównym i otwierać drugą aplikację na pełnym ekranie.
+See how to turn them on	Zobacz, jak je włączyć
+Keep the Crux map	Zostaw mapę Crux
+Open Play Store	Otwórz Sklep Play
+Android volume: {} · fixed: {} · last tap: {}	Głośność Androida: {} · stała: {} · ostatnie dotknięcie: {}
+It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from Crux.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and Crux cannot change it.	Otworzyła się na pełnym ekranie, mimo że swobodne okna są włączone. Spróbuj w tej kolejności:\n\n1. Wyłącz i włącz ekran. Po włączeniu swobodnych okien trzeba to zrobić raz.\n2. Zamknij aplikację w Ostatnich i otwórz ją ponownie ze Crux.\n3. Spróbuj z inną aplikacją: niektóre nie obsługują okien.\n\nJeśli żadna nie otwiera się w oknie, Twój ekran na to nie pozwala. Zależy to od producenta i Crux nie może tego zmienić.
+Are Android's bars showing?	Widać paski Androida?
+When another app is in a window	Gdy inna aplikacja jest w oknie
+While another app is in a window, Android shows its own bars and Crux can't always hide them. When you remove the window, the top one (time and notifications) hides by itself.\n\nThe bar with Back, Home and Recents is hidden in Settings → System → “Hide the system bar”. Some screens keep it fixed.	Dopóki inna aplikacja jest w oknie, Android pokazuje swoje paski i Crux nie zawsze może je ukryć. Po usunięciu okna górny pasek (godzina i powiadomienia) chowa się sam.\n\nPasek z przyciskami Wstecz, Ekran główny i Ostatnie ukryjesz w Ustawienia → System → „Ukryj pasek systemowy”. Na niektórych ekranach pozostaje na stałe.
+Note: to see other apps in the cards you need Android 9 or newer with free-form windows, and some screens do not allow them. The Crux map and videos work on every screen.	Uwaga: aby widzieć inne aplikacje na kartach, potrzebny jest Android 9 lub nowszy ze swobodnymi oknami, a niektóre ekrany na nie nie pozwalają. Mapa i filmy Crux działają na wszystkich.
+Fill the circle with the icon	Wypełnij koło ikoną
+The icon's background reaches the edge of the circle. Icons without a background stay the same	Tło ikony sięga krawędzi koła. Ikony bez tła pozostają bez zmian
+Player source	Źródło odtwarzacza
+Automatic: whatever is playing. If you choose an app, the card keeps that app's song even if the phone sends another one over Bluetooth. While that app has no song, it stays automatic	Automatycznie: to, co gra. Jeśli wybierzesz aplikację, karta pokazuje jej utwór, nawet gdy telefon wysyła inny przez Bluetooth. Dopóki ta aplikacja nie ma utworu, działa automatycznie
+Note: Android deletes this backup if you uninstall Crux. Before uninstalling, use “Save a backup” → “Choose another folder…”	Uwaga: Android usunie tę kopię, jeśli odinstalujesz Crux. Przed odinstalowaniem użyj „Zapisz kopię zapasową” → „Wybierz inny folder…”
+Note: Android deletes that folder if you uninstall Crux. If you are going to uninstall it, save another backup with “Choose another folder…” or copy this file somewhere else.	Uwaga: Android usunie ten folder, jeśli odinstalujesz Crux. Jeśli chcesz go odinstalować, zapisz drugą kopię przez „Wybierz inny folder…” albo skopiuj ten plik w inne miejsce.
+If you saved it before reinstalling Crux, Android doesn't show it here: look in the Crux folder of the storage or on your USB drive	Jeśli kopia powstała przed ponowną instalacją Crux, Android jej tu nie pokaże: poszukaj w folderze Crux w pamięci lub na USB
+This screen's ID	ID tego ekranu
+We ask for it if you write about a theme you already had	Poprosimy o nie, jeśli napiszesz w sprawie motywu, który już miałeś
+Custom data	Własne dane
+Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list	Zaawansowane: dodaj dane swojej marki (skrzynia, zbiornik…) lub zaimportuj listę Torque Pro
+Paused	Wstrzymane
+The scanner disconnected twice while reading your data, so Crux paused it. Everything else keeps working	Skaner dwukrotnie rozłączył się podczas odczytu Twoich danych, więc Crux je wstrzymał. Reszta działa dalej
+Your data	Twoje dane
+They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”	Pojawiają się też w panelu pojazdu, w „Dane na żywo” i, jeśli je wybierzesz, na górnym pasku. Aby któraś ostrzegała, dotknij jej i wybierz „Powiadomienia”
+Add a value	Dodaj daną
+With its header, its PID and its formula	Z nagłówkiem, PID i wzorem
+Import a Torque Pro list	Importuj listę Torque Pro
+A .csv file from storage or a USB drive	Plik .csv z pamięci lub USB
+Add examples	Dodaj przykłady
+Four values the simulated car answers, to get to know the feature	Cztery dane, na które odpowiada symulowany samochód, aby poznać funkcję
+Delete all	Usuń wszystkie
+What they are and where they come from	Czym są i skąd się biorą
+Crux only reads: it never changes anything in the car	Crux tylko odczytuje: nigdy nic nie zmienia w samochodzie
+Looking for lists…	Szukanie list…
+No list was found	Nie znaleziono listy
+Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.	Skopiuj plik .csv z Torque Pro do pamięci ekranu lub na USB i spróbuj ponownie.
+Choose the list	Wybierz listę
+No alert	Bez powiadomienia
+Remove the alerts	Usuń powiadomienia
+Check the value	Sprawdź daną
+Header (computer)	Nagłówek (sterownik)
+General	Ogólny
+Formula	Wzór
+Minimum	Minimum
+Maximum	Maksimum
+Read it	Odczytuj
+Delete	Usuń
+{} are already on: turn one off first	Włączonych jest już {}: najpierw wyłącz jedną
+PID (in hexadecimal)	PID (szesnastkowo)
+Gearbox oil	Olej w skrzyni
+7E0 = engine · 7E1 = gearbox · empty = general	7E0 = silnik · 7E1 = skrzynia · puste = ogólny
+21D9 or 221E1C	21D9 lub 221E1C
+The maximum must be higher than the minimum	Maksimum musi być większe niż minimum
+There are already {} saved values: delete some	Zapisanych danych jest już {}: usuń niektóre
+Saved, but turned off: {} are already on	Zapisano, ale wyłączone: włączonych jest już {}
+Delete this value?	Usunąć tę daną?
+Delete all your data?	Usunąć wszystkie Twoje dane?
+They are removed from this screen. Nothing changes in the car.	Zostaną usunięte z tego ekranu. W samochodzie nic się nie zmieni.
+Asking the car…	Odpytywanie samochodu…
+It is outside the minimum and maximum you set: check the formula	Poza ustawionym minimum i maksimum: sprawdź wzór
+The car answered. The formula is missing	Samochód odpowiedział. Brakuje wzoru
+Answer	Odpowiedź
+The car answered	Samochód odpowiedział
+No value came out	Nie udało się odczytać danej
+The scanner didn't answer in time. Try again	Skaner nie odpowiedział na czas. Spróbuj ponownie
+This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.	Ten plik nie jest listą Torque Pro. Musi to być plik .csv z kolumnami Name, ModeAndPID i Equation.
+Values added: {}	Dodane dane: {}
+They were left off: turn on the ones you want to see, up to {} at a time.	Pozostały wyłączone: włącz te, które chcesz widzieć, maksymalnie {} naraz.
+Not added because they can change something in the car: {}	Nie dodano, bo mogą coś zmienić w samochodzie: {}
+Not added because Crux doesn't understand their code or formula: {}	Nie dodano, bo Crux nie rozumie ich kodu lub wzoru: {}
+You already had them: {}	Już je masz: {}
+Torque Pro list	Lista Torque Pro
+Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.	Oprócz danych standardowych wiele samochodów podaje inne, zależne od marki i modelu: temperaturę automatycznej skrzyni, litry w zbiorniku, ciśnienie turbo…\n\nDo odczytu potrzebne są nagłówek (sterownik), PID i wzór. Inni właściciele publikują je na forach Twojego modelu, prawie zawsze jako listy dla Torque Pro (.csv): możesz je tu zaimportować.\n\n1. Dodaj daną lub zaimportuj listę.\n2. Dotknij jej i wybierz „Test” przy pracującym silniku.\n3. Porównaj z innym skanerem lub z oczekiwaną wartością: wzór z innego modelu może dać błędną liczbę.\n\nCrux tylko odczytuje. Kody, które mogą coś zmienić w samochodzie, nie są wysyłane.
+This scanner doesn't allow that header (it happens with some very basic ELM327 units)	Ten skaner nie pozwala użyć tego nagłówka (zdarza się w bardzo prostych ELM327)
+This car doesn't use CAN: only custom data without a header can be read here	Ten samochód nie używa CAN: tutaj można odczytać tylko własne dane bez nagłówka
+This car uses 29-bit headers, such as 18DA10F1	Ten samochód używa nagłówków 29-bitowych, np. 18DA10F1
+This car uses 3-digit headers, such as 7E0	Ten samochód używa nagłówków 3-cyfrowych, np. 7E0
+This scanner doesn't return properly to normal reading after using that header, so Crux doesn't use it	Po użyciu tego nagłówka skaner nie wraca poprawnie do zwykłego odczytu, więc Crux go nie używa
+The scanner didn't return to normal reading	Skaner nie wrócił do zwykłego odczytu
+The connection with the scanner was lost while asking for this value	Połączenie ze skanerem zostało przerwane podczas odczytu tej danej
+The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)	PID podaje się szesnastkowo: 4 cyfry (21D9) lub 6 (221E1C)
+That code can change something in the car. Crux only reads, so it doesn't send it	Ten kod może coś zmienić w samochodzie. Crux tylko odczytuje, więc go nie wysyła
+The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1	Nagłówek musi być diagnostyczny: 3 cyfry (7E1) lub, w samochodach 29-bitowych, 18DAxxF1
+The car doesn't have that value (it rejected it)	Samochód nie ma tej danej (odrzucił ją)
+The car didn't answer. Check the header and the PID, and that the engine is running	Samochód nie odpowiedział. Sprawdź nagłówek i PID oraz czy silnik pracuje
+I don't understand the formula. Example: A*256+B or (A-40)/2	Nie rozumiem wzoru. Przykład: A*256+B lub (A-40)/2
+Crux doesn't understand this Torque function yet: {}	Crux nie rozumie jeszcze tej funkcji Torque: {}
+The formula uses {}, but the car's answer doesn't have that many bytes	Wzór używa {}, ale odpowiedź samochodu nie zawiera tylu bajtów
+The formula doesn't give a number with this answer	Wzór nie daje liczby przy tej odpowiedzi
+Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.	Używaj motywu {} za darmo przez {1} minut. Nic nie zostanie pobrane i nie trzeba podawać karty.
+Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.	Każdy motyw można wypróbować tylko raz, a minuty liczą się tylko przy włączonym ekranie. Po zakończeniu wraca Twój obecny motyw; podczas jazdy zmiana nastąpi, gdy samochód się zatrzyma.
+If you start, the {} trial ends.	Jeśli zaczniesz, próba motywu {} się zakończy.
+Start the trial	Rozpocznij próbę
+Want to try it first?	Chcesz najpierw wypróbować?
+Will you use Crux in your car?	Czy będziesz używać Crux w samochodzie?
+Crux is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.	Crux powstał z myślą o ekranie z Androidem w samochodzie. Nada się też nieużywany tablet lub telefon, zamocowany poziomo na desce rozdzielczej.\n\nJeśli Twój samochód ma ekran z Androidem, zainstaluj go tam, aby w pełni z niego korzystać.
+Use it on this device	Używaj na tym urządzeniu
+How to install it on my car screen	Jak zainstalować na moim ekranie
+Install Crux on the car screen	Instalacja Crux na ekranie samochodu
+1. On the car screen, open github.com/nothanks91/Crux and download Crux. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose Crux as the home screen.	1. Na ekranie samochodu otwórz github.com/nothanks91/Crux i pobierz Crux. Możesz też pobrać go tutaj i przenieść plik na pendrivie.\n2. Otwórz plik, aby zainstalować. Działa od Androida 4.1.\n3. Wybierz Crux jako ekran główny.

@@ -2427,3 +2427,244 @@ To move and hide it, close the map app from Recents and reopen it from Crux	Taş
 Trip avg	Ortalama tüketim
 Instant fuel	Anlık tüketim
 Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Tam ekran harita ve üstünde sıvı cam. Beş sekmeli büyük bir panel: büyük kapak ve dalga şeklinde zaman çizgisiyle oynatıcı, bakımların, hava durumu, uygulamalarına on iki kısayol ve motor verileriyle hız. Parmağınla diğer tarafa al ya da gizle, her şey yeniden yerleşir. Altta yol hız sınırını gösteren çizgili hız göstergesi, yanda saatli uygulama çubuğu. Android 9 veya daha yenisinde haritanın yerinde Waze, Google Maps ya da başka bir uygulama da görebilirsin.
+NWD: {} button through the unit's service	NWD: {} düğmesi cihaz hizmeti üzerinden
+TW: when tapped, the card showed {} / {}	TW: dokunulduğunda kart {} / {} gösteriyordu
+TW: {} button to {} via {}	TW: {} düğmesi {} uygulamasına, {} ile
+its controls	kendi kontrolleri
+the key to its session	oturumuna tuş
+the system key	sistem tuşu
+TW: {}, error on path {}: {}	TW: {}, {}. yolda hata: {}
+TW: {} responded (path {})	TW: {} yanıt verdi ({}. yol)
+TW: {} didn't respond within 2 s (path {})	TW: {} 2 sn içinde yanıt vermedi ({}. yol)
+TW: {} didn't respond on any path	TW: {} hiçbir yoldan yanıt vermedi
+TW: {} button: no app playing on the screen (source {} / {})	TW: {} düğmesi: ekranda çalan uygulama yok (kaynak {} / {})
+TW: error {}	TW: hata {}
+TW: {} button: the TW Bluetooth is playing (source {} / {})	TW: {} düğmesi: TW Bluetooth çalıyor (kaynak {} / {})
+TW: {} button: previous path (source {} / {})	TW: {} düğmesi: önceki yol (kaynak {} / {})
+buttons to an app on the screen: {} · {}	ekrandaki bir uygulamaya düğmeler: {} · {}
+Columns	Sütunlar
+App drawer size	Uygulama çekmecesi boyutu
+Text in their notifications: {}	Bildirimlerindeki metinler: {}
+Z-Link / NowaLink events: {}	Z-Link / NowaLink bildirimleri: {}
+NWD Bluetooth (com.bt): {}	NWD Bluetooth (com.bt): {}
+Music from the phone	Telefondan müzik
+Note: Waze, Google Maps or another app opens in a window in the free space next to the panel, not full screen under the glass like the Crux map. Requires Android 9 or newer with free-form windows.	Not: Waze, Google Haritalar veya başka bir uygulama, Crux haritası gibi camın altında tam ekran değil, panelin yanındaki boş alanda bir pencerede açılır. Serbest pencereli Android 9 veya daha yenisi gerekir.
+Maintenance · soonest first	Bakımlar · en yakını önce
+Overdue	Gecikmiş
+Your photo	Fotoğrafın
+A big arc speedometer in your accent color: it leaves a trail of light as you speed up and sends out a ring every 20 km/h. Swipe it aside and the map opens in a circle; the speedometer stays small on top, in any corner and at any size you like. Below, your maintenance (soonest first, with arrows) and the player with the cover art and a wavy timeline. On the right, Android Auto and CarPlay, the volume and the photo of your vehicle. A single app bar on one side.	Vurgu renginde büyük bir yay hız göstergesi: hızlanırken ışık izi bırakır ve her 20 km/s'de bir halka yayar. Yana kaydırınca harita bir daire içinde açılır; gösterge üstte küçük kalır, istediğin köşede ve boyutta. Altta bakımların (en yakını önce, oklarla) ve kapak resmi ile dalgalı zaman çizgisine sahip oynatıcı. Sağda Android Auto ve CarPlay, ses düzeyi ve aracının fotoğrafı. Yan tarafta tek bir uygulama çubuğu.
+With {} the player goes below the speedometer	{} temasında oynatıcı hız göstergesinin altındadır
+The car shown until you add your vehicle's photo (the «Your photo» button on the card).	Aracının fotoğrafını eklemediğin sürece görünen araba (karttaki «Fotoğrafın» düğmesi).
+Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle	Boyutunu ve sol alt köşedeki yerini geri getirir. Harita üzerinde sürüklenebilir ve tutamağıyla büyütülüp küçültülebilir
++ Shortcut	+ Kısayol
++  New shortcut	+  Yeni kısayol
++  New shortcut (Radio, Equalizer, MacroDroid…)	+  Yeni kısayol (Radyo, Ekolayzer, MacroDroid…)
+New shortcut	Yeni kısayol
+Your own shortcuts	Kendi kısayollarınız
+A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid	Bir uygulamanın tek ekranı (cihazınızın radyosu veya ekolayzeri) ya da MacroDroid gibi başka bir uygulamanın kısayolu
+That shortcut no longer exists	Bu kısayol artık yok
+A screen of an app	Bir uygulamanın ekranı
+Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu	Radyo, Ekolayzer, Bluetooth, Araç ayarları… fabrika menüsüne girmeden, ayrı ayrı
+A shortcut from another app	Başka bir uygulamanın kısayolu
+The app itself creates it: a MacroDroid macro, a contact, a route…	Uygulamanın kendisi oluşturur: bir MacroDroid makrosu, bir kişi, bir rota…
+Which app creates the shortcut?	Kısayolu hangi uygulama oluşturuyor?
+That app only creates shortcuts if Crux is your home screen (Settings → System)	Bu uygulama yalnızca Crux ana ekranınızsa kısayol oluşturur (Ayarlar → Sistem)
+The app didn't provide any shortcut	Uygulama herhangi bir kısayol vermedi
+Add this shortcut?	Bu kısayol eklensin mi?
+Add	Ekle
+Couldn't add the shortcut	Kısayol eklenemedi
+Done: it's in the app drawer	Tamam: uygulama çekmecesinde
+Saved	Kaydedildi
+Shortcut created	Kısayol oluşturuldu
+“{}” is now in the app drawer. Do you want to put it on the bar too?	«{}» artık uygulama çekmecesinde. Çubuğa da eklemek ister misiniz?
+Choose a button	Düğme seç
+No, thanks	Hayır, teşekkürler
+On which button?	Hangi düğmeye?
+Looking for screens…	Ekranlar aranıyor…
+No apps with screens to open were found	Açılabilecek ekranı olan uygulama bulunamadı
+All blocked by the manufacturer	Tümü üretici tarafından engellenmiş
+1 screen	1 ekran
+{} screens	{} ekran
+From which app?	Hangi uygulamadan?
+Blocked by the manufacturer	Üretici tarafından engellenmiş
+Blocked screen	Engellenmiş ekran
+The manufacturer doesn't let other apps open this screen, so Crux can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.	Üretici başka uygulamaların bu ekranı açmasına izin vermiyor, bu yüzden Crux da açamaz. Listeden başka birini deneyin: bazen aynı işlev açık bir ekranda bulunur.
+Name	Ad
+Tap the icon to change it. “Test” opens it: come back with Back or Home	Değiştirmek için simgeye dokunun. «Dene» açar: Geri veya Ana ekran ile dönün
+Crux icons	Crux simgeleri
+An image	Bir resim
+Keep the previous one	Öncekini koru
+Edit shortcut	Kısayolu düzenle
+Edit name and icon	Adı ve simgeyi düzenle
+Put on the bar	Çubuğa koy
+Shortcut removed	Kısayol kaldırıldı
+This shortcut needs Android 8 or newer	Bu kısayol Android 8 veya üstünü gerektirir
+For security, Crux doesn't open this shortcut	Güvenlik nedeniyle Crux bu kısayolu açmaz
+The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app	Üretici bu ekranın başka bir uygulamadan açılmasına izin vermiyor. Aynı uygulamanın başka bir ekranını deneyin
+That shortcut no longer exists: the app changed or was uninstalled	Bu kısayol artık yok: uygulama değişti veya kaldırıldı
+Couldn't open the shortcut	Kısayol açılamadı
+Android only lets this shortcut open if Crux is your home screen (Settings → System)	Android bu kısayolu yalnızca Crux ana ekranınızsa açar (Ayarlar → Sistem)
+That shortcut no longer exists: create it again from its app	Bu kısayol artık yok: uygulamasından yeniden oluşturun
+The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub	USB kablo yanıt vermiyor. Hub kullanıyorsanız tarayıcıyı doğrudan bağlayın veya kendi beslemesi olan bir hub deneyin
+The connection with the USB cable was lost	USB kabloyla bağlantı kesildi
+The scanner isn't answering: check that it's on and nearby	Tarayıcı yanıt vermiyor: açık ve yakında olduğunu kontrol edin
+Couldn't connect to the scanner: check that the unit is on its Wi-Fi network	Tarayıcıya bağlanılamadı: cihazın onun Wi-Fi ağında olduğunu kontrol edin
+The connection with the scanner was lost	Tarayıcıyla bağlantı kesildi
+NWD factory music: {}	NWD fabrika müziği: {}
+time events: {} · buttons sent: {} · file: {}	süre bildirimleri: {} · gönderilen düğmeler: {} · dosya: {}
+events that couldn't be read: {}	okunamayan bildirimler: {}
+NWD: {} button to the factory music app	NWD: fabrika müziğine {} düğmesi
+NWD: error {}	NWD: hata {}
+with cover art	kapaklı
+no cover art	kapaksız
+couldn't be read ({})	okunamadı ({})
+Distance	Mesafe
+Average	Ortalama
+Altitude	Rakım
+Your trip	Yolculuğun
+Your trip (GPS)	Yolculuğun (GPS)
+Engine (OBD scanner)	Motor (OBD tarayıcı)
+Reset the trip	Yolculuğu sıfırla
+Home screen data	Ana ekran verileri
+Crux settings	Crux ayarları
+Head unit settings (Android)	Ekranın ayarları (Android)
+Adjust	Düzenle
+By time of day	Saate göre
+Day	Gündüz
+Evening	Akşam
+Night	Gece
+By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day	Saate göre: gündüz, akşam (şafakta da) ve gece. Ayrıca Görünüm → Mod ayarını Oto yaparsan gündüz açık renge geçer
+Hide the cards	Kartları gizleme
+Which way they go	Hangi yöne gitsinler
+Downwards	Aşağı
+Upwards	Yukarı
+What should we open here?	Burada ne açalım?
+Show or hide	Göster veya gizle
+Show or hide both	İkisini de göster veya gizle
+Switch sides	Taraf değiştir
+One above the other	Üst üste
+Two apps one above the other don’t fit on this screen	Bu ekrana üst üste iki uygulama sığmıyor
+With {} you choose from the bar what goes in each card	{} ile her karta ne geleceğini çubuktan seçersin
+Opening another app in a card requires Android 9 or newer. You can put the Crux map or videos here	Kartta başka bir uygulama açmak için Android 9 veya daha yenisi gerekir. Buraya Crux haritasını veya videolarını koyabilirsin
+To be able to move and hide it, close the app in Recents and open it again from Crux	Taşıyıp gizleyebilmek için uygulamayı Son Uygulamalar’dan kapat ve Crux’tan yeniden aç
+Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the Crux map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the Crux map and videos.	Aynı anda iki uygulama, her biri kendi kartında: hangisinin hangi tarafa geleceğini çubuktan seçer, gösterir, gizler, yerlerini değiştirir veya üst üste koyarsın. Bir karta Crux haritasını veya belleğindeki videoları da koyabilirsin. Kartlar olmadan sade bir gösterge paneli kalır: senin renginle aydınlanan halka hız göstergesi, noktalı saat, yolculuğunun veya motorun verileri, bakımların ve müzik; hepsi gündüz, akşam ve gece değişen bir renk geçişi üzerinde. Kartlardaki uygulamalar için serbest pencereli Android 9 veya daha yenisi gerekir; diğer ekranlarda kartlar Crux haritasını ve videolarını gösterir.
+Video	Video
+Navigation button in the bar	Çubukta navigasyon düğmesi
+The first one in the bar. Without it, you navigate with “Go to…” on the map	Çubuğun ilk düğmesi. Kapatırsanız haritadaki «Git…» ile gezinilir
+Head unit Bluetooth ({}): {}	Ünitenin Bluetooth’u ({}): {}
+events: {} · buttons sent: {}	bildirimler: {} · gönderilen düğmeler: {}
+last event: {} s ago	son bildirim: {} sn önce
+song: {} — {}	şarkı: {} — {}
+phone: {} · {}	telefon: {} · {}
+listening	dinliyor
+different version of the factory app	fabrika uygulamasının başka bir sürümü
+the factory app did not respond	fabrika uygulaması yanıt vermedi
+FYT sound source: {} · given back after an alert: {} · {}	FYT ses kaynağı: {} · uyarıdan sonra geri verildi: {} · {}
+Microntek: {} button	Microntek: {} düğmesi
+nFore: {} button	nFore: {} düğmesi
+Goodocom: {} button	Goodocom: {} düğmesi
+FYT: {} button	FYT: {} düğmesi
+Hide	Gizle
+To see it again: Settings → Personalization → Halo settings	Yeniden görmek için: Ayarlar → Kişiselleştirme → Halo ayarları
+Automatic: engine data when the OBD scanner is connected; otherwise, your trip	Otomatik: OBD tarayıcı bağlıyken motor verileri; değilse yolculuğunun verileri
+The app didn't open in a window	Uygulama bir pencerede açılmadı
+It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and Crux can't change it.\n\nYou can keep using the Crux map on the home screen and open the other app in full screen.	Tam ekran açıldı. Bunun üç nedeni olabilir:\n\n• Uygulama önceden açıktı. Son Uygulamalar’dan kapatıp yeniden dene.\n• Serbest pencereler kapalı. Geliştirici seçeneklerinden açılır, ardından ekranı yeniden başlatmak gerekir.\n• Ekranın, açsan bile buna izin vermiyor. Bu üreticiye bağlıdır ve Crux bunu değiştiremez.\n\nAna ekranda Crux haritasını kullanmaya devam edebilir, diğer uygulamayı tam ekran açabilirsin.
+See how to turn them on	Nasıl açılacağını gör
+Keep the Crux map	Crux haritası kalsın
+Open Play Store	Play Store'u aç
+Android volume: {} · fixed: {} · last tap: {}	Android ses düzeyi: {} · sabit: {} · son dokunuş: {}
+It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from Crux.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and Crux cannot change it.	Serbest pencereler açık olduğu hâlde tam ekran açıldı. Şu sırayla deneyin:\n\n1. Ekranı kapatıp açın. Serbest pencereleri açtıktan sonra bir kez gerekir.\n2. Uygulamayı Son uygulamalar’dan kapatıp Crux’tan yeniden açın.\n3. Başka bir uygulama deneyin: bazıları pencere kabul etmez.\n\nHiçbiri pencerede açılmıyorsa ekranınız buna izin vermiyordur. Bu üreticiye bağlıdır ve Crux değiştiremez.
+Are Android's bars showing?	Android çubukları görünüyor mu?
+When another app is in a window	Başka bir uygulama pencerede açıkken
+While another app is in a window, Android shows its own bars and Crux can't always hide them. When you remove the window, the top one (time and notifications) hides by itself.\n\nThe bar with Back, Home and Recents is hidden in Settings → System → “Hide the system bar”. Some screens keep it fixed.	Başka bir uygulama pencerede olduğu sürece Android kendi çubuklarını gösterir ve Crux bunları her zaman gizleyemez. Pencereyi kaldırınca üstteki (saat ve bildirimler) kendiliğinden gizlenir.\n\nGeri, Ana ekran ve Son uygulamalar çubuğu Ayarlar → Sistem → «Sistem çubuğunu gizle» ile gizlenir. Bazı ekranlarda sabit kalır.
+Note: to see other apps in the cards you need Android 9 or newer with free-form windows, and some screens do not allow them. The Crux map and videos work on every screen.	Dikkat: kartlarda başka uygulamaları görmek için serbest pencereli Android 9 veya daha yenisi gerekir ve bazı ekranlar buna izin vermez. Crux haritası ve videoları tüm ekranlarda görünür.
+Fill the circle with the icon	Daireyi simgeyle doldur
+The icon's background reaches the edge of the circle. Icons without a background stay the same	Simgenin arka planı dairenin kenarına kadar uzanır. Arka planı olmayan simgeler aynı kalır
+Player source	Oynatıcı kaynağı
+Automatic: whatever is playing. If you choose an app, the card keeps that app's song even if the phone sends another one over Bluetooth. While that app has no song, it stays automatic	Otomatik: ne çalıyorsa o. Bir uygulama seçerseniz telefon Bluetooth ile başka bir şarkı gönderse bile kart o uygulamanın şarkısında kalır. O uygulamada şarkı yokken otomatik devam eder
+Note: Android deletes this backup if you uninstall Crux. Before uninstalling, use “Save a backup” → “Choose another folder…”	Dikkat: Crux’u kaldırırsanız Android bu yedeği siler. Kaldırmadan önce «Yedek kaydet» → «Başka klasör seç…» seçeneğini kullanın
+Note: Android deletes that folder if you uninstall Crux. If you are going to uninstall it, save another backup with “Choose another folder…” or copy this file somewhere else.	Dikkat: Crux’u kaldırırsanız Android bu klasörü siler. Kaldıracaksanız «Başka klasör seç…» ile bir yedek daha kaydedin veya bu dosyayı başka bir yere kopyalayın.
+If you saved it before reinstalling Crux, Android doesn't show it here: look in the Crux folder of the storage or on your USB drive	Crux’u yeniden yüklemeden önce kaydettiyseniz Android onu burada göstermez: bellekteki Crux klasöründe veya USB’nizde arayın
+This screen's ID	Bu ekranın kimliği
+We ask for it if you write about a theme you already had	Daha önce sahip olduğunuz bir tema için yazarsanız bunu isteriz
+Custom data	Özel veriler
+Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list	Gelişmiş: markanıza ait verileri ekleyin (şanzıman, depo…) veya bir Torque Pro listesi içe aktarın
+The scanner disconnected twice while reading your data, so Crux paused it. Everything else keeps working	Tarayıcı verilerinizi okurken iki kez bağlantıyı kesti, bu yüzden Crux onları duraklattı. Diğer her şey çalışmaya devam ediyor
+Your data	Verileriniz
+They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”	Araç panelinde, «Canlı veriler» içinde ve seçerseniz üst çubukta da görünür. Birinden uyarı almak için ona dokunup «Uyarılar»ı seçin
+Add a value	Veri ekle
+With its header, its PID and its formula	Başlığı, PID'si ve formülüyle
+Import a Torque Pro list	Torque Pro listesi içe aktar
+A .csv file from storage or a USB drive	Bellekten veya USB'den bir .csv dosyası
+Add examples	Örnek ekle
+Four values the simulated car answers, to get to know the feature	Özelliği tanımak için sanal aracın yanıtladığı dört veri
+Delete all	Tümünü sil
+What they are and where they come from	Nedir ve nereden gelir
+Crux only reads: it never changes anything in the car	Crux yalnızca okur: araçta hiçbir şeyi değiştirmez
+Looking for lists…	Listeler aranıyor…
+No list was found	Liste bulunamadı
+Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.	Torque Pro .csv dosyasını ekranın belleğine veya bir USB'ye kopyalayıp yeniden deneyin.
+Choose the list	Listeyi seçin
+No alert	Uyarı yok
+Remove the alerts	Uyarıları kaldır
+Check the value	Veriyi kontrol edin
+Header (computer)	Başlık (kontrol ünitesi)
+General	Genel
+Formula	Formül
+Minimum	En düşük
+Maximum	En yüksek
+Read it	Oku
+Delete	Sil
+{} are already on: turn one off first	Zaten {} veri açık: önce birini kapatın
+PID (in hexadecimal)	PID (onaltılık)
+Gearbox oil	Şanzıman yağı
+7E0 = engine · 7E1 = gearbox · empty = general	7E0 = motor · 7E1 = şanzıman · boş = genel
+21D9 or 221E1C	21D9 veya 221E1C
+The maximum must be higher than the minimum	En yüksek değer en düşükten büyük olmalı
+There are already {} saved values: delete some	Zaten {} kayıtlı veri var: bazılarını silin
+Saved, but turned off: {} are already on	Kaydedildi ama kapalı: zaten {} veri açık
+Delete this value?	Bu veri silinsin mi?
+Delete all your data?	Tüm verileriniz silinsin mi?
+They are removed from this screen. Nothing changes in the car.	Bu ekrandan silinir. Araçta hiçbir şey değişmez.
+Asking the car…	Araca soruluyor…
+It is outside the minimum and maximum you set: check the formula	Belirlediğiniz en düşük ve en yüksek değerin dışında: formülü kontrol edin
+The car answered. The formula is missing	Araç yanıt verdi. Formül eksik
+Answer	Yanıt
+The car answered	Araç yanıt verdi
+No value came out	Veri alınamadı
+The scanner didn't answer in time. Try again	Tarayıcı zamanında yanıt vermedi. Yeniden deneyin
+This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.	Bu dosya bir Torque Pro listesi değil. Name, ModeAndPID ve Equation sütunları olan bir .csv olmalı.
+Values added: {}	Eklenen veriler: {}
+They were left off: turn on the ones you want to see, up to {} at a time.	Kapalı bırakıldılar: görmek istediklerinizi açın, aynı anda en fazla {}.
+Not added because they can change something in the car: {}	Araçta bir şeyi değiştirebilecekleri için eklenmedi: {}
+Not added because Crux doesn't understand their code or formula: {}	Crux kodunu veya formülünü anlamadığı için eklenmedi: {}
+You already had them: {}	Zaten vardı: {}
+Torque Pro list	Torque Pro listesi
+Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.	Standart verilerin yanı sıra birçok araç, marka ve modele göre değişen başka veriler de verir: otomatik şanzıman sıcaklığı, depodaki litre, turbo basıncı…\n\nBirini okumak için başlığı (kontrol ünitesi), PID'si ve formülü gerekir. Diğer araç sahipleri bunları modelinizin forumlarında, çoğunlukla Torque Pro listesi (.csv) olarak yayımlar: buraya içe aktarabilirsiniz.\n\n1. Veriyi ekleyin veya listeyi içe aktarın.\n2. Motor çalışırken ona dokunup «Dene»yi seçin.\n3. Başka bir tarayıcıyla veya beklenen değerle karşılaştırın: başka bir modelin formülü yanlış sayı verebilir.\n\nCrux yalnızca okur. Araçta bir şeyi değiştirebilecek kodlar gönderilmez.
+This scanner doesn't allow that header (it happens with some very basic ELM327 units)	Bu tarayıcı o başlığın kullanılmasına izin vermiyor (çok basit bazı ELM327'lerde olur)
+This car doesn't use CAN: only custom data without a header can be read here	Bu araç CAN kullanmıyor: burada yalnızca başlıksız özel veriler okunabilir
+This car uses 29-bit headers, such as 18DA10F1	Bu araç 18DA10F1 gibi 29 bit başlıklar kullanıyor
+This car uses 3-digit headers, such as 7E0	Bu araç 7E0 gibi 3 haneli başlıklar kullanıyor
+This scanner doesn't return properly to normal reading after using that header, so Crux doesn't use it	Bu tarayıcı o başlığı kullandıktan sonra normal okumaya düzgün dönmüyor, bu yüzden Crux onu kullanmıyor
+The scanner didn't return to normal reading	Tarayıcı normal okumaya dönmedi
+The connection with the scanner was lost while asking for this value	Bu veri istenirken tarayıcı bağlantısı kesildi
+The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)	PID onaltılık yazılır: 4 hane (21D9) veya 6 hane (221E1C)
+That code can change something in the car. Crux only reads, so it doesn't send it	Bu kod araçta bir şeyi değiştirebilir. Crux yalnızca okuduğu için onu göndermez
+The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1	Başlık bir teşhis başlığı olmalı: 3 hane (7E1) veya 29 bit araçlarda 18DAxxF1
+The car doesn't have that value (it rejected it)	Araçta bu veri yok (reddetti)
+The car didn't answer. Check the header and the PID, and that the engine is running	Araç yanıt vermedi. Başlığı ve PID'yi, motorun çalıştığını kontrol edin
+I don't understand the formula. Example: A*256+B or (A-40)/2	Formülü anlamıyorum. Örnek: A*256+B veya (A-40)/2
+Crux doesn't understand this Torque function yet: {}	Crux bu Torque işlevini henüz anlamıyor: {}
+The formula uses {}, but the car's answer doesn't have that many bytes	Formül {} kullanıyor, ancak aracın yanıtında o kadar bayt yok
+The formula doesn't give a number with this answer	Formül bu yanıtla bir sayı vermiyor
+Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.	{} temasını {1} dakika ücretsiz kullanın. Hiçbir ücret alınmaz ve kart eklemeniz gerekmez.
+Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.	Her tema yalnızca bir kez denenebilir ve dakikalar yalnızca ekran açıkken sayılır. Süre bitince şimdiki temanız geri gelir; araç hareket hâlindeyse durduğunda değişir.
+If you start, the {} trial ends.	Başlatırsanız {} denemesi sona erer.
+Start the trial	Denemeyi başlat
+Want to try it first?	Önce denemek ister misiniz?
+Will you use Crux in your car?	Crux'u aracınızda mı kullanacaksınız?
+Crux is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.	Crux, aracın Android ekranı için yapıldı. Artık kullanmadığınız bir tablet veya telefon da olur; yatay olarak ön panele sabitleyin.\n\nAracınızda Android ekran varsa en iyi sonuç için oraya yükleyin.
+Use it on this device	Bu cihazda kullan
+How to install it on my car screen	Ekranıma nasıl yüklerim
+Install Crux on the car screen	Crux'u araç ekranına yükleme
+1. On the car screen, open github.com/nothanks91/Crux and download Crux. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose Crux as the home screen.	1. Araç ekranında github.com/nothanks91/Crux'u açıp Crux'u indirin. Buradan indirip dosyayı USB bellekle de aktarabilirsiniz.\n2. Yüklemek için dosyayı açın. Android 4.1 ve üzerinde çalışır.\n3. Ana ekran olarak Crux'u seçin.

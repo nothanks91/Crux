@@ -44,7 +44,8 @@ public class ObdBar extends View implements Obd.Listener {
         if ("intake".equals(key)) return "Intake air";
         if ("ambient".equals(key)) return "Outside temp";
         if ("load".equals(key)) return "Engine load";
-        return key;
+        Obd.Sensor o = Own.cached(key);
+        return o != null ? o.label : key;
     }
 
     static String icon(String key) {
@@ -58,6 +59,9 @@ public class ObdBar extends View implements Obd.Listener {
         if ("intake".equals(key)) return "air";
         if ("ambient".equals(key)) return "wb_sunny";
         if ("load".equals(key)) return "tune";
+        Obd.Sensor o = Own.cached(key);
+        if (o != null) return "°C".equals(o.unit) || "°F".equals(o.unit) ? "thermostat" : "V".equals(o.unit) ? "battery_charging_full"
+            : "L".equals(o.unit) || "gal".equals(o.unit) ? "local_gas_station" : "tune";
         return "speed";
     }
 
@@ -75,12 +79,13 @@ public class ObdBar extends View implements Obd.Listener {
         if ("intake".equals(key)) return Obd.INTAKE;
         if ("ambient".equals(key)) return Obd.AMBIENT;
         if ("load".equals(key)) return Obd.LOAD;
-        return null;
+        return Own.cached(key);
     }
 
     /** Chosen sensor keys (deduplicated, valid, capped at {@link #MAX}). */
     static List<String> chosen(SharedPreferences p) {
         List<String> out = new ArrayList<String>();
+        Own.on(p);
         String v = p.getString("obd_bar_items", DEFAULT);
         for (String k : v.split(",")) {
             k = k.trim();
@@ -97,6 +102,11 @@ public class ObdBar extends View implements Obd.Listener {
         if ("volt".equals(key) || "cons".equals(key) || "avg".equals(key)) return "88,8";
         if ("rpm".equals(key)) return "8888";
         if ("ambient".equals(key)) return "-88";
+        Obd.Sensor o = Own.cached(key);
+        if (o != null) {
+            String a = o.fmt(o.min).replaceAll("[0-9]", "8"), b = o.fmt(o.max).replaceAll("[0-9]", "8");
+            return a.length() > b.length() ? a : b;
+        }
         return "888";
     }
 
@@ -153,6 +163,8 @@ public class ObdBar extends View implements Obd.Listener {
     }
 
     int count() { return keys.size(); }
+    /** How many chips fit on screen at once (extras cycle). */
+    int shownCount() { return perPage; }
 
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow();
@@ -190,7 +202,7 @@ public class ObdBar extends View implements Obd.Listener {
     private static boolean live() { return Obd.running() && Obd.status == Obd.LIVE; }
 
     private static boolean fresh(Obd.Sensor s) {
-        return s.has() && s.at > 0 && SystemClock.elapsedRealtime() - s.at < 10000;
+        return s.has() && s.at > 0 && SystemClock.elapsedRealtime() - s.at < (s.own ? 30000 : 10000);
     }
 
     /** Instant consumption: L/100 km / km/L / mpg while moving; L/h (or gal/h) while stationary. */
@@ -292,7 +304,7 @@ public class ObdBar extends View implements Obd.Listener {
         laidW = W; laidH = H; laidKeys = kk;
         perPage = keys.size();
         page = 0;
-        float[] scales = {1f, 0.92f, 0.85f, 0.78f};
+        float[] scales = {1.4f, 1.3f, 1.2f, 1.1f, 1f, 0.92f, 0.85f, 0.78f};
         boolean canTwo = twoRows && H >= 44 * k && keys.size() > 1;
         for (int nr = 1; nr <= (canTwo ? 2 : 1); nr++) {
             rows = nr;

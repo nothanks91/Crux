@@ -40,8 +40,10 @@ final class MapWin {
         catch (Throwable e) { return -1; }
     }
 
+    static boolean testNo;
+
     static boolean supported(Context c) {
-        return possible() && (feature(c) || global(c, "enable_freeform_support") == 1);
+        return possible() && !testNo && (feature(c) || global(c, "enable_freeform_support") == 1);
     }
 
     /**

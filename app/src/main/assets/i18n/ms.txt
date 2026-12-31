@@ -2427,3 +2427,244 @@ To move and hide it, close the map app from Recents and reopen it from Crux	Supa
 Trip avg	Purata penggunaan
 Instant fuel	Penggunaan semasa
 Full-screen live map (or any navigation app like Waze or Google Maps on Android 9+) with floating liquid glass: a 5-tab panel (Music, Maintenance, Weather, Apps, OBD Speed) that slides aside or hides, plus a live tick speedometer.	Peta skrin penuh dengan kaca cecair di atasnya. Panel besar dengan lima tab: pemain dengan kulit album besar dan garis masa beralun, penyelenggaraan anda, cuaca, dua belas pintasan ke aplikasi anda dan kelajuan bersama data enjin. Leret ke sebelah lain atau sembunyikannya dan semuanya disusun semula. Di bawah, meter kelajuan bergaris dengan had laju jalan, dan di sisi bar aplikasi dengan jam. Pada Android 9 atau lebih baharu, anda juga boleh melihat Waze, Google Maps atau aplikasi lain di tempat peta.
+NWD: {} button through the unit's service	NWD: butang {} melalui perkhidmatan unit
+TW: when tapped, the card showed {} / {}	TW: semasa disentuh, kad menunjukkan {} / {}
+TW: {} button to {} via {}	TW: butang {} ke {} melalui {}
+its controls	kawalannya
+the key to its session	kekunci ke sesinya
+the system key	kekunci sistem
+TW: {}, error on path {}: {}	TW: {}, ralat pada laluan {}: {}
+TW: {} responded (path {})	TW: {} membalas (laluan {})
+TW: {} didn't respond within 2 s (path {})	TW: {} tidak membalas dalam 2 s (laluan {})
+TW: {} didn't respond on any path	TW: {} tidak membalas melalui mana-mana laluan
+TW: {} button: no app playing on the screen (source {} / {})	TW: butang {}: tiada apl skrin yang dimainkan (sumber {} / {})
+TW: error {}	TW: ralat {}
+TW: {} button: the TW Bluetooth is playing (source {} / {})	TW: butang {}: Bluetooth TW sedang dimainkan (sumber {} / {})
+TW: {} button: previous path (source {} / {})	TW: butang {}: laluan sebelum ini (sumber {} / {})
+buttons to an app on the screen: {} · {}	butang ke apl pada skrin: {} · {}
+Columns	Lajur
+App drawer size	Saiz laci aplikasi
+Text in their notifications: {}	Teks dalam pemberitahuannya: {}
+Z-Link / NowaLink events: {}	Makluman Z-Link / NowaLink: {}
+NWD Bluetooth (com.bt): {}	NWD Bluetooth (com.bt): {}
+Music from the phone	Muzik dari telefon
+Note: Waze, Google Maps or another app opens in a window in the free space next to the panel, not full screen under the glass like the Crux map. Requires Android 9 or newer with free-form windows.	Nota: Waze, Google Maps atau aplikasi lain dibuka dalam tetingkap di ruang kosong di sebelah panel, bukan skrin penuh di bawah kaca seperti peta Crux. Memerlukan Android 9 atau lebih baharu dengan tetingkap bebas.
+Maintenance · soonest first	Penyelenggaraan · yang terdekat dahulu
+Overdue	Lewat
+Your photo	Foto anda
+A big arc speedometer in your accent color: it leaves a trail of light as you speed up and sends out a ring every 20 km/h. Swipe it aside and the map opens in a circle; the speedometer stays small on top, in any corner and at any size you like. Below, your maintenance (soonest first, with arrows) and the player with the cover art and a wavy timeline. On the right, Android Auto and CarPlay, the volume and the photo of your vehicle. A single app bar on one side.	Meter laju lengkung besar dalam warna aksen anda: semasa memecut ia meninggalkan jejak cahaya dan setiap 20 km/j ia melepaskan satu gelang. Leret ke tepi dan peta terbuka dalam bulatan; meter laju kekal kecil di atasnya, di sudut dan saiz yang anda mahu. Di bawah, penyelenggaraan anda (yang terdekat dahulu, dengan anak panah) dan pemain dengan kulit album serta garis masa beralun. Di kanan, Android Auto dan CarPlay, kelantangan dan foto kenderaan anda. Satu bar apl di sebelah sisi.
+With {} the player goes below the speedometer	Dengan {} pemain berada di bawah meter laju
+The car shown until you add your vehicle's photo (the «Your photo» button on the card).	Kereta yang dipaparkan selagi anda belum meletakkan foto kenderaan anda (butang «Foto anda» pada kad).
+Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle	Mengembalikan saiz dan sudut kiri bawahnya. Di atas peta ia boleh diseret dan dibesarkan atau dikecilkan dengan pemegangnya
++ Shortcut	+ Pintasan
++  New shortcut	+  Pintasan baharu
++  New shortcut (Radio, Equalizer, MacroDroid…)	+  Pintasan baharu (Radio, Penyama, MacroDroid…)
+New shortcut	Pintasan baharu
+Your own shortcuts	Pintasan sendiri
+A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid	Satu skrin daripada aplikasi (radio atau penyama unit anda) atau pintasan aplikasi lain seperti MacroDroid
+That shortcut no longer exists	Pintasan itu sudah tiada
+A screen of an app	Skrin sebuah aplikasi
+Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu	Radio, Penyama, Bluetooth, Tetapan kereta… secara berasingan, tanpa melalui menu kilang
+A shortcut from another app	Pintasan daripada aplikasi lain
+The app itself creates it: a MacroDroid macro, a contact, a route…	Aplikasi itu sendiri menciptanya: makro MacroDroid, kenalan, laluan…
+Which app creates the shortcut?	Aplikasi mana yang mencipta pintasan?
+That app only creates shortcuts if Crux is your home screen (Settings → System)	Aplikasi itu hanya mencipta pintasan jika Crux ialah skrin utama anda (Tetapan → Sistem)
+The app didn't provide any shortcut	Aplikasi itu tidak memberikan sebarang pintasan
+Add this shortcut?	Tambah pintasan ini?
+Add	Tambah
+Couldn't add the shortcut	Pintasan tidak dapat ditambah
+Done: it's in the app drawer	Siap: ada dalam laci aplikasi
+Saved	Disimpan
+Shortcut created	Pintasan dicipta
+“{}” is now in the app drawer. Do you want to put it on the bar too?	«{}» kini ada dalam laci aplikasi. Mahu letakkannya pada bar juga?
+Choose a button	Pilih butang
+No, thanks	Tidak, terima kasih
+On which button?	Pada butang mana?
+Looking for screens…	Mencari skrin…
+No apps with screens to open were found	Tiada aplikasi dengan skrin yang boleh dibuka
+All blocked by the manufacturer	Semua disekat oleh pengeluar
+1 screen	1 skrin
+{} screens	{} skrin
+From which app?	Daripada aplikasi mana?
+Blocked by the manufacturer	Disekat oleh pengeluar
+Blocked screen	Skrin disekat
+The manufacturer doesn't let other apps open this screen, so Crux can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.	Pengeluar tidak membenarkan aplikasi lain membuka skrin ini, jadi Crux juga tidak boleh. Cuba skrin lain dalam senarai: kadangkala fungsi yang sama ada pada skrin yang tidak disekat.
+Name	Nama
+Tap the icon to change it. “Test” opens it: come back with Back or Home	Ketik ikon untuk menukarnya. «Cuba» membukanya: kembali dengan Kembali atau Laman Utama
+Crux icons	Ikon Crux
+An image	Imej
+Keep the previous one	Kekalkan yang sebelumnya
+Edit shortcut	Edit pintasan
+Edit name and icon	Edit nama dan ikon
+Put on the bar	Letak pada bar
+Shortcut removed	Pintasan dibuang
+This shortcut needs Android 8 or newer	Pintasan ini memerlukan Android 8 atau lebih baharu
+For security, Crux doesn't open this shortcut	Atas sebab keselamatan, Crux tidak membuka pintasan ini
+The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app	Pengeluar tidak membenarkan skrin ini dibuka daripada aplikasi lain. Cuba skrin lain daripada aplikasi yang sama
+That shortcut no longer exists: the app changed or was uninstalled	Pintasan itu sudah tiada: aplikasi berubah atau telah dinyahpasang
+Couldn't open the shortcut	Pintasan tidak dapat dibuka
+Android only lets this shortcut open if Crux is your home screen (Settings → System)	Android hanya membenarkan pintasan ini dibuka jika Crux ialah skrin utama anda (Tetapan → Sistem)
+That shortcut no longer exists: create it again from its app	Pintasan itu sudah tiada: cipta semula daripada aplikasinya
+The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub	Kabel USB tidak bertindak balas. Jika anda guna hab, sambung pengimbas terus atau cuba hab dengan kuasa sendiri
+The connection with the USB cable was lost	Sambungan dengan kabel USB terputus
+The scanner isn't answering: check that it's on and nearby	Pengimbas tidak menjawab: pastikan ia hidup dan berdekatan
+Couldn't connect to the scanner: check that the unit is on its Wi-Fi network	Tidak dapat menyambung ke pengimbas: pastikan unit berada pada rangkaian Wi-Finya
+The connection with the scanner was lost	Sambungan dengan pengimbas terputus
+NWD factory music: {}	Muzik kilang NWD: {}
+time events: {} · buttons sent: {} · file: {}	notis masa: {} · butang dihantar: {} · fail: {}
+events that couldn't be read: {}	notis yang tidak dapat dibaca: {}
+NWD: {} button to the factory music app	NWD: butang {} ke muzik kilang
+NWD: error {}	NWD: ralat {}
+with cover art	dengan kulit album
+no cover art	tanpa kulit album
+couldn't be read ({})	tidak dapat dibaca ({})
+Distance	Jarak
+Average	Purata
+Altitude	Altitud
+Your trip	Perjalanan anda
+Your trip (GPS)	Perjalanan anda (GPS)
+Engine (OBD scanner)	Enjin (pengimbas OBD)
+Reset the trip	Set semula perjalanan
+Home screen data	Data skrin utama
+Crux settings	Tetapan Crux
+Head unit settings (Android)	Tetapan skrin kereta (Android)
+Adjust	Laraskan
+By time of day	Mengikut waktu
+Day	Siang
+Evening	Petang
+Night	Malam
+By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day	Mengikut waktu: siang, petang (juga waktu subuh) dan malam. Jika anda juga menetapkan Penampilan → Mod kepada Auto, ia bertukar cerah pada waktu siang
+Hide the cards	Sembunyikan kad
+Which way they go	Ke arah mana ia pergi
+Downwards	Ke bawah
+Upwards	Ke atas
+What should we open here?	Apa yang hendak dibuka di sini?
+Show or hide	Tunjuk atau sembunyi
+Show or hide both	Tunjuk atau sembunyi kedua-duanya
+Switch sides	Tukar sisi
+One above the other	Satu di atas satu lagi
+Two apps one above the other don’t fit on this screen	Dua aplikasi satu di atas satu lagi tidak muat pada skrin ini
+With {} you choose from the bar what goes in each card	Dengan {} anda memilih dari bar apa yang diletakkan dalam setiap kad
+Opening another app in a card requires Android 9 or newer. You can put the Crux map or videos here	Membuka aplikasi lain dalam kad memerlukan Android 9 atau lebih baharu. Anda boleh letak peta atau video Crux di sini
+To be able to move and hide it, close the app in Recents and open it again from Crux	Untuk mengalih dan menyembunyikannya, tutup aplikasi dalam Terkini dan buka semula dari Crux
+Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the Crux map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the Crux map and videos.	Dua aplikasi serentak, setiap satu dalam kadnya sendiri: dari bar anda memilih aplikasi bagi setiap sisi, menunjukkannya, menyembunyikannya, menukar sisi atau meletakkan satu di atas satu lagi. Dalam satu kad anda juga boleh meletakkan peta Crux atau video dalam storan anda. Tanpa kad, yang tinggal ialah papan pemuka yang kemas: meter kelajuan gelang yang menyala dengan warna anda, jam bertitik, data perjalanan atau enjin, penyelenggaraan anda dan muzik, di atas gradien yang berubah pada waktu siang, petang dan malam. Aplikasi dalam kad memerlukan Android 9 atau lebih baharu dengan tetingkap bebas; pada skrin lain, kad menunjukkan peta dan video Crux.
+Video	Video
+Navigation button in the bar	Butang navigasi di bar
+The first one in the bar. Without it, you navigate with “Go to…” on the map	Yang pertama di bar. Tanpanya, navigasi dibuat dengan «Pergi ke…» pada peta
+Head unit Bluetooth ({}): {}	Bluetooth unit ({}): {}
+events: {} · buttons sent: {}	makluman: {} · butang dihantar: {}
+last event: {} s ago	makluman terakhir: {} s lalu
+song: {} — {}	lagu: {} — {}
+phone: {} · {}	telefon: {} · {}
+listening	sedang mendengar
+different version of the factory app	versi lain aplikasi kilang
+the factory app did not respond	aplikasi kilang tidak menjawab
+FYT sound source: {} · given back after an alert: {} · {}	sumber bunyi FYT: {} · dipulangkan selepas amaran: {} · {}
+Microntek: {} button	Microntek: butang {}
+nFore: {} button	nFore: butang {}
+Goodocom: {} button	Goodocom: butang {}
+FYT: {} button	FYT: butang {}
+Hide	Sembunyikan
+To see it again: Settings → Personalization → Halo settings	Untuk melihatnya semula: Tetapan → Pemperibadian → Tetapan Halo
+Automatic: engine data when the OBD scanner is connected; otherwise, your trip	Automatik: data enjin apabila pengimbas OBD disambungkan; jika tidak, data perjalanan anda
+The app didn't open in a window	Aplikasi tidak dibuka dalam tetingkap
+It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and Crux can't change it.\n\nYou can keep using the Crux map on the home screen and open the other app in full screen.	Aplikasi dibuka dalam skrin penuh. Ada tiga kemungkinan sebab:\n\n• Aplikasi itu sudah dibuka sebelum ini. Tutup di Terkini dan cuba lagi.\n• Tetingkap bebas belum dihidupkan. Hidupkannya dalam pilihan pembangun, kemudian mulakan semula skrin.\n• Skrin anda tidak membenarkannya walaupun dihidupkan. Ini bergantung pada pengeluar dan Crux tidak dapat mengubahnya.\n\nAnda boleh terus menggunakan peta Crux di skrin utama dan membuka aplikasi lain dalam skrin penuh.
+See how to turn them on	Lihat cara menghidupkannya
+Keep the Crux map	Kekalkan peta Crux
+Open Play Store	Buka Play Store
+Android volume: {} · fixed: {} · last tap: {}	Kelantangan Android: {} · tetap: {} · ketikan terakhir: {}
+It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from Crux.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and Crux cannot change it.	Ia dibuka dalam skrin penuh walaupun tetingkap bebas sudah dihidupkan. Cuba mengikut urutan ini:\n\n1. Matikan dan hidupkan skrin. Ini perlu sekali selepas menghidupkan tetingkap bebas.\n2. Tutup aplikasi dalam Terkini dan buka semula dari Crux.\n3. Cuba aplikasi lain: ada yang tidak menerima tetingkap.\n\nJika tiada yang dibuka dalam tetingkap, skrin anda tidak membenarkannya. Ia bergantung pada pengeluar dan Crux tidak boleh mengubahnya.
+Are Android's bars showing?	Bar Android kelihatan?
+When another app is in a window	Apabila aplikasi lain berada dalam tetingkap
+While another app is in a window, Android shows its own bars and Crux can't always hide them. When you remove the window, the top one (time and notifications) hides by itself.\n\nThe bar with Back, Home and Recents is hidden in Settings → System → “Hide the system bar”. Some screens keep it fixed.	Selagi ada aplikasi lain dalam tetingkap, Android memaparkan barnya dan Crux tidak selalu dapat menyembunyikannya. Apabila tetingkap dibuang, bar atas (masa dan pemberitahuan) tersembunyi sendiri.\n\nBar dengan Kembali, Utama dan Terkini disembunyikan di Tetapan → Sistem → «Sembunyikan bar sistem». Sesetengah skrin mengekalkannya.
+Note: to see other apps in the cards you need Android 9 or newer with free-form windows, and some screens do not allow them. The Crux map and videos work on every screen.	Perhatian: untuk melihat aplikasi lain dalam kad, anda perlukan Android 9 atau lebih baharu dengan tetingkap bebas, dan sesetengah skrin tidak membenarkannya. Peta dan video Crux dipaparkan pada semua skrin.
+Fill the circle with the icon	Penuhkan bulatan dengan ikon
+The icon's background reaches the edge of the circle. Icons without a background stay the same	Latar ikon sampai ke tepi bulatan. Ikon tanpa latar kekal sama
+Player source	Sumber pemain
+Automatic: whatever is playing. If you choose an app, the card keeps that app's song even if the phone sends another one over Bluetooth. While that app has no song, it stays automatic	Automatik: apa yang sedang dimainkan. Jika anda memilih aplikasi, kad kekal dengan lagu aplikasi itu walaupun telefon menghantar lagu lain melalui Bluetooth. Selagi aplikasi itu tiada lagu, ia kekal automatik
+Note: Android deletes this backup if you uninstall Crux. Before uninstalling, use “Save a backup” → “Choose another folder…”	Perhatian: Android memadam sandaran ini jika anda menyahpasang Crux. Sebelum itu, gunakan «Simpan sandaran» → «Pilih folder lain…»
+Note: Android deletes that folder if you uninstall Crux. If you are going to uninstall it, save another backup with “Choose another folder…” or copy this file somewhere else.	Perhatian: Android memadam folder itu jika anda menyahpasang Crux. Jika anda mahu menyahpasangnya, simpan sandaran lain dengan «Pilih folder lain…» atau salin fail ini ke tempat lain.
+If you saved it before reinstalling Crux, Android doesn't show it here: look in the Crux folder of the storage or on your USB drive	Jika anda menyimpannya sebelum memasang semula Crux, Android tidak memaparkannya di sini: cari dalam folder Crux pada storan atau pada USB anda
+This screen's ID	ID skrin ini
+We ask for it if you write about a theme you already had	Kami memintanya jika anda menulis tentang tema yang sudah anda miliki
+Custom data	Data tersuai
+Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list	Lanjutan: tambah data jenama anda (kotak gear, tangki…) atau import senarai Torque Pro
+The scanner disconnected twice while reading your data, so Crux paused it. Everything else keeps working	Pengimbas terputus dua kali semasa membaca data anda, jadi Crux menjedanya. Yang lain terus berfungsi
+Your data	Data anda
+They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”	Data ini juga muncul di panel kenderaan, dalam «Data langsung» dan, jika anda pilih, di bar atas. Untuk mendapat amaran, ketik data itu dan pilih «Notis»
+Add a value	Tambah data
+With its header, its PID and its formula	Dengan pengepala, PID dan formulanya
+Import a Torque Pro list	Import senarai Torque Pro
+A .csv file from storage or a USB drive	Fail .csv dari storan atau USB
+Add examples	Tambah contoh
+Four values the simulated car answers, to get to know the feature	Empat data yang dijawab oleh kereta simulasi, untuk mengenali fungsi ini
+Delete all	Padam semua
+What they are and where they come from	Apakah ia dan dari mana datangnya
+Crux only reads: it never changes anything in the car	Crux hanya membaca: ia tidak pernah mengubah apa-apa pada kereta
+Looking for lists…	Mencari senarai…
+No list was found	Tiada senarai ditemui
+Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.	Salin fail .csv Torque Pro ke storan skrin atau USB dan cuba semula.
+Choose the list	Pilih senarai
+No alert	Tiada notis
+Remove the alerts	Buang notis
+Check the value	Semak data
+Header (computer)	Pengepala (komputer)
+General	Umum
+Formula	Formula
+Minimum	Minimum
+Maximum	Maksimum
+Read it	Baca
+Delete	Padam
+{} are already on: turn one off first	Sudah ada {} yang hidup: matikan satu dahulu
+PID (in hexadecimal)	PID (dalam heksadesimal)
+Gearbox oil	Minyak kotak gear
+7E0 = engine · 7E1 = gearbox · empty = general	7E0 = enjin · 7E1 = kotak gear · kosong = umum
+21D9 or 221E1C	21D9 atau 221E1C
+The maximum must be higher than the minimum	Maksimum mesti lebih besar daripada minimum
+There are already {} saved values: delete some	Sudah ada {} data disimpan: padam sebahagian
+Saved, but turned off: {} are already on	Disimpan tetapi dimatikan: sudah ada {} yang hidup
+Delete this value?	Padam data ini?
+Delete all your data?	Padam semua data anda?
+They are removed from this screen. Nothing changes in the car.	Data dibuang daripada skrin ini. Tiada apa-apa berubah pada kereta.
+Asking the car…	Bertanya kepada kereta…
+It is outside the minimum and maximum you set: check the formula	Nilai di luar minimum dan maksimum yang anda tetapkan: semak formula
+The car answered. The formula is missing	Kereta menjawab. Formula belum diisi
+Answer	Jawapan
+The car answered	Kereta menjawab
+No value came out	Data tidak diperoleh
+The scanner didn't answer in time. Try again	Pengimbas tidak menjawab dalam masa. Cuba semula
+This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.	Fail ini bukan senarai Torque Pro. Ia mesti fail .csv dengan lajur Name, ModeAndPID dan Equation.
+Values added: {}	Data ditambah: {}
+They were left off: turn on the ones you want to see, up to {} at a time.	Data dibiarkan mati: hidupkan yang anda mahu lihat, sehingga {} serentak.
+Not added because they can change something in the car: {}	Tidak ditambah kerana boleh mengubah sesuatu pada kereta: {}
+Not added because Crux doesn't understand their code or formula: {}	Tidak ditambah kerana Crux tidak memahami kod atau formulanya: {}
+You already had them: {}	Sudah ada: {}
+Torque Pro list	Senarai Torque Pro
+Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nCrux only reads. Codes that can change something in the car are not sent.	Selain data standard, banyak kereta memberi data lain yang berbeza mengikut jenama dan model: suhu kotak gear automatik, liter dalam tangki, tekanan turbo…\n\nUntuk membacanya, anda perlukan pengepala (komputer), PID dan formulanya. Pemilik lain menerbitkannya di forum model anda, hampir selalu sebagai senarai Torque Pro (.csv): anda boleh mengimportnya di sini.\n\n1. Tambah data atau import senarai.\n2. Ketik data itu dan pilih «Cuba» dengan enjin hidup.\n3. Bandingkan dengan pengimbas lain atau nilai yang dijangka: formula model lain boleh memberi nombor yang salah.\n\nCrux hanya membaca. Kod yang boleh mengubah sesuatu pada kereta tidak dihantar.
+This scanner doesn't allow that header (it happens with some very basic ELM327 units)	Pengimbas ini tidak membenarkan pengepala itu (berlaku pada sesetengah ELM327 yang sangat asas)
+This car doesn't use CAN: only custom data without a header can be read here	Kereta ini tidak menggunakan CAN: di sini hanya data tersuai tanpa pengepala boleh dibaca
+This car uses 29-bit headers, such as 18DA10F1	Kereta ini menggunakan pengepala 29 bit, seperti 18DA10F1
+This car uses 3-digit headers, such as 7E0	Kereta ini menggunakan pengepala 3 digit, seperti 7E0
+This scanner doesn't return properly to normal reading after using that header, so Crux doesn't use it	Pengimbas ini tidak kembali dengan betul ke bacaan biasa selepas menggunakan pengepala itu, jadi Crux tidak menggunakannya
+The scanner didn't return to normal reading	Pengimbas tidak kembali ke bacaan biasa
+The connection with the scanner was lost while asking for this value	Sambungan dengan pengimbas terputus semasa meminta data ini
+The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)	PID dalam heksadesimal: 4 digit (21D9) atau 6 (221E1C)
+That code can change something in the car. Crux only reads, so it doesn't send it	Kod itu boleh mengubah sesuatu pada kereta. Crux hanya membaca, jadi ia tidak menghantarnya
+The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1	Pengepala mesti jenis diagnostik: 3 digit (7E1) atau, bagi kereta 29 bit, 18DAxxF1
+The car doesn't have that value (it rejected it)	Kereta tidak mempunyai data itu (ditolak)
+The car didn't answer. Check the header and the PID, and that the engine is running	Kereta tidak menjawab. Semak pengepala dan PID, dan pastikan enjin hidup
+I don't understand the formula. Example: A*256+B or (A-40)/2	Saya tidak faham formula itu. Contoh: A*256+B atau (A-40)/2
+Crux doesn't understand this Torque function yet: {}	Crux belum memahami fungsi Torque ini: {}
+The formula uses {}, but the car's answer doesn't have that many bytes	Formula menggunakan {}, tetapi jawapan kereta tidak mempunyai bait sebanyak itu
+The formula doesn't give a number with this answer	Formula tidak memberi nombor dengan jawapan ini
+Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.	Guna {} secara percuma selama {1} minit. Tiada bayaran dikenakan dan anda tidak perlu memasukkan kad.
+Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.	Setiap tema hanya boleh dicuba sekali dan minit hanya dikira semasa skrin hidup. Selepas tamat, tema anda sekarang akan kembali; jika sedang memandu, ia bertukar apabila kereta berhenti.
+If you start, the {} trial ends.	Jika anda mula, percubaan {} akan tamat.
+Start the trial	Mulakan percubaan
+Want to try it first?	Mahu cuba dahulu?
+Will you use Crux in your car?	Adakah anda akan guna Crux di dalam kereta?
+Crux is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.	Crux dibuat untuk skrin Android kereta. Tablet atau telefon lama yang tidak digunakan lagi juga boleh, dipasang melintang pada papan pemuka.\n\nJika kereta anda ada skrin Android, pasang di sana untuk manfaat terbaik.
+Use it on this device	Guna pada peranti ini
+How to install it on my car screen	Cara memasangnya pada skrin saya
+Install Crux on the car screen	Pasang Crux pada skrin kereta
+1. On the car screen, open github.com/nothanks91/Crux and download Crux. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose Crux as the home screen.	1. Pada skrin kereta, buka github.com/nothanks91/Crux dan muat turun Crux. Anda juga boleh memuat turun di sini dan memindahkan fail dengan pemacu USB.\n2. Buka fail itu untuk memasangnya. Berfungsi dari Android 4.1 ke atas.\n3. Pilih Crux sebagai skrin utama.

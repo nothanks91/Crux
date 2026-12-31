@@ -104,7 +104,7 @@ final class RoadName {
             boolean ok = true;
             long t0 = SystemClock.uptimeMillis();
             try {
-                if (file) n = fm.roadNameAt(lat, lon, br);
+                if (file) n = fm.roadNameAt(lat, lon, br, name);   // la calle actual tiene ventaja: no alternar en cruces
                 else {
                     n = photon(app, lat, lon);
                     synchronized (cache) { cache.put(cell(lat, lon), n == null ? "" : n); }
